@@ -422,6 +422,141 @@
     body.touch #flag-box { top: auto;
       bottom: calc(198px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
   }
+
+  /* ---------- Identidade Kart School: capa, carreira e ranking ----------
+     Paleta da casa: asfalto escuro, vermelho de corrida, amarelo de
+     bandeira e azul de pista — a mesma do menu, dos botões e do ranking. */
+  .panel { border-top: 4px solid #e5322d; }
+  .btn-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px;
+    min-height: 40px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px;
+    background: rgba(255,255,255,.08); color: #e8f0f8; border: 1px solid rgba(255,255,255,.2); }
+  .btn-back:active { transform: scale(.96); }
+
+  #cover { background: linear-gradient(180deg, rgba(5,8,13,.18), rgba(5,8,13,.78) 78%); padding: 14px; }
+  .cover-panel { width: min(880px, 100%); max-height: 100%; overflow-y: auto; border-radius: 26px;
+    padding: 20px 26px 22px; background: linear-gradient(165deg, rgba(16,23,34,.94), rgba(10,14,21,.96) 60%);
+    border: 1px solid rgba(255,255,255,.16); border-top: 5px solid #e5322d;
+    box-shadow: 0 34px 80px rgba(0,0,0,.65); backdrop-filter: blur(10px); }
+  .cover-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .cover-kicker { font-size: 12px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; color: #ffd23f; }
+  h1.cover-title { margin: 0; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: clamp(46px, 8.5vw, 84px); line-height: .88; text-transform: uppercase; letter-spacing: .01em;
+    text-shadow: 0 4px 0 rgba(0,0,0,.45), 0 16px 42px rgba(0,0,0,.6); }
+  h1.cover-title .gp { color: #ff4747; }
+  .cover-tag { margin: 6px 0 0; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 700;
+    font-size: clamp(19px, 3.4vw, 27px); color: #dbe6f2; letter-spacing: .03em; }
+  .cover-tag b { color: #ffd23f; }
+  .cover-pilot { flex: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px;
+    background: rgba(255,210,63,.12); border: 1px solid rgba(255,210,63,.5); color: #ffe9a3; }
+  .cover-hero { margin-top: 14px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.18);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 18px 44px rgba(0,0,0,.5); }
+  .cover-hero svg { display: block; width: 100%; height: clamp(168px, 29vh, 252px); }
+  .legends { margin-top: 12px; text-align: center; }
+  .legends .names { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: clamp(15px, 2.9vw, 22px); letter-spacing: .14em; text-transform: uppercase; color: rgba(219,230,242,.72); }
+  .legends .names i { color: #ff4747; font-style: italic; }
+  .legends .sub { margin-top: 2px; font-size: 13.5px; color: #93a7bd; }
+  .modes { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mode-card { --kb:#e5322d; --kd:#9e1b17; --suit:#1d2a3a; --helmet:#f5c518;
+    text-align: left; padding: 0 0 16px; border-radius: 22px; overflow: hidden; color: #fff;
+    background: linear-gradient(170deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+    border: 2px solid rgba(255,255,255,.18); box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    transition: transform .16s, border-color .16s; }
+  .mode-card.career { --kb:#f5c518; --kd:#b58d08; --suit:#173f96; --helmet:#e5322d; }
+  .mode-card:hover, .mode-card:focus-visible { border-color: #ffd23f; transform: translateY(-3px); outline: none; }
+  .mode-card:active { transform: scale(.985); }
+  .mode-art { position: relative; padding: 10px 14px 0;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 30%, rgba(255,255,255,.20), transparent 65%),
+      linear-gradient(180deg, #22344d 0%, #16222f 62%, #10151c 62.2%, #232a34 100%); }
+  .mode-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5%; height: 7px;
+    background: repeating-linear-gradient(90deg, #e5322d 0 34px, #f5f7fa 34px 68px); opacity: .85; }
+  .mode-art svg { display: block; width: 100%; height: clamp(118px, 19vh, 164px); position: relative; z-index: 1;
+    filter: drop-shadow(0 14px 14px rgba(0,0,0,.45)); }
+  .mode-name { display: block; padding: 12px 18px 0; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: clamp(38px, 6.5vw, 54px); line-height: .95;
+    text-transform: uppercase; letter-spacing: .02em; }
+  .mode-card.career .mode-name { color: #ffd23f; }
+  .mode-desc { display: block; padding: 5px 18px 0; font-size: 15px; line-height: 1.45; color: #c3d0df; }
+  .mode-status { display: block; padding: 8px 18px 0; font-size: 14px; font-weight: 700; color: #7ee2a0; line-height: 1.4; }
+  .mode-cta { display: inline-block; margin: 13px 18px 0; padding: 9px 18px; border-radius: 999px;
+    background: linear-gradient(180deg, #ff5a4e, #d92b2b); color: #fff; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 21px; letter-spacing: .05em;
+    box-shadow: 0 10px 24px rgba(217,43,43,.45), inset 0 1px 0 rgba(255,255,255,.4); }
+  .mode-card.career .mode-cta { background: linear-gradient(180deg, #ffd23f, #e0a800); color: #241a00;
+    box-shadow: 0 10px 24px rgba(224,168,0,.4), inset 0 1px 0 rgba(255,255,255,.55); }
+  .cover-foot { margin-top: 14px; text-align: center; font-size: 13.5px; color: #8fa2b8; line-height: 1.5; }
+
+  /* carreira / campeonato */
+  .career-panel { width: min(680px, 100%); }
+  .career-stats { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .cstat { padding: 10px 8px 8px; border-radius: 14px; text-align: center;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); }
+  .cstat .v { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 27px; line-height: 1; color: #fff; }
+  .cstat .v.yellow { color: #ffd23f; } .cstat .v.red { color: #ff6b6b; }
+  .cstat .l { margin-top: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: #9fb0c3; }
+  .champ-banner { margin-top: 14px; padding: 14px 16px; border-radius: 16px; text-align: center;
+    background: rgba(255,210,63,.14); border: 1px solid rgba(255,210,63,.65); color: #fff3c4;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 26px; line-height: 1.2; text-transform: uppercase; }
+  .champ-banner[hidden] { display: none; }
+  .next-round { margin-top: 14px; padding: 14px 16px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(229,50,45,.16), rgba(255,255,255,.04) 55%);
+    border: 1px solid rgba(255,120,110,.45); }
+  .next-round .nr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .next-round .nr-title { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 30px; line-height: 1; text-transform: uppercase; color: #fff; }
+  .next-round .nr-title b { color: #ffd23f; }
+  .next-round .nr-cat { font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #ff9d97; }
+  .nr-art { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+  .nr-art canvas { display: block; width: 100%; height: auto; border-radius: 12px;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,.10), rgba(255,255,255,.02) 72%); }
+  .nr-opponents { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: #dbe6f2; }
+  .nr-opponents b { color: #ffd23f; }
+  .calendar { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cal-round { padding: 8px 10px; border-radius: 12px; font-size: 13px; line-height: 1.35;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: #a9bccd; }
+  .cal-round b { display: block; font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: 17px; text-transform: uppercase; color: #dbe6f2; }
+  .cal-round.done { border-color: rgba(55,214,122,.5); color: #b9e8cb; }
+  .cal-round.done b { color: #7ee2a0; }
+  .cal-round.now { border-color: #ffd23f; background: rgba(255,210,63,.10); color: #ffe9a3; }
+  .cal-round.now b { color: #ffd23f; }
+  table.ranking { margin-top: 10px; }
+  table.ranking td.pts { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; color: #ffd23f; }
+  table.ranking tr.top1 td.p { color: #ffd23f; }
+  table.ranking tr.top2 td.p { color: #e5ebf2; }
+  table.ranking tr.top3 td.p { color: #f0a35e; }
+  .history-rows { margin-top: 8px; display: grid; gap: 5px; font-size: 14.5px; color: #dbe6f2; }
+  .champ-box { margin: 14px auto 2px; max-width: 500px; padding: 12px 16px; border-radius: 16px; text-align: center;
+    background: rgba(255,210,63,.12); border: 1px solid rgba(255,210,63,.6); color: #fff3c4;
+    font-size: 15.5px; line-height: 1.5; }
+  .champ-box[hidden] { display: none; }
+  .champ-box b { color: #ffd23f; }
+  .champ-box .big { display: block; font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: 27px; line-height: 1.15; text-transform: uppercase; color: #fff; }
+  @media (max-width: 640px) {
+    #cover { padding: 10px; }
+    .cover-panel { padding: 16px 16px 18px; border-radius: 22px; }
+    .modes { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cover-hero svg { height: 148px; }
+    .mode-art { padding: 6px 6px 0; }
+    .mode-art svg { height: 88px; }
+    .mode-name { padding: 9px 10px 0; font-size: 25px; white-space: nowrap; }
+    .mode-desc { display: none; }
+    .mode-status { padding: 5px 12px 0; font-size: 12px; }
+    .mode-cta { margin: 10px 10px 0; padding: 8px 10px; font-size: 15.5px; white-space: nowrap; }
+    .mode-card { padding-bottom: 12px; }
+    .legends .sub { display: none; }
+    .career-stats { grid-template-columns: repeat(2, 1fr); }
+    .calendar { grid-template-columns: repeat(2, 1fr); }
+    .nr-art { grid-template-columns: 1fr; }
+    table.ranking { font-size: 13px; }
+    table.ranking td.pts { font-size: 17px; }
+    .pilot-title { font-size: 10.5px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .panel-slide, .panel-tab .arr { transition: none; }
     #banner.pop { animation: none; }
@@ -510,10 +645,206 @@
     </div>
   </div>
 
-  <!-- Menu -->
-  <div class="overlay" id="menu">
+
+  <!-- Desenho do kart em estilo 3D (ilustração da casa, sem foto):
+       volume, sombra, brilho e piloto de capacete em perspectiva. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="softblur" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="7" />
+      </filter>
+      <linearGradient id="skygrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b4a73" /><stop offset=".55" stop-color="#7a4a63" />
+        <stop offset=".82" stop-color="#e2703a" /><stop offset="1" stop-color="#f5a623" />
+      </linearGradient>
+      <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a434f" /><stop offset="1" stop-color="#171c23" />
+      </linearGradient>
+      <g id="kart3d">
+        <!-- linhas de velocidade -->
+        <g stroke="rgba(255,255,255,.55)" stroke-linecap="round">
+          <line x1="6" y1="118" x2="86" y2="118" stroke-width="7" />
+          <line x1="22" y1="152" x2="104" y2="152" stroke-width="6" />
+          <line x1="4" y1="188" x2="70" y2="188" stroke-width="5" />
+        </g>
+        <!-- sombra no asfalto -->
+        <ellipse cx="268" cy="262" rx="218" ry="20" fill="#000" opacity=".42" filter="url(#softblur)" />
+        <!-- escapamento e motor -->
+        <path d="M118 168 C84 176 66 196 70 220" fill="none" stroke="#8b96a5" stroke-width="13" stroke-linecap="round" />
+        <rect x="52" y="206" width="46" height="24" rx="12" fill="#c7d0db" transform="rotate(24 75 218)" />
+        <rect x="104" y="138" width="58" height="52" rx="10" fill="#2b2f36" />
+        <rect x="112" y="146" width="42" height="9" rx="4" fill="#4a5260" />
+        <rect x="112" y="161" width="42" height="9" rx="4" fill="#4a5260" />
+        <!-- chassi -->
+        <path d="M150 222 L300 214 L408 226" fill="none" stroke="#39414e" stroke-width="11" stroke-linecap="round" />
+        <path d="M196 226 L330 196" fill="none" stroke="#39414e" stroke-width="8" stroke-linecap="round" />
+        <!-- banco -->
+        <path d="M176 214 C168 160 178 118 206 100 L238 112 C220 140 218 178 228 212 Z" fill="#1c222b" />
+        <path d="M188 206 C184 162 192 128 210 112 L226 120 C212 146 210 178 216 204 Z" fill="#2c3542" />
+        <!-- pernas do piloto -->
+        <path d="M238 196 L332 206 L392 216" fill="none" stroke="var(--suit,#1d2a3a)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M238 196 L332 206 L392 216" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9" stroke-linecap="round" />
+        <ellipse cx="402" cy="218" rx="17" ry="10" fill="#14181f" transform="rotate(14 402 218)" />
+        <!-- carenagem lateral com volume -->
+        <path d="M196 238 C250 214 356 206 448 220 C470 224 478 236 462 246 C400 264 262 264 210 252 C192 248 186 244 196 238 Z" fill="var(--kb,#e5322d)" />
+        <path d="M210 240 C272 222 372 216 446 226 C392 238 282 242 226 248 C212 248 204 244 210 240 Z" fill="rgba(255,255,255,.34)" />
+        <path d="M214 254 C300 262 404 260 456 246 C430 262 260 268 214 254 Z" fill="var(--kd,#9e1b17)" />
+        <!-- placa lateral quadriculada -->
+        <g transform="rotate(-3 322 238)">
+          <rect x="292" y="224" width="62" height="27" rx="7" fill="#f5f7fa" />
+          <path d="M292 231 h62 M292 238 h62 M292 245 h62 M302 224 v27 M313 224 v27 M324 224 v27 M335 224 v27 M346 224 v27" stroke="#14181f" stroke-width="4" />
+        </g>
+        <!-- bico frontal -->
+        <path d="M392 214 C436 196 478 200 496 220 C500 234 488 244 462 246 C430 244 402 232 392 214 Z" fill="var(--kb,#e5322d)" />
+        <path d="M404 212 C440 200 472 204 488 218 C452 216 424 218 404 212 Z" fill="rgba(255,255,255,.4)" />
+        <path d="M452 244 C476 242 494 234 496 222 C502 240 486 252 458 252 Z" fill="var(--kd,#9e1b17)" />
+        <!-- tanque e coluna de direção -->
+        <path d="M286 196 L316 178 L338 196 L322 216 L296 214 Z" fill="#39414e" />
+        <line x1="322" y1="190" x2="352" y2="146" stroke="#22272f" stroke-width="10" stroke-linecap="round" />
+        <!-- torso e braços -->
+        <path d="M214 196 C208 150 224 118 252 106 L282 124 C268 150 262 176 264 200 Z" fill="var(--suit,#1d2a3a)" />
+        <path d="M228 188 C226 152 236 128 254 116 L268 126 C254 148 248 172 250 194 Z" fill="rgba(255,255,255,.14)" />
+        <path d="M262 132 L322 152 L350 146" fill="none" stroke="var(--suit,#1d2a3a)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M262 132 L322 152" fill="none" stroke="var(--kb,#e5322d)" stroke-width="21" stroke-linecap="round" opacity=".55" />
+        <!-- volante -->
+        <ellipse cx="358" cy="144" rx="17" ry="25" fill="none" stroke="#14181f" stroke-width="9" transform="rotate(24 358 144)" />
+        <circle cx="352" cy="147" r="11" fill="#f2c14e" stroke="#14181f" stroke-width="3" />
+        <!-- capacete -->
+        <circle cx="250" cy="82" r="37" fill="var(--helmet,#f5c518)" />
+        <path d="M216 66 C228 50 254 44 272 56 C254 56 234 60 222 74 Z" fill="rgba(255,255,255,.55)" />
+        <path d="M250 45 C262 58 268 74 268 92 L282 92 C282 66 270 50 250 45 Z" fill="var(--kb,#e5322d)" />
+        <path d="M252 74 L288 80 C290 92 284 100 272 101 L250 98 Z" fill="#10151c" />
+        <path d="M258 79 L282 83" stroke="rgba(140,200,255,.85)" stroke-width="5" stroke-linecap="round" />
+        <path d="M222 108 C238 118 262 118 276 108 L272 122 C256 130 236 128 226 120 Z" fill="var(--kd,#9e1b17)" />
+        <!-- pneus com volume -->
+        <g>
+          <circle cx="150" cy="216" r="57" fill="#14171c" />
+          <circle cx="150" cy="216" r="57" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5" />
+          <path d="M104 186 A57 57 0 0 1 150 159" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round" />
+          <circle cx="150" cy="216" r="31" fill="#9aa6b5" />
+          <circle cx="150" cy="216" r="31" fill="none" stroke="#5b6675" stroke-width="4" />
+          <g stroke="#5b6675" stroke-width="7" stroke-linecap="round">
+            <line x1="150" y1="216" x2="150" y2="190" /><line x1="150" y1="216" x2="174" y2="230" />
+            <line x1="150" y1="216" x2="126" y2="230" />
+          </g>
+          <circle cx="150" cy="216" r="9" fill="#39414e" />
+        </g>
+        <g>
+          <circle cx="424" cy="230" r="41" fill="#14171c" />
+          <circle cx="424" cy="230" r="41" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4" />
+          <path d="M392 208 A41 41 0 0 1 424 189" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round" />
+          <circle cx="424" cy="230" r="22" fill="#9aa6b5" />
+          <circle cx="424" cy="230" r="22" fill="none" stroke="#5b6675" stroke-width="3" />
+          <g stroke="#5b6675" stroke-width="5" stroke-linecap="round">
+            <line x1="424" y1="230" x2="424" y2="211" /><line x1="424" y1="230" x2="441" y2="240" />
+            <line x1="424" y1="230" x2="407" y2="240" />
+          </g>
+          <circle cx="424" cy="230" r="7" fill="#39414e" />
+        </g>
+        <!-- para-choque traseiro -->
+        <path d="M84 236 C70 214 76 194 96 184" fill="none" stroke="#39414e" stroke-width="10" stroke-linecap="round" />
+      </g>
+      <!-- silhueta de piloto de capacete (homenagem, sem rosto) -->
+      <g id="pilot-sil">
+        <circle cx="0" cy="-34" r="21" />
+        <path d="M-34 26 C-30 -2 -16 -12 0 -12 C16 -12 30 -2 34 26 Z" />
+        <path d="M2 -44 L22 -40 L21 -30 L2 -32 Z" fill="rgba(160,210,255,.5)" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Capa inicial: identidade visual da Kart School -->
+  <div class="overlay" id="cover">
+    <div class="cover-panel">
+      <div class="checker"></div>
+      <div class="cover-top">
+        <div>
+          <div class="cover-kicker">Escola de Kart · Escola de Campeões</div>
+          <h1 class="cover-title">Kart <span class="gp">School</span></h1>
+          <p class="cover-tag">Todo campeão começou no <b>kart</b>. Agora é a sua vez.</p>
+        </div>
+        <div class="cover-pilot" id="cover-pilot" hidden></div>
+      </div>
+
+      <div class="cover-hero" aria-hidden="true">
+        <svg viewBox="0 0 880 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Desenho de kart em estilo 3D ao pôr do sol, com silhuetas de pilotos de capacete ao fundo">
+          <rect width="880" height="360" fill="url(#skygrad)" />
+          <circle cx="690" cy="118" r="58" fill="#ffd98a" opacity=".9" />
+          <circle cx="690" cy="118" r="86" fill="#ffd98a" opacity=".25" />
+          <!-- arquibancada e bandeira quadriculada -->
+          <g fill="#1b2431" opacity=".85">
+            <path d="M0 196 L250 196 L286 238 L0 238 Z" />
+            <rect x="18" y="168" width="196" height="12" rx="4" />
+            <rect x="30" y="180" width="10" height="20" /><rect x="190" y="180" width="10" height="20" />
+          </g>
+          <g>
+            <line x1="806" y1="36" x2="806" y2="196" stroke="#10151c" stroke-width="7" stroke-linecap="round" />
+            <path d="M806 40 C838 28 856 46 878 36 L878 92 C856 102 838 84 806 96 Z" fill="#f5f7fa" />
+            <path d="M806 40 C838 28 856 46 878 36 L878 92 C856 102 838 84 806 96 Z" fill="none" stroke="#10151c" stroke-width="3" />
+            <g fill="#14181f">
+              <path d="M824 36 C834 34 842 38 850 42 L850 58 C842 54 834 50 824 52 Z" />
+              <path d="M806 62 C814 58 818 56 824 54 L824 70 C818 72 812 74 806 78 Z" />
+              <path d="M842 58 C848 60 854 62 860 60 L860 76 C854 78 848 76 842 74 Z" />
+              <path d="M824 84 C832 82 838 80 844 78 L844 94 C838 96 830 98 824 100 Z" />
+            </g>
+          </g>
+          <!-- silhuetas de pilotos de eras diferentes -->
+          <g fill="#141c28">
+            <use href="#pilot-sil" transform="translate(66 216) scale(.82)" opacity=".55" />
+            <use href="#pilot-sil" transform="translate(138 210) scale(.95)" opacity=".7" />
+            <use href="#pilot-sil" transform="translate(216 204) scale(1.08)" opacity=".85" />
+            <use href="#pilot-sil" transform="translate(300 210) scale(.95)" opacity=".7" />
+            <use href="#pilot-sil" transform="translate(368 216) scale(.82)" opacity=".55" />
+          </g>
+          <!-- pista em perspectiva -->
+          <polygon points="0,360 880,360 880,252 0,286" fill="url(#asphalt)" />
+          <polygon points="0,292 880,258 880,268 0,304" fill="#e5322d" opacity=".9" />
+          <polygon points="0,304 880,268 880,274 0,312" fill="#f5f7fa" opacity=".9" />
+          <g stroke="rgba(255,255,255,.5)" stroke-width="5" stroke-dasharray="42 30">
+            <line x1="0" y1="338" x2="880" y2="308" />
+          </g>
+          <!-- kart herói + reflexo no asfalto -->
+          <g style="--kb:#e5322d;--kd:#9e1b17;--suit:#1d2a3a;--helmet:#f5c518">
+            <use href="#kart3d" transform="translate(300 96) scale(1.02)" />
+            <use href="#kart3d" transform="translate(300 692) scale(1.02 -1.02)" opacity=".14" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="legends" aria-label="Homenagem aos pilotos lendários do automobilismo">
+        <div class="names">Senna <i>·</i> Piquet <i>·</i> Fittipaldi <i>·</i> Fangio <i>·</i> Prost <i>·</i> Schumacher <i>·</i> Hamilton <i>·</i> Verstappen</div>
+        <div class="sub">Homenagem às lendas do automobilismo — a escola onde as histórias começam é o kart.</div>
+      </div>
+
+      <div class="modes">
+        <button class="mode-card" id="btn-cover-race" aria-label="Modo Corrida: corrida avulsa com escolha de pista, categoria, clima e duração">
+          <span class="mode-art" aria-hidden="true">
+            <svg viewBox="0 0 520 292"><use href="#kart3d" /></svg>
+          </span>
+          <span class="mode-name">Corrida</span>
+          <span class="mode-desc">Corrida avulsa, do seu jeito: escolha a pista, a categoria, o clima e a duração, faça a tomada de tempo e largue contra 7 adversários do Brasileiro de Kart.</span>
+          <span class="mode-status" id="cover-race-status"></span>
+          <span class="mode-cta">🏁 Correr →</span>
+        </button>
+        <button class="mode-card career" id="btn-cover-career" aria-label="Modo Carreira: campeonato por etapas com ranking, da Cadete à Sênior">
+          <span class="mode-art" aria-hidden="true">
+            <svg viewBox="0 0 520 292"><use href="#kart3d" /></svg>
+          </span>
+          <span class="mode-name">Carreira</span>
+          <span class="mode-desc">O campeonato da sua vida: temporada de 6 etapas com ranking de pontos contra todo o elenco do Brasileiro. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
+          <span class="mode-status" id="cover-career-status"></span>
+          <span class="mode-cta">🏆 Carreira →</span>
+        </button>
+      </div>
+      <p class="cover-foot">Granja Viana · Interlagos · Pista da Escola — tomada de tempo, corrida por tempo e pilotagem de kart de verdade, sem impulso.</p>
+    </div>
+  </div>
+
+  <!-- Menu da corrida avulsa -->
+  <div class="overlay" id="menu" hidden>
     <div class="panel">
       <div class="checker"></div>
+      <button class="btn-back" id="btn-menu-cover">← Capa inicial</button>
       <div class="kicker" id="menu-kicker">Escola de Kart · Etapa 2</div>
       <h1 class="title">Kart <span class="gp">School</span></h1>
       <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.</p>
@@ -620,10 +951,67 @@
       </div>
       <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar e frear.</p>
       <div class="roadmap">
-        <span>Próximas etapas:</span>
-        <span class="soon">Campeonatos</span>
+        <span>Na capa inicial:</span>
+        <span class="soon">🏆 Carreira e campeonato</span>
         <span class="soon">Novas pistas</span>
       </div>
+    </div>
+  </div>
+
+
+  <!-- Carreira / Campeonato -->
+  <div class="overlay" id="career" hidden>
+    <div class="panel career-panel">
+      <div class="checker"></div>
+      <button class="btn-back" id="btn-career-cover">← Capa inicial</button>
+      <div class="kicker" id="career-kicker">Modo Carreira · Campeonato</div>
+      <h2 class="panel-title" id="career-title">Carreira</h2>
+      <p class="tagline" id="career-sub"></p>
+      <div class="champ-banner" id="career-champion" hidden></div>
+      <div class="career-stats" id="career-stats"></div>
+
+      <div class="next-round" id="career-next"></div>
+      <div class="calendar" id="career-calendar" aria-label="Calendário da temporada"></div>
+
+      <div class="field-lbl">Nome do piloto</div>
+      <div class="pilot-row">
+        <input class="pilot-input" id="pilot-name-career" type="text" maxlength="18" autocomplete="off"
+               placeholder="Seu nome na pista (ex.: Daniel)" aria-label="Nome do seu piloto na carreira" />
+        <label class="num-wrap"><span class="num-lbl">Nº</span>
+          <input id="pilot-number-career" type="number" min="1" max="99" step="1" inputmode="numeric"
+                 aria-label="Número do seu kart na carreira" /></label>
+      </div>
+      <div class="field-lbl">Cor do seu kart</div>
+      <div class="swatches" id="swatches-career"></div>
+      <div class="field-lbl">Duração de cada etapa</div>
+      <div class="seg" id="seg-duration-career">
+        <button data-duration="300" aria-pressed="true">5 min</button>
+        <button data-duration="900" aria-pressed="false">15 min</button>
+        <button data-duration="1800" aria-pressed="false">30 min</button>
+      </div>
+      <div class="field-lbl">Clima das etapas</div>
+      <div class="seg" id="seg-weather-career">
+        <button data-weather="seco" aria-pressed="true">☀ Seco</button>
+        <button data-weather="chuva" aria-pressed="false">🌧 Chuva</button>
+        <button data-weather="real" aria-pressed="false">📡 Tempo real</button>
+      </div>
+
+      <button class="btn-start" id="btn-career-start">🏁 Correr a etapa</button>
+      <button class="btn-ghost" id="btn-career-skip">Pular classificação — largar em último</button>
+
+      <div class="field-lbl" style="margin-top:22px">🏆 Ranking do campeonato</div>
+      <p class="field-note" id="ranking-note"></p>
+      <table class="results ranking">
+        <thead><tr><th>Pos</th><th>Piloto</th><th class="r">Pontos</th><th class="c">Vit.</th><th class="c">Pódios</th></tr></thead>
+        <tbody id="ranking-body"></tbody>
+      </table>
+
+      <div id="career-history-wrap" hidden>
+        <div class="field-lbl" style="margin-top:20px">Sua trajetória</div>
+        <div class="history-rows" id="career-history"></div>
+      </div>
+      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada de <b>6 etapas</b> nas três pistas em rodízio. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco completo do <b>Brasileiro de Kart 2026</b>; os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine a temporada no <b>top 3</b> para subir de categoria: Cadete → Júnior → Sênior. Se não subir, você repete a temporada na mesma categoria — na raça, como na pista de verdade.</p>
+      <button class="btn-clear-save" id="btn-career-reset" style="margin-top:14px">Recomeçar a carreira do zero</button>
     </div>
   </div>
 
@@ -665,6 +1053,7 @@
         <div class="result-sub" id="finish-sub"></div>
         <div class="finish-flag" id="finish-flag">🏁 Bandeira quadriculada</div>
         <div class="unlock-celebration" id="unlock-celebration" hidden></div>
+        <div class="champ-box" id="champ-box" hidden></div>
       </div>
       <table class="results">
         <thead><tr><th>Pos</th><th>Piloto</th><th class="c">Voltas</th><th class="r">Tempo total</th><th class="r">Melhor volta</th></tr></thead>
@@ -1209,7 +1598,7 @@ function defaultSave() {
            weather: "seco", category: "cadete", hudHidden: false, panels: {},
            unlocked: { cadete: true, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
-           best: {}, history: [], lastQuali: null,
+           best: {}, history: [], lastQuali: null, career: null,
            updatedAt: null, progressAt: null };
 }
 function categoryStats(key) {
@@ -1293,6 +1682,7 @@ var save = defaultSave();
       }
     });
     save = d;
+    normalizeCareer();
     refreshUnlocks();
     if (!isCategoryUnlocked(save.category)) save.category = "cadete";
   } catch (e) { /* navegador sem acesso ao armazenamento: jogo segue sem salvar */ }
@@ -1477,8 +1867,10 @@ function clearSaveData() {
   save.panels = keep.panels || {};
   applyPanelStates();
   currentCategory = "cadete"; pendingUnlock = null;
+  raceContext = null; champOrderNames = null; champInfo = null;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
-  persistSave(); renderSaveSummary(); renderCategoryCards();
+  persistSave(); renderSaveSummary(); renderCategoryCards(); renderCoverSummary();
+  if (appScreen === "career") { applyCareerSettings(); renderCareer(); }
   if (state === "menu") demoSetup();
 }
 function drawCategoryPreviews() {
@@ -1564,14 +1956,19 @@ function syncMenuFromState() {
   });
   $("menu-kicker").textContent = currentDef.kicker;
   $("menu-tagline").textContent = currentDef.tagline;
-  document.querySelectorAll("#swatches .swatch").forEach(function (el, j) {
-    el.setAttribute("aria-pressed", j === playerColor ? "true" : "false");
+  document.querySelectorAll(".swatches .swatch").forEach(function (el) {
+    el.setAttribute("aria-pressed",
+      parseInt(el.getAttribute("data-color-idx"), 10) === playerColor ? "true" : "false");
   });
-  var nameInput = $("pilot-name"), numInput = $("pilot-number");
-  if (nameInput && document.activeElement !== nameInput) nameInput.value = save.pilotName || "";
-  if (numInput && document.activeElement !== numInput) numInput.value = playerNumber();
+  [["pilot-name", "pilot-number"], ["pilot-name-career", "pilot-number-career"]].forEach(function (ids) {
+    var nameInput = $(ids[0]), numInput = $(ids[1]);
+    if (nameInput && document.activeElement !== nameInput) nameInput.value = save.pilotName || "";
+    if (numInput && document.activeElement !== numInput) numInput.value = playerNumber();
+  });
   [["seg-duration", "data-duration", raceDurationSec],
-   ["seg-weather", "data-weather", weatherMode]].forEach(function (cfg) {
+   ["seg-duration-career", "data-duration", raceDurationSec],
+   ["seg-weather", "data-weather", weatherMode],
+   ["seg-weather-career", "data-weather", weatherMode]].forEach(function (cfg) {
     var wrap = $(cfg[0]); if (!wrap) return;
     wrap.querySelectorAll("button").forEach(function (b) {
       var v = b.getAttribute(cfg[1]);
@@ -1613,6 +2010,409 @@ function syncMenuFromState() {
   renderSaveSummary();
   if (weatherMode === "real") refreshLiveWeather();
 })();
+
+
+/* ================= Carreira e Campeonato =================
+   A jornada do piloto: temporada de 6 etapas (Granja Viana, Interlagos
+   e Pista da Escola em rodízio) disputada contra todo o elenco do
+   Brasileiro de Kart 2026 — só nomes, sem fotos. Em cada etapa o
+   jogador corre a bateria principal contra 7 adversários sorteados;
+   os outros 18 disputam a bateria B simulada e pontuam pela mesma
+   tabela, então o ranking fica vivo o campeonato inteiro. Top 3 no
+   fim da temporada sobe de categoria (Cadete → Júnior → Sênior);
+   quem não sobe repete a temporada na mesma categoria. Tudo no
+   autosave, continuando de onde parou. A corrida avulsa segue
+   existindo fora da carreira, com os desbloqueios de sempre. */
+var CHAMP_ROUNDS = ["granja", "interlagos", "escola", "granja", "interlagos", "escola"];
+var CHAMP_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 3, 2, 1];
+var appScreen = "cover";        // cover | menu | career
+var raceContext = null;         // null = corrida avulsa · {type:"championship"} = etapa da carreira
+var champOrderNames = null;     // classificação congelada da etapa (pontos = tabela exibida)
+var champInfo = null;           // resumo da etapa p/ a tela de resultado
+var champApplied = false;
+function champPointsFor(pos) { return CHAMP_POINTS[pos - 1] || 0; }
+function emptyStanding() { return { pts: 0, wins: 0, podiums: 0, races: 0 }; }
+function defaultCareer() {
+  return { category: "cadete", season: 1, round: 0, standings: {},
+           titles: 0, wins: 0, podiums: 0, races: 0,
+           opponents: [], roundResults: [], history: [],
+           seasonDone: false, championKey: "", promotedTo: null, lastRound: null };
+}
+function career() {
+  if (!save.career || typeof save.career !== "object") save.career = defaultCareer();
+  return save.career;
+}
+function standingOf(key) {
+  var c = career();
+  if (!c.standings || typeof c.standings !== "object") c.standings = {};
+  if (!c.standings[key]) c.standings[key] = emptyStanding();
+  return c.standings[key];
+}
+function drawOpponentNames() {
+  var titled = ALL_PILOTS.filter(function (d) { return d.title; });
+  var others = ALL_PILOTS.filter(function (d) { return !d.title; });
+  return shuffled(titled).slice(0, 3).concat(shuffled(others).slice(0, 4))
+    .map(function (d) { return d.name; });
+}
+function normalizeCareer() {
+  if (!save.career || typeof save.career !== "object") { save.career = null; return; }
+  var d = defaultCareer(), c = save.career;
+  for (var k in d) if (c[k] === undefined) c[k] = d[k];
+  if (!CATEGORIES[c.category]) c.category = "cadete";
+  var totalRounds = (typeof CHAMP_ROUNDS !== "undefined" && CHAMP_ROUNDS) ? CHAMP_ROUNDS.length : 6;
+  c.season = Math.max(1, parseInt(c.season, 10) || 1);
+  c.round = Math.min(totalRounds, Math.max(0, parseInt(c.round, 10) || 0));
+  ["titles", "wins", "podiums", "races"].forEach(function (f) {
+    c[f] = Math.max(0, parseInt(c[f], 10) || 0);
+  });
+  if (!c.standings || typeof c.standings !== "object") c.standings = {};
+  [PLAYER_TOKEN].concat(ALL_PILOTS.map(function (x) { return x.name; })).forEach(function (key) {
+    var st = c.standings[key];
+    if (!st || typeof st !== "object") c.standings[key] = emptyStanding();
+    else ["pts", "wins", "podiums", "races"].forEach(function (f) {
+      st[f] = Math.max(0, parseInt(st[f], 10) || 0);
+    });
+  });
+  if (!Array.isArray(c.history)) c.history = [];
+  if (!Array.isArray(c.roundResults)) c.roundResults = [];
+  var validNames = {};
+  ALL_PILOTS.forEach(function (x) { validNames[x.name] = true; });
+  if (!Array.isArray(c.opponents)) c.opponents = [];
+  c.opponents = c.opponents.filter(function (n) { return validNames[n]; });
+  if (c.opponents.length !== 7) c.opponents = drawOpponentNames();
+  c.seasonDone = c.seasonDone === true && c.round >= totalRounds;
+  if (c.promotedTo && !CATEGORIES[c.promotedTo]) c.promotedTo = null;
+}
+function ensureCareer() {
+  var c = career();
+  normalizeCareer();
+  return career();
+}
+function careerTrack() {
+  var c = career();
+  return CHAMP_ROUNDS[Math.min(c.round, CHAMP_ROUNDS.length - 1)];
+}
+function pilotTitle(name) {
+  var d = ALL_PILOTS.filter(function (x) { return x.name === name; })[0];
+  return d ? d.title : "";
+}
+function careerRanking() {
+  var rows = [PLAYER_TOKEN].concat(ALL_PILOTS.map(function (d) { return d.name; }))
+    .map(function (key) {
+      var st = standingOf(key);
+      return { key: key, name: key === PLAYER_TOKEN ? playerName() : key,
+               title: key === PLAYER_TOKEN ? "" : pilotTitle(key),
+               isPlayer: key === PLAYER_TOKEN,
+               pts: st.pts, wins: st.wins, podiums: st.podiums, races: st.races };
+    });
+  rows.sort(function (a, b) {
+    return b.pts - a.pts || b.wins - a.wins || b.podiums - a.podiums ||
+      a.name.localeCompare(b.name, "pt-BR");
+  });
+  return rows;
+}
+function playerRankingPos() {
+  var rows = careerRanking();
+  for (var i = 0; i < rows.length; i++) if (rows[i].isPlayer) return i + 1;
+  return rows.length;
+}
+/* Adversários da etapa viram o elenco da bateria (cor/número sem repetir o jogador) */
+function setRosterFromNames(names) {
+  var colorPool = shuffled(COLORS.map(function (_, i) { return i; })
+    .filter(function (i) { return i !== playerColor; }));
+  var numberPool = shuffled([3, 5, 9, 11, 14, 17, 21, 24, 27, 30, 33, 38, 42, 44,
+    47, 52, 55, 60, 63, 66, 71, 74, 77, 80, 83, 88, 90, 95, 99]
+    .filter(function (n) { return n !== playerNumber(); }));
+  currentRoster = names.map(function (name, i) {
+    var d = ALL_PILOTS.filter(function (x) { return x.name === name; })[0] || ALL_PILOTS[0];
+    return { name: d.name, title: d.title, skill: d.skill,
+             color: colorPool[i % colorPool.length], number: numberPool[i] };
+  });
+  rosterCategory = currentCategory;
+  return currentRoster;
+}
+function awardStanding(key, pos) {
+  var st = standingOf(key);
+  st.pts += champPointsFor(pos);
+  st.races++;
+  if (pos === 1) st.wins++;
+  if (pos <= 3) st.podiums++;
+  return champPointsFor(pos);
+}
+/* Fecha a etapa: pontos da bateria principal + bateria B simulada */
+function applyChampionshipResult(orderNames) {
+  var c = ensureCareer();
+  var roundIdx = Math.min(c.round, CHAMP_ROUNDS.length - 1);
+  var track = CHAMP_ROUNDS[roundIdx];
+  var playerPos = orderNames.indexOf(PLAYER_TOKEN) + 1;
+  var playerPts = 0;
+  orderNames.forEach(function (key, i) {
+    var pts = awardStanding(key, i + 1);
+    if (key === PLAYER_TOKEN) playerPts = pts;
+  });
+  /* bateria B: os 18 que não correram com você, simulados pelo ritmo */
+  var inHeat = {};
+  orderNames.forEach(function (key) { inHeat[key] = true; });
+  var bHeat = ALL_PILOTS.filter(function (d) { return !inHeat[d.name]; })
+    .map(function (d) { return { name: d.name, score: d.skill + (Math.random() - 0.5) * 0.032 }; })
+    .sort(function (a, b) { return b.score - a.score; });
+  bHeat.forEach(function (d, i) { awardStanding(d.name, i + 1); });
+  c.races++;
+  if (playerPos === 1) c.wins++;
+  if (playerPos <= 3) c.podiums++;
+  c.roundResults[roundIdx] = { track: track, pos: playerPos, pts: playerPts };
+  c.lastRound = { round: roundIdx + 1, track: track, pos: playerPos, pts: playerPts,
+                  bWinner: bHeat.length ? bHeat[0].name : "" };
+  c.round = roundIdx + 1;
+  var info = { round: roundIdx + 1, track: track, pos: playerPos, pts: playerPts,
+               bWinner: c.lastRound.bWinner, seasonDone: false,
+               rankingPos: playerRankingPos(),
+               rankingPts: standingOf(PLAYER_TOKEN).pts,
+               championName: "", promotedTo: null, category: c.category, season: c.season };
+  if (c.round >= CHAMP_ROUNDS.length) {
+    /* fim da temporada: campeão, promoção e trajetória */
+    var rows = careerRanking();
+    var champ = rows[0];
+    c.seasonDone = true;
+    c.championKey = champ.key;
+    info.seasonDone = true;
+    info.championName = champ.name;
+    info.rankingPos = playerRankingPos();
+    if (champ.isPlayer) c.titles++;
+    var idx = CATEGORY_ORDER.indexOf(c.category);
+    if (info.rankingPos <= 3 && idx < CATEGORY_ORDER.length - 1) {
+      c.promotedTo = CATEGORY_ORDER[idx + 1];
+      info.promotedTo = c.promotedTo;
+      if (!save.unlocked || typeof save.unlocked !== "object")
+        save.unlocked = { cadete: true, junior: false, senior: false };
+      save.unlocked[c.promotedTo] = true;   // promoção também abre a categoria na corrida avulsa
+    } else {
+      c.promotedTo = null;
+    }
+    c.history.unshift({ season: c.season, category: c.category, pos: info.rankingPos,
+                        pts: info.rankingPts, champion: champ.name,
+                        promotedTo: c.promotedTo, date: Date.now() });
+    c.history = c.history.slice(0, 12);
+  } else {
+    c.opponents = drawOpponentNames();   // sorteia os 7 da próxima etapa
+  }
+  save.progressAt = Date.now();
+  persistSave();
+  return info;
+}
+function startNewSeason() {
+  var c = ensureCareer();
+  if (c.promotedTo) c.category = c.promotedTo;
+  c.season++;
+  c.round = 0;
+  c.standings = {};
+  c.roundResults = [];
+  c.lastRound = null;
+  c.seasonDone = false;
+  c.championKey = "";
+  c.promotedTo = null;
+  c.opponents = drawOpponentNames();
+  normalizeCareer();
+  persistSave();
+}
+/* Aplica categoria/pista da carreira sem mexer nas escolhas da corrida avulsa */
+function applyCareerSettings() {
+  var c = ensureCareer();
+  currentCategory = c.category;
+  var track = careerTrack();
+  if (track !== currentTrack) buildTrack(track);
+  setRosterFromNames(c.opponents);
+}
+function applyFreeSettings() {
+  currentCategory = isCategoryUnlocked(save.category) ? save.category : "cadete";
+  if (save.track !== currentTrack) buildTrack(save.track);
+}
+function showScreen(name) {
+  appScreen = name;
+  state = "menu"; quali = null;
+  flags = { yellow: null, blueTarget: null, checker: null }; hideFlagBox();
+  document.body.classList.add("in-menu");
+  hideOverlays();
+  var screenEl = $(name === "cover" ? "cover" : name === "career" ? "career" : "menu");
+  screenEl.hidden = false;
+  screenEl.scrollTop = 0;
+  var panelEl = screenEl.querySelector(".panel, .cover-panel");
+  if (panelEl) panelEl.scrollTop = 0;
+  $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
+  hideBanner();
+  demoSetup();
+  if (weatherMode === "real") refreshLiveWeather();
+}
+function showCover() {
+  raceContext = null; champOrderNames = null; champInfo = null;
+  applyFreeSettings();
+  renderCoverSummary();
+  showScreen("cover");
+}
+function showMenu() {
+  raceContext = null; champOrderNames = null; champInfo = null;
+  applyFreeSettings();
+  syncMenuFromState();
+  renderSaveSummary();
+  showScreen("menu");
+}
+function showCareer() {
+  raceContext = { type: "championship" };
+  champOrderNames = null; champInfo = null;
+  applyCareerSettings();
+  renderCareer();
+  syncMenuFromState();
+  showScreen("career");
+}
+function renderCoverSummary() {
+  var pilot = $("cover-pilot");
+  if (pilot) {
+    pilot.hidden = !hasCustomName();
+    pilot.textContent = "🏎 Piloto: " + playerName() + " · kart nº " + playerNumber();
+  }
+  var race = $("cover-race-status");
+  if (race) race.textContent = "Última escolha: " + TRACK_SHORT[save.track] + " · " +
+    categoryDef(isCategoryUnlocked(save.category) ? save.category : "cadete").name + " · " +
+    Math.round(save.duration / 60) + " min";
+  var car = $("cover-career-status");
+  if (car) {
+    if (!save.career) {
+      car.textContent = "Nova carreira: comece na Cadete e suba até a Sênior.";
+    } else {
+      var c = ensureCareer();
+      car.textContent = c.seasonDone
+        ? "Temporada " + c.season + " encerrada · " + categoryDef(c.category).name +
+          " · você terminou em " + playerRankingPos() + "º — nova temporada te espera!"
+        : "Continuar: Temporada " + c.season + " · " + categoryDef(c.category).name +
+          " · Etapa " + (c.round + 1) + "/6" +
+          (c.round === 0 ? " · ranking zerado, tudo por disputar"
+            : " · " + playerRankingPos() + "º no ranking (" + standingOf(PLAYER_TOKEN).pts + " pts)");
+    }
+  }
+}
+function renderCareer() {
+  var c = ensureCareer();
+  var cat = categoryDef(c.category);
+  var rows = careerRanking();
+  var myPos = playerRankingPos();
+  var myPts = standingOf(PLAYER_TOKEN).pts;
+  $("career-kicker").textContent = "Modo Carreira · Campeonato · Temporada " + c.season;
+  $("career-title").textContent = "Carreira " + cat.name;
+  $("career-sub").textContent = (hasCustomName() ? playerName() : "Você") +
+    " na categoria " + cat.name + " — temporada de 6 etapas contra o elenco do Brasileiro de Kart 2026. " +
+    (c.category === "senior"
+      ? "Categoria máxima: defenda o título temporada após temporada."
+      : "Termine no top 3 para subir para a " +
+        categoryDef(CATEGORY_ORDER[CATEGORY_ORDER.indexOf(c.category) + 1]).name + ".");
+  var banner = $("career-champion");
+  if (c.seasonDone) {
+    var champName = c.championKey === PLAYER_TOKEN ? playerName() : c.championKey;
+    banner.innerHTML = "🏆 Campeão da temporada " + c.season + " (" + cat.name + "): " +
+      escHtml(champName) + "<br>" +
+      (c.championKey === PLAYER_TOKEN ? "É você, campeão! " : "Você terminou em " + myPos + "º. ") +
+      (c.promotedTo ? "Promoção garantida: próxima temporada na " + categoryDef(c.promotedTo).name + "! 🎉"
+        : c.category === "senior" ? "Nova temporada na Sênior te espera."
+        : "Sem promoção desta vez — nova temporada na " + cat.name + " para buscar o top 3.");
+    banner.hidden = false;
+  } else {
+    banner.hidden = true; banner.innerHTML = "";
+  }
+  var stats = [
+    [cat.name, "Categoria", "red"],
+    [c.seasonDone ? "Fim" : (c.round + 1) + "/6", c.seasonDone ? "Temporada " + c.season : "Etapa", "yellow"],
+    [c.round === 0 && !c.seasonDone ? "—" : myPos + "º", "No ranking", "yellow"],
+    [myPts, "Pontos", ""],
+    [c.titles, c.titles === 1 ? "Título" : "Títulos", "yellow"],
+    [c.wins, c.wins === 1 ? "Vitória" : "Vitórias", ""],
+    [c.podiums, c.podiums === 1 ? "Pódio" : "Pódios", ""],
+    [c.races, c.races === 1 ? "Corrida" : "Corridas", ""]
+  ];
+  $("career-stats").innerHTML = stats.map(function (st) {
+    return "<div class='cstat'><div class='v " + st[2] + "'>" + st[0] +
+      "</div><div class='l'>" + st[1] + "</div></div>";
+  }).join("");
+  /* próxima etapa */
+  var next = $("career-next");
+  if (c.seasonDone) {
+    next.innerHTML = "<div class='nr-head'><span class='nr-title'>Temporada <b>encerrada</b></span>" +
+      "<span class='nr-cat'>" + cat.name + "</span></div>" +
+      "<p class='nr-opponents'>Confira o ranking final abaixo e comece a <b>temporada " + (c.season + 1) +
+      "</b>" + (c.promotedTo ? " já na categoria <b>" + categoryDef(c.promotedTo).name + "</b>" : "") +
+      ": 6 novas etapas, ranking zerado e o elenco inteiro de novo na disputa.</p>";
+  } else {
+    var track = careerTrack();
+    next.innerHTML = "<div class='nr-head'><span class='nr-title'>Etapa " + (c.round + 1) +
+      "/6 · <b>" + TRACK_SHORT[track] + "</b></span><span class='nr-cat'>Categoria " + cat.name + "</span></div>" +
+      "<div class='nr-art'><canvas id='career-track-preview' width='440' height='176' aria-hidden='true'></canvas>" +
+      "<canvas id='career-kart-preview' width='440' height='228' aria-hidden='true'></canvas></div>" +
+      "<p class='nr-opponents'>Seus 7 adversários nesta etapa: <b>" +
+      c.opponents.map(function (n) { return escHtml(n); }).join(", ") +
+      "</b>. Os outros 18 pilotos do elenco disputam a bateria B simulada e pontuam pela mesma tabela.</p>";
+    var tp = $("career-track-preview");
+    if (tp) drawTrackPreview(tp, TRACKS[track]);
+    var kp = $("career-kart-preview");
+    if (kp) {
+      var kc = kp.getContext("2d");
+      kc.clearRect(0, 0, kp.width, kp.height);
+      kc.save(); kc.translate(kp.width / 2, kp.height / 2); kc.scale(4.0, 4.0);
+      drawKartShape(kc, { x: 0, y: 0, angle: 0, color: COLORS[playerColor], isPlayer: true,
+                          steerVis: 0.18, category: c.category, number: playerNumber(), preview: true });
+      kc.restore();
+    }
+  }
+  $("career-calendar").innerHTML = CHAMP_ROUNDS.map(function (t, i) {
+    var res = c.roundResults[i];
+    var cls = res ? "done" : (!c.seasonDone && i === c.round ? "now" : "");
+    var detail = res ? "Você: " + res.pos + "º · +" + res.pts + " pts"
+      : (!c.seasonDone && i === c.round ? "Próxima etapa" : "A disputar");
+    return "<div class='cal-round " + cls + "'><b>Etapa " + (i + 1) + " · " + TRACK_SHORT[t] +
+      "</b>" + detail + "</div>";
+  }).join("");
+  var startBtn = $("btn-career-start"), skipBtn = $("btn-career-skip");
+  if (c.seasonDone) {
+    startBtn.textContent = "🏆 Começar a temporada " + (c.season + 1) +
+      (c.promotedTo ? " na " + categoryDef(c.promotedTo).name : "");
+    skipBtn.hidden = true;
+  } else {
+    startBtn.textContent = "🏁 Correr a etapa " + (c.round + 1) + " — " + TRACK_SHORT[careerTrack()];
+    skipBtn.hidden = false;
+  }
+  $("ranking-note").innerHTML = "Temporada " + c.season + " · categoria <b>" + cat.name + "</b> · " +
+    (c.seasonDone ? "ranking final" : "após " + c.round + (c.round === 1 ? " etapa" : " etapas")) +
+    " · pontos 25-18-15-12-10-8-6-4-3-2-1 por bateria. " +
+    (hasCustomName() ? "<b>" + escHtml(playerName()) + "</b>" : "Você") +
+    " aparece destacado; os demais são os pilotos do Brasileiro de Kart 2026 (só nomes, sem fotos).";
+  $("ranking-body").innerHTML = rows.map(function (r, i) {
+    var medal = r.pts > 0 && i === 0 ? "🥇 " : r.pts > 0 && i === 1 ? "🥈 " : r.pts > 0 && i === 2 ? "🥉 " : "";
+    return "<tr class='" + (r.isPlayer ? "me " : "") + (r.pts > 0 && i < 3 ? "top" + (i + 1) : "") + "'>" +
+      "<td class='p'>" + (i + 1) + "º</td>" +
+      "<td>" + medal + escHtml(r.name) +
+      (r.isPlayer ? "<span class='kart-num'>nº " + playerNumber() + "</span>" : "") +
+      (r.title ? "<span class='pilot-title'>" + escHtml(r.title) + "</span>" : "") + "</td>" +
+      "<td class='r pts'>" + r.pts + "</td>" +
+      "<td class='c'>" + r.wins + "</td>" +
+      "<td class='c'>" + r.podiums + "</td></tr>";
+  }).join("");
+  var histWrap = $("career-history-wrap");
+  if (c.history.length) {
+    histWrap.hidden = false;
+    $("career-history").innerHTML = c.history.map(function (h) {
+      return "<div>Temporada " + h.season + " · <b>" + categoryDef(h.category).name + "</b> · você em <b>" +
+        h.pos + "º</b> (" + h.pts + " pts) · campeão: " + escHtml(h.champion) +
+        (h.promotedTo ? " · ⬆ subiu para a " + categoryDef(h.promotedTo).name : "") + "</div>";
+    }).join("");
+  } else {
+    histWrap.hidden = true;
+  }
+}
+function startCareerRound(skipQuali) {
+  var c = ensureCareer();
+  if (c.seasonDone) { startNewSeason(); showCareer(); return; }
+  raceContext = { type: "championship" };
+  champOrderNames = null; champInfo = null; champApplied = false;
+  applyCareerSettings();
+  startEvent(skipQuali);
+}
 
 /* ============================== Bandeiras ==============================
    Amarela: kart rodou ou ficou parado num setor — quem vem atrás reduz
@@ -2687,7 +3487,8 @@ function showToast(txt, ms) {
 }
 
 function hideOverlays() {
-  $("menu").hidden = true; $("pause").hidden = true;
+  $("cover").hidden = true; $("menu").hidden = true; $("career").hidden = true;
+  $("pause").hidden = true;
   $("finish").hidden = true; $("grid").hidden = true;
 }
 function startRaceFromGrid(orderNames) {
@@ -2710,14 +3511,19 @@ var startPending = false;
 function startEvent(skipQuali) {
   if (startPending) return;
   var go = function () {
-    drawRoster();   // bateria nova: sorteia 7 adversários do elenco completo
+    if (raceContext && raceContext.type === "championship") {
+      applyCareerSettings();   // etapa: adversários já sorteados p/ o ranking
+    } else {
+      drawRoster();   // bateria nova: sorteia 7 adversários do elenco completo
+    }
     if (skipQuali) startRaceFromGrid(defaultGridOrder());
     else startQuali();
   };
   if (weatherMode !== "real") { go(); return; }
   /* tempo real: consulta fresca do céu da pista antes de largar */
   startPending = true;
-  var btn = $("btn-start"), btnTxt = btn.textContent;
+  var btn = (raceContext && raceContext.type === "championship") ? $("btn-career-start") : $("btn-start"),
+      btnTxt = btn.textContent;
   btn.disabled = true; btn.textContent = "📡 Consultando o tempo…";
   if (state !== "menu") showToast("📡 Consultando o tempo real na pista…", 2600);
   var done = false;
@@ -2731,23 +3537,22 @@ function startEvent(skipQuali) {
   setTimeout(proceed, 6500);   // nunca trava a largada esperando a rede
 }
 function restartCurrent() {
+  if (state === "finished" && raceContext && raceContext.type === "championship") {
+    showResults(); return;   // etapa já pontuou no ranking: não corre de novo
+  }
   if (state === "quali" || (state === "paused" && pausedFrom === "quali")) startQuali();
   else if (state !== "menu") startRaceFromGrid(gridOrderNames);
 }
 function toMenu() {
-  state = "menu"; quali = null;
-  flags = { yellow: null, blueTarget: null, checker: null }; hideFlagBox();
-  renderSaveSummary();
-  document.body.classList.add("in-menu");
-  hideOverlays(); $("menu").hidden = false;
-  $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
-  hideBanner(); demoSetup();
-  if (weatherMode === "real") refreshLiveWeather();
+  if (raceContext && raceContext.type === "championship") { showCareer(); return; }
+  showMenu();
 }
 function togglePause() {
   if (state === "racing" || state === "countdown" || state === "quali") {
     pausedFrom = state; state = "paused";
     $("btn-pause-restart").textContent = pausedFrom === "quali" ? "Reiniciar classificação" : "Reiniciar corrida";
+    $("btn-pause-menu").textContent = (raceContext && raceContext.type === "championship")
+      ? "Voltar à carreira" : "Voltar ao menu";
     $("pause").hidden = false;
   } else if (state === "paused") {
     state = pausedFrom; $("pause").hidden = true;
@@ -2955,6 +3760,8 @@ function endQuali() {
       "<td class='t b'>" + fmtTime(e.bestMs) + "</td>" +
       "<td class='t'>" + gap + "</td></tr>";
   }).join("");
+  $("btn-grid-menu").textContent = (raceContext && raceContext.type === "championship")
+    ? "Voltar à carreira" : "Voltar ao menu";
   $("grid").hidden = false;
   hideBanner();
   jingle(myPos === 1 ? [523, 659, 784, 1047] : [440, 554, 659]);
@@ -3026,6 +3833,17 @@ function finishRace() {
   }
   playerFinalPos = ahead + 1;
   if (!resultSaved) { resultSaved = true; recordRaceResult(playerFinalPos); }  // autosave
+  if (raceContext && raceContext.type === "championship" && !champApplied) {
+    champApplied = true;
+    var classification = karts.slice().sort(function (a, b) {
+      if (a.finishMs != null && b.finishMs != null) return a.finishMs - b.finishMs;
+      if (a.finishMs != null) return -1;
+      if (b.finishMs != null) return 1;
+      return b.total - a.total;
+    });
+    champOrderNames = classification.map(function (k) { return k.isPlayer ? PLAYER_TOKEN : k.name; });
+    champInfo = applyChampionshipResult(champOrderNames);
+  }
   showCheckerFlag(player);
   $("finish-flag").textContent = playerFinalPos === 1
     ? "🏁 Bandeira quadriculada — " + (hasCustomName() ? "vitória de " + playerName() + "!" : "vitória sua!")
@@ -3061,6 +3879,36 @@ function showResults() {
     if (b.finishMs != null) return 1;
     return b.total - a.total;
   });
+  if (champOrderNames) {
+    var byName = {};
+    karts.forEach(function (k) { byName[k.isPlayer ? PLAYER_TOKEN : k.name] = k; });
+    sorted = champOrderNames.map(function (n) { return byName[n]; }).filter(Boolean);
+  }
+  var champBox = $("champ-box");
+  if (champInfo) {
+    var lines = "<span class='big'>🏆 Etapa " + champInfo.round + "/6 · " +
+      TRACK_SHORT[champInfo.track] + " — +" + champInfo.pts + " pontos</span>" +
+      "Você está em <b>" + champInfo.rankingPos + "º no ranking</b> da temporada " + champInfo.season +
+      " (" + categoryDef(champInfo.category).name + ") com <b>" + champInfo.rankingPts + " pontos</b>." +
+      (champInfo.bWinner ? "<br>Bateria B simulada: vitória de <b>" + escHtml(champInfo.bWinner) + "</b>." : "");
+    if (champInfo.seasonDone) {
+      lines += "<br><b>Fim da temporada!</b> Campeão: <b>" + escHtml(champInfo.championName) + "</b>." +
+        (champInfo.promotedTo
+          ? "<br>🎉 Top 3 garantido — promoção para a <b>" + categoryDef(champInfo.promotedTo).name + "</b> na próxima temporada!"
+          : champInfo.category === "senior"
+            ? "<br>Nova temporada na Sênior te espera."
+            : "<br>Sem promoção desta vez: nova temporada na " + categoryDef(champInfo.category).name + " para buscar o top 3.");
+    }
+    champBox.innerHTML = lines;
+    champBox.hidden = false;
+    $("btn-again").textContent = champInfo.seasonDone
+      ? "🏆 Ver ranking final e nova temporada" : "🏆 Ver ranking e próxima etapa";
+    $("btn-finish-menu").textContent = "Voltar à carreira";
+  } else {
+    champBox.hidden = true; champBox.innerHTML = "";
+    $("btn-again").textContent = "Correr de novo";
+    $("btn-finish-menu").textContent = "Voltar ao menu";
+  }
   $("finish-pos").textContent = playerFinalPos + "º";
   $("finish-kicker").textContent = playerFinalPos === 1
     ? (hasCustomName() ? "🏆 " + playerName() + " venceu!" : "🏆 Você venceu!")
@@ -3092,6 +3940,9 @@ function showResults() {
   });
   $("results-body").innerHTML = html;
   $("finish").hidden = false;
+  $("finish").scrollTop = 0;
+  var fp = $("finish").querySelector(".panel");
+  if (fp) fp.scrollTop = 0;
 }
 
 /* ============================== Desenho ============================== */
@@ -3951,45 +4802,61 @@ document.querySelectorAll(".track-card").forEach(function (card) {
   });
 });
 
-var swWrap = $("swatches");
-COLORS.forEach(function (c, i) {
-  var b = document.createElement("button");
-  b.className = "swatch"; b.style.background = c.body;
-  b.setAttribute("aria-label", "Kart " + c.name.toLowerCase());
-  b.setAttribute("aria-pressed", i === playerColor ? "true" : "false");
-  b.addEventListener("click", function () {
-    playerColor = i;
-    swWrap.querySelectorAll(".swatch").forEach(function (el, j) {
-      el.setAttribute("aria-pressed", j === i ? "true" : "false");
+function buildSwatches(wrap) {
+  if (!wrap) return;
+  COLORS.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.className = "swatch"; b.style.background = c.body;
+    b.setAttribute("data-color-idx", i);
+    b.setAttribute("aria-label", "Kart " + c.name.toLowerCase());
+    b.setAttribute("aria-pressed", i === playerColor ? "true" : "false");
+    b.addEventListener("click", function () {
+      playerColor = i;
+      document.querySelectorAll(".swatches .swatch").forEach(function (el) {
+        el.setAttribute("aria-pressed",
+          parseInt(el.getAttribute("data-color-idx"), 10) === i ? "true" : "false");
+      });
+      if (player) player.color = COLORS[i];
+      save.color = i; persistSave(); renderSaveSummary(); drawCategoryPreviews();
+      refreshRosterIdentity();   // adversários não repetem a cor do jogador
+      if (appScreen === "career") renderCareer();
     });
-    if (player) player.color = COLORS[i];
-    save.color = i; persistSave(); renderSaveSummary(); drawCategoryPreviews();
-    refreshRosterIdentity();   // adversários não repetem a cor do jogador
+    wrap.appendChild(b);
   });
-  swWrap.appendChild(b);
-});
+}
+buildSwatches($("swatches"));
+buildSwatches($("swatches-career"));
 /* Nome e número do piloto: salva ao digitar e já reflete no kart do menu */
-$("pilot-name").addEventListener("input", function () {
-  save.pilotName = this.value.slice(0, 18);
-  persistSave(); renderSaveSummary();
-  if (player) player.name = playerName();
-});
-$("pilot-name").addEventListener("change", function () {
-  this.value = (save.pilotName || "").trim();
-  save.pilotName = this.value; persistSave(); renderSaveSummary();
-  if (player) player.name = playerName();
-});
-$("pilot-number").addEventListener("input", function () {
-  var n = parseInt(this.value, 10);
-  if (!n) return;
-  save.pilotNumber = Math.min(99, Math.max(1, n));
-  persistSave(); renderSaveSummary(); drawCategoryPreviews();
-  if (player) player.number = playerNumber();
-  refreshRosterIdentity();   // adversários não repetem o número do jogador
-});
-$("pilot-number").addEventListener("change", function () {
-  this.value = playerNumber();
-});
+function bindPilotInputs(nameId, numId) {
+  $(nameId).addEventListener("input", function () {
+    save.pilotName = this.value.slice(0, 18);
+    persistSave(); renderSaveSummary();
+    if (player) player.name = playerName();
+  });
+  $(nameId).addEventListener("change", function () {
+    this.value = (save.pilotName || "").trim();
+    save.pilotName = this.value; persistSave(); renderSaveSummary(); renderCoverSummary();
+    if (player) player.name = playerName();
+    if (appScreen === "career") renderCareer();
+    syncMenuFromState();
+  });
+  $(numId).addEventListener("input", function () {
+    var n = parseInt(this.value, 10);
+    if (!n) return;
+    save.pilotNumber = Math.min(99, Math.max(1, n));
+    persistSave(); renderSaveSummary(); drawCategoryPreviews();
+    if (player) player.number = playerNumber();
+    refreshRosterIdentity();   // adversários não repetem o número do jogador
+  });
+  $(numId).addEventListener("change", function () {
+    this.value = playerNumber();
+    renderCoverSummary();
+    if (appScreen === "career") renderCareer();
+    syncMenuFromState();
+  });
+}
+bindPilotInputs("pilot-name", "pilot-number");
+bindPilotInputs("pilot-name-career", "pilot-number-career");
 function seg(id, attr, cb) {
   var wrap = $(id);
   wrap.querySelectorAll("button").forEach(function (b) {
@@ -4000,16 +4867,21 @@ function seg(id, attr, cb) {
     });
   });
 }
-seg("seg-duration", "data-duration", function (v) {
-  raceDurationSec = parseFloat(v); save.duration = raceDurationSec; persistSave(); renderSaveSummary();
-});
-seg("seg-weather", "data-weather", function (v) {
+function durationSegCb(v) {
+  raceDurationSec = parseFloat(v); save.duration = raceDurationSec;
+  persistSave(); renderSaveSummary(); renderCoverSummary(); syncMenuFromState();
+}
+function weatherSegCb(v) {
   weatherMode = v; save.weather = v; persistSave(); renderSaveSummary();
-  if (v === "real") { refreshLiveWeather(); return; }
+  if (v === "real") { syncMenuFromState(); refreshLiveWeather(); return; }
   liveSeq++;   // cancela qualquer consulta pendente do tempo real
   weather = v;
   syncMenuFromState(); demoSetup();   // prévia do clima atrás do menu
-});
+}
+seg("seg-duration", "data-duration", durationSegCb);
+seg("seg-duration-career", "data-duration", durationSegCb);
+seg("seg-weather", "data-weather", weatherSegCb);
+seg("seg-weather-career", "data-weather", weatherSegCb);
 var clearSaveArmed = false, clearSaveTimer = null;
 $("btn-clear-save").addEventListener("click", function () {
   if (!clearSaveArmed) {
@@ -4029,17 +4901,47 @@ $("btn-clear-save").addEventListener("click", function () {
 });
 syncMenuFromState();
 renderSaveSummary();
+renderCoverSummary();
 
 canvas.addEventListener("pointerdown", function () {
   if (state === "finished" && $("finish").hidden) showResults();
 });
-$("btn-start").addEventListener("click", function () { startEvent(false); });
-$("btn-start-skip").addEventListener("click", function () { startEvent(true); });
+$("btn-cover-race").addEventListener("click", showMenu);
+$("btn-cover-career").addEventListener("click", showCareer);
+$("btn-menu-cover").addEventListener("click", showCover);
+$("btn-career-cover").addEventListener("click", showCover);
+$("btn-career-start").addEventListener("click", function () { startCareerRound(false); });
+$("btn-career-skip").addEventListener("click", function () { startCareerRound(true); });
+var careerResetArmed = false, careerResetTimer = null;
+$("btn-career-reset").addEventListener("click", function () {
+  if (!careerResetArmed) {
+    careerResetArmed = true;
+    this.textContent = "Tem certeza? Toque de novo para apagar a carreira";
+    this.classList.add("armed");
+    var btn = this;
+    clearTimeout(careerResetTimer);
+    careerResetTimer = setTimeout(function () {
+      careerResetArmed = false; btn.textContent = "Recomeçar a carreira do zero";
+      btn.classList.remove("armed");
+    }, 4000);
+    return;
+  }
+  clearTimeout(careerResetTimer); careerResetArmed = false;
+  this.textContent = "Recomeçar a carreira do zero"; this.classList.remove("armed");
+  save.career = null; persistSave();
+  showCareer();   // carreira nova, da Cadete
+  showToast("🏁 Carreira recomeçada — boa sorte na Cadete!", 3200);
+});
+$("btn-start").addEventListener("click", function () { raceContext = null; startEvent(false); });
+$("btn-start-skip").addEventListener("click", function () { raceContext = null; startEvent(true); });
 $("btn-quali-action").addEventListener("click", qualiAction);
 $("btn-grid-start").addEventListener("click", function () { startRaceFromGrid(gridOrderNames); });
 $("btn-grid-retry").addEventListener("click", startQuali);
 $("btn-grid-menu").addEventListener("click", toMenu);
-$("btn-again").addEventListener("click", function () { startEvent(false); });
+$("btn-again").addEventListener("click", function () {
+  if (champInfo) { showCareer(); return; }   // ranking e próxima etapa
+  startEvent(false);
+});
 $("btn-finish-menu").addEventListener("click", toMenu);
 $("btn-pause-menu").addEventListener("click", toMenu);
 $("btn-resume").addEventListener("click", togglePause);
