@@ -637,6 +637,30 @@
     font-weight: 700; line-height: 1.45; color: #ffd9d4;
     background: rgba(217,43,43,.18); border: 1px solid rgba(255,120,110,.65); }
   .create-warn[hidden] { display: none; }
+  /* escolha da categoria inicial: opção 1 Mirim × opção 2 Cadete */
+  .create-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .create-cat { position: relative; text-align: left; padding: 13px 14px 12px; border-radius: 16px; min-width: 0;
+    background: rgba(255,255,255,.06); color: #dbe6f2; border: 2px solid rgba(255,255,255,.18);
+    transition: border-color .15s, background .15s; }
+  .create-cat:hover, .create-cat:focus-visible { border-color: rgba(255,210,63,.8); outline: 3px solid #fff; outline-offset: 2px; }
+  .create-cat[aria-pressed="true"] { border-color: #ffd23f; background: rgba(255,210,63,.13);
+    box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15); }
+  .create-cat .cc-opt { display: block; font-size: 12px; font-weight: 800; letter-spacing: .16em;
+    text-transform: uppercase; color: #9fb0c3; }
+  .create-cat[aria-pressed="true"] .cc-opt { color: #ffd23f; }
+  .create-cat .cc-name { display: block; margin-top: 2px; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; color: #fff; }
+  .create-cat[aria-pressed="true"] .cc-name { color: #ffd23f; }
+  .create-cat .cc-age { display: block; margin-top: 4px; font-weight: 800; font-size: 15px; color: #ffe9a3; }
+  .create-cat .cc-info { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: #b9c7d8; }
+  .create-cat .cc-path { display: block; margin-top: 8px; padding-top: 8px; font-size: 13.5px; font-weight: 700;
+    line-height: 1.4; color: #dbe6f2; border-top: 1px dashed rgba(255,255,255,.2); }
+  .create-cat .cc-check { position: absolute; top: 10px; right: 12px; font-size: 13px; font-weight: 800;
+    color: #241a00; background: #ffd23f; border-radius: 999px; padding: 3px 10px; opacity: 0; }
+  .create-cat[aria-pressed="true"] .cc-check { opacity: 1; }
+  .create-summary { margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 15px;
+    line-height: 1.5; color: #fff3c4; background: rgba(255,210,63,.10); border: 1px solid rgba(255,210,63,.5); }
+  .create-summary b { color: #ffd23f; }
   .create-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
   .btn-create-confirm { flex: 1 1 260px; min-height: 56px; padding: 10px 20px; border: 0; border-radius: 999px;
     background: linear-gradient(180deg, #ff5a4e, #d92b2b); color: #fff;
@@ -682,6 +706,8 @@
     table.ranking { font-size: 13px; }
     table.ranking td.pts { font-size: 17px; }
     .pilot-title { font-size: 10.5px; }
+    .create-cats { grid-template-columns: 1fr; }
+    .create-cat .cc-name { font-size: 30px; }
   }
   /* ---------- Desempenho / economia de bateria ----------
      Nos modos econômicos (30 FPS ou qualidade automática reduzida), o
@@ -1108,12 +1134,12 @@
           <span class="mode-status" id="cover-race-status"></span>
           <span class="mode-cta">🏁 Correr →</span>
         </button>
-        <button class="mode-card career" id="btn-cover-career" aria-label="Modo Carreira: campeonato por etapas com ranking, da Mirim à Sênior">
+        <button class="mode-card career" id="btn-cover-career" aria-label="Modo Carreira: campeonato por etapas com ranking; escolha começar na Mirim ou na Cadete e suba até a Sênior">
           <span class="mode-art" aria-hidden="true">
             <svg viewBox="0 0 520 292"><use href="#kart3d" /></svg>
           </span>
           <span class="mode-name">Carreira</span>
-          <span class="mode-desc">O campeonato da sua vida: temporada completa de 46 etapas nos campeonatos reais de 2026 — Interlagos, Aldeia da Serra, Granja Viana, San Marino, Imperatriz e Speed Park Birigui — com ranking de pontos contra os pilotos reais da sua categoria, sempre no clima real do circuito. Comece na Mirim aos 8 anos, termine no top 3 e suba pela Cadete e pela Júnior até a Sênior.</span>
+          <span class="mode-desc">O campeonato da sua vida: temporada completa de 46 etapas nos campeonatos reais de 2026 — Interlagos, Aldeia da Serra, Granja Viana, San Marino, Imperatriz e Speed Park Birigui — com ranking de pontos contra os pilotos reais da sua categoria, sempre no clima real do circuito. Você escolhe onde começar: <b>opção 1, Mirim</b> aos 8 anos, ou <b>opção 2, Cadete</b> aos 10 — termine no top 3 e suba até a Sênior.</span>
           <span class="mode-status" id="cover-career-status"></span>
           <span class="mode-cta" id="cover-career-cta">🏆 Carreira →</span>
         </button>
@@ -1170,7 +1196,7 @@
           </span>
         </button>
       </div>
-      <p class="field-note" id="category-note">Você começa na <b>Mirim</b>, como numa escola de verdade. Todos os pilotos da bateria correm na mesma categoria.</p>
+      <p class="field-note" id="category-note">Na carreira você escolhe estrear na <b>Mirim</b> ou direto na <b>Cadete</b>. Todos os pilotos da bateria correm na mesma categoria.</p>
       <p class="field-note" id="roster-note"></p>
 
       <div class="save-box" id="save-box" hidden>
@@ -1295,25 +1321,43 @@
           aria-label="Salvar a carreira agora, para continuar de onde parou">💾 Salvar carreira</button>
         <div class="career-save-info" id="career-save-info" role="status" aria-live="polite"></div>
       </div>
-      <button class="btn-new-career" id="btn-career-new" aria-expanded="false" aria-controls="career-create">🆕 Nova carreira · criar novo piloto</button>
+      <button class="btn-new-career" id="btn-career-new" aria-expanded="false" aria-controls="career-create">🏁 Escolher onde começar · Mirim ou Cadete</button>
       <div class="career-create" id="career-create" hidden>
-        <div class="create-title">Novo piloto</div>
-        <p class="field-note" style="margin-top:5px">Começa do zero: <b>Temporada 1, categoria Mirim, ranking zerado e nível 1 de experiência</b>. A idade avança <b>1 ano a cada temporada concluída</b>: Mirim dos <b>8 aos 9 anos</b>, Cadete dos <b>10 aos 11</b>, Júnior a partir dos <b>12</b> e Sênior a partir dos <b>15</b> — terminar no top 3 garante a vaga, e a idade libera a subida.</p>
+        <div class="create-title" id="create-title">Escolha sua carreira</div>
+        <p class="field-note" style="margin-top:5px">Você escolhe em qual categoria o piloto começa: <b>opção 1, Mirim</b>, ou <b>opção 2, Cadete</b>. Nos dois casos começa do zero: <b>Temporada 1, ranking zerado e nível 1 de experiência</b>, nas mesmas 46 etapas reais de 2026. A idade avança <b>1 ano a cada temporada concluída</b> — Mirim dos <b>8 aos 9 anos</b>, Cadete dos <b>10 aos 11</b>, Júnior a partir dos <b>12</b> e Sênior a partir dos <b>15</b>: terminar no top 3 garante a vaga, e a idade libera a subida.</p>
         <div class="create-warn" id="career-create-warn" role="alert" hidden></div>
+        <div class="field-lbl">Categoria inicial · escolha uma opção</div>
+        <div class="create-cats" role="group" aria-label="Categoria inicial da carreira">
+          <button type="button" class="create-cat" data-create-category="mirim" aria-pressed="true"
+                  aria-label="Opção 1: começar na Mirim, aos 8 anos">
+            <span class="cc-check" aria-hidden="true">✓ Escolhida</span>
+            <span class="cc-opt">Opção 1</span>
+            <span class="cc-name">Mirim</span>
+            <span class="cc-age">Começa aos 8 anos · faixa 8–9</span>
+            <span class="cc-info">Kart menor, motor Honda GX160 4 tempos, até 78 km/h e pilotagem bem dócil pra aprender sem medo. Grid e ranking só com os 25 pilotos reais da Mirim 2026.</span>
+            <span class="cc-path">Caminho: Mirim → Cadete → Júnior → Sênior</span>
+          </button>
+          <button type="button" class="create-cat" data-create-category="cadete" aria-pressed="false"
+                  aria-label="Opção 2: começar na Cadete, aos 10 anos">
+            <span class="cc-check" aria-hidden="true">✓ Escolhida</span>
+            <span class="cc-opt">Opção 2</span>
+            <span class="cc-name">Cadete</span>
+            <span class="cc-age">Começa aos 10 anos · faixa 10–11</span>
+            <span class="cc-info">Kart pequeno de carenagem simples, até 94 km/h e aceleração suave — um degrau acima da Mirim, mais rápido e mais exigente. Grid e ranking com os pilotos reais do Brasileiro de Kart 2026.</span>
+            <span class="cc-path">Caminho: Cadete → Júnior → Sênior</span>
+          </button>
+        </div>
         <div class="field-lbl">Nome do piloto</div>
         <div class="pilot-row">
           <input class="pilot-input" id="create-pilot-name" type="text" maxlength="18" autocomplete="off"
-                 placeholder="Nome do novo piloto (ex.: Daniel)" aria-label="Nome do novo piloto" />
+                 placeholder="Nome do piloto (ex.: Daniel)" aria-label="Nome do piloto" />
           <label class="num-wrap"><span class="num-lbl">Nº</span>
             <input id="create-pilot-number" type="number" min="1" max="99" step="1" inputmode="numeric"
-                   aria-label="Número do kart do novo piloto" /></label>
+                   aria-label="Número do kart do piloto" /></label>
         </div>
-        <div class="field-lbl">Idade inicial · Mirim (8 anos)</div>
-        <div class="seg" id="seg-create-age">
-          <button data-age="8" aria-pressed="true">8 anos</button>
-        </div>
+        <div class="create-summary" id="create-summary" role="status" aria-live="polite"></div>
         <div class="create-actions">
-          <button class="btn-create-confirm" id="btn-career-create-confirm">🏁 Criar piloto e começar</button>
+          <button class="btn-create-confirm" id="btn-career-create-confirm">🏁 Começar na Mirim</button>
           <button class="btn-create-cancel" id="btn-career-create-cancel">Cancelar</button>
         </div>
       </div>
@@ -2070,7 +2114,7 @@ var CATEGORIES = {
     turn: 2.46, grip: 11.4, scaleX: 0.72, scaleY: 0.68, fairing: 0,
     tireWear: 0.38, tempSens: 0.5, rearSlide: 0.30, brakeSlide: 0.34, kerb: 0.36,
     gridStep: 30, bodyL: 26, bodyW: 16, aiGap: 16, aiLook: 165, dmgScale: 0.55,
-    note: "Você começa na <b>Mirim</b> (8–9 anos, como no regulamento real): kart menor com motor <b>Honda GX160 4 tempos</b> e peso mínimo de 102 kg, até 78 km/h, com pilotagem bem dócil — pouco desgaste de pneu, traseira comportada e frenagem fácil pra aprender sem medo. Grid só com pilotos reais da Mirim 2026. Faça <b>3 pódios</b> nela para desbloquear a Cadete."
+    note: "<b>Mirim</b> (8–9 anos, como no regulamento real): kart menor com motor <b>Honda GX160 4 tempos</b> e peso mínimo de 102 kg, até 78 km/h, com pilotagem bem dócil — pouco desgaste de pneu, traseira comportada e frenagem fácil pra aprender sem medo. Grid só com pilotos reais da Mirim 2026. Na carreira, é a <b>opção 1</b> de estreia — ou comece direto na Cadete, a opção 2."
   },
   cadete: {
     name: "Cadete", playerMax: 392, aiMax: 392, accel: 0.68, brake: 0.88,
@@ -3000,7 +3044,8 @@ function emptyStanding() { return { pts: 0, wins: 0, podiums: 0, races: 0 }; }
 function defaultCareer() {
   return { category: "mirim", season: 1, round: 0, standings: {},
            titles: 0, wins: 0, podiums: 0, races: 0,
-           age: 8, startAge: 8, promotionEarned: false, seasonNote: "",
+           age: 8, startAge: 8, startCategory: "mirim", startChosen: false,
+           promotionEarned: false, seasonNote: "",
            opponents: [], roundResults: [], history: [],
            seasonDone: false, championKey: "", promotedTo: null, lastRound: null,
            xp: 0, level: 1, xpRetro: 0,
@@ -3068,6 +3113,11 @@ function normalizeCareer() {
     c.age = ageRange.min + Math.max(0, c.season - 1);
   c.age = Math.min(70, Math.max(8, parseInt(c.age, 10)));
   if (!(parseInt(c.startAge, 10) > 0)) c.startAge = c.age;
+  /* categoria inicial escolhida pelo jogador (opção 1 Mirim ou opção 2
+     Cadete): carreira antiga já em andamento não é perguntada de novo */
+  if (!CATEGORIES[c.startCategory]) c.startCategory = c.category;
+  c.startChosen = c.startChosen === true || c.races > 0 || c.round > 0 ||
+    c.season > 1 || c.titles > 0;
   c.promotionEarned = c.promotionEarned === true;
   if (typeof c.seasonNote !== "string") c.seasonNote = "";
   c.seasonDone = c.seasonDone === true && c.round >= totalRounds;
@@ -3362,6 +3412,9 @@ function showCareer() {
   renderCareer();
   syncMenuFromState();
   showScreen("career");
+  /* carreira ainda não começada: o jogador escolhe onde estreia —
+     opção 1 Mirim ou opção 2 Cadete — antes da primeira etapa */
+  if (!career().startChosen && !careerHasProgress()) openCareerCreate();
 }
 function renderCoverSummary() {
   var pilot = $("cover-pilot");
@@ -3376,11 +3429,13 @@ function renderCoverSummary() {
   var car = $("cover-career-status"), carCta = $("cover-career-cta");
   if (car) {
     if (!save.career) {
-      car.textContent = "Nova carreira: comece na Mirim aos 8 anos e suba até a Sênior.";
+      car.textContent = "Nova carreira: escolha começar na Mirim (8 anos) ou na Cadete (10 anos) e suba até a Sênior.";
       if (carCta) carCta.textContent = "🏆 Carreira →";
     } else {
       var c = ensureCareer();
-      car.textContent = (c.seasonDone
+      car.textContent = (!c.startChosen && !careerHasProgress()
+        ? "Escolha onde começar: opção 1 Mirim (8 anos) ou opção 2 Cadete (10 anos)."
+        : c.seasonDone
         ? "Temporada " + c.season + " encerrada · " + categoryDef(c.category).name +
           " · você terminou em " + playerRankingPos() + "º — nova temporada te espera!"
         : "Continuar: Temporada " + c.season + " · " + categoryDef(c.category).name +
@@ -3435,6 +3490,10 @@ function renderCareer() {
   var myPts = standingOf(PLAYER_TOKEN).pts;
   $("career-kicker").textContent = "Modo Carreira · Campeonato · Temporada " + c.season;
   $("career-title").textContent = "Carreira " + cat.name;
+  var newBtn = $("btn-career-new");
+  if (newBtn) newBtn.textContent = careerHasProgress()
+    ? "🆕 Nova carreira · escolher Mirim ou Cadete"
+    : "🏁 Escolher onde começar · Mirim ou Cadete";
   $("career-sub").textContent = (hasCustomName() ? playerName() : "Você") +
     ", " + c.age + " anos, na categoria " + cat.name + " (" + categoryAgeLabel(c.category) +
     ") — temporada de " + CHAMP_ROUNDS.length +
@@ -7141,26 +7200,44 @@ $("btn-career-weather-refresh").addEventListener("click", function () {
 });
 $("btn-career-start").addEventListener("click", function () { startCareerRound(false); });
 $("btn-career-skip").addEventListener("click", function () { startCareerRound(true); });
-/* ================= Nova carreira: criar novo piloto =================
-   Nome, número do kart e IDADE inicial da Mirim real: 8 anos (faixa
-   8–9 do regulamento). Com carreira em andamento, avisa e pede
+/* ================= Escolher a carreira: Mirim ou Cadete =================
+   O jogador escolhe em qual categoria o piloto estreia — opção 1
+   Mirim (8 anos, faixa 8–9) ou opção 2 Cadete (10 anos, faixa
+   10–11) — junto com nome e número do kart. A progressão segue a
+   escada a partir daí (Mirim → Cadete → Júnior → Sênior, ou Cadete →
+   Júnior → Sênior). Com carreira em andamento, avisa e pede
    confirmação em dois toques antes de apagar; o novo piloto começa
-   do zero: Temporada 1, Mirim, ranking zerado e categorias
-   bloqueadas de novo. */
-var createAge = 8, createArmed = false, createArmTimer = null;
+   do zero: Temporada 1 na categoria escolhida, ranking zerado,
+   nível 1 e só as categorias até a escolhida abertas na avulsa. */
+var createCategory = "mirim", createArmed = false, createArmTimer = null;
 function careerHasProgress() {
   if (!save.career) return false;
   var c = ensureCareer();
   return c.races > 0 || c.round > 0 || c.season > 1 || c.titles > 0;
 }
+function createStartAge() { return categoryAgeRange(createCategory).min; }
 function disarmCreate() {
   createArmed = false;
   clearTimeout(createArmTimer);
   var btn = $("btn-career-create-confirm");
   if (btn) {
     btn.classList.remove("armed");
-    btn.textContent = "🏁 Criar piloto e começar";
+    btn.textContent = "🏁 Começar na " + categoryDef(createCategory).name;
   }
+}
+function setCreateCategory(key) {
+  createCategory = key === "cadete" ? "cadete" : "mirim";
+  document.querySelectorAll("[data-create-category]").forEach(function (b) {
+    b.setAttribute("aria-pressed",
+      b.getAttribute("data-create-category") === createCategory ? "true" : "false");
+  });
+  var summary = $("create-summary");
+  if (summary) summary.innerHTML = createCategory === "cadete"
+    ? "✅ <b>Opção 2 · Cadete</b> — o piloto começa aos <b>10 anos</b>, na Temporada 1 " +
+      "contra os pilotos reais do Brasileiro de Kart 2026. Caminho: <b>Cadete → Júnior → Sênior</b>."
+    : "✅ <b>Opção 1 · Mirim</b> — o piloto começa aos <b>8 anos</b>, na Temporada 1 " +
+      "contra os 25 pilotos reais da Mirim 2026. Caminho: <b>Mirim → Cadete → Júnior → Sênior</b>.";
+  disarmCreate();
 }
 function closeCareerCreate() {
   var box = $("career-create");
@@ -7174,16 +7251,23 @@ function openCareerCreate() {
   $("create-pilot-name").value = save.pilotName || "";
   $("create-pilot-number").value = playerNumber();
   var warn = $("career-create-warn");
+  var title = $("create-title");
   if (careerHasProgress()) {
     var c = ensureCareer();
+    if (title) title.textContent = "Nova carreira: escolha onde começar";
     warn.innerHTML = "⚠ <b>Isso apaga a carreira atual. Continuar?</b><br>" +
       "A carreira de agora (" + careerSaveSummary(c) +
-      ") e as categorias desbloqueadas serão apagadas para o novo piloto começar do zero.";
+      ") e as categorias desbloqueadas serão apagadas para o novo piloto começar do zero " +
+      "na categoria escolhida abaixo.";
     warn.hidden = false;
+    setCreateCategory("mirim");
   } else {
+    if (title) title.textContent = "Escolha sua carreira";
     warn.hidden = true; warn.innerHTML = "";
+    /* pré-seleciona a categoria já gravada (ex.: Cadete escolhida e
+       ainda sem etapa disputada); carreira nova nasce na opção 1 */
+    setCreateCategory(save.career && save.career.category === "cadete" ? "cadete" : "mirim");
   }
-  disarmCreate();
   box.hidden = false;
   $("btn-career-new").setAttribute("aria-expanded", "true");
   try { box.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
@@ -7193,9 +7277,12 @@ $("btn-career-new").addEventListener("click", function () {
   else closeCareerCreate();
 });
 $("btn-career-create-cancel").addEventListener("click", closeCareerCreate);
-seg("seg-create-age", "data-age", function (v) {
-  createAge = 8;   // novo piloto sempre estreia na Mirim aos 8 anos
+document.querySelectorAll("[data-create-category]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    setCreateCategory(b.getAttribute("data-create-category"));
+  });
 });
+setCreateCategory("mirim");   // opção 1 pré-selecionada ao abrir o jogo
 $("btn-career-create-confirm").addEventListener("click", function () {
   var name = ($("create-pilot-name").value || "").trim().slice(0, 18);
   if (!name) {
@@ -7214,24 +7301,33 @@ $("btn-career-create-confirm").addEventListener("click", function () {
     return;
   }
   var num = parseInt($("create-pilot-number").value, 10);
+  var startCat = createCategory === "cadete" ? "cadete" : "mirim";
+  var startAge = categoryAgeRange(startCat).min;   // Mirim 8 · Cadete 10
   save.pilotName = name;
   save.pilotNumber = Math.min(99, Math.max(1, num || 7));
   save.career = defaultCareer();
-  save.career.age = createAge;
-  save.career.startAge = createAge;
-  save.unlocked = { mirim: true, cadete: false, junior: false, senior: false };
+  save.career.category = startCat;
+  save.career.startCategory = startCat;
+  save.career.startChosen = true;
+  save.career.age = startAge;
+  save.career.startAge = startAge;
+  save.unlocked = { mirim: true, cadete: startCat === "cadete",
+                    junior: false, senior: false };
   save.categoryStats = emptyCategoryStats();
-  save.category = "mirim";
-  currentCategory = "mirim";
+  save.category = startCat;
+  currentCategory = startCat;
   pendingUnlock = null;
-  ensureCareer();          // sorteia os 7 adversários da primeira etapa
+  ensureCareer();          // sorteia os 7 adversários da categoria escolhida
   save.progressAt = Date.now();
   persistSave();
   closeCareerCreate();
-  showCareer();            // Temporada 1, Mirim, ranking zerado
+  showCareer();            // Temporada 1 na categoria escolhida, ranking zerado
   renderCoverSummary();
-  showToast("🏁 Novo piloto: " + name + ", " + createAge +
-    " anos — Temporada 1 na Mirim, nível 1. Boa sorte!", 4200);
+  showToast("🏁 " + name + ", " + startAge + " anos — Temporada 1 na " +
+    categoryDef(startCat).name + ", nível 1. " +
+    (startCat === "cadete" ? "Caminho: Cadete → Júnior → Sênior. "
+                           : "Caminho: Mirim → Cadete → Júnior → Sênior. ") +
+    "Boa sorte!", 4600);
 });
 $("btn-start").addEventListener("click", function () { raceContext = null; startEvent(false); });
 $("btn-start-skip").addEventListener("click", function () { raceContext = null; startEvent(true); });
