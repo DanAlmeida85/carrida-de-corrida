@@ -396,6 +396,36 @@
     background: rgba(255,255,255,.06); color: #f0b4b4; border: 1px solid rgba(255,120,120,.4);
     font-weight: 700; font-size: 14px; }
   .btn-clear-save.armed { background: #d92b2b; color: #fff; border-color: #d92b2b; }
+  /* autosave treino → corrida: classificação feita, corrida pronta p/ largar */
+  .pending-card { margin-top: 16px; padding: 15px 16px 14px; border-radius: 16px; text-align: left;
+    background: rgba(55,214,122,.10); border: 1px solid rgba(55,214,122,.5); }
+  .pending-card[hidden] { display: none; }
+  .pending-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .pending-title { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 24px; line-height: 1.05; color: #7ee2a0; text-transform: uppercase; }
+  .pending-when { font-size: 12.5px; color: #9fb0c3; }
+  .pending-sub { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: #dbe6f2; }
+  .pending-sub b { color: #fff; }
+  .pending-grid { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px;
+    font-size: 13.5px; color: #c3d0df; font-variant-numeric: tabular-nums; }
+  .pending-grid .pg-row { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 2px 6px; border-radius: 7px; }
+  .pending-grid .pg-row.me { background: rgba(255,210,63,.16); color: #fff; font-weight: 800; }
+  .pending-grid .pg-pos { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 16px; color: #ffd23f; min-width: 26px; }
+  .pending-grid .pg-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pending-grid .pg-time { color: #9fb0c3; }
+  .pending-grid .pg-row.me .pg-time { color: #ffe9a8; }
+  .pending-card .btn-start { margin-top: 13px; }
+  .pending-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pending-actions .btn-ghost { margin-top: 10px; }
+  .pending-discard.armed { background: #d92b2b; color: #fff; border-color: #d92b2b; }
+  @media (max-width: 560px) {
+    .pending-grid { grid-template-columns: 1fr; }
+    .pending-actions { grid-template-columns: 1fr; }
+  }
+  .grid-save-note { margin-top: 8px; padding: 9px 12px; border-radius: 12px; font-size: 14px;
+    line-height: 1.4; color: #c9f2d8; background: rgba(55,214,122,.10);
+    border: 1px solid rgba(55,214,122,.45); }
+  .grid-save-note b { color: #fff; }
   .finish-flag { margin-top: 8px; font-family: "Barlow Condensed", sans-serif; font-style: italic;
     font-weight: 800; font-size: 24px; letter-spacing: .05em; color: #fff; text-transform: uppercase; }
 
@@ -1285,6 +1315,8 @@
         <div class="sub">Homenagem às lendas do automobilismo — a escola onde as histórias começam é o kart.</div>
       </div>
 
+      <div class="pending-card" id="pending-cover" hidden></div>
+
       <div class="modes">
         <button class="mode-card" id="btn-cover-race" aria-label="Modo Corrida: corrida avulsa com escolha de pista, categoria, clima e duração">
           <span class="mode-art" aria-hidden="true">
@@ -1319,6 +1351,7 @@
       <div class="kicker" id="menu-kicker">Escola de Kart · Etapa 2</div>
       <h1 class="title">Kart <span class="gp">School</span></h1>
       <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.</p>
+      <div class="pending-card" id="pending-menu" hidden></div>
 
       <div class="field-lbl">Categoria da escola</div>
       <div class="categories" id="categories">
@@ -1449,7 +1482,7 @@
       <p class="field-note">📊 <b>Telemetria de engenheiro:</b> na <b>pausa</b> (treino/classificação e corrida), no <b>grid</b> e no <b>resultado</b>, o painel <b>“Onde você perde tempo”</b> compara sua última volta com a melhor da sessão — setores, curva a curva, ponto de freada, velocidade de ápice e de saída — e aponta os <b>3 pontos onde mais perdeu</b>, com a dica (<i>“freou 12 m antes”</i>, <i>“saiu lento, perdeu na reta seguinte”</i>). Tecla <kbd>T</kbd> abre direto.</p>
       <p class="field-note">🌧 <b>Chuva como na pista real:</b> a velocidade de reta quase não cai (o motor é o mesmo — só o arrasto da água tira uns 3–6 km/h); o que despenca é a <b>velocidade de curva</b>, a <b>freada fica bem mais longa</b> e a <b>tração na saída</b> some. É por isso que a volta molhada fica bem mais lenta mesmo chegando forte na reta.</p>
       <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
-      <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
+      <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação. Terminou o treino, o <b>grid fica salvo automaticamente</b> — pode parar só na classificação e continuar depois direto pra corrida, sem refazer a tomada.</p>
 
       <button class="btn-start" id="btn-start">🏁 LARGAR!</button>
       <button class="btn-ghost" id="btn-start-skip">Pular classificação — largar em último</button>
@@ -1480,6 +1513,7 @@
       <div class="kicker" id="career-kicker">Modo Carreira · Campeonato</div>
       <h2 class="panel-title" id="career-title">Carreira</h2>
       <p class="tagline" id="career-sub"></p>
+      <div class="pending-card" id="pending-career" hidden></div>
       <div class="champ-banner" id="career-champion" hidden></div>
       <div class="career-stats" id="career-stats"></div>
       <div class="xp-card" id="career-xp"></div>
@@ -1634,12 +1668,14 @@
       <div class="kicker">Tomada de tempo · resultado</div>
       <h2 class="panel-title">Grid de largada</h2>
       <p class="grid-sub" id="grid-sub"></p>
+      <p class="grid-save-note" id="grid-save-note">💾 <b>Classificação salva automaticamente.</b> Pode parar só no treino: quando voltar, a corrida estará pronta pra largar com este grid — sem refazer a tomada.</p>
       <div class="trophy-box" id="grid-trophies" hidden></div>
       <table class="results">
         <thead><tr><th>Pos</th><th>Piloto</th><th class="r">Melhor volta</th><th class="r">Diferença</th></tr></thead>
         <tbody id="grid-body"></tbody>
       </table>
       <button class="btn-start" id="btn-grid-start">🏁 Ir para a largada</button>
+      <button class="btn-ghost" id="btn-grid-later">💾 Parar aqui — continuar depois direto pra corrida</button>
       <button class="btn-ghost" id="btn-grid-tele">📊 Telemetria da classificação — onde perdi tempo</button>
       <button class="btn-ghost" id="btn-grid-retry">Refazer classificação</button>
       <button class="btn-ghost" id="btn-grid-menu">Voltar ao menu</button>
@@ -2721,6 +2757,7 @@ function defaultSave() {
            unlocked: { mirim: true, cadete: false, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
            best: {}, history: [], lastQuali: null, career: null, trophies: null,
+           pendingRace: null,
            liveWeather: {}, updatedAt: null, progressAt: null };
 }
 function categoryStats(key) {
@@ -2957,6 +2994,221 @@ function recordQualiResult(pos, bestMs) {
   if (!recordBestLap(bestMs)) persistSave();
   renderSaveSummary();
 }
+
+/* ============ Autosave treino → corrida (grid salvo) ============
+   Ao terminar a classificação (avulsa ou etapa da carreira), o grid
+   inteiro fica salvo no autosave: ordem de largada, tempos, adversários,
+   pista, categoria, duração e clima. O jogador pode parar só no treino
+   e, ao reabrir, o cartão de continuar leva direto pra corrida com o
+   grid salvo — sem refazer a tomada. Largar consome o grid salvo;
+   refazer a classificação sobrescreve; descartar apaga. Na carreira o
+   grid só vale pra etapa atual (temporada/etapa/categoria/adversários
+   conferidos): etapa já disputada ou carreira nova invalidam o salvo. */
+var pendingDiscardArmed = false;
+function pendingRaceValid(p) {
+  if (!p || typeof p !== "object") return false;
+  if (p.type !== "free" && p.type !== "career") return false;
+  if (!TRACKS[p.track] || !CATEGORIES[p.category]) return false;
+  if (!Array.isArray(p.order) || p.order.length !== 8) return false;
+  if (!Array.isArray(p.entries) || p.entries.length !== 8) return false;
+  var seen = {}, playerCount = 0, i, n;
+  for (i = 0; i < p.order.length; i++) {
+    n = p.order[i];
+    if (typeof n !== "string" || seen[n]) return false;
+    seen[n] = true;
+    if (n === PLAYER_TOKEN) playerCount++;
+    else if (!pilotDef(n)) return false;
+  }
+  if (playerCount !== 1) return false;
+  if (p.type === "career") {
+    var c = save.career;
+    if (!c || typeof c !== "object" || c.seasonDone) return false;
+    if (!p.career || p.career.season !== c.season || p.career.round !== c.round ||
+        p.career.category !== c.category || p.category !== c.category) return false;
+    if (!Array.isArray(c.opponents) || c.opponents.length !== 7) return false;
+    for (i = 0; i < p.order.length; i++) {
+      n = p.order[i];
+      if (n !== PLAYER_TOKEN && c.opponents.indexOf(n) < 0) return false;
+    }
+  } else {
+    if (!Array.isArray(p.roster) || p.roster.length !== 7) return false;
+    for (i = 0; i < p.roster.length; i++) {
+      var d = p.roster[i];
+      if (!d || typeof d.name !== "string" || !seen[d.name] || d.name === PLAYER_TOKEN)
+        return false;
+      if (!(d.skill > 0 && d.skill < 1.2)) return false;
+      if (!(d.color >= 0 && d.color < COLORS.length)) return false;
+      if (!(d.number >= 1 && d.number <= 99)) return false;
+    }
+  }
+  return true;
+}
+function currentPendingRace() {
+  var p = save.pendingRace;
+  if (!p) return null;
+  if (!pendingRaceValid(p)) {   // grid de etapa já disputada/carreira antiga: limpa
+    save.pendingRace = null;
+    persistSave();
+    return null;
+  }
+  return p;
+}
+function clearPendingRace() {
+  if (!save.pendingRace) return;
+  save.pendingRace = null;
+  pendingDiscardArmed = false;
+  persistSave();
+  renderPendingRace();
+}
+/* chamado no fim da classificação, com o grid já fechado */
+function savePendingRace(entries, order, myPos) {
+  var inCareer = !!(raceContext && raceContext.type === "championship");
+  var paceSeed = 1;
+  if (quali && quali.bestMs != null && quali.ai.length) {
+    var aiBestMs = Math.min.apply(null, quali.ai.map(function (a) { return a.finalMs; }));
+    paceSeed = clamp(1 + (aiBestMs / (quali.bestMs * 1.0015) - 1) * 0.85, 0.88, 1.08);
+  }
+  save.pendingRace = {
+    type: inCareer ? "career" : "free",
+    track: currentTrack, category: currentCategory,
+    duration: raceDurationSec,
+    weatherMode: inCareer ? "real" : weatherMode, weather: weather,
+    order: order.slice(),
+    entries: entries.map(function (e) {
+      var colorIdx = COLORS.indexOf(e.color);
+      return { name: e.isPlayer ? PLAYER_TOKEN : e.name,
+               title: e.title || "", number: e.number,
+               color: colorIdx >= 0 ? colorIdx : (e.isPlayer ? playerColor : 1),
+               bestMs: e.bestMs != null ? Math.round(e.bestMs) : null,
+               isPlayer: !!e.isPlayer };
+    }),
+    roster: currentRoster.map(function (d) {
+      return { name: d.name, title: d.title || "", skill: d.skill,
+               color: d.color, number: d.number };
+    }),
+    playerPos: myPos,
+    playerBestMs: quali && quali.bestMs != null ? Math.round(quali.bestMs) : null,
+    paceSeed: paceSeed,
+    career: inCareer ? { season: career().season, round: career().round,
+                         category: career().category } : null,
+    savedAt: Date.now()
+  };
+  pendingDiscardArmed = false;
+  persistSave();
+}
+function pendingRaceSummary(p) {
+  var clima = p.weatherMode === "real" ? "📡 tempo real do circuito"
+    : p.weather === "chuva" ? "🌧 chuva" : "☀ seco";
+  var head = p.type === "career"
+    ? "Etapa " + (p.career.round + 1) + "/" + CHAMP_ROUNDS.length + " da carreira · " +
+      champEventName(p.career.round) + " · "
+    : "Corrida avulsa · ";
+  return head + "<b>" + TRACK_SHORT[p.track] + "</b> · categoria <b>" +
+    categoryDef(p.category).name + "</b> · " + Math.round(p.duration / 60) +
+    " min · " + clima + " · " +
+    (hasCustomName() ? escHtml(playerName()) + " larga" : "você larga") +
+    " em <b>" + p.playerPos + "º</b>" +
+    (p.playerBestMs != null ? " (melhor volta da tomada: <b>" + fmtTime(p.playerBestMs) + "</b>)" : "");
+}
+function renderPendingRace() {
+  var p = currentPendingRace();
+  var slots = [["pending-cover", !!p],
+               ["pending-menu", !!p && p.type === "free"],
+               ["pending-career", !!p && p.type === "career"]];
+  var html = "";
+  if (p) {
+    html =
+      "<div class='pending-head'><span class='pending-title'>💾 Classificação salva — corrida pronta</span>" +
+      "<span class='pending-when'>salvo em " + fmtSaveDate(p.savedAt) + "</span></div>" +
+      "<p class='pending-sub'>Você já fez o treino/classificação e parou antes da corrida. " +
+      pendingRaceSummary(p) + ". É só largar — <b>sem refazer a tomada</b>.</p>" +
+      "<div class='pending-grid'>" + p.entries.map(function (e, i) {
+        return "<div class='pg-row" + (e.isPlayer ? " me" : "") + "'>" +
+          "<span class='pg-pos'>" + (i + 1) + "º</span>" +
+          "<span class='dot' style='background:" + COLORS[e.color].body + "'></span>" +
+          "<span class='pg-name'>" + escHtml(e.isPlayer ? playerName() : e.name) +
+          (i === 0 ? " · POLE" : "") + "</span>" +
+          "<span class='pg-time'>" + fmtTime(e.bestMs) + "</span></div>";
+      }).join("") + "</div>" +
+      "<button class='btn-start' data-pending-action='start'>🏁 Ir para a largada — você em " +
+      p.playerPos + "º</button>" +
+      "<div class='pending-actions'>" +
+      "<button class='btn-ghost' data-pending-action='redo'>Refazer classificação</button>" +
+      "<button class='btn-ghost pending-discard" + (pendingDiscardArmed ? " armed" : "") +
+      "' data-pending-action='discard'>" +
+      (pendingDiscardArmed ? "⚠ Tocar de novo pra descartar" : "Descartar grid salvo") +
+      "</button></div>";
+  }
+  slots.forEach(function (slot) {
+    var el = $(slot[0]);
+    if (!el) return;
+    el.hidden = !slot[1];
+    el.innerHTML = slot[1] ? html : "";
+  });
+}
+/* recoloca pista/categoria/duração/clima/adversários do grid salvo */
+function setupPendingContext(p) {
+  raceDurationSec = [300, 900, 1800].indexOf(p.duration) >= 0 ? p.duration : 300;
+  if (p.type === "career") {
+    raceContext = { type: "championship" };
+    champOrderNames = null; champInfo = null; champApplied = false;
+    applyCareerSettings();   // categoria/pista/adversários da etapa atual
+  } else {
+    raceContext = null;
+    currentCategory = p.category;
+    if (p.track !== currentTrack) buildTrack(p.track);
+    currentRoster = p.roster.map(function (d) {
+      return { name: d.name, title: d.title || "", skill: d.skill,
+               color: d.color, number: d.number };
+    });
+    rosterCategory = p.category;
+    weatherMode = (p.weatherMode === "chuva" || p.weatherMode === "real")
+      ? p.weatherMode : "seco";
+    weather = p.weather === "chuva" ? "chuva" : "seco";
+    if (weatherMode !== "real") ambientTempC = null;
+    else primeLiveWeather(p.track);
+  }
+}
+var pendingResumeBusy = false;
+function resumePendingRace() {
+  var p = currentPendingRace();
+  if (!p || pendingResumeBusy) { renderPendingRace(); return; }
+  setupPendingContext(p);
+  qualiPoleCounted = true;   // a pole já contou no fim da classificação
+  var go = function () {
+    pendingResumeBusy = false;
+    startRaceFromGrid(p.order.slice(),
+      typeof p.paceSeed === "number" ? p.paceSeed : null);
+  };
+  if (effectiveWeatherMode() !== "real") { go(); return; }
+  /* tempo real (carreira sempre): consulta fresca do céu antes de largar,
+     igual à largada normal — o grid salvo não muda */
+  pendingResumeBusy = true;
+  showToast("📡 Consultando o tempo real na pista…", 2600);
+  var done = false;
+  var proceed = function () { if (!done) { done = true; go(); } };
+  refreshLiveWeather().then(proceed, proceed);
+  setTimeout(proceed, 6500);   // nunca trava a largada esperando a rede
+}
+function redoPendingQuali() {
+  var p = currentPendingRace();
+  if (!p) { renderPendingRace(); return; }
+  setupPendingContext(p);
+  startEvent(false);   // tomada nova; o grid salvo só é trocado no fim dela
+}
+function discardPendingRace() {
+  if (!pendingDiscardArmed) {
+    pendingDiscardArmed = true;
+    renderPendingRace();
+    showToast("⚠ Descartar o grid salvo? Toque de novo pra confirmar.", 3200);
+    setTimeout(function () {
+      if (pendingDiscardArmed) { pendingDiscardArmed = false; renderPendingRace(); }
+    }, 5000);
+    return;
+  }
+  clearPendingRace();
+  showToast("Grid salvo descartado — a próxima corrida começa pela classificação.", 3200);
+}
 var resultSaved = false;
 function recordRaceResult(pos) {
   save.progressAt = Date.now();
@@ -3058,6 +3310,7 @@ function clearSaveData() {
   raceContext = null; champOrderNames = null; champInfo = null;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
   persistSave(); renderSaveSummary(); renderCategoryCards(); renderCoverSummary();
+  renderPendingRace();   // progresso apagado: nenhum grid salvo sobra
   if (appScreen === "career") { applyCareerSettings(); renderCareer(); }
   if (state === "menu") demoSetup();
 }
@@ -3601,6 +3854,8 @@ function startNewSeason() {
   c.promotedTo = null;
   c.seasonNote = "";
   c.opponents = drawOpponentNames(c.category);
+  if (save.pendingRace && save.pendingRace.type === "career")
+    save.pendingRace = null;   // grid salvo era da temporada que acabou
   normalizeCareer();
   persistSave();
 }
@@ -4014,6 +4269,7 @@ function showCover() {
   restoreFreeWeather();
   applyFreeSettings();
   renderCoverSummary();
+  renderPendingRace();   // classificação salva? cartão de continuar direto pra corrida
   showScreen("cover");
 }
 function showMenu() {
@@ -4022,6 +4278,7 @@ function showMenu() {
   applyFreeSettings();
   syncMenuFromState();
   renderSaveSummary();
+  renderPendingRace();
   showScreen("menu");
 }
 function showCareer() {
@@ -4031,6 +4288,7 @@ function showCareer() {
   applyCareerSettings();
   primeLiveWeather(careerTrack());   // clima real já aparece; a consulta fresca vem no showScreen
   renderCareer();
+  renderPendingRace();   // etapa com classificação salva: largar direto daqui
   syncMenuFromState();
   showScreen("career");
   /* carreira ainda não começada: o jogador escolhe onde estreia —
@@ -5991,17 +6249,21 @@ function hideOverlays() {
   $("pause").hidden = true;
   $("finish").hidden = true; $("grid").hidden = true;
 }
-function startRaceFromGrid(orderNames) {
+function startRaceFromGrid(orderNames, savedPaceSeed) {
   initAudio();
   /* equilíbrio dinâmico nasce da tomada: se o jogador foi mais rápido
      que o melhor adversário, o pelotão aperta o ritmo (e vice-versa),
-     pra corrida ser de décimos desde a largada */
+     pra corrida ser de décimos desde a largada. Retomando do grid salvo,
+     vale o equilíbrio guardado no fim da classificação. */
   var paceSeed = 1;
-  if (quali && quali.bestMs != null && quali.ai.length) {
+  if (typeof savedPaceSeed === "number" && isFinite(savedPaceSeed)) {
+    paceSeed = clamp(savedPaceSeed, 0.88, 1.08);
+  } else if (quali && quali.bestMs != null && quali.ai.length) {
     var aiBestMs = Math.min.apply(null, quali.ai.map(function (a) { return a.finalMs; }));
     paceSeed = clamp(1 + (aiBestMs / (quali.bestMs * 1.0015) - 1) * 0.85, 0.88, 1.08);
   }
   quali = null;
+  clearPendingRace();   // largou: o grid salvo foi consumido
   document.body.classList.remove("in-menu");
   hideOverlays();
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
@@ -6279,6 +6541,7 @@ function endQuali() {
   var pole = entries[0];
   var myPos = order.indexOf(PLAYER_TOKEN) + 1;
   recordQualiResult(myPos, quali.bestMs);   // autosave da classificação
+  savePendingRace(entries, order, myPos);   // grid salvo: pode parar só no treino
   state = "grid";
   document.body.classList.add("in-menu");   // esconde HUD/controles atrás do painel
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
@@ -8365,6 +8628,7 @@ $("btn-clear-save").addEventListener("click", function () {
 syncMenuFromState();
 renderSaveSummary();
 renderCoverSummary();
+renderPendingRace();   // reabriu com classificação salva? cartão na capa
 
 canvas.addEventListener("pointerdown", function () {
   if (state === "finished" && $("finish").hidden && $("telemetry").hidden) showResults();
@@ -8497,6 +8761,7 @@ $("btn-career-create-confirm").addEventListener("click", function () {
   save.categoryStats = emptyCategoryStats();
   save.category = startCat;
   currentCategory = startCat;
+  save.pendingRace = null;   // grid salvo era da carreira anterior
   pendingUnlock = null;
   ensureCareer();          // sorteia os 7 adversários da categoria escolhida
   save.progressAt = Date.now();
@@ -8514,6 +8779,25 @@ $("btn-start").addEventListener("click", function () { raceContext = null; start
 $("btn-start-skip").addEventListener("click", function () { raceContext = null; startEvent(true); });
 $("btn-quali-action").addEventListener("click", qualiAction);
 $("btn-grid-start").addEventListener("click", function () { startRaceFromGrid(gridOrderNames); });
+$("btn-grid-later").addEventListener("click", function () {
+  /* o grid já foi salvo no fim da classificação; aqui é só parar —
+     a capa mostra o cartão pra continuar direto pra corrida */
+  var p = currentPendingRace();
+  persistSave();
+  showCover();
+  showToast(p
+    ? "💾 Parou no treino — classificação salva. Quando voltar, largue em " +
+      p.playerPos + "º direto pra corrida, sem refazer a tomada."
+    : "💾 Classificação salva — continue depois direto pra corrida.", 4200);
+});
+document.addEventListener("click", function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest("[data-pending-action]") : null;
+  if (!btn) return;
+  var action = btn.getAttribute("data-pending-action");
+  if (action === "start") resumePendingRace();
+  else if (action === "redo") redoPendingQuali();
+  else if (action === "discard") discardPendingRace();
+});
 $("btn-grid-retry").addEventListener("click", startQuali);
 $("btn-grid-menu").addEventListener("click", toMenu);
 $("btn-again").addEventListener("click", function () {
