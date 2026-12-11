@@ -624,7 +624,7 @@ var TRACKS = {
 };
 var currentTrack = "granja", currentDef = TRACKS.granja;
 var N = 900, HALF = 96, BARRIER = 172;  // amostras da linha central / meia-largura / barreira
-var pts = [], cum = [], TRACK_LEN = 0, bounds = null, trees = [];
+var pts = [], cum = [], TRACK_LEN = 0, bounds = null, trees = [], tireStacks = [];
 
 function splinePoints(ctrl, per) {
   var raw = [], i, j;
@@ -674,7 +674,34 @@ function buildTrack(key) {
     }
     c.s = cum[bi];
   });
+  buildTireStacks();
   buildTrees();
+}
+
+/* Pilhas de pneus das bordas: só entram onde ficam inteiramente fora do
+   asfalto e da zebra de QUALQUER trecho da pista. Nos trechos em que a
+   pista passa perto de si mesma (miolo e "S" de Interlagos, grampos), a
+   pilha que cairia sobre outro trecho é descartada em vez de desenhada
+   no meio da pista, onde confundia a pilotagem. */
+function buildTireStacks() {
+  tireStacks = [];
+  var clear = HALF + 32;   // zebra (HALF+13) + raio da pilha + margem
+  var clear2 = clear * clear;
+  for (var ti = 0; ti < N; ti += 14) {
+    var tp = pts[ti], tn = pts[(ti + 1) % N];
+    var tang = Math.atan2(tn[1] - tp[1], tn[0] - tp[0]);
+    var nx = -Math.sin(tang), ny = Math.cos(tang);
+    for (var side = -1; side <= 1; side += 2) {
+      var tx = tp[0] + nx * side * currentDef.tireOff;
+      var ty = tp[1] + ny * side * currentDef.tireOff;
+      var ok = true;
+      for (var i = 0; i < N; i += 2) {
+        var dx = pts[i][0] - tx, dy = pts[i][1] - ty;
+        if (dx * dx + dy * dy < clear2) { ok = false; break; }
+      }
+      if (ok) tireStacks.push({ x: tx, y: ty, red: Math.floor(cum[ti] / 110) % 2 !== 0 });
+    }
+  }
 }
 
 /* Cenário: árvores longe do asfalto (semente fixa) */
@@ -2607,22 +2634,18 @@ function render() {
     ctx.restore();
   })();
 
-  // pilhas de pneus nas bordas
-  for (var ti = 0; ti < N; ti += 14) {
-    var tp = pts[ti], tn = pts[(ti + 1) % N];
-    var tang = Math.atan2(tn[1]-tp[1], tn[0]-tp[0]);
-    var nx = -Math.sin(tang), ny = Math.cos(tang);
-    for (var side = -1; side <= 1; side += 2) {
-      var tx = tp[0] + nx * side * currentDef.tireOff, ty = tp[1] + ny * side * currentDef.tireOff;
-      var ddx = tx - camX, ddy = ty - camY;
-      if (ddx*ddx + ddy*ddy > viewR2) continue;
-      ctx.fillStyle = "rgba(0,0,0,.25)";
-      ctx.beginPath(); ctx.ellipse(tx + 3, ty + 4, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = (Math.floor(cum[ti] / 110) % 2 === 0) ? "#e8ecf1" : "#d92b2b";
-      ctx.beginPath(); ctx.arc(tx, ty, 12.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#23272f";
-      ctx.beginPath(); ctx.arc(tx, ty, 6, 0, Math.PI * 2); ctx.fill();
-    }
+  // pilhas de pneus nas bordas (posições pré-calculadas fora do asfalto
+  // em buildTireStacks — nunca sobre outro trecho da pista)
+  for (var ti = 0; ti < tireStacks.length; ti++) {
+    var ts = tireStacks[ti];
+    var ddx = ts.x - camX, ddy = ts.y - camY;
+    if (ddx*ddx + ddy*ddy > viewR2) continue;
+    ctx.fillStyle = "rgba(0,0,0,.25)";
+    ctx.beginPath(); ctx.ellipse(ts.x + 3, ts.y + 4, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = ts.red ? "#d92b2b" : "#e8ecf1";
+    ctx.beginPath(); ctx.arc(ts.x, ts.y, 12.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#23272f";
+    ctx.beginPath(); ctx.arc(ts.x, ts.y, 6, 0, Math.PI * 2); ctx.fill();
   }
 
   // árvores
