@@ -51,9 +51,9 @@
   /* pneus + dano por peça (o diagrama fantasma só aparece no dano) */
   #condition-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14);
     text-align: left; }
-  #damage-worst { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #9fb0c3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #damage-worst { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #9fb0c3; line-height: 1.35; }
   /* diagrama fantasma grande: aparece no canto a cada dano novo */
-  #damage-ghost { position: absolute; z-index: 8; left: 16px; bottom: 16px; width: 150px;
+  #damage-ghost { position: absolute; z-index: 8; left: 16px; bottom: 16px; width: 198px;
     padding: 9px 12px 10px; border-radius: 16px; text-align: center; pointer-events: none;
     background: rgba(13,18,26,.72); border: 1px solid rgba(255,255,255,.22);
     box-shadow: 0 10px 26px rgba(0,0,0,.45); backdrop-filter: blur(6px);
@@ -62,15 +62,23 @@
   #damage-ghost[hidden] { display: none; }
   body.in-menu #damage-ghost { display: none !important; }
   #damage-ghost.quali-shift { bottom: 152px; }
-  body.touch #damage-ghost { left: 12px; width: 134px;
+  body.touch #damage-ghost { left: 12px; width: 176px;
     bottom: calc(372px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
   body.touch #damage-ghost.quali-shift {
     bottom: calc(314px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
   #damage-ghost-title { font-family: "Barlow Condensed", sans-serif; font-style: italic;
     font-weight: 800; font-size: 19px; letter-spacing: .06em; color: #ffd23f; line-height: 1; }
-  #kart-diagram-big { display: block; margin: 4px auto 2px; width: 122px; height: 155px; }
-  body.touch #kart-diagram-big { width: 106px; height: 135px; }
-  #damage-ghost-parts { font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #dbe6f2; }
+  #kart-diagram-big { display: block; margin: 2px auto 0; width: 100px; height: 127px; }
+  body.touch #kart-diagram-big { width: 88px; height: 112px; }
+  /* consequência do dano, peça a peça: o piloto vê o preço antes de decidir */
+  #damage-ghost-parts { text-align: left; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: #dbe6f2; }
+  #damage-ghost-parts .dg-line { display: block; }
+  #damage-ghost-parts .dg-eff { color: #ffd23f; font-weight: 800; }
+  #damage-ghost-parts .dg-ok { color: #7ee2a0; font-weight: 800; }
+  #damage-ghost-effect { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.18);
+    font-size: 12.5px; font-weight: 800; line-height: 1.35; color: #ffb3b3; }
+  #damage-ghost-effect.ok { color: #7ee2a0; }
+  #damage-ghost-effect[hidden] { display: none; }
   #tire-head, #damage-head { display: flex; justify-content: space-between; align-items: baseline; }
   #damage-head { margin-top: 7px; }
   #tire-pct, #damage-pct { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; line-height: 1; }
@@ -88,6 +96,11 @@
   #speedo .bar { width: 84px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.16); margin-top: 7px; overflow: hidden; }
   #speedo .bar i { display: block; height: 100%; width: 0%; border-radius: 3px;
     background: linear-gradient(90deg, #37d67a, #ffd23f 65%, #ff4747); transition: width .08s linear; }
+  /* teto de reta perdido pro dano, colado no velocímetro */
+  #speed-cap { margin-top: 3px; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+    background: rgba(217,43,43,.30); border: 1px solid rgba(255,107,107,.65); color: #ffc9c9;
+    font-size: 11.5px; font-weight: 800; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+  #speed-cap[hidden] { display: none; }
 
 
   #quali-tower { top: 112px; left: 14px; width: 238px; padding: 10px 12px 8px; }
@@ -215,7 +228,13 @@
   .tgroup { display: flex; gap: 12px; align-items: flex-end; pointer-events: auto; }
   .tbtn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
     background: rgba(13,18,26,.55); color: #fff; font-size: 30px; display: grid; place-items: center;
-    touch-action: none; user-select: none; -webkit-user-select: none; backdrop-filter: blur(4px); }
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    backdrop-filter: blur(4px); }
+  /* setas de direção maiores: toque curto acerta fácil, mesmo acelerando */
+  #t-left, #t-right { width: 80px; height: 80px; font-size: 34px; }
+  /* controles de informação sem atraso de toque nem zoom de duplo toque */
+  .icon-btn, .btn-ghost, .btn-start, .btn-back, #btn-quali-action {
+    touch-action: manipulation; -webkit-touch-callout: none; }
   .tbtn.on { background: rgba(255,210,63,.75); color: #1a1a1a; }
   .tbtn.gas { width: 88px; height: 88px; background: rgba(34,160,80,.55); font-size: 15px; font-weight: 800; letter-spacing: .05em; }
   .tbtn.gas.on { background: rgba(34,200,100,.9); color: #fff; }
@@ -379,6 +398,76 @@
   .btn-clear-save.armed { background: #d92b2b; color: #fff; border-color: #d92b2b; }
   .finish-flag { margin-top: 8px; font-family: "Barlow Condensed", sans-serif; font-style: italic;
     font-weight: 800; font-size: 24px; letter-spacing: .05em; color: #fff; text-transform: uppercase; }
+
+  /* ---------- Telemetria: painel do engenheiro de corrida ----------
+     Onde o piloto perde tempo: setores, curva a curva, ponto de
+     freada, ápice e saída — última volta contra a melhor da sessão. */
+  .tele-panel { width: min(700px, 100%); }
+  .tele-panel .panel-title { font-size: clamp(34px, 9vw, 46px); }
+  .tele-cond { margin-top: 10px; padding: 10px 13px; border-radius: 13px; font-size: 14px;
+    line-height: 1.45; color: #dbe6f2; background: rgba(56,189,248,.10);
+    border: 1px solid rgba(56,189,248,.42); font-variant-numeric: tabular-nums; }
+  .tele-cond b { color: #fff; }
+  .tele-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; }
+  .tele-card { padding: 9px 11px; border-radius: 13px; background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14); min-width: 0; }
+  .tele-card .tc-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: .13em;
+    text-transform: uppercase; color: #9fb0c3; }
+  .tele-card .tc-val { font-family: "Barlow Condensed", sans-serif; font-weight: 800;
+    font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tele-card .tc-sub { font-size: 12px; color: #a9bccd; line-height: 1.3; }
+  .tele-card.best .tc-val { color: #7ee2a0; }
+  .tele-card.loss .tc-val { color: #ff8a8a; }
+  .tele-h { margin: 18px 0 8px; font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: 24px; letter-spacing: .04em; text-transform: uppercase; color: #ffd23f; }
+  .tele-top { display: grid; gap: 8px; }
+  .tele-loss { display: flex; gap: 11px; align-items: flex-start; padding: 10px 13px;
+    border-radius: 13px; background: rgba(217,43,43,.12); border: 1px solid rgba(255,107,107,.45); }
+  .tele-loss.gain { background: rgba(55,214,122,.10); border-color: rgba(55,214,122,.45); }
+  .tele-loss .tl-delta { flex: none; font-family: "Barlow Condensed", sans-serif; font-weight: 800;
+    font-size: 25px; line-height: 1; color: #ff8a8a; font-variant-numeric: tabular-nums; }
+  .tele-loss.gain .tl-delta { color: #7ee2a0; }
+  .tele-loss .tl-body { min-width: 0; font-size: 14.5px; line-height: 1.4; color: #e8f0f8; }
+  .tele-loss .tl-body b { color: #fff; }
+  .tele-loss .tl-tip { color: #c3d0df; }
+  table.tele { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  table.tele th { padding: 4px 8px 6px; font-size: 10.5px; letter-spacing: .11em; text-transform: uppercase;
+    color: #8fa2b8; text-align: right; border-bottom: 1px solid rgba(255,255,255,.16); }
+  table.tele th:first-child { text-align: left; }
+  table.tele td { padding: 7px 8px; text-align: right; color: #dbe6f2;
+    border-bottom: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
+  table.tele td:first-child { text-align: left; font-weight: 700; color: #fff; }
+  table.tele td .ref { color: #8fa2b8; font-size: 12.5px; }
+  table.tele td.bad { color: #ff8a8a; font-weight: 800; }
+  table.tele td.good { color: #7ee2a0; font-weight: 800; }
+  .tele-bar { display: block; height: 5px; margin-top: 4px; border-radius: 3px;
+    background: rgba(255,255,255,.13); overflow: hidden; }
+  .tele-bar i { display: block; height: 100%; border-radius: 3px; background: #ff4747; }
+  .tele-bar i.good { background: #37d67a; }
+  .tele-damage { display: grid; gap: 6px; font-size: 14.5px; line-height: 1.4; }
+  .tele-damage .td-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 12px; border-radius: 11px; background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12); }
+  .tele-damage .td-eff { color: #ffd23f; font-weight: 800; text-align: right; }
+  .tele-damage .td-eff.ok { color: #7ee2a0; }
+  .tele-laps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tele-laps span { padding: 4px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+    color: #dbe6f2; font-variant-numeric: tabular-nums; }
+  .tele-laps span.best { background: rgba(55,214,122,.16); border-color: rgba(55,214,122,.6); color: #b9f4cd; }
+  .tele-empty { margin-top: 12px; padding: 14px 16px; border-radius: 13px; font-size: 15px;
+    line-height: 1.5; color: #c3d0df; background: rgba(255,255,255,.06);
+    border: 1px dashed rgba(255,255,255,.25); }
+  .tele-note { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #8fa2b8; }
+  @media (max-width: 640px) {
+    .tele-cards { grid-template-columns: 1fr 1fr; }
+    .tele-card .tc-val { font-size: 23px; }
+    table.tele { font-size: 12.5px; }
+    table.tele th, table.tele td { padding-left: 5px; padding-right: 5px; }
+    table.tele td .ref { display: block; font-size: 11px; }
+    .tele-loss .tl-delta { font-size: 21px; }
+    .tele-loss .tl-body { font-size: 13.5px; }
+  }
 
   @media (max-width: 640px) {
     /* painéis compactos no celular: a pista respira */
@@ -709,6 +798,74 @@
     .create-cats { grid-template-columns: 1fr; }
     .create-cat .cc-name { font-size: 30px; }
   }
+  /* ---------- Conquistas e troféus ----------
+     Mesmo padrão visual da casa: dourado de bandeira amarela, Barlow
+     Condensed itálica e cartões como os de categoria. O aviso de
+     desbloqueio entra na pilha do topo (#notices), sem cobrir o kart. */
+  #trophy-toast { padding: 8px 18px; border-radius: 999px; text-align: center;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 21px; letter-spacing: .03em; line-height: 1.15; color: #241a00;
+    background: linear-gradient(180deg, #ffe066, #f5c518); border: 2px solid #fff3c4;
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); width: max-content; max-width: min(560px, 86vw); }
+  #trophy-toast:not(.show) { display: none; }
+  #trophy-toast.show { animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
+  .btn-trophies { width: 100%; margin-top: 14px; min-height: 54px; padding: 10px 18px;
+    border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 24px; letter-spacing: .04em; text-transform: uppercase; color: #ffd23f;
+    background: linear-gradient(160deg, rgba(255,210,63,.20), rgba(255,255,255,.05) 60%);
+    border: 2px solid rgba(255,210,63,.65); box-shadow: 0 12px 26px rgba(0,0,0,.35); }
+  .btn-trophies:hover, .btn-trophies:focus-visible { filter: brightness(1.12);
+    outline: 3px solid #fff; outline-offset: 2px; }
+  .btn-trophies:active { transform: scale(.98); }
+  .btn-trophies .trophy-count { font-style: normal; font-size: 17px; font-weight: 800;
+    color: #241a00; background: #ffd23f; border-radius: 999px; padding: 3px 12px; }
+  .cover-trophy-note { margin: 10px 0 0; text-align: center; font-size: 14.5px;
+    font-weight: 700; color: #ffe9a3; line-height: 1.45; }
+  .cover-trophy-note[hidden] { display: none; }
+  .trophy-box { margin: 14px auto 2px; max-width: 500px; padding: 12px 16px;
+    border-radius: 16px; text-align: center; background: rgba(255,210,63,.16);
+    border: 1px solid rgba(255,210,63,.75); color: #fff3c4; font-size: 15.5px; line-height: 1.55; }
+  .trophy-box[hidden] { display: none; }
+  .trophy-box b { color: #ffd23f; }
+  .trophy-box .big { display: block; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 27px; line-height: 1.15;
+    text-transform: uppercase; color: #fff; }
+  #trophy-summary { margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+    background: linear-gradient(160deg, rgba(255,210,63,.16), rgba(255,255,255,.04) 60%);
+    border: 1px solid rgba(255,210,63,.55); color: #fff3c4; }
+  #trophy-summary .ts-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  #trophy-summary .ts-count { font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; color: #ffd23f; }
+  #trophy-summary .ts-sub { font-size: 14.5px; line-height: 1.45; color: #ffe9a3; }
+  #trophy-summary .ts-sub b { color: #fff; }
+  .trophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .trophy-card { display: flex; gap: 12px; padding: 12px; border-radius: 16px; min-width: 0;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.13); }
+  .trophy-card.unlocked { background: rgba(255,210,63,.12); border-color: rgba(255,210,63,.65); }
+  .trophy-card.locked { border-style: dashed; opacity: .88; }
+  .trophy-card.locked .trophy-icon { filter: grayscale(.85); opacity: .55; }
+  .trophy-icon { flex: none; width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 27px;
+    background: radial-gradient(circle at 35% 30%, rgba(255,233,163,.5), rgba(255,210,63,.14) 70%);
+    border: 1px solid rgba(255,210,63,.5); }
+  .trophy-main { flex: 1 1 auto; min-width: 0; }
+  .trophy-name { font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: 21px; line-height: 1.05; text-transform: uppercase; color: #fff; }
+  .trophy-card.unlocked .trophy-name { color: #ffd23f; }
+  .trophy-desc { margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: #b9c7d8; }
+  .trophy-when { margin-top: 5px; font-size: 12.5px; font-weight: 800; color: #7ee2a0; }
+  .trophy-progress { margin-top: 7px; height: 7px; border-radius: 4px;
+    background: rgba(255,255,255,.14); overflow: hidden; }
+  .trophy-progress i { display: block; height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, #e0a800, #ffd23f); }
+  .trophy-count-txt { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: #f2c14e; }
+  @media (max-width: 640px) {
+    .trophy-grid { grid-template-columns: 1fr; }
+    #trophy-toast { font-size: 18px; max-width: 76vw; }
+    .btn-trophies { font-size: 21px; }
+  }
+
   /* ---------- Desempenho / economia de bateria ----------
      Nos modos econômicos (30 FPS ou qualidade automática reduzida), o
      desfoque de fundo dos painéis sai de cena: ele obriga a GPU a
@@ -734,6 +891,7 @@
   @media (prefers-reduced-motion: reduce) {
     .panel-slide, .panel-tab .arr { transition: none; }
     #banner.pop { animation: none; }
+    #trophy-toast.show { animation: none; }
     #wrongway { animation: none; }
     #flag-box.yellow { animation: none; }
     .live-badge::before, #live-weather::before { animation: none; }
@@ -786,6 +944,7 @@
   <div class="hud chip panel-slide side-right" id="speedo">
     <div class="kmh" id="hud-speed">0</div>
     <div class="unit">KM/H</div>
+    <div id="speed-cap" hidden></div>
     <div class="bar"><i id="speed-fill"></i></div>
     <button class="panel-tab" type="button" data-panel-btn="speedo" aria-expanded="true" aria-label="Recolher painel do velocímetro"><span class="arr" aria-hidden="true">→</span></button>
   </div>
@@ -802,12 +961,14 @@
     <div class="hud" id="banner"></div>
     <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
     <div class="hud" id="toast"></div>
+    <div id="trophy-toast" role="status" aria-live="polite"></div>
     <div class="hud" id="slip" hidden>💨 VÁCUO</div>
   </div>
   <div id="damage-ghost" hidden>
     <div id="damage-ghost-title">💥 DANO</div>
     <canvas id="kart-diagram-big" width="244" height="310" aria-hidden="true"></canvas>
     <div id="damage-ghost-parts"></div>
+    <div id="damage-ghost-effect" hidden></div>
   </div>
 
   <!-- Touch -->
@@ -1144,6 +1305,8 @@
           <span class="mode-cta" id="cover-career-cta">🏆 Carreira →</span>
         </button>
       </div>
+      <button class="btn-trophies" aria-label="Abrir a galeria de troféus e conquistas">🏆 Troféus e conquistas <span class="trophy-count">0/34</span></button>
+      <p class="cover-trophy-note" id="cover-trophy-note" hidden></p>
       <p class="cover-foot">Interlagos · Aldeia da Serra · Granja Viana · San Marino (Paulínia) · Imperatriz · Speed Park Birigui — e a Pista da Escola pra treinar. Tomada de tempo, corrida por tempo e pilotagem de kart de verdade, sem impulso.</p>
     </div>
   </div>
@@ -1204,6 +1367,7 @@
         <div class="save-rows" id="save-summary"></div>
         <button class="btn-clear-save" id="btn-clear-save">Apagar progresso salvo</button>
       </div>
+      <button class="btn-trophies" aria-label="Abrir a galeria de troféus e conquistas">🏆 Troféus e conquistas <span class="trophy-count">0/34</span></button>
 
       <div class="field-lbl">Pista</div>
       <div class="tracks" id="tracks">
@@ -1281,7 +1445,9 @@
       <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
       <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Mirim tudo é bem manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Mirim, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
-      <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). Dano alto entorta a direção, o kart puxa pra um lado e perde velocidade de reta. Ultrapasse no espaço, como na pista de verdade. Quando bate, o <b>kart fantasma</b> aparece no canto da tela por alguns segundos mostrando o dano por peça — e some sozinho — <b style="color:#37d67a">verde</b> leve, <b style="color:#ffd23f">amarelo</b> efeito leve, <b style="color:#ff6b6b">vermelho</b> quebrado: pneu perde grip, eixo torto puxa pra um lado, direção torta fica imprecisa e motor danificado perde reta.</p>
+      <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). O dano <b>prejudica de verdade e o jogo mostra o preço</b>: aviso no topo e <b>kart fantasma</b> no canto dizendo peça a peça o custo — <i>“Eixo torto: puxa pra direita · −2 km/h de reta · freio −4%”</i>, <i>“Motor danificado: −9 km/h de reta”</i>, pneu danificado perde aderência, direção torta vira menos e fica imprecisa. Se o dano for só <b style="color:#37d67a">verde</b> (leve), o aviso diz que é <b>só visual, sem perda</b>. O velocímetro também mostra o teto perdido (<i>−4 km/h · dano</i>). Você decide continuar sabendo o preço — ultrapasse no espaço, como na pista de verdade.</p>
+      <p class="field-note">📊 <b>Telemetria de engenheiro:</b> na <b>pausa</b> (treino/classificação e corrida), no <b>grid</b> e no <b>resultado</b>, o painel <b>“Onde você perde tempo”</b> compara sua última volta com a melhor da sessão — setores, curva a curva, ponto de freada, velocidade de ápice e de saída — e aponta os <b>3 pontos onde mais perdeu</b>, com a dica (<i>“freou 12 m antes”</i>, <i>“saiu lento, perdeu na reta seguinte”</i>). Tecla <kbd>T</kbd> abre direto.</p>
+      <p class="field-note">🌧 <b>Chuva como na pista real:</b> a velocidade de reta quase não cai (o motor é o mesmo — só o arrasto da água tira uns 3–6 km/h); o que despenca é a <b>velocidade de curva</b>, a <b>freada fica bem mais longa</b> e a <b>tração na saída</b> some. É por isso que a volta molhada fica bem mais lenta mesmo chegando forte na reta.</p>
       <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
 
@@ -1292,14 +1458,15 @@
         <div><kbd>↑</kbd> <kbd>W</kbd> acelerar · <kbd>↓</kbd> <kbd>S</kbd> frear</div>
         <div><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> virar</div>
         <div><kbd>Shift</kbd> drift nas curvas (gasta pneu!)</div>
-        <div><kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar · <kbd>H</kbd> HUD · <kbd>M</kbd> som do motor</div>
+        <div><kbd>P</kbd> pausa · <kbd>T</kbd> telemetria · <kbd>R</kbd> reiniciar · <kbd>H</kbd> HUD · <kbd>M</kbd> som</div>
       </div>
-      <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar e frear.</p>
+      <p class="touch-hint">📱 No celular: segure o <b>ACELERA</b> com um dedo e vire com as <b>setas</b> com o outro — multi-toque de verdade, um toque não cancela o outro. Dá até pra abrir/fechar os painéis do HUD e pausar pra ver a <b>telemetria</b> sem soltar o acelerador.</p>
       <div class="roadmap">
         <span>Na capa inicial:</span>
         <span class="soon">🏆 Carreira e campeonato</span>
         <span class="soon">🏁 7 pistas</span>
         <span class="soon">🌙 Final noturna em Imperatriz</span>
+        <span class="soon">🏆 Galeria de troféus</span>
       </div>
     </div>
   </div>
@@ -1316,6 +1483,7 @@
       <div class="champ-banner" id="career-champion" hidden></div>
       <div class="career-stats" id="career-stats"></div>
       <div class="xp-card" id="career-xp"></div>
+      <button class="btn-trophies" aria-label="Abrir a galeria de troféus e conquistas">🏆 Troféus e conquistas <span class="trophy-count">0/34</span></button>
       <div class="career-savebar">
         <button class="btn-save-career" id="btn-career-save" data-label="💾 Salvar carreira"
           aria-label="Salvar a carreira agora, para continuar de onde parou">💾 Salvar carreira</button>
@@ -1412,12 +1580,37 @@
     </div>
   </div>
 
+  <!-- Galeria de troféus e conquistas -->
+  <div class="overlay" id="trophies" hidden>
+    <div class="panel career-panel">
+      <div class="checker"></div>
+      <button class="btn-back" id="btn-trophies-back" aria-label="Voltar para a tela anterior"><span class="back-arrow" aria-hidden="true">⬅</span> Voltar</button>
+      <div class="kicker">Kart School · Conquistas</div>
+      <h2 class="panel-title">🏆 Troféus</h2>
+      <p class="tagline">As conquistas valem na <b>corrida avulsa</b> e na <b>carreira</b>, ficam guardadas no autosave e <b>não apagam</b> ao começar uma nova carreira. Troféu é só o registro — a vitória continua sendo na raça, sem impulso.</p>
+      <div id="trophy-summary"></div>
+      <div id="trophy-list"></div>
+    </div>
+  </div>
+
+  <!-- Telemetria: onde o piloto perde tempo -->
+  <div class="overlay" id="telemetry" hidden>
+    <div class="panel tele-panel">
+      <div class="checker"></div>
+      <button class="btn-back" id="btn-tele-back" aria-label="Voltar para a tela anterior"><span class="back-arrow" aria-hidden="true">⬅</span> Voltar</button>
+      <div class="kicker">Kart School · Telemetria</div>
+      <h2 class="panel-title">📊 Onde você perde tempo</h2>
+      <div id="tele-body"></div>
+    </div>
+  </div>
+
   <!-- Pause -->
   <div class="overlay" id="pause" hidden>
     <div class="panel" style="width:min(420px,100%)">
       <div class="checker"></div>
       <h2 class="panel-title">Pausa</h2>
       <button class="btn-start" id="btn-resume">Continuar</button>
+      <button class="btn-ghost" id="btn-pause-tele">📊 Telemetria — onde estou perdendo tempo</button>
       <button class="btn-ghost" id="btn-pause-save-career" data-label="💾 Salvar carreira" hidden
         aria-label="Salvar a carreira agora, para continuar de onde parou">💾 Salvar carreira</button>
       <div class="pause-save-info" id="pause-save-info" role="status" aria-live="polite" hidden></div>
@@ -1441,11 +1634,13 @@
       <div class="kicker">Tomada de tempo · resultado</div>
       <h2 class="panel-title">Grid de largada</h2>
       <p class="grid-sub" id="grid-sub"></p>
+      <div class="trophy-box" id="grid-trophies" hidden></div>
       <table class="results">
         <thead><tr><th>Pos</th><th>Piloto</th><th class="r">Melhor volta</th><th class="r">Diferença</th></tr></thead>
         <tbody id="grid-body"></tbody>
       </table>
       <button class="btn-start" id="btn-grid-start">🏁 Ir para a largada</button>
+      <button class="btn-ghost" id="btn-grid-tele">📊 Telemetria da classificação — onde perdi tempo</button>
       <button class="btn-ghost" id="btn-grid-retry">Refazer classificação</button>
       <button class="btn-ghost" id="btn-grid-menu">Voltar ao menu</button>
     </div>
@@ -1462,12 +1657,14 @@
         <div class="finish-flag" id="finish-flag">🏁 Bandeira quadriculada</div>
         <div class="unlock-celebration" id="unlock-celebration" hidden></div>
         <div class="champ-box" id="champ-box" hidden></div>
+        <div class="trophy-box" id="finish-trophies" hidden></div>
       </div>
       <table class="results">
         <thead><tr><th>Pos</th><th>Piloto</th><th class="c">Voltas</th><th class="r">Tempo total</th><th class="r">Melhor volta</th></tr></thead>
         <tbody id="results-body"></tbody>
       </table>
       <button class="btn-start" id="btn-again">Correr de novo</button>
+      <button class="btn-ghost" id="btn-finish-tele">📊 Telemetria da corrida — onde perdi tempo</button>
       <button class="btn-ghost" id="btn-finish-menu">Voltar ao menu</button>
     </div>
   </div>
@@ -1836,15 +2033,28 @@ function buildFloodlights() {
 buildTrack(currentTrack);
 
 function wrapS(s) { s = s % TRACK_LEN; return s < 0 ? s + TRACK_LEN : s; }
-function pointAt(s) {
+/* pointAtInto/angleAt: mesmos cálculos sem alocar objeto — os caminhos
+   quentes (IA, vácuo, simulação de volta) rodam dezenas de vezes por
+   passo e não precisam gerar lixo pro coletor a cada quadro */
+function pointAtInto(s, out) {
   s = wrapS(s);
   var lo = 0, hi = N;
   while (lo < hi) { var mid = (lo + hi) >> 1; if (cum[mid + 1] < s) lo = mid + 1; else hi = mid; }
   var i = lo, seg = cum[i + 1] - cum[i] || 1, t = (s - cum[i]) / seg;
   var a = pts[i], b = pts[(i + 1) % N];
-  var x = a[0] + (b[0]-a[0]) * t, y = a[1] + (b[1]-a[1]) * t;
-  var ang = Math.atan2(b[1]-a[1], b[0]-a[0]);
-  return { x: x, y: y, ang: ang, nx: -Math.sin(ang), ny: Math.cos(ang), idx: i };
+  out.x = a[0] + (b[0]-a[0]) * t;
+  out.y = a[1] + (b[1]-a[1]) * t;
+  out.ang = Math.atan2(b[1]-a[1], b[0]-a[0]);
+  out.nx = -Math.sin(out.ang); out.ny = Math.cos(out.ang); out.idx = i;
+  return out;
+}
+function pointAt(s) { return pointAtInto(s, {}); }
+function angleAt(s) {
+  s = wrapS(s);
+  var lo = 0, hi = N;
+  while (lo < hi) { var mid = (lo + hi) >> 1; if (cum[mid + 1] < s) lo = mid + 1; else hi = mid; }
+  var a = pts[lo], b = pts[(lo + 1) % N];
+  return Math.atan2(b[1]-a[1], b[0]-a[0]);
 }
 function angDiff(a, b) {
   var d = a - b;
@@ -2269,6 +2479,18 @@ var $ = function (id) { return document.getElementById(id); };
 var weatherMode = "seco";           // escolha do jogador na corrida avulsa: seco | chuva | real
 var weather = "seco";               // clima efetivo na pista: seco | chuva
 function isRain() { return weather === "chuva"; }
+/* Chuva como na pista real: o motor é o mesmo, então a velocidade
+   máxima de reta quase não cai (só o arrasto da água/spray, −5%:
+   Mirim 78→74, Cadete 94→89, Júnior 116→111, Sênior 136→130 km/h).
+   O que despenca no molhado é a velocidade mínima de curva, a
+   frenagem (bem mais longa) e a tração na saída — é aí que a volta
+   de chuva fica muito mais lenta, não na reta. */
+var RAIN_TOP_FACTOR = 0.95;
+function topSpeedKmh(catKey, rain) {
+  var cat = categoryDef(catKey || currentCategory);
+  return cat.playerMax * 0.24 * (rain ? RAIN_TOP_FACTOR : 1);
+}
+function expectedTopKmh() { return topSpeedKmh(currentCategory, isRain()); }
 /* Na CARREIRA o clima é SEMPRE o tempo real do circuito — nada de seco/
    chuva escolhidos nem simulados. A corrida avulsa mantém as 3 opções. */
 function inCareerContext() {
@@ -2281,13 +2503,17 @@ function effectiveWeatherMode() { return inCareerContext() ? "real" : weatherMod
    pneu e baixa o teto de temperatura dele; calor esquenta mais rápido,
    sobe o teto e gasta mais pneu. Sem leitura (clima manual), neutro. */
 var ambientTempC = null;
+var ambientCache = { target: 1, rate: 1, wear: 1 };   // objeto único: nada de alocar por passo
 function ambientTireFactors() {
-  if (ambientTempC == null || !isFinite(ambientTempC))
-    return { target: 1, rate: 1, wear: 1 };
+  if (ambientTempC == null || !isFinite(ambientTempC)) {
+    ambientCache.target = 1; ambientCache.rate = 1; ambientCache.wear = 1;
+    return ambientCache;
+  }
   var d = ambientTempC - 22;
-  return { target: clamp(1 + d * 0.012, 0.78, 1.22),
-           rate: clamp(1 + d * 0.03, 0.55, 1.6),
-           wear: clamp(1 + Math.max(0, d) * 0.015, 1, 1.25) };
+  ambientCache.target = clamp(1 + d * 0.012, 0.78, 1.22);
+  ambientCache.rate = clamp(1 + d * 0.03, 0.55, 1.6);
+  ambientCache.wear = clamp(1 + Math.max(0, d) * 0.015, 1, 1.25);
+  return ambientCache;
 }
 function initialTireTemp() {
   if (ambientTempC == null || !isFinite(ambientTempC)) return 0.18;
@@ -2494,7 +2720,7 @@ function defaultSave() {
            weather: "seco", category: "mirim", hudHidden: false, panels: {}, perf: "auto", muted: false,
            unlocked: { mirim: true, cadete: false, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
-           best: {}, history: [], lastQuali: null, career: null,
+           best: {}, history: [], lastQuali: null, career: null, trophies: null,
            liveWeather: {}, updatedAt: null, progressAt: null };
 }
 function categoryStats(key) {
@@ -2685,8 +2911,27 @@ function togglePanel(key) {
   applyPanelStates();
   persistSave();
 }
+/* Toque instantâneo nos controles de informação: age no pointerdown,
+   sem esperar soltar o dedo — dá pra segurar o ACELERA com um dedo e
+   abrir/fechar painel, HUD, pausa ou som com outro, sem que um toque
+   cancele o outro (multi-toque de verdade). O click seguinte é
+   ignorado pra não disparar duas vezes; teclado (Enter/Espaço)
+   continua valendo pelo click. */
+function bindInstantTap(el, fn) {
+  if (!el) return;
+  var lastPointer = 0;
+  el.addEventListener("pointerdown", function (e) {
+    if (e.button != null && e.button > 0) return;
+    lastPointer = performance.now();
+    fn(e);
+  });
+  el.addEventListener("click", function (e) {
+    if (performance.now() - lastPointer < 700) return;
+    fn(e);
+  });
+}
 document.querySelectorAll(".panel-tab").forEach(function (btn) {
-  btn.addEventListener("click", function () {
+  bindInstantTap(btn, function () {
     togglePanel(btn.getAttribute("data-panel-btn"));
   });
 });
@@ -2938,15 +3183,15 @@ function syncMenuFromState() {
           ? "📡 Sem conexão agora — vale a última leitura salva da pista, sem inventar clima. Nova consulta ao largar."
           : "📡 Tempo real indisponível e sem leitura salva — condições neutras nesta corrida, sem clima inventado. Nova consulta ao largar.";
       else if (liveWeather.status === "ok" && liveWeather.raining)
-        note.textContent = "🌧 Tá chovendo de verdade em " + TRACK_SHORT[currentTrack] + " — pista molhada igual lá fora: menos aderência, freada mais longa, spray e tempos mais lentos. Cuidado com as rodadas!";
+        note.textContent = "🌧 Tá chovendo de verdade em " + TRACK_SHORT[currentTrack] + " — pista molhada igual lá fora: a reta quase não cai (até ~" + Math.round(topSpeedKmh(currentCategory, true)) + " km/h na " + categoryDef(currentCategory).name + ", contra " + Math.round(topSpeedKmh(currentCategory, false)) + " no seco), mas a curva, a freada e a tração despencam. Cuidado com as rodadas!";
       else if (liveWeather.status === "ok")
         note.textContent = "☀ Seco de verdade em " + TRACK_SHORT[currentTrack] + " agora — aderência total, freada curta e tempos no limite.";
       else
         note.textContent = "📡 Tempo real: a corrida usa o clima de agora no local da pista — se estiver chovendo lá, chove aqui.";
     } else {
       note.textContent = weatherMode === "chuva"
-        ? "🌧 Pista molhada: menos aderência, freada mais longa, spray atrás dos karts e tempos mais lentos — pra você e pra IA. Cuidado com as rodadas!"
-        : "☀ Pista seca: aderência total, freada curta e tempos no limite.";
+        ? "🌧 Pista molhada como na real: a reta quase não cai (até ~" + Math.round(topSpeedKmh(currentCategory, true)) + " km/h na " + categoryDef(currentCategory).name + ", contra " + Math.round(topSpeedKmh(currentCategory, false)) + " no seco), mas a velocidade de curva despenca, a freada fica bem mais longa e a tração na saída some — pra você e pra IA. Cuidado com as rodadas!"
+        : "☀ Pista seca: aderência total, freada curta e tempos no limite (reta até ~" + Math.round(topSpeedKmh(currentCategory, false)) + " km/h na " + categoryDef(currentCategory).name + "; na chuva, ~" + Math.round(topSpeedKmh(currentCategory, true)) + ").";
     }
   }
   renderLiveWeather();
@@ -3359,6 +3604,382 @@ function startNewSeason() {
   normalizeCareer();
   persistSave();
 }
+/* ================= Conquistas e troféus =================
+   Sistema de conquistas que vale na corrida avulsa E na carreira:
+   primeira corrida/vitória/pole/pódio, marcos de vitórias e pódios,
+   volta mais rápida, corrida limpa, vencer na chuva, vencer em cada
+   pista real, ultrapassagens, de último a primeiro, campeão de
+   temporada, promoção de categoria e níveis de XP. O progresso vive
+   em save.trophies (contadores próprios, separados da carreira):
+   começar uma nova carreira NÃO apaga os troféus. Quem já jogava
+   recebe o crédito retroativo do que o histórico salvo comprova
+   (corridas, vitórias, pódios, poles, chuva, pistas, títulos,
+   promoção e nível). Aviso dourado na pilha do topo ao desbloquear,
+   sem cobrir o kart, e galeria acessível da capa, do menu e da
+   carreira. Só contadores e checagens em eventos (fim de tomada e
+   de corrida): nada por quadro, nada pesando no celular, e nenhuma
+   regra, pista, calendário, XP ou IA mexidos. */
+var TROPHY_TRACKS = ["interlagos", "aldeia", "granja", "sanmarino", "imperatriz", "birigui"];
+function trophyTrackDef(key, icon) {
+  return { id: "vitoria-" + key, group: "pistas", icon: icon || "🏆",
+           name: "Vencedor em " + TRACK_SHORT[key].replace(" · Paulínia", ""),
+           desc: "Vença uma corrida em " + TRACK_SHORT[key] +
+                 " (avulsa ou etapa da carreira).",
+           goal: 1, get: function (s) { return s.trackWins[key] || 0; } };
+}
+var TROPHY_GROUPS = [
+  ["corrida", "🏁 Corrida"],
+  ["pistas", "🗺 Pistas reais"],
+  ["carreira", "🏆 Carreira e categorias"],
+  ["xp", "⭐ Experiência"]
+];
+var TROPHY_DEFS = [
+  { id: "estreia", group: "corrida", icon: "🏁", name: "Estreia na pista",
+    desc: "Complete sua primeira corrida (avulsa ou etapa da carreira).",
+    goal: 1, get: function (s) { return s.races; } },
+  { id: "corridas-25", group: "corrida", icon: "🔥", name: "Piloto da casa",
+    desc: "Complete 25 corridas.",
+    goal: 25, get: function (s) { return s.races; } },
+  { id: "podio-1", group: "corrida", icon: "🏅", name: "Primeiro pódio",
+    desc: "Termine uma corrida entre os 3 primeiros.",
+    goal: 1, get: function (s) { return s.podiums; } },
+  { id: "podio-10", group: "corrida", icon: "🏅", name: "Presença no pódio",
+    desc: "Some 10 pódios na carreira de piloto.",
+    goal: 10, get: function (s) { return s.podiums; } },
+  { id: "podio-25", group: "corrida", icon: "🏅", name: "Dono do pódio",
+    desc: "Some 25 pódios.",
+    goal: 25, get: function (s) { return s.podiums; } },
+  { id: "vitoria-1", group: "corrida", icon: "🏆", name: "Primeira vitória",
+    desc: "Vença uma corrida — na raça, sem impulso.",
+    goal: 1, get: function (s) { return s.wins; } },
+  { id: "vitoria-10", group: "corrida", icon: "🏆", name: "Colecionador de troféus",
+    desc: "Some 10 vitórias.",
+    goal: 10, get: function (s) { return s.wins; } },
+  { id: "vitoria-25", group: "corrida", icon: "🏆", name: "Lenda das pistas",
+    desc: "Some 25 vitórias.",
+    goal: 25, get: function (s) { return s.wins; } },
+  { id: "pole-1", group: "corrida", icon: "⏱", name: "Pole position",
+    desc: "Faça a pole na tomada de tempo e largue na frente.",
+    goal: 1, get: function (s) { return s.poles; } },
+  { id: "pole-5", group: "corrida", icon: "⏱", name: "Rei da classificação",
+    desc: "Faça 5 poles na tomada de tempo.",
+    goal: 5, get: function (s) { return s.poles; } },
+  { id: "volta-rapida", group: "corrida", icon: "⚡", name: "Volta mais rápida",
+    desc: "Faça a volta mais rápida da corrida.",
+    goal: 1, get: function (s) { return s.fastestLaps; } },
+  { id: "limpa-1", group: "corrida", icon: "✨", name: "Corrida limpa",
+    desc: "Termine sem contato, sem rodar e sem dano no kart.",
+    goal: 1, get: function (s) { return s.cleanRaces; } },
+  { id: "limpa-10", group: "corrida", icon: "💎", name: "Mão limpa",
+    desc: "Complete 10 corridas limpas, sem contato nem dano.",
+    goal: 10, get: function (s) { return s.cleanRaces; } },
+  { id: "chuva-1", group: "corrida", icon: "🌧", name: "Rei da chuva",
+    desc: "Vença uma corrida com a pista molhada.",
+    goal: 1, get: function (s) { return s.rainWins; } },
+  { id: "chuva-5", group: "corrida", icon: "⛈", name: "Temporal não assusta",
+    desc: "Some 5 vitórias na chuva.",
+    goal: 5, get: function (s) { return s.rainWins; } },
+  { id: "ultrapassagens-25", group: "corrida", icon: "💨", name: "Ultrapassador",
+    desc: "Some 25 ultrapassagens em corrida.",
+    goal: 25, get: function (s) { return s.overtakes; } },
+  { id: "ultrapassagens-100", group: "corrida", icon: "🔀", name: "Passa todo mundo",
+    desc: "Some 100 ultrapassagens em corrida.",
+    goal: 100, get: function (s) { return s.overtakes; } },
+  { id: "ultimo-primeiro", group: "corrida", icon: "🚀", name: "De último a primeiro",
+    desc: "Vença largando em último, de 8º no grid.",
+    goal: 1, get: function (s) { return s.lastToFirst; } },
+  { id: "hat-trick", group: "corrida", icon: "🎩", name: "Hat-trick",
+    desc: "Pole, vitória e volta mais rápida na mesma corrida.",
+    goal: 1, get: function (s) { return s.hatTricks; } },
+  trophyTrackDef("interlagos", "🏆"),
+  trophyTrackDef("aldeia", "🌲"),
+  trophyTrackDef("granja", "🏆"),
+  trophyTrackDef("sanmarino", "🏆"),
+  trophyTrackDef("imperatriz", "🌙"),
+  trophyTrackDef("birigui", "🏆"),
+  { id: "rei-das-pistas", group: "pistas", icon: "👑", name: "Rei das pistas",
+    desc: "Vença nas 6 pistas reais: Interlagos, Aldeia da Serra, Granja Viana, " +
+          "San Marino, Imperatriz e Speed Park Birigui.",
+    goal: 6, get: function (s) {
+      return TROPHY_TRACKS.filter(function (t) { return (s.trackWins[t] || 0) > 0; }).length;
+    } },
+  { id: "campeao", group: "carreira", icon: "🏆", name: "Campeão de temporada",
+    desc: "Vença o campeonato da carreira e levante o título.",
+    goal: 1, get: function (s) { return s.titles; } },
+  { id: "tricampeao", group: "carreira", icon: "🎖", name: "Tricampeão",
+    desc: "Some 3 títulos de temporada na carreira.",
+    goal: 3, get: function (s) { return s.titles; } },
+  { id: "promocao", group: "carreira", icon: "⬆", name: "Subiu de categoria",
+    desc: "Garanta a promoção na carreira: top 3 na temporada e a idade da categoria seguinte.",
+    goal: 1, get: function (s) { return s.promotions; } },
+  { id: "senior-chegar", group: "carreira", icon: "🥇", name: "Chegou à Sênior",
+    desc: "Alcance a categoria máxima da escola, a Sênior.",
+    goal: 1, get: function (s) { return s.seniorReached; } },
+  { id: "senior-vitoria", group: "carreira", icon: "🥇", name: "Vitória na Sênior",
+    desc: "Vença uma corrida na categoria Sênior, a mais rápida da escola.",
+    goal: 1, get: function (s) { return s.seniorWins; } },
+  { id: "nivel-10", group: "xp", icon: "⭐", name: "Nível 10",
+    desc: "Alcance o nível 10 de experiência na carreira.",
+    goal: 10, get: function (s) { return s.maxLevel; } },
+  { id: "nivel-20", group: "xp", icon: "🌟", name: "Nível 20",
+    desc: "Alcance o nível 20 de experiência na carreira.",
+    goal: 20, get: function (s) { return s.maxLevel; } },
+  { id: "nivel-30", group: "xp", icon: "💫", name: "Nível máximo",
+    desc: "Alcance o nível 30, o teto da experiência — lenda da escola.",
+    goal: 30, get: function (s) { return s.maxLevel; } }
+];
+function emptyTrophyStats() {
+  return { races: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, cleanRaces: 0,
+           rainWins: 0, overtakes: 0, lastToFirst: 0, hatTricks: 0, seniorWins: 0,
+           titles: 0, promotions: 0, seniorReached: 0, maxLevel: 1, trackWins: {} };
+}
+function emptyTrophies() { return { unlocked: {}, stats: emptyTrophyStats() }; }
+function trophyData() {
+  if (!save.trophies || typeof save.trophies !== "object") save.trophies = emptyTrophies();
+  var t = save.trophies;
+  if (!t.unlocked || typeof t.unlocked !== "object") t.unlocked = {};
+  if (!t.stats || typeof t.stats !== "object") t.stats = emptyTrophyStats();
+  var s = t.stats, d = emptyTrophyStats();
+  for (var k in d) {
+    if (k === "trackWins") continue;
+    s[k] = Math.max(k === "maxLevel" ? 1 : 0, parseInt(s[k], 10) || 0);
+  }
+  if (!s.trackWins || typeof s.trackWins !== "object") s.trackWins = {};
+  TROPHY_TRACKS.concat(["escola"]).forEach(function (tk) {
+    s.trackWins[tk] = Math.max(0, parseInt(s.trackWins[tk], 10) || 0);
+  });
+  return t;
+}
+function trophyStats() { return trophyData().stats; }
+/* Pisos vindos do estado salvo: títulos, promoção, nível e chegada à
+   Sênior nunca regridem — nem ao começar uma nova carreira. */
+function syncTrophyFloors() {
+  var s = trophyStats();
+  if (save.career && typeof save.career === "object") {
+    var c = save.career;
+    s.titles = Math.max(s.titles, parseInt(c.titles, 10) || 0);
+    var cur = CATEGORY_ORDER.indexOf(c.category);
+    var start = CATEGORY_ORDER.indexOf(c.startCategory || c.category);
+    if (cur > start && start >= 0) s.promotions = Math.max(s.promotions, cur - start);
+    s.maxLevel = Math.max(s.maxLevel, xpLevelInfo(c.xp || 0).level);
+    if (c.category === "senior") s.seniorReached = 1;
+  }
+  if (save.unlocked && save.unlocked.senior) s.seniorReached = 1;
+  return s;
+}
+var gridUnlockedTrophies = [], finishUnlockedTrophies = [];
+var qualiPoleCounted = false;   // pole conta 1x por evento (refazer não farma)
+function checkTrophies(silent, retro) {
+  var t = trophyData(), s = syncTrophyFloors(), newly = [];
+  TROPHY_DEFS.forEach(function (def) {
+    if (t.unlocked[def.id]) return;
+    if (def.get(s) >= def.goal) {
+      t.unlocked[def.id] = { at: Date.now(), retro: !!retro };
+      newly.push(def);
+    }
+  });
+  if (newly.length) {
+    persistSave(); renderTrophyButtons();
+    if (!silent) queueTrophyToasts(newly);
+  }
+  return newly;
+}
+/* Aviso dourado na pilha do topo, em fila própria: nunca cobre o kart
+   nem briga com banner/toast/bandeira. Nos menus ele espera — aparece
+   na pista (largada ou bandeirada), e o painel de grid/resultado lista
+   a conquista na hora. */
+var trophyToastQueue = [], trophyToastShowing = false, trophyToastTimer = null;
+function queueTrophyToasts(defs) {
+  if (defs.length <= 3) {
+    defs.forEach(function (d) {
+      trophyToastQueue.push(d.icon + " Conquista desbloqueada: " + d.name + "!");
+    });
+  } else {
+    trophyToastQueue.push(defs[0].icon + " Conquista desbloqueada: " + defs[0].name + "!");
+    trophyToastQueue.push(defs[1].icon + " Conquista desbloqueada: " + defs[1].name + "!");
+    trophyToastQueue.push("🏆 +" + (defs.length - 2) +
+      " conquistas desbloqueadas — veja no resultado e na galeria de troféus!");
+  }
+}
+function flushTrophyToasts() {
+  if (trophyToastShowing || !trophyToastQueue.length) return;
+  if (document.body.classList.contains("in-menu")) return;
+  var el = $("trophy-toast");
+  if (!el) return;
+  trophyToastShowing = true;
+  el.textContent = trophyToastQueue.shift();
+  el.classList.add("show");
+  clearTimeout(trophyToastTimer);
+  trophyToastTimer = setTimeout(function () {
+    trophyToastShowing = false;
+    el.classList.remove("show");
+    flushTrophyToasts();
+  }, 3400);
+}
+function trophyBoxHtml(defs, title) {
+  if (!defs || !defs.length) return "";
+  return "<span class='big'>" + title + "</span>" + defs.map(function (d) {
+    return d.icon + " <b>" + d.name + "</b> — " + d.desc;
+  }).join("<br>");
+}
+/* Contadores da corrida encerrada (avulsa ou etapa): posição, pista,
+   chuva, volta mais rápida, corrida limpa e ultrapassagens — os
+   mesmos critérios do XP, sem mexer em regra nenhuma. */
+function recordTrophyRace(pos) {
+  var s = trophyStats();
+  s.races++;
+  if (pos <= 3) s.podiums++;
+  var fastest = !!(player && player.bestLapMs != null && karts.every(function (k) {
+    return k.isPlayer || k.bestLapMs == null || player.bestLapMs <= k.bestLapMs;
+  }));
+  if (fastest) s.fastestLaps++;
+  if (pos === 1) {
+    s.wins++;
+    s.trackWins[currentTrack] = (s.trackWins[currentTrack] || 0) + 1;
+    if (isRain()) s.rainWins++;
+    if (playerGridPos >= karts.length) s.lastToFirst++;
+    if (currentCategory === "senior") s.seniorWins++;
+    if (playerGridPos === 1 && fastest) s.hatTricks++;
+  }
+  if (xpRace) {
+    s.overtakes += xpRace.overtakes || 0;
+    if (xpRace.contacts === 0 && xpRace.spins === 0 && player && player.damage < 0.02)
+      s.cleanRaces++;
+  }
+  persistSave();
+}
+function recordTrophyPole() {
+  if (qualiPoleCounted) return [];
+  qualiPoleCounted = true;
+  trophyStats().poles++;
+  persistSave();
+  return checkTrophies(false);
+}
+function trophyCount() {
+  var t = trophyData(), got = 0;
+  TROPHY_DEFS.forEach(function (d) { if (t.unlocked[d.id]) got++; });
+  return { got: got, total: TROPHY_DEFS.length };
+}
+function renderTrophyButtons() {
+  var c = trophyCount();
+  document.querySelectorAll(".trophy-count").forEach(function (el) {
+    el.textContent = c.got + "/" + c.total;
+  });
+}
+/* Crédito retroativo: o que o histórico salvo comprova já nasce
+   desbloqueado (marcado como creditado na galeria). */
+function seedTrophiesFromHistory() {
+  var s = trophyStats();
+  var catRaces = 0, catWins = 0, catPodiums = 0;
+  CATEGORY_ORDER.forEach(function (key) {
+    var st = categoryStats(key);
+    catRaces += st.races; catWins += st.wins; catPodiums += st.podiums;
+  });
+  var hist = Array.isArray(save.history) ? save.history : [];
+  var histWins = 0, histPodiums = 0, poles = 0;
+  hist.forEach(function (h) {
+    if (h.pos === 1) {
+      histWins++;
+      if (s.trackWins[h.track] != null) s.trackWins[h.track]++;
+      if (h.weather === "chuva") s.rainWins++;
+      if (h.grid >= 8) s.lastToFirst++;
+    }
+    if (h.pos <= 3) histPodiums++;
+    if (h.grid === 1) poles++;
+  });
+  if (save.lastQuali && save.lastQuali.pos === 1) poles = Math.max(poles, 1);
+  s.poles = poles;
+  s.seniorWins = categoryStats("senior").wins;
+  var c = (save.career && typeof save.career === "object") ? save.career : null;
+  s.races = Math.max(catRaces, hist.length, c ? (parseInt(c.races, 10) || 0) : 0);
+  s.wins = Math.max(catWins, histWins, c ? (parseInt(c.wins, 10) || 0) : 0);
+  s.podiums = Math.max(catPodiums, histPodiums, c ? (parseInt(c.podiums, 10) || 0) : 0);
+}
+function initTrophies() {
+  var had = !!(save.trophies && typeof save.trophies === "object");
+  trophyData();
+  if (!had) seedTrophiesFromHistory();
+  var retro = checkTrophies(true, true);
+  persistSave();
+  if (retro.length) {
+    var note = $("cover-trophy-note");
+    if (note) {
+      note.textContent = "🏆 " + retro.length + (retro.length === 1
+        ? " conquista do seu histórico já foi creditada"
+        : " conquistas do seu histórico já foram creditadas") +
+        " — abra a galeria de troféus pra ver!";
+      note.hidden = false;
+    }
+  }
+  renderTrophyButtons();
+}
+/* Galeria: abre sobre a tela atual (capa, menu ou carreira) e volta
+   pra ela, sem reiniciar nada atrás. */
+var trophyReturnScreen = "cover";
+function openTrophies() {
+  trophyReturnScreen = appScreen;
+  renderTrophies();
+  ["cover", "menu", "career"].forEach(function (id) { $(id).hidden = true; });
+  var el = $("trophies");
+  el.hidden = false; el.scrollTop = 0;
+  var panel = el.querySelector(".panel");
+  if (panel) panel.scrollTop = 0;
+}
+function closeTrophies() {
+  $("trophies").hidden = true;
+  var id = trophyReturnScreen === "career" ? "career"
+    : trophyReturnScreen === "menu" ? "menu" : "cover";
+  $(id).hidden = false;
+  renderTrophyButtons();
+}
+function renderTrophies() {
+  var t = trophyData(), s = syncTrophyFloors(), c = trophyCount();
+  var pct = c.total ? Math.round(c.got / c.total * 100) : 0;
+  $("trophy-summary").innerHTML =
+    "<div class='ts-head'><span class='ts-count'>🏆 " + c.got + "/" + c.total +
+    " conquistas</span><span class='ts-sub'>" + pct + "% da galeria" +
+    (c.got >= c.total ? " — <b>galeria completa, lenda da escola!</b>"
+      : " · faltam <b>" + (c.total - c.got) + "</b>") + "</span></div>" +
+    "<div class='xp-bar' role='progressbar' aria-valuemin='0' aria-valuemax='" +
+    c.total + "' aria-valuenow='" + c.got +
+    "' aria-label='Progresso da galeria de troféus'><i style='width:" + pct + "%'></i></div>" +
+    "<div class='ts-sub' style='margin-top:7px'>Desbloqueadas aparecem em dourado; " +
+    "as bloqueadas mostram o progresso e o que falta. Nova carreira não apaga troféu nenhum.</div>";
+  var html = "";
+  TROPHY_GROUPS.forEach(function (g) {
+    html += "<div class='field-lbl' style='margin-top:20px'>" + g[1] + "</div>" +
+      "<div class='trophy-grid'>";
+    TROPHY_DEFS.filter(function (d) { return d.group === g[0]; }).forEach(function (def) {
+      var un = t.unlocked[def.id];
+      var val = Math.min(def.get(s), def.goal);
+      var when = "";
+      if (un) {
+        var at = typeof un === "number" ? un : un.at;
+        when = (typeof un === "object" && un.retro)
+          ? "✓ Creditada do seu histórico"
+          : "✓ Desbloqueada em " + new Date(at).toLocaleDateString("pt-BR");
+      }
+      html += "<div class='trophy-card " + (un ? "unlocked" : "locked") + "'>" +
+        "<div class='trophy-icon' aria-hidden='true'>" + def.icon + "</div>" +
+        "<div class='trophy-main'><div class='trophy-name'>" + def.name + "</div>" +
+        "<div class='trophy-desc'>" + def.desc + "</div>" +
+        (un ? "<div class='trophy-when'>" + when + "</div>"
+            : "<div class='trophy-progress'><i style='width:" +
+              Math.round(val / def.goal * 100) + "%'></i></div>" +
+              "<div class='trophy-count-txt'>" + val + "/" + def.goal +
+              " — faltam " + (def.goal - val) + "</div>") +
+        "</div></div>";
+    });
+    html += "</div>";
+  });
+  $("trophy-list").innerHTML = html;
+}
+document.querySelectorAll(".btn-trophies").forEach(function (btn) {
+  btn.addEventListener("click", openTrophies);
+});
+$("btn-trophies-back").addEventListener("click", closeTrophies);
+initTrophies();
+
 /* Aplica categoria/pista da carreira sem mexer nas escolhas da corrida avulsa */
 function applyCareerSettings() {
   var c = ensureCareer();
@@ -3417,6 +4038,7 @@ function showCareer() {
   if (!career().startChosen && !careerHasProgress()) openCareerCreate();
 }
 function renderCoverSummary() {
+  renderTrophyButtons();
   var pilot = $("cover-pilot");
   if (pilot) {
     pilot.hidden = !hasCustomName();
@@ -3483,6 +4105,7 @@ function renderCareerXp(c) {
     "A evolução é só mão de piloto — sem impulso, vitória continua na raça.</div>";
 }
 function renderCareer() {
+  renderTrophyButtons();
   var c = ensureCareer();
   var cat = categoryDef(c.category);
   var rows = careerRanking();
@@ -3930,6 +4553,7 @@ function resetGrid(orderNames) {
   particleCount = 0; skidCount = 0; skidCursor = 0; shake = 0;
   flags = { yellow: null, blueTarget: null, checker: null };
   yellowCooldown = 10; playerStoppedT = 0; resultSaved = false; pendingUnlock = null;
+  gridUnlockedTrophies = []; finishUnlockedTrophies = [];
   hideFlagBox();
   hideBanner(); clearToasts();   // sessão nova: nenhum aviso velho na pilha
   hideDamageGhost();
@@ -4254,6 +4878,17 @@ window.addEventListener("keydown", function (e) {
   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0) e.preventDefault();
   keys[e.code] = true;
+  if (!$("telemetry").hidden && (e.code === "Escape" || e.code === "KeyP" || e.code === "KeyT")) {
+    closeTelemetry(); return;
+  }
+  if (e.code === "KeyT" && !e.repeat) {
+    if (state === "racing" || state === "quali" || state === "countdown") {
+      togglePause(); openTelemetry("pause");
+    } else if (state === "paused") openTelemetry("pause");
+    else if (state === "grid" && !$("grid").hidden) openTelemetry("grid");
+    else if (state === "finished" && !$("finish").hidden) openTelemetry("finish");
+    return;
+  }
   if ((e.code === "KeyP" || e.code === "Escape")) togglePause();
   if (e.code === "KeyR" && (state === "racing" || state === "finished" || state === "quali")) restartCurrent();
   if (e.code === "KeyH" && !e.repeat && state !== "menu" && state !== "grid") toggleHud();
@@ -4261,19 +4896,36 @@ window.addEventListener("keydown", function (e) {
   if ((e.code === "Enter" || e.code === "Space") && state === "grid") {
     e.preventDefault(); startRaceFromGrid(gridOrderNames);
   }
-  if ((e.code === "Enter" || e.code === "Space") && state === "finished" && $("finish").hidden) {
+  if ((e.code === "Enter" || e.code === "Space") && state === "finished" && $("finish").hidden && $("telemetry").hidden) {
     e.preventDefault(); showResults();
   }
 });
 window.addEventListener("keyup", function (e) { keys[e.code] = false; });
+/* Multi-toque de verdade nos comandos: cada dedo é um pointerId
+   rastreado separadamente, com captura do ponteiro no botão.
+   Segurar ACELERA com um dedo e tocar seta/freio/painel com outro
+   não cancela nada: o comando só solta quando O dedo dele levanta,
+   mesmo se escorregar pra fora do botão ou outro dedo tocar na tela. */
 function bindTouch(id, prop) {
   var el = document.getElementById(id);
-  function on(e) { e.preventDefault(); touch[prop] = true; el.classList.add("on"); }
-  function off(e) { e.preventDefault(); touch[prop] = false; el.classList.remove("on"); }
-  el.addEventListener("pointerdown", on);
+  var active = {};
+  function sync() {
+    touch[prop] = Object.keys(active).length > 0;
+    el.classList.toggle("on", touch[prop]);
+  }
+  el.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    active[e.pointerId] = true;
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    sync();
+  });
+  function off(e) {
+    if (!active[e.pointerId]) return;
+    delete active[e.pointerId];
+    sync();
+  }
   el.addEventListener("pointerup", off);
   el.addEventListener("pointercancel", off);
-  el.addEventListener("pointerleave", off);
   el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 }
 bindTouch("t-left", "left"); bindTouch("t-right", "right");
@@ -4353,10 +5005,10 @@ function tireGripFactor(k) {
   /* pneu danificado (amarelo/vermelho no diagrama) perde aderência */
   var tireDmg = 1;
   if (k.parts) {
-    var effs = [partEffect(k.parts.tireFL), partEffect(k.parts.tireFR),
-                partEffect(k.parts.tireRL), partEffect(k.parts.tireRR)];
-    var avgEff = (effs[0] + effs[1] + effs[2] + effs[3]) / 4;
-    var worstEff = Math.max(effs[0], effs[1], effs[2], effs[3]);
+    var eFL = partEffect(k.parts.tireFL), eFR = partEffect(k.parts.tireFR),
+        eRL = partEffect(k.parts.tireRL), eRR = partEffect(k.parts.tireRR);
+    var avgEff = (eFL + eFR + eRL + eRR) / 4;
+    var worstEff = Math.max(eFL, eFR, eRL, eRR);
     tireDmg = 1 - avgEff * 0.26 - worstEff * 0.10;
   }
   return clamp(wear * tireTempFactor(k.tireTemp) * dirt * kerb * tireDmg, 0.38, 1);
@@ -4398,7 +5050,7 @@ function slipstreamFor(k) {
   }
   if (!best) return 0;
   /* na curva fechada o vácuo quase some; na reta e curva rápida, vale */
-  var curve = Math.abs(angDiff(pointAt(k.total + 160).ang, pointAt(k.total + 40).ang));
+  var curve = Math.abs(angDiff(angleAt(k.total + 160), angleAt(k.total + 40)));
   return best * clamp(1 - curve / 0.55, 0.2, 1) * (isRain() ? 0.85 : 1);
 }
 
@@ -4414,7 +5066,7 @@ function updatePlayer(dt, inp, autopilot) {
   var fwd = k.vx * fx + k.vy * fy;
   var lat = -k.vx * fy + k.vy * fx;
   var steer = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
-  k.steerVis += (steer - k.steerVis) * Math.min(1, dt * 12);
+  k.steerVis += (steer - k.steerVis) * Math.min(1, dt * 18);   // volante responde no toque curto
 
   var cat = categoryDef(currentCategory);
   var speedRatio = clamp(Math.abs(fwd) / cat.playerMax, 0, 1);
@@ -4447,7 +5099,7 @@ function updatePlayer(dt, inp, autopilot) {
     if (inp.gas) abuse += cat.rearSlide * (0.16 + speedRatio * 0.38);
     if (inp.brake && fwd > cat.playerMax * 0.30) abuse += cat.brakeSlide * (0.20 + speedRatio * 0.45);
     if (k.onKerb && speedRatio > 0.55) abuse += cat.kerb * 0.22;   // zebra em curva rápida
-    abuse *= (1.15 - gripF * 0.75) * (isRain() ? 1.35 : 1);
+    abuse *= (1.15 - gripF * 0.75) * (isRain() ? 1.55 : 1);   // molhado: a traseira escapa bem mais fácil
     if (drifting) abuse *= 0.45;   // drift é técnica controlada, escapa menos
     if (skillBonus) abuse *= skillBonus.slideResist;   // experiência: traseira mais na mão
   }
@@ -4467,14 +5119,18 @@ function updatePlayer(dt, inp, autopilot) {
     lat += steer * k.slide * Math.abs(fwd) * 0.38 * dt;
   }
 
-  var speedFactor = clamp(Math.abs(fwd) / 200, 0, 1) * (1 - speedRatio * 0.32);
+  var speedFactor = clamp(Math.abs(fwd) / 165, 0, 1) * (1 - speedRatio * 0.26);
+  /* direção sensível a toque curto (seta na tela ou teclado): resposta
+     mais viva, um pouco mais nas categorias de entrada */
+  var steerSens = cat.fairing === 0 ? 1.18 : cat.fairing === 1 ? 1.12 : 1.08;
   /* pneu frio/gasto/sujo: direção imprecisa (vira menos e responde pior) */
-  var turn = cat.turn * speedFactor * (0.75 + gripF * 0.25) *
-    (drifting ? (isRain() ? 1.74 : 1.5) : (isRain() ? 0.94 : 1)) * (fwd < -5 ? -1 : 1);
+  var turn = cat.turn * steerSens * speedFactor * (0.75 + gripF * 0.25) *
+    (drifting ? (isRain() ? 1.74 : 1.5) : (isRain() ? 0.88 : 1)) * (fwd < -5 ? -1 : 1);
   if (skillBonus) turn *= skillBonus.steer;   // experiência: direção mais precisa
-  /* barra de direção torta: vira menos e impreciso (folga no volante) */
+  /* barra de direção torta: vira menos e impreciso (folga no volante);
+     chassi torto deixa a resposta lenta e o kart instável na curva */
   var steerEff = partEffect(k.parts.steering);
-  turn *= 1 - steerEff * 0.22;
+  turn *= 1 - steerEff * 0.22 - partEffect(k.parts.chassis) * 0.06;
   var steerIn = steer * (1 - steerEff * 0.18);
   if (steerEff > 0 && fwd > 60)
     steerIn += Math.sin(performance.now() / 95 + k.wobble) * steerEff * 0.07 * speedRatio;
@@ -4493,17 +5149,24 @@ function updatePlayer(dt, inp, autopilot) {
     if (k.slip > 0.014) slipEl.hidden = false;
     else if (k.slip < 0.007) slipEl.hidden = true;
   }
-  var maxSpeed = (isRain() ? cat.playerMax * 0.93 : cat.playerMax) * (1 + k.slip);
+  /* chuva: reta quase igual à do seco (motor é o mesmo, só o spray
+     arrasta −5%) — quem perde tempo no molhado é a curva, não a reta */
+  var maxSpeed = (isRain() ? cat.playerMax * RAIN_TOP_FACTOR : cat.playerMax) * (1 + k.slip);
   /* pneu gasto também custa velocidade de curva/reta no fim da corrida */
   maxSpeed *= 1 - (1 - k.tire) * 0.045;
-  /* motor danificado perde reta; carenagem quebrada arrasta */
+  /* dano que custa reta: motor fraco, eixo torto arrastando (rolamento
+     forçado) e carenagem quebrada pegando vento — tudo mostrado ao
+     piloto em km/h no aviso, no diagrama e no velocímetro */
   maxSpeed *= 1 - partEffect(k.parts.engine) * 0.13
+    - partEffect(k.parts.axle) * 0.04
     - (partEffect(k.parts.fairingF) + partEffect(k.parts.fairingL) + partEffect(k.parts.fairingR)) / 3 * 0.03;
   if (k.offTrack) maxSpeed = Math.min(maxSpeed, cat.playerMax * (isRain() ? 0.40 : 0.46));
   if (inp.gas) {
     /* acelerar virando com a traseira escapando desperdiça tração */
     var traction = 1 - k.slide * 0.35;
-    var accel = (isRain() ? 290 : 400) * cat.accel * traction * (1 + k.slip * 2.4) *
+    /* molhado: tração bem pior, e acelerar virando patina a traseira */
+    var accel = (isRain() ? 252 : 400) * cat.accel * traction *
+      (isRain() && steer !== 0 ? 0.84 : 1) * (1 + k.slip * 2.4) *
       (1 - partEffect(k.parts.engine) * 0.18) *
       (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55);
     /* experiência: largada melhor nos primeiros segundos (sem boost) */
@@ -4513,9 +5176,12 @@ function updatePlayer(dt, inp, autopilot) {
   } else if (inp.brake) {
     /* freio só atrás: virando, freia menos e desestabiliza; em linha reta
        é forte e estável — soltar ao virar (trail braking) é o jeito certo */
-    var brakePower = (isRain() ? 432 : 640) * cat.brake *
+    /* molhado: freada bem mais longa (60% da força do seco);
+       eixo torto também enfraquece o freio, que é só no eixo traseiro */
+    var brakePower = (isRain() ? 384 : 640) * cat.brake *
       (steer !== 0 ? (skillBonus ? skillBonus.brakeSteer : 0.78) : 1) *
-      (0.75 + gripF * 0.25) * (skillBonus ? skillBonus.brake : 1);
+      (0.75 + gripF * 0.25) * (skillBonus ? skillBonus.brake : 1) *
+      (1 - partEffect(k.parts.axle) * 0.10);
     if (fwd > 12) fwd -= brakePower * dt;
     else fwd = Math.max(fwd - 260 * dt, -150);
   }
@@ -4526,8 +5192,8 @@ function updatePlayer(dt, inp, autopilot) {
   fwd -= fwd * drag * dt * clamp(Math.abs(fwd) / 300, 0.25, 1);
   if (fwd > maxSpeed) fwd -= (fwd - maxSpeed) * 2.4 * dt;
 
-  var grip = drifting ? (isRain() ? 1.28 : 2.1)
-    : (isRain() ? cat.grip * 0.52 : cat.grip);  // Mirim mais dócil; chuva tira aderência
+  var grip = drifting ? (isRain() ? 1.05 : 2.1)
+    : (isRain() ? cat.grip * 0.44 : cat.grip);  // molhado: aderência lateral despenca, ápice bem mais lento
   grip *= 0.40 + gripF * 0.60;                  // pneu frio/gasto/sujo/zebra
   grip *= 1 - k.slide * 0.42;                   // traseira escapando perde o resto
   if (skillBonus) grip *= skillBonus.grip;      // experiência: mais aderência
@@ -4575,7 +5241,7 @@ function updatePlayer(dt, inp, autopilot) {
     if (k.onKerb) wear += 0.0006;
     var durationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
     k.tire = clamp(k.tire - wear * cat.tireWear * durationScale * (isRain() ? 0.65 : 1) *
-      ambientTireFactors().wear * (skillBonus ? skillBonus.wear : 1) * dt, 0.08, 1);
+      amb.wear * (skillBonus ? skillBonus.wear : 1) * dt, 0.08, 1);
     /* abuso também machuca o pneu como peça (diagrama): derrapar e
        frear virando rasgam principalmente os traseiros (freio só atrás) */
     var abuseRear = 0, abuseFront = 0;
@@ -4655,10 +5321,11 @@ function updateAI(dt, demo) {
     var k = karts[i];
     if (k.isPlayer && !demo) continue;
     // velocidade alvo pela curva à frente
-    var a1 = pointAt(k.s + 50).ang, a2 = pointAt(k.s + 210).ang;
+    var a1 = angleAt(k.s + 50), a2 = angleAt(k.s + 210);
     var curve = Math.abs(angDiff(a2, a1));
     var cat = categoryDef(currentCategory);
-    var base = (demo ? cat.aiMax * 0.72 : aiBaseSpeed(k.skill)) * (isRain() ? 0.885 : 1);
+    /* chuva: reta quase igual (0,95); quem cai é a curva (curveLoss/floor) */
+    var base = (demo ? cat.aiMax * 0.72 : aiBaseSpeed(k.skill)) * (isRain() ? RAIN_TOP_FACTOR : 1);
     if (!demo && state === "racing") {
       /* equilíbrio dinâmico leve e suave: quem ficou pra trás busca o
          pelotão, quem disparou na frente não some — diferenças de
@@ -4680,9 +5347,9 @@ function updateAI(dt, demo) {
       * (1 - Math.max(0, k.damage - 0.2) * 0.09);
     /* velocidade de curva no nível do jogador: Mirim quase não tira
        o pé (kart manso), Sênior freia de verdade nas fechadas */
-    var curveLoss = (isRain() ? cat.aiCurve + 0.14 : cat.aiCurve) + (cat.aiError - 1) * 0.02
+    var curveLoss = (isRain() ? cat.aiCurve + 0.22 : cat.aiCurve) + (cat.aiError - 1) * 0.02
       + (demo ? 0 : (1 - k.tire) * 0.10 + (1 - tireTempFactor(k.tireTemp)) * 0.08);
-    var target = base * clamp(1 - curve * curveLoss, isRain() ? cat.aiFloor - 0.12 : cat.aiFloor, 1);
+    var target = base * clamp(1 - curve * curveLoss, isRain() ? Math.max(0.30, cat.aiFloor - 0.16) : cat.aiFloor, 1);
     /* vácuo: adversário colado atrás ganha reta pra atacar */
     k.slip = demo ? 0 : slipstreamFor(k);
     if (k.slip > 0) target *= 1 + k.slip;
@@ -4871,8 +5538,8 @@ function updateAI(dt, demo) {
     else if (Math.abs(k.lane) > laneLimit && !avoiding)
       k.laneTarget = (k.lane >= 0 ? 1 : -1) * laneLimit * 0.65;   // volta pra pista
 
-    var rate = k.speed < target ? (isRain() ? 248 : 348) * cat.accel
-      : (isRain() ? 450 : 620) * cat.brake;
+    var rate = k.speed < target ? (isRain() ? 215 : 348) * cat.accel
+      : (isRain() ? 385 : 620) * cat.brake;   // molhado: saída sem tração, freada longa
     k.speed += clamp(target - k.speed, -rate * dt, rate * dt);
     k.s += k.speed * dt;
     k.total = k.s;
@@ -4892,7 +5559,8 @@ function updateAI(dt, demo) {
     if (knockMag > 130) { k.knockX *= 130 / knockMag; k.knockY *= 130 / knockMag; }
     k.yaw *= Math.exp(-3.0 * dt);
 
-    var p = pointAt(k.s);
+    if (!k._p) k._p = {};
+    var p = pointAtInto(k.s, k._p);   // objeto reaproveitado por kart
     var nx = p.x + p.nx * k.lane + k.knockX, ny = p.y + p.ny * k.lane + k.knockY;
     k.angle = p.ang + Math.atan2(laneVel * 0.65, Math.max(k.speed, 70)) + k.yaw;
     if (k.spinT > 0) k.angle = p.ang + k.spinAngle;
@@ -4968,6 +5636,79 @@ function worstPart(k) {
   for (var key in k.parts) if (k.parts[key] > bv) { bv = k.parts[key]; best = key; }
   return [best, bv];
 }
+/* ===== Consequência visível do dano =====
+   Cada peça danificada custa desempenho de verdade na física — e o
+   jogo MOSTRA o preço ao piloto, estimado a partir dos mesmos
+   fatores que a pilotagem usa: km/h de reta perdidos (motor, eixo
+   arrastando, carenagem), aderência (pneus), resposta de direção,
+   freio (só no eixo traseiro) e puxada pro lado. Dano verde (leve)
+   não tem efeito: o aviso diz que é só visual, sem perda. */
+function fmtKmhLoss(v) {
+  var r = Math.round(v * 10) / 10;
+  return (r % 1 === 0 ? String(r) : String(r).replace(".", ",")) + " km/h";
+}
+function damageTopLossKmh(k) {
+  if (!k || !k.parts) return 0;
+  var frac = partEffect(k.parts.engine) * 0.13
+    + partEffect(k.parts.axle) * 0.04
+    + (partEffect(k.parts.fairingF) + partEffect(k.parts.fairingL) +
+       partEffect(k.parts.fairingR)) / 3 * 0.03;
+  return frac * expectedTopKmh();
+}
+function damageGripLossPct(k) {
+  if (!k || !k.parts) return 0;
+  var eFL = partEffect(k.parts.tireFL), eFR = partEffect(k.parts.tireFR),
+      eRL = partEffect(k.parts.tireRL), eRR = partEffect(k.parts.tireRR);
+  var avg = (eFL + eFR + eRL + eRR) / 4;
+  var worst = Math.max(eFL, eFR, eRL, eRR);
+  return (avg * 0.26 + worst * 0.10) * 100;   // mesmo fator do tireGripFactor
+}
+/* efeito de UMA peça, em texto curto pro aviso/diagrama/painel */
+function partEffectText(k, part) {
+  var v = k.parts[part], eff = partEffect(v), top = expectedTopKmh();
+  if (eff <= 0) return "leve — só visual, sem perda";
+  if (part === "engine")
+    return "−" + fmtKmhLoss(eff * 0.13 * top) + " de reta · aceleração −" +
+      Math.round(eff * 18) + "%";
+  if (part === "axle")
+    return "puxa pra " + (k.pullSign > 0 ? "direita" : "esquerda") +
+      " · −" + fmtKmhLoss(eff * 0.04 * top) + " de reta · freio −" +
+      Math.round(eff * 10) + "%";
+  if (part === "steering")
+    return "vira " + Math.round(eff * 22) + "% menos · direção imprecisa nas curvas";
+  if (part === "chassis")
+    return "resposta −" + Math.round(eff * 6) + "% · kart instável nas curvas";
+  if (part.indexOf("fairing") === 0) {
+    var loss = eff / 3 * 0.03 * top;
+    return loss >= 0.4 ? "arrasto: −" + fmtKmhLoss(loss) + " de reta"
+                       : "arrasto leve, quase sem perda";
+  }
+  /* pneu: contribuição dele pra perda total de aderência */
+  var effs = [partEffect(k.parts.tireFL), partEffect(k.parts.tireFR),
+              partEffect(k.parts.tireRL), partEffect(k.parts.tireRR)];
+  var worst = Math.max(effs[0], effs[1], effs[2], effs[3]);
+  var share = eff * 6.5 + (eff >= worst ? eff * 10 : 0);
+  return "aderência −" + Math.max(1, Math.round(share)) + "% nas curvas";
+}
+/* resumo do kart inteiro: o que o dano está custando agora */
+function damageSummaryText(k) {
+  if (!k || !k.parts) return "";
+  var bits = [], topLoss = damageTopLossKmh(k), gripLoss = damageGripLossPct(k);
+  if (topLoss >= 0.4) bits.push("reta −" + fmtKmhLoss(topLoss) +
+    " (teto ~" + Math.round(expectedTopKmh() - topLoss) + " km/h)");
+  if (gripLoss >= 1) bits.push("aderência −" + Math.round(gripLoss) + "%");
+  if (partEffect(k.parts.steering) > 0)
+    bits.push("direção −" + Math.round(partEffect(k.parts.steering) * 22) + "%");
+  if (partEffect(k.parts.axle) > 0)
+    bits.push("puxando pra " + (k.pullSign > 0 ? "direita" : "esquerda") +
+      " · freio −" + Math.round(partEffect(k.parts.axle) * 10) + "%");
+  return bits.join(" · ");
+}
+function hasPerformanceDamage(k) {
+  if (!k || !k.parts) return false;
+  for (var key in k.parts) if (partEffect(k.parts[key]) > 0) return true;
+  return false;
+}
 var damageToastAt = 0;
 function addPartDamage(k, part, amount, showGhost) {
   if (!k.parts || amount <= 0) return;
@@ -4980,9 +5721,10 @@ function addPartDamage(k, part, amount, showGhost) {
   var crossed = partGrade(next) > partGrade(prev);
   if (crossed && partGrade(next) >= 1 && performance.now() - damageToastAt > 2600) {
     damageToastAt = performance.now();
-    showToast(partGrade(next) === 2
-      ? "🔴 " + PART_NAMES[part] + " quebrado — efeito forte!"
-      : "🟡 " + PART_NAMES[part] + " danificado — efeito leve", 2800);
+    /* aviso no topo com o preço do dano: o piloto decide sabendo */
+    showToast((partGrade(next) === 2 ? "🔴 " : "🟡 ") + PART_NAMES[part] +
+      (partGrade(next) === 2 ? " quebrado: " : " danificado: ") +
+      partEffectText(k, part), 3200);
     beep(partGrade(next) === 2 ? 220 : 330, 0.22, 0.14, "square");
   }
   if (showGhost || crossed) showDamageGhost([part]);
@@ -5063,11 +5805,13 @@ function destabilize(k, closing, lx, ly) {
   }
 }
 var hitSoundT = 0;
+var collideAxes = [[0, 0], [0, 0], [0, 0], [0, 0]];   // rascunho reaproveitado
 function collideKarts(dt) {
   dt = dt || 0.016;
   var cat = categoryDef(currentCategory);
   var hl = cat.bodyL, hw = cat.bodyW;
-  karts.forEach(function (k) { if (k.hitT > 0) k.hitT -= dt; });
+  for (var hi = 0; hi < karts.length; hi++)
+    if (karts[hi].hitT > 0) karts[hi].hitT -= dt;
   if (hitSoundT > 0) hitSoundT -= dt;
   /* duas passadas de separação: no bolo de karts, ninguém fica
      sobreposto nem travado — todo mundo desliza pra fora */
@@ -5083,7 +5827,11 @@ function collideKarts(dt) {
         var bfx = Math.cos(b.angle), bfy = Math.sin(b.angle);
         /* SAT em retângulos orientados (o corpo real do kart, bico à
            traseira): acha o eixo de menor penetração */
-        var axes = [[afx, afy], [-afy, afx], [bfx, bfy], [-bfy, bfx]];
+        var axes = collideAxes;
+        axes[0][0] = afx; axes[0][1] = afy;
+        axes[1][0] = -afy; axes[1][1] = afx;
+        axes[2][0] = bfx; axes[2][1] = bfy;
+        axes[3][0] = -bfy; axes[3][1] = bfx;
         var minOverlap = 1e9, nx = 0, ny = 0, separated = false;
         for (var ax = 0; ax < 4; ax++) {
           var ux = axes[ax][0], uy = axes[ax][1];
@@ -5239,6 +5987,7 @@ function clearToasts() {
 
 function hideOverlays() {
   $("cover").hidden = true; $("menu").hidden = true; $("career").hidden = true;
+  $("trophies").hidden = true; $("telemetry").hidden = true;
   $("pause").hidden = true;
   $("finish").hidden = true; $("grid").hidden = true;
 }
@@ -5257,11 +6006,12 @@ function startRaceFromGrid(orderNames) {
   hideOverlays();
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   resetGrid(orderNames || defaultGridOrder());
+  teleReset("corrida");   // telemetria da corrida nasce na largada
   aiPaceFactor = paceSeed;
-  xpRace = (raceContext && raceContext.type === "championship")
-    ? { overtakes: 0, contacts: 0, spins: 0, lastPos: playerGridPos,
-        pendingPos: null, pendingT: 0, contactCd: 0 }
-    : null;
+  /* contador da corrida (ultrapassagens/contatos/giros) sempre ligado:
+     alimenta o XP na carreira e as conquistas nos dois modos */
+  xpRace = { overtakes: 0, contacts: 0, spins: 0, lastPos: playerGridPos,
+             pendingPos: null, pendingT: 0, contactCd: 0 };
   karts.forEach(function (k) {
     if (!k.isPlayer) k.launchT = 0.06 + (1 - k.skill) * 2.2 + Math.random() * 0.08;
   });
@@ -5271,11 +6021,13 @@ function startRaceFromGrid(orderNames) {
     " · " + Math.round(raceDurationSec / 60) + " min" + climaTxt +
     " · " + (hasCustomName() ? playerName() + " larga" : "você larga") +
     " em " + playerGridPos + "º · 🛞 pneu frio!", 2400);
+  flushTrophyToasts();   // conquista da pole aparece na largada, no topo
 }
 var startPending = false;
 function startEvent(skipQuali) {
   if (startPending) return;
   var go = function () {
+    qualiPoleCounted = false;   // evento novo: a pole pode contar de novo
     if (raceContext && raceContext.type === "championship") {
       applyCareerSettings();   // etapa: adversários já sorteados p/ o ranking
     } else {
@@ -5330,7 +6082,7 @@ function togglePause() {
     }
     $("pause").hidden = false;
   } else if (state === "paused") {
-    state = pausedFrom; $("pause").hidden = true;
+    state = pausedFrom; $("pause").hidden = true; $("telemetry").hidden = true;
     initAudio();   // retomar é interação do jogador: o motor volta a roncar
   }
 }
@@ -5344,16 +6096,17 @@ document.addEventListener("visibilitychange", function () {
    na pista e na categoria escolhidas e vão aparecendo na torre conforme a
    sessão avança, melhorando volta a volta. */
 function simulateLapMs(baseSpeed, rainFactor) {
-  if (isRain()) baseSpeed *= (rainFactor != null ? rainFactor : 0.885);
+  if (isRain()) baseSpeed *= (rainFactor != null ? rainFactor : RAIN_TOP_FACTOR);
   var sPos = 0, speed = baseSpeed * 0.78, t = 0, dt = 0.05;
   var cat = categoryDef(currentCategory);
   while (sPos < TRACK_LEN && t < 240) {
-    var curve = Math.abs(angDiff(pointAt(sPos + 210).ang, pointAt(sPos + 50).ang));
-    /* mesmo modelo de curva do updateAI: tempo de tomada = ritmo de corrida */
-    var target = baseSpeed * clamp(1 - curve * (isRain() ? cat.aiCurve + 0.14 : cat.aiCurve),
-      isRain() ? cat.aiFloor - 0.12 : cat.aiFloor, 1);
-    var rate = speed < target ? (isRain() ? 248 : 348) * cat.accel
-      : (isRain() ? 450 : 620) * cat.brake;
+    var curve = Math.abs(angDiff(angleAt(sPos + 210), angleAt(sPos + 50)));
+    /* mesmo modelo de curva do updateAI: tempo de tomada = ritmo de corrida;
+       na chuva a reta fica (0,95) e a curva/freada/tração derrubam a volta */
+    var target = baseSpeed * clamp(1 - curve * (isRain() ? cat.aiCurve + 0.22 : cat.aiCurve),
+      isRain() ? Math.max(0.30, cat.aiFloor - 0.16) : cat.aiFloor, 1);
+    var rate = speed < target ? (isRain() ? 215 : 348) * cat.accel
+      : (isRain() ? 385 : 620) * cat.brake;
     speed += clamp(target - speed, -rate * dt, rate * dt);
     sPos += speed * dt; t += dt;
   }
@@ -5370,7 +6123,7 @@ function startQuali() {
   quali = {
     time: 0, duration: duration, expired: false,
     lapStartMs: null, bestMs: null, laps: 0, towerSig: "",
-    minLapMs: simulateLapMs(playerMaxSpeed(), 0.93) * 0.62,
+    minLapMs: simulateLapMs(playerMaxSpeed(), RAIN_TOP_FACTOR) * 0.62,
     ai: currentRoster.map(function (def) {
       var finalMs = simulateLapMs(aiBaseSpeed(def.skill)) * (0.996 + Math.random() * 0.008);
       return {
@@ -5392,11 +6145,12 @@ function startQuali() {
     aiIdx++;
     k.s = k.total = aiIdx * (TRACK_LEN / 8) + 140;
     k.lane = k.laneTarget = (aiIdx % 2 === 0) ? -40 : 40;
-    k.speed = aiBaseSpeed(k.skill) * 0.8 * (isRain() ? 0.885 : 1);
+    k.speed = aiBaseSpeed(k.skill) * 0.8 * (isRain() ? RAIN_TOP_FACTOR : 1);
     var p = pointAt(k.s);
     k.x = p.x + p.nx * k.lane; k.y = p.y + p.ny * k.lane; k.angle = p.ang; k.nearIdx = p.idx;
   });
   camAngle = player.angle;
+  teleReset("classificação");   // telemetria do treino/tomada, vista no grid
   raceTime = 0; lapStart = 0; bestLap = null; lastLapMs = null;
   state = "quali";
   $("quali-tower").hidden = false;
@@ -5407,7 +6161,7 @@ function startQuali() {
   showToast(qualiClima
     ? "⏱ Tomada de tempo " + categoryDef(currentCategory).name + " — " +
       TRACK_SHORT[currentTrack] + qualiClima + ". Vale a melhor volta!"
-    : isRain() ? "⏱🌧 Tomada de tempo " + categoryDef(currentCategory).name + " na chuva — vale a melhor volta, cuidado nas curvas!"
+    : isRain() ? "⏱🌧 Tomada de tempo " + categoryDef(currentCategory).name + " na chuva — reta até ~" + Math.round(topSpeedKmh(currentCategory, true)) + " km/h, mas curva e freio despencam. Vale a melhor volta!"
                : "⏱ Tomada de tempo " + categoryDef(currentCategory).name + " — vale a melhor volta!", 2300);
   beep(660, 0.2, 0.15, "triangle");
   updateHUD(true);
@@ -5435,6 +6189,11 @@ function qualiPlayerPos() {
   return pos;
 }
 function updateQualiTower() {
+  /* torre a 4 Hz é plenty: montar/ordenar entradas a cada quadro era
+     alocação pura; o relógio da torre anda de segundo em segundo */
+  if (quali.towerCheckedAt != null && quali.time - quali.towerCheckedAt < 0.25) return;
+  quali.towerCheckedAt = quali.time;
+  if (panelCollapsed("tower")) return;
   var entries = qualiEntries();
   var sig = entries.map(function (e) { return e.name + ":" + (e.bestMs == null ? "-" : Math.round(e.bestMs)); }).join("|") +
     "@" + Math.ceil(Math.max(0, quali.duration - quali.time));
@@ -5461,6 +6220,7 @@ function updateQuali(dt) {
   updatePlayer(dt, input(), false);
   collideKarts(dt);
   var nowMs = quali.time * 1000;
+  teleSample(nowMs);   // grava setores/curvas da volta do treino
 
   // tempos dos adversários aparecendo e melhorando durante a sessão
   quali.ai.forEach(function (a) {
@@ -5523,6 +6283,9 @@ function endQuali() {
   document.body.classList.add("in-menu");   // esconde HUD/controles atrás do painel
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   hideOverlays();
+  if (tele && player)   // retrato do dano da tomada p/ telemetria do grid
+    tele.damageSnapshot = { parts: Object.assign({}, player.parts),
+                            pullSign: player.pullSign, damage: player.damage };
   resetGrid(order);                          // karts já posicionados no grid atrás do painel
   $("grid-sub").textContent = currentDef.name + " · categoria " + categoryDef(currentCategory).name + " · pole de " +
     (pole.isPlayer ? (hasCustomName() ? playerName() : "você") : pole.name) + " com " + fmtTime(pole.bestMs) +
@@ -5541,6 +6304,12 @@ function endQuali() {
   }).join("");
   $("btn-grid-menu").textContent = (raceContext && raceContext.type === "championship")
     ? "Voltar à carreira" : "Voltar ao menu";
+  gridUnlockedTrophies = myPos === 1 ? recordTrophyPole() : [];
+  var gBox = $("grid-trophies");
+  if (gridUnlockedTrophies.length) {
+    gBox.innerHTML = trophyBoxHtml(gridUnlockedTrophies, "🏆 Conquista desbloqueada!");
+    gBox.hidden = false;
+  } else { gBox.hidden = true; gBox.innerHTML = ""; }
   $("grid").hidden = false;
   hideBanner();
   jingle(myPos === 1 ? [523, 659, 784, 1047] : [440, 554, 659]);
@@ -5612,7 +6381,7 @@ function processCrossings(prevTotals) {
         if (state === "racing" && !timeExpired && newLap >= 2 &&
             lapMs <= k.bestLapMs * 1.07 && currentRoster.length) {
           var bestSkill = Math.max.apply(null, currentRoster.map(function (d) { return d.skill; }));
-          var expectedMs = simulateLapMs(aiBaseSpeed(bestSkill) * (isRain() ? 0.885 : 1), 1);
+          var expectedMs = simulateLapMs(aiBaseSpeed(bestSkill) * (isRain() ? RAIN_TOP_FACTOR : 1), 1);
           var desired = clamp(aiPaceFactor * expectedMs / (lapMs * 1.002), 0.85, 1.10);
           aiPaceFactor += (desired - aiPaceFactor) * 0.4;
         }
@@ -5635,7 +6404,11 @@ function finishRace() {
     if (karts[i].finishMs == null) allDone = false;
   }
   playerFinalPos = ahead + 1;
-  if (!resultSaved) { resultSaved = true; recordRaceResult(playerFinalPos); }  // autosave
+  if (!resultSaved) {
+    resultSaved = true;
+    recordRaceResult(playerFinalPos);   // autosave
+    recordTrophyRace(playerFinalPos);   // contadores das conquistas
+  }
   if (raceContext && raceContext.type === "championship" && !champApplied) {
     champApplied = true;
     var classification = karts.slice().sort(function (a, b) {
@@ -5647,6 +6420,7 @@ function finishRace() {
     champOrderNames = classification.map(function (k) { return k.isPlayer ? PLAYER_TOKEN : k.name; });
     champInfo = applyChampionshipResult(champOrderNames);
   }
+  finishUnlockedTrophies = checkTrophies(false);
   showCheckerFlag(player);
   $("finish-flag").textContent = playerFinalPos === 1
     ? "🏁 Bandeira quadriculada — " + (hasCustomName() ? "vitória de " + playerName() + "!" : "vitória sua!")
@@ -5669,7 +6443,8 @@ function finishRace() {
   if (pendingUnlock) {
     showToast("🎉 Nova categoria desbloqueada: " + categoryDef(pendingUnlock).name + "!", 5200);
   } else if (!allDone) showToast("Aguardando os demais cruzarem… toque na tela para ver o resultado", 4200);
-  jingle(pendingUnlock || (champInfo && champInfo.levelUp) ? [523, 659, 784, 1047, 1319]
+  flushTrophyToasts();
+  jingle(pendingUnlock || finishUnlockedTrophies.length || (champInfo && champInfo.levelUp) ? [523, 659, 784, 1047, 1319]
     : playerFinalPos === 1 ? [523, 659, 784, 1047] : [392, 523, 659]);
   for (var p = 0; p < 70; p++) {
     var a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 260;
@@ -5742,6 +6517,13 @@ function showResults() {
     $("btn-again").textContent = "Correr de novo";
     $("btn-finish-menu").textContent = "Voltar ao menu";
   }
+  var tBox = $("finish-trophies");
+  if (finishUnlockedTrophies.length) {
+    tBox.innerHTML = trophyBoxHtml(finishUnlockedTrophies,
+      finishUnlockedTrophies.length === 1 ? "🏆 Conquista desbloqueada!"
+        : "🏆 " + finishUnlockedTrophies.length + " conquistas desbloqueadas!");
+    tBox.hidden = false;
+  } else { tBox.hidden = true; tBox.innerHTML = ""; }
   $("finish-pos").textContent = playerFinalPos + "º";
   $("finish-kicker").textContent = playerFinalPos === 1
     ? (hasCustomName() ? "🏆 " + playerName() + " venceu!" : "🏆 Você venceu!")
@@ -5752,8 +6534,10 @@ function showResults() {
     " · Melhor volta " + fmtTime(bestLap) +
     " · Dano " + Math.round(player.damage * 100) + "%" +
     (worstPart(player)[1] >= 0.34
-      ? " (" + PART_SHORT[worstPart(player)[0]] + " " + Math.round(worstPart(player)[1] * 100) + "%)"
-      : player.damage < 0.02 ? " — corrida limpa! ✨" : "");
+      ? " (" + PART_SHORT[worstPart(player)[0]] + " " + Math.round(worstPart(player)[1] * 100) +
+        "% — " + partEffectText(player, worstPart(player)[0]) + ")"
+      : player.damage < 0.02 ? " — corrida limpa! ✨"
+      : " (leve, sem perda de desempenho)");
   var html = "";
   sorted.forEach(function (k, i) {
     var laps = Math.max(k.lapsCompleted, Math.floor(Math.max(0, k.total) / TRACK_LEN));
@@ -6507,6 +7291,7 @@ function buildMinimapStatic() {
 }
 function drawMinimap() {
   if (!player) return;
+  if (state !== "menu" && (hudHidden || panelCollapsed("minimap"))) return;
   if (mmStaticTrack !== currentTrack) buildMinimapStatic();
   if ((mmFrame++ % perfTier().minimapEvery) !== 0 && state !== "menu") return;
   function X(x) { return mmOx + (x - bounds.minX) * mmScale; }
@@ -6633,12 +7418,28 @@ function showDamageGhost(parts) {
   ghostFlashParts = parts.slice();
   ghostFlashOn = true;
   box.classList.toggle("quali-shift", state === "quali");
+  /* peça a peça com a consequência: velocidade, aderência, freio,
+     direção — ou "só visual, sem perda" quando é dano leve */
+  var dots = ["🟢", "🟡", "🔴"];
   var listed = parts.slice().sort(function (x, y) {
     return player.parts[y] - player.parts[x];
   }).slice(0, 3).map(function (key) {
-    return PART_SHORT[key] + " " + Math.round(player.parts[key] * 100) + "%";
+    var eff = partEffect(player.parts[key]);
+    return "<span class='dg-line'>" + dots[partGrade(player.parts[key])] + " " +
+      escHtml(PART_SHORT[key]) + " " + Math.round(player.parts[key] * 100) +
+      "% — <span class='" + (eff > 0 ? "dg-eff" : "dg-ok") + "'>" +
+      escHtml(partEffectText(player, key)) + "</span></span>";
   });
-  $("damage-ghost-parts").textContent = listed.join(" · ");
+  $("damage-ghost-parts").innerHTML = listed.join("");
+  var effEl = $("damage-ghost-effect");
+  var summary = damageSummaryText(player);
+  if (summary) {
+    effEl.textContent = "⚠ Custo do dano: " + summary;
+    effEl.className = ""; effEl.hidden = false;
+  } else if (player.damage >= 0.02) {
+    effEl.textContent = "✅ Dano leve — sem perda de velocidade nem de aderência";
+    effEl.className = "ok"; effEl.hidden = false;
+  } else effEl.hidden = true;
   box.hidden = false;
   void box.offsetWidth;
   box.classList.add("show");
@@ -6653,7 +7454,7 @@ function showDamageGhost(parts) {
     }, 200);
   }
   clearTimeout(ghostTimer);
-  ghostTimer = setTimeout(hideDamageGhost, 3800);
+  ghostTimer = setTimeout(hideDamageGhost, 4600);   // tempo de ler o custo do dano
 }
 function hideDamageGhost() {
   var box = $("damage-ghost");
@@ -6662,10 +7463,340 @@ function hideDamageGhost() {
   if (box) { box.classList.remove("show"); box.hidden = true; }
 }
 
+/* ================= Telemetria: onde o piloto perde tempo =================
+   Painel de engenheiro de corrida, no treino/classificação e na
+   corrida (pausa, grid e resultado). Grava só o essencial de cada
+   volta lançada — setores, tempo no trecho de cada curva, ponto de
+   freada, velocidade de ápice e de saída — com contas leves por
+   passo (comparações simples) e a análise feita ao abrir o painel,
+   comparando a última volta com a melhor da sessão. Nada pesado
+   por quadro, nada salvo: é leitura da sessão, como no box real. */
+var tele = null, teleReturn = "pause";
+var telemetryEl = document.getElementById("telemetry");
+function teleZones() {
+  var corners = (currentDef.corners || []).filter(function (c) { return c.s != null; })
+    .slice().sort(function (a, b) { return a.s - b.s; });
+  var zones;
+  if (corners.length) {
+    zones = corners.map(function (c) { return { n: c.n, apex: c.s }; });
+  } else {
+    /* Pista da Escola não tem placas: detecta as curvas pela curvatura */
+    var segLen = TRACK_LEN / N, off = Math.max(4, Math.round(140 / segLen));
+    var step = Math.max(2, Math.floor(N / 300)), cand = [], i;
+    for (i = 0; i < N; i += step) {
+      var pa = pts[((i - off) % N + N) % N], pb = pts[i], pc = pts[(i + off) % N];
+      var curv = Math.abs(angDiff(Math.atan2(pc[1] - pb[1], pc[0] - pb[0]),
+                                  Math.atan2(pb[1] - pa[1], pb[0] - pa[0])));
+      if (curv > 0.5) cand.push({ apex: cum[i], curv: curv });
+    }
+    cand.sort(function (a, b) { return b.curv - a.curv; });
+    zones = [];
+    cand.forEach(function (c) {
+      if (zones.length >= 9) return;
+      var far = zones.every(function (z) {
+        var d = Math.abs(z.apex - c.apex);
+        return Math.min(d, TRACK_LEN - d) > TRACK_LEN / 12;
+      });
+      if (far) zones.push({ apex: c.apex });
+    });
+    zones.sort(function (a, b) { return a.apex - b.apex; });
+    zones.forEach(function (z, idx) { z.n = idx + 1; });
+  }
+  return zones.map(function (z) {
+    return { n: z.n, apex: z.apex,
+             entry: Math.max(0, z.apex - 300),
+             exit: Math.min(TRACK_LEN, z.apex + 240),
+             exitSpeedS: Math.min(TRACK_LEN, z.apex + 180) };
+  });
+}
+function teleReset(sessionLabel) {
+  tele = { session: sessionLabel || "sessão", zones: teleZones(),
+           bounds: [TRACK_LEN / 3, TRACK_LEN * 2 / 3],
+           laps: [], best: null, prevBest: null, last: null, cur: null,
+           waitIndex: player ? Math.floor(player.total / TRACK_LEN) : -1,
+           prevBrake: false };
+}
+function teleStartLap(lapIndex, nowMs) {
+  tele.cur = { lapIndex: lapIndex, startMs: nowMs, prevRel: 0, maxKmh: 0,
+    sectorMs: [null, null, null], sectorStartMs: nowMs,
+    corners: tele.zones.map(function (z) {
+      return { enterMs: z.entry === 0 ? nowMs : null, exitMs: null,
+               minKmh: null, exitKmh: null, brakeM: null, off: false, slideMax: 0 };
+    }) };
+}
+function teleFinalizeLap(nowMs) {
+  var cur = tele.cur;
+  tele.cur = null;
+  if (!cur) return;
+  var lapMs = nowMs - cur.startMs;
+  if (lapMs < 8000 || lapMs > 240000 || cur.maxKmh < 30) return;   // volta inválida
+  cur.sectorMs[2] = nowMs - cur.sectorStartMs;
+  if (cur.sectorMs[0] == null || cur.sectorMs[1] == null) return;
+  var lap = { ms: lapMs, sectors: cur.sectorMs.slice(), maxKmh: cur.maxKmh,
+    corners: cur.corners.map(function (c) {
+      return { zoneMs: (c.enterMs != null && c.exitMs != null) ? c.exitMs - c.enterMs : null,
+               minKmh: c.minKmh, exitKmh: c.exitKmh, brakeM: c.brakeM,
+               off: c.off, slideMax: c.slideMax };
+    }) };
+  tele.laps.push(lap);
+  if (tele.laps.length > 24) tele.laps.shift();
+  tele.last = lap;
+  if (!tele.best || lapMs < tele.best.ms) { tele.prevBest = tele.best; tele.best = lap; }
+}
+function teleSample(nowMs) {
+  if (!tele || !player) return;
+  var lapIndex = Math.floor(player.total / TRACK_LEN);
+  if (!tele.cur) {
+    if (lapIndex > tele.waitIndex) teleStartLap(lapIndex, nowMs);
+    else { tele.waitIndex = Math.min(tele.waitIndex, lapIndex); tele.prevBrake = input().brake; return; }
+  } else if (lapIndex === tele.cur.lapIndex + 1) {
+    teleFinalizeLap(nowMs);
+    teleStartLap(lapIndex, nowMs);
+  } else if (lapIndex !== tele.cur.lapIndex) {
+    tele.cur = null; tele.waitIndex = lapIndex;   // voltou pra trás/jump: descarta
+    tele.prevBrake = input().brake;
+    return;
+  }
+  var cur = tele.cur;
+  var rel = player.total - lapIndex * TRACK_LEN;
+  var prevRel = cur.prevRel;
+  var kmh = Math.abs(player.speed) * 0.24;
+  if (kmh > cur.maxKmh) cur.maxKmh = kmh;
+  /* setores: terços da pista (limites pré-calculados no reset) */
+  for (var si = 0; si < 2; si++) {
+    if (cur.sectorMs[si] == null && prevRel < tele.bounds[si] && rel >= tele.bounds[si]) {
+      cur.sectorMs[si] = nowMs - cur.sectorStartMs;
+      cur.sectorStartMs = nowMs;
+    }
+  }
+  /* ponto de freada: a borda do pedal vale pra curva mais próxima à frente */
+  var braking = input().brake && player.speed > 60;
+  if (braking && !tele.prevBrake) {
+    var target = -1, targetDist = 1e18;
+    for (var bzi = 0; bzi < tele.zones.length; bzi++) {
+      var d = tele.zones[bzi].apex - rel;
+      if (d >= -40 && d <= 680 && d < targetDist) { targetDist = d; target = bzi; }
+    }
+    if (target >= 0 && cur.corners[target].brakeM == null &&
+        player.speed > playerMaxSpeed() * 0.35)
+      cur.corners[target].brakeM = Math.max(0, targetDist / 8);   // 8 unidades ≈ 1 m
+  }
+  tele.prevBrake = braking;
+  for (var zi2 = 0; zi2 < tele.zones.length; zi2++) {
+    var z2 = tele.zones[zi2], c2 = cur.corners[zi2];
+    if (c2.enterMs == null && prevRel < z2.entry && rel >= z2.entry) c2.enterMs = nowMs;
+    if (c2.enterMs != null && c2.exitMs == null && prevRel < z2.exit && rel >= z2.exit)
+      c2.exitMs = nowMs;
+    if (rel >= z2.entry && rel <= z2.exit) {
+      if (player.offTrack) c2.off = true;
+      if (player.slide > c2.slideMax) c2.slideMax = player.slide;
+    }
+    if (rel >= z2.apex - 170 && rel <= z2.apex + 90 &&
+        (c2.minKmh == null || kmh < c2.minKmh)) c2.minKmh = kmh;
+    if (c2.exitKmh == null && prevRel < z2.exitSpeedS && rel >= z2.exitSpeedS)
+      c2.exitKmh = kmh;
+  }
+  cur.prevRel = rel;
+}
+function fmtDeltaMs(ms) {
+  if (ms == null || !isFinite(ms)) return "—";
+  var sign = ms > 0 ? "+" : ms < 0 ? "−" : "";
+  return sign + (Math.abs(ms) / 1000).toFixed(3).replace(".", ",") + "s";
+}
+function teleReference() {
+  if (!tele || !tele.last) return null;
+  if (tele.last === tele.best && tele.prevBest)
+    return { lap: tele.prevBest, label: "melhor volta anterior" };
+  if (tele.best && tele.best !== tele.last)
+    return { lap: tele.best, label: "melhor volta" };
+  return null;
+}
+function teleTip(last, ref, delta) {
+  var tips = [];
+  if (last.off) tips.push("saiu da pista no trecho");
+  if (last.brakeM != null && ref.brakeM != null) {
+    var bd = last.brakeM - ref.brakeM;
+    if (bd > 8) tips.push("freou " + Math.round(bd) + " m antes que na referência");
+    else if (bd < -8) tips.push("freou " + Math.round(-bd) + " m depois — passou do ponto");
+  } else if (last.brakeM == null && ref.brakeM != null && last.minKmh != null &&
+             ref.minKmh != null && last.minKmh < ref.minKmh - 3) {
+    tips.push("não freou onde a referência freia — entrou quente demais");
+  }
+  if (last.minKmh != null && ref.minKmh != null && ref.minKmh - last.minKmh > 3)
+    tips.push("ápice " + Math.round(ref.minKmh - last.minKmh) + " km/h mais lento");
+  if (last.exitKmh != null && ref.exitKmh != null && ref.exitKmh - last.exitKmh > 3)
+    tips.push("saiu " + Math.round(ref.exitKmh - last.exitKmh) +
+      " km/h mais lento — perde na reta seguinte");
+  if (last.slideMax > 0.6) tips.push("traseira escapou na curva");
+  if (!tips.length)
+    tips.push(delta > 0 ? "ritmo menor no trecho inteiro"
+                        : "trecho mais rápido que a referência");
+  return tips.slice(0, 2).join(" · ");
+}
+function teleDamageSource() {
+  /* no grid, o kart já foi resetado pra corrida: vale o retrato do
+     dano ao fim da classificação */
+  if (tele && tele.damageSnapshot && state === "grid") return tele.damageSnapshot;
+  return player;
+}
+function teleDamageHtml() {
+  var src = teleDamageSource(), rows = "";
+  if (src && src.parts) {
+    var keys = Object.keys(src.parts)
+      .filter(function (k) { return src.parts[k] >= 0.02; })
+      .sort(function (a, b) { return src.parts[b] - src.parts[a]; });
+    var dots = ["🟢", "🟡", "🔴"];
+    rows = keys.map(function (k) {
+      var eff = partEffect(src.parts[k]);
+      return "<div class='td-row'><span>" + dots[partGrade(src.parts[k])] + " <b>" +
+        escHtml(PART_NAMES[k]) + "</b> " + Math.round(src.parts[k] * 100) +
+        "%</span><span class='td-eff" + (eff > 0 ? "" : " ok") + "'>" +
+        escHtml(partEffectText(src, k)) + "</span></div>";
+    }).join("");
+  }
+  if (!rows)
+    rows = "<div class='td-row'><span>✅ <b>Sem dano</b> — kart inteiro</span>" +
+      "<span class='td-eff ok'>nenhuma perda</span></div>";
+  var summary = src ? damageSummaryText(src) : "";
+  return "<div class='tele-h'>💥 Dano no kart</div><div class='tele-damage'>" + rows + "</div>" +
+    (summary ? "<p class='tele-note'>⚠ Custo total: <b>" + escHtml(summary) +
+      "</b>. Parte do tempo perdido pode vir daí — o piloto decide continuar sabendo o preço.</p>"
+             : src && src.damage >= 0.02
+               ? "<p class='tele-note'>✅ Dano leve: sem perda de velocidade nem de aderência.</p>" : "");
+}
+function renderTelemetry() {
+  var body = $("tele-body");
+  if (!body) return;
+  var cat = categoryDef(currentCategory);
+  var dryKmh = Math.round(topSpeedKmh(currentCategory, false));
+  var wetKmh = Math.round(topSpeedKmh(currentCategory, true));
+  var html = "<div class='tele-cond'>" +
+    (isRain()
+      ? "🌧 <b>Chuva</b> · " + escHtml(currentDef.name) + " · " + cat.name +
+        " — reta até <b>~" + wetKmh + " km/h</b> (seco ~" + dryKmh +
+        "): o motor é o mesmo, quem despenca é a <b>curva</b>, a <b>freada</b> e a <b>tração</b>."
+      : "☀ <b>Seco</b> · " + escHtml(currentDef.name) + " · " + cat.name +
+        " — reta até <b>~" + dryKmh + " km/h</b> (na chuva ~" + wetKmh +
+        ", com curva, freio e tração bem piores).") +
+    (tele ? " Sessão: <b>" + escHtml(tele.session) + "</b>." : "") + "</div>";
+  if (!tele || !tele.laps.length) {
+    html += "<div class='tele-empty'>Ainda não há volta lançada completa nesta sessão." +
+      (tele && tele.cur ? " A volta em andamento já está sendo gravada — " : " ") +
+      "complete uma volta inteira e volte aqui: o painel compara sua última volta " +
+      "com a melhor, setor a setor e curva a curva.</div>" + teleDamageHtml();
+    body.innerHTML = html;
+    return;
+  }
+  var last = tele.last, best = tele.best, refInfo = teleReference();
+  var ref = refInfo ? refInfo.lap : null;
+  var theo = [0, 1, 2].map(function (si) {
+    return Math.min.apply(null, tele.laps.map(function (l) { return l.sectors[si]; }));
+  }).reduce(function (a, b) { return a + b; }, 0);
+  html += "<div class='tele-cards'>" +
+    "<div class='tele-card best'><div class='tc-lbl'>Melhor volta</div><div class='tc-val'>" +
+      fmtTime(best.ms) + "</div><div class='tc-sub'>teórico " + fmtTime(theo) + "</div></div>" +
+    "<div class='tele-card'><div class='tc-lbl'>Última volta</div><div class='tc-val'>" +
+      fmtTime(last.ms) + "</div><div class='tc-sub'>" + tele.laps.length +
+      (tele.laps.length === 1 ? " volta gravada" : " voltas gravadas") + "</div></div>" +
+    "<div class='tele-card" + (last.ms > best.ms ? " loss" : "") +
+      "'><div class='tc-lbl'>Diferença</div><div class='tc-val'>" +
+      (last === best ? "🏆 melhor!" : fmtDeltaMs(last.ms - best.ms)) +
+      "</div><div class='tc-sub'>última contra a melhor</div></div>" +
+    "<div class='tele-card'><div class='tc-lbl'>Máxima na reta</div><div class='tc-val'>" +
+      Math.round(last.maxKmh) + " km/h</div><div class='tc-sub'>esperado ~" +
+      Math.round(expectedTopKmh()) + " km/h" +
+      (damageTopLossKmh(teleDamageSource()) >= 0.4
+        ? " · dano −" + fmtKmhLoss(damageTopLossKmh(teleDamageSource())) : "") + "</div></div></div>";
+  /* curva a curva: deltas contra a referência */
+  var rows = tele.zones.map(function (z, zi) {
+    var l = last.corners[zi], r = ref ? ref.corners[zi] : null;
+    return { z: z, last: l, ref: r,
+             delta: (r && l.zoneMs != null && r.zoneMs != null) ? l.zoneMs - r.zoneMs : null };
+  });
+  if (ref) {
+    var losses = rows.filter(function (row) { return row.delta != null && row.delta > 30; })
+      .sort(function (a, b) { return b.delta - a.delta; }).slice(0, 3);
+    html += "<div class='tele-h'>🎯 Onde mais perdeu" +
+      (last === best ? " (mesmo na melhor volta)" : "") + "</div>";
+    if (losses.length) {
+      html += "<div class='tele-top'>" + losses.map(function (row) {
+        return "<div class='tele-loss'><div class='tl-delta'>" + fmtDeltaMs(row.delta) +
+          "</div><div class='tl-body'><b>Curva " + row.z.n + "</b> — <span class='tl-tip'>" +
+          escHtml(teleTip(row.last, row.ref, row.delta)) + "</span></div></div>";
+      }).join("") + "</div>";
+    } else {
+      html += "<div class='tele-top'><div class='tele-loss gain'><div class='tl-delta'>✓</div>" +
+        "<div class='tl-body'><b>Nenhuma curva perdeu tempo</b> contra a " +
+        escHtml(refInfo.label) + " — ritmo de referência a volta inteira.</div></div></div>";
+    }
+    /* setores */
+    var maxAbs = Math.max.apply(null, last.sectors.map(function (s, si) {
+      return Math.abs(s - ref.sectors[si]);
+    }).concat([1]));
+    html += "<div class='tele-h'>⏱ Setores · última × " + escHtml(refInfo.label) + "</div>" +
+      "<table class='tele'><thead><tr><th>Setor</th><th>Última</th><th>Referência</th><th>Δ</th></tr></thead><tbody>" +
+      last.sectors.map(function (s, si) {
+        var d = s - ref.sectors[si];
+        return "<tr><td>S" + (si + 1) +
+          "<span class='tele-bar'><i class='" + (d <= 0 ? "good" : "") +
+          "' style='width:" + Math.round(Math.abs(d) / maxAbs * 100) + "%'></i></span></td>" +
+          "<td>" + fmtTime(s) + "</td><td class='ref'>" + fmtTime(ref.sectors[si]) + "</td>" +
+          "<td class='" + (d > 30 ? "bad" : d < -30 ? "good" : "") + "'>" + fmtDeltaMs(d) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  } else {
+    html += "<div class='tele-empty'>Uma volta gravada — complete mais uma para o painel " +
+      "apontar onde você perde tempo contra a sua melhor volta.</div>";
+  }
+  /* tabela completa das curvas */
+  html += "<div class='tele-h'>🏁 Curva a curva</div>" +
+    "<table class='tele'><thead><tr><th>Curva</th>" + (ref ? "<th>Δ trecho</th>" : "") +
+    "<th>Ápice</th><th>Saída</th><th>Freio</th></tr></thead><tbody>" +
+    rows.map(function (row) {
+      function cell(val, refVal, unit) {
+        if (val == null) return "<td>—</td>";
+        return "<td>" + Math.round(val) + unit +
+          (refVal != null ? "<span class='ref'> (" + Math.round(refVal) + ")</span>" : "") + "</td>";
+      }
+      return "<tr><td>Curva " + row.z.n + (row.last.off ? " ⚠" : "") + "</td>" +
+        (ref ? "<td class='" + (row.delta > 30 ? "bad" : row.delta < -30 ? "good" : "") + "'>" +
+          fmtDeltaMs(row.delta) + "</td>" : "") +
+        cell(row.last.minKmh, row.ref ? row.ref.minKmh : null, " km/h") +
+        cell(row.last.exitKmh, row.ref ? row.ref.exitKmh : null, " km/h") +
+        cell(row.last.brakeM, row.ref ? row.ref.brakeM : null, " m") + "</tr>";
+    }).join("") + "</tbody></table>" +
+    "<p class='tele-note'>Ápice = velocidade mínima na curva · Saída = velocidade ao deixar a curva · " +
+    "Freio = metros antes do ápice onde o pedal foi apertado" +
+    (ref ? " · entre parênteses, a " + escHtml(refInfo.label) : "") +
+    ". O Δ do trecho mede da entrada à saída da curva; os setores fecham a volta.</p>";
+  html += teleDamageHtml();
+  html += "<div class='tele-h'>📋 Voltas da sessão</div><div class='tele-laps'>" +
+    tele.laps.map(function (l, i) {
+      return "<span class='" + (l === best ? "best" : "") + "'>V" + (i + 1) + " " +
+        fmtTime(l.ms) + "</span>";
+    }).join("") + "</div>";
+  body.innerHTML = html;
+}
+function openTelemetry(from) {
+  teleReturn = from || "pause";
+  renderTelemetry();
+  $("pause").hidden = true; $("grid").hidden = true; $("finish").hidden = true;
+  var box = $("telemetry");
+  box.hidden = false; box.scrollTop = 0;
+  var panel = box.querySelector(".panel");
+  if (panel) panel.scrollTop = 0;
+}
+function closeTelemetry() {
+  $("telemetry").hidden = true;
+  if (teleReturn === "pause" && state === "paused") $("pause").hidden = false;
+  else if (teleReturn === "grid" && state === "grid") $("grid").hidden = false;
+  else if (teleReturn === "finish" && state === "finished") $("finish").hidden = false;
+}
+
 /* HUD com referências em cache e escrita só quando o valor muda:
    antes eram ~25 buscas no DOM e escritas (inclusive innerHTML) por
    quadro, forçando o navegador a recalcular layout sem parar. */
 var hudEls = null;
+var damageHudCache = null;   // custo do dano no HUD, recalculado só quando muda
 function hudRef(id) {
   if (!hudEls) hudEls = {};
   if (!hudEls[id]) hudEls[id] = $(id);
@@ -6679,6 +7810,13 @@ function hudStyle(el, prop, val) {
 }
 function updateHUD(force) {
   if (!player) return;
+  if (hudHidden && !force) {
+    /* interface recolhida: só o alerta crítico de sentido errado */
+    var wrongOnly = (state === "racing" || state === "quali") &&
+      (player.vx * Math.cos(player.tangent) + player.vy * Math.sin(player.tangent)) < -130;
+    hudStyle(hudRef("wrongway"), "display", wrongOnly ? "block" : "none");
+    return;
+  }
   var timeEl = hudRef("hud-time"), timeLbl = hudRef("hud-time-lbl");
   if ((state === "quali" || (state === "paused" && pausedFrom === "quali")) && quali) {
     hudHTML(hudRef("hud-pos"), (quali.bestMs != null ? qualiPlayerPos() : "–") + "<small>/8</small>");
@@ -6741,29 +7879,65 @@ function updateHUD(force) {
   var tempEl = hudRef("tire-temp");
   hudText(tempEl, tempInfo[0]);
   hudStyle(tempEl, "color", tempInfo[1]);
-  /* dano por peça: % geral e pior peça (diagrama só aparece no dano) */
-  var dmgPct = Math.round(player.damage * 100);
-  hudText(hudRef("damage-pct"), dmgPct + "%");
-  var worst = worstPart(player);
-  var dmgFill = hudRef("damage-fill");
-  hudStyle(dmgFill, "width", dmgPct + "%");
-  hudStyle(dmgFill, "background", GRADE_COLORS[partGrade(worst[1])]);
-  var worstEl = hudRef("damage-worst");
-  if (worst[1] < 0.02) { hudText(worstEl, "Sem dano"); hudStyle(worstEl, "color", "#9fb0c3"); }
-  else {
-    hudText(worstEl, PART_SHORT[worst[0]] + " " + Math.round(worst[1] * 100) + "%");
-    hudStyle(worstEl, "color", GRADE_COLORS[partGrade(worst[1])]);
+  /* dano por peça com custo visível — textos e perdas em cache por
+     assinatura do dano: só recalcula quando alguma peça muda de
+     verdade, nada de montar string a cada quadro */
+  var pp = player.parts;
+  var dmgSig = Math.round(pp.tireFL * 50) + Math.round(pp.tireFR * 50) * 64 +
+    Math.round(pp.tireRL * 50) * 4096 + Math.round(pp.tireRR * 50) * 262144 +
+    Math.round(pp.axle * 50) * 16777216 + Math.round(pp.steering * 50) * 1073741824 +
+    Math.round(pp.engine * 50) * 68719476736 +
+    (Math.round(pp.fairingF * 50) + Math.round(pp.fairingL * 50) * 64 +
+     Math.round(pp.fairingR * 50) * 4096 + Math.round(pp.chassis * 50) * 262144) * 4398046511104 +
+    (player.pullSign > 0 ? 0.5 : 0) + (isRain() ? 0.25 : 0);
+  if (!damageHudCache || damageHudCache.sig !== dmgSig || damageHudCache.cat !== currentCategory) {
+    var worst = worstPart(player);
+    var topLossC = damageTopLossKmh(player), gripLossC = damageGripLossPct(player);
+    damageHudCache = {
+      sig: dmgSig, cat: currentCategory,
+      dmgPct: Math.round(player.damage * 100),
+      worstTxt: worst[1] < 0.02 ? "Sem dano"
+        : PART_SHORT[worst[0]] + " " + Math.round(worst[1] * 100) + "% · " +
+          partEffectText(player, worst[0]),
+      worstColor: worst[1] < 0.02 ? "#9fb0c3" : GRADE_COLORS[partGrade(worst[1])],
+      fillColor: GRADE_COLORS[partGrade(worst[1])],
+      topLoss: topLossC,
+      axleWarn: partEffect(pp.axle) > 0.25
+        ? "⚠ EIXO TORTO — puxando p/ " + (player.pullSign > 0 ? "direita" : "esquerda") +
+          " · freio −" + Math.round(partEffect(pp.axle) * 10) + "%" : "",
+      steerWarn: partEffect(pp.steering) > 0.25
+        ? "⚠ DIREÇÃO IMPRECISA — vira " + Math.round(partEffect(pp.steering) * 22) + "% menos" : "",
+      topWarn: topLossC >= 1
+        ? "⚠ DANO NA RETA: −" + fmtKmhLoss(topLossC) +
+          " (teto ~" + Math.round(expectedTopKmh() - topLossC) + " km/h)" : "",
+      gripWarn: gripLossC >= 4
+        ? "⚠ PNEU DANIFICADO — aderência −" + Math.round(gripLossC) + "%" : "",
+      capTxt: topLossC >= 0.4 ? "−" + fmtKmhLoss(topLossC) + " · dano" : ""
+    };
   }
+  var dc = damageHudCache;
+  hudText(hudRef("damage-pct"), dc.dmgPct + "%");
+  var dmgFill = hudRef("damage-fill");
+  hudStyle(dmgFill, "width", dc.dmgPct + "%");
+  hudStyle(dmgFill, "background", dc.fillColor);
+  var worstEl = hudRef("damage-worst");
+  hudText(worstEl, dc.worstTxt);
+  hudStyle(worstEl, "color", dc.worstColor);
   var warnEl = hudRef("tire-warn"), warnTxt = "";
   if (player.slide > 0.45) warnTxt = "⚠ TRASEIRA ESCAPANDO";
-  else if (partEffect(player.parts.axle) > 0.25)
-    warnTxt = "⚠ EIXO TORTO — puxando p/ " + (player.pullSign > 0 ? "direita" : "esquerda");
-  else if (partEffect(player.parts.steering) > 0.25) warnTxt = "⚠ DIREÇÃO IMPRECISA";
-  else if (partEffect(player.parts.engine) > 0.25) warnTxt = "⚠ MOTOR DANIFICADO — sem reta";
+  else if (dc.axleWarn) warnTxt = dc.axleWarn;
+  else if (dc.steerWarn) warnTxt = dc.steerWarn;
+  else if (dc.topWarn) warnTxt = dc.topWarn;
+  else if (dc.gripWarn) warnTxt = dc.gripWarn;
   else if (player.dirt > 0.18) warnTxt = "⚠ PNEU SUJO — grip reduzido";
   else if (player.tire < 0.4) warnTxt = "⚠ PNEU GASTO — tempos subindo";
   if (warnEl.hidden !== !warnTxt) warnEl.hidden = !warnTxt;
   if (warnTxt) hudText(warnEl, warnTxt);
+  /* teto de reta perdido pro dano, colado no velocímetro */
+  var capEl = hudRef("speed-cap");
+  var showCap = !!dc.capTxt;
+  if (capEl.hidden !== !showCap) capEl.hidden = !showCap;
+  if (showCap) hudText(capEl, dc.capTxt);
   var kmh = Math.round(Math.abs(player.speed) * 0.24);
   hudText(hudRef("hud-speed"), String(kmh));
   hudStyle(hudRef("speed-fill"), "width",
@@ -6814,6 +7988,7 @@ function stepGame(dt) {
     updateAI(dt, false);
     updatePlayer(dt, input(), false);
     collideKarts(dt);
+    teleSample(raceTime * 1000);   // grava setores/curvas da volta
     if (!timeExpired && raceTime >= raceDurationSec) expireTime();
     else if (!timeExpired && !warnedMinute && raceDurationSec > 60 &&
              raceDurationSec - raceTime <= 60) {
@@ -6831,7 +8006,7 @@ function stepGame(dt) {
     updatePlayer(dt, input(), true);
     collideKarts(dt);
     processCrossings(prevF);
-    if ($("finish").hidden) {
+    if ($("finish").hidden && $("telemetry").hidden) {
       var allDone = true;
       for (var fi = 0; fi < karts.length; fi++)
         if (karts[fi].finishMs == null) { allDone = false; break; }
@@ -6870,6 +8045,7 @@ function stepGame(dt) {
 function perfMonitor(workMs, intervalMs, now) {
   if (perfMode !== "auto") return;
   if (state === "paused" || state === "grid") return;
+  if (telemetryEl && !telemetryEl.hidden) return;   // painel aberto: sem trocar degrau
   perfWorkEma = perfWorkEma ? perfWorkEma + (workMs - perfWorkEma) * 0.05 : workMs;
   perfIntervalEma = perfIntervalEma
     ? perfIntervalEma + (intervalMs - perfIntervalEma) * 0.05 : intervalMs;
@@ -6962,10 +8138,15 @@ function frameBody(ts) {
   } else {
     simAcc = 0;
   }
-  render();
+  /* telemetria aberta sobre o resultado: a simulação continua, mas
+     desenhar a cena/HUD atrás do painel é trabalho jogado fora */
+  var teleOpen = telemetryEl && !telemetryEl.hidden;
+  if (!(teleOpen && state === "finished")) {
+    render();
+    if (state !== "menu") updateHUD();
+    else drawMinimap();
+  }
   needsRender = false;
-  if (state !== "menu") updateHUD();
-  else drawMinimap();
   updateAudio();
   perfMonitor(performance.now() - workStart, elapsedMs, ts);
 }
@@ -7186,7 +8367,7 @@ renderSaveSummary();
 renderCoverSummary();
 
 canvas.addEventListener("pointerdown", function () {
-  if (state === "finished" && $("finish").hidden) showResults();
+  if (state === "finished" && $("finish").hidden && $("telemetry").hidden) showResults();
 });
 $("btn-cover-race").addEventListener("click", showMenu);
 $("btn-cover-career").addEventListener("click", showCareer);
@@ -7258,7 +8439,7 @@ function openCareerCreate() {
     warn.innerHTML = "⚠ <b>Isso apaga a carreira atual. Continuar?</b><br>" +
       "A carreira de agora (" + careerSaveSummary(c) +
       ") e as categorias desbloqueadas serão apagadas para o novo piloto começar do zero " +
-      "na categoria escolhida abaixo.";
+      "na categoria escolhida abaixo. 🏆 As <b>conquistas e troféus ficam guardados</b>.";
     warn.hidden = false;
     setCreateCategory("mirim");
   } else {
@@ -7340,18 +8521,24 @@ $("btn-again").addEventListener("click", function () {
   startEvent(false);
 });
 $("btn-finish-menu").addEventListener("click", toMenu);
+bindInstantTap($("btn-pause-tele"), function () { openTelemetry("pause"); });
+bindInstantTap($("btn-grid-tele"), function () { openTelemetry("grid"); });
+bindInstantTap($("btn-finish-tele"), function () { openTelemetry("finish"); });
+bindInstantTap($("btn-tele-back"), closeTelemetry);
 $("btn-pause-menu").addEventListener("click", toMenu);
-$("btn-resume").addEventListener("click", togglePause);
+bindInstantTap($("btn-resume"), togglePause);
 $("btn-pause-restart").addEventListener("click", restartCurrent);
-$("btn-hud").addEventListener("click", toggleHud);
-$("btn-pause").addEventListener("click", function () {
+/* HUD, pausa e som no toque instantâneo: funcionam com o outro dedo
+   sem soltar o acelerador */
+bindInstantTap($("btn-hud"), toggleHud);
+bindInstantTap($("btn-pause"), function () {
   if (state === "racing" || state === "countdown" || state === "quali" || state === "paused") togglePause();
 });
 $("btn-restart").addEventListener("click", function () {
   if (state !== "menu" && state !== "grid") restartCurrent();
 });
 document.querySelectorAll(".btn-sound-toggle").forEach(function (btn) {
-  btn.addEventListener("click", function () { setMuted(!muted); });
+  bindInstantTap(btn, function () { setMuted(!muted); });
 });
 syncSoundButtons();   // capa, menus, pausa e HUD já nascem com a preferência salva
 </script>
