@@ -566,25 +566,31 @@ function normToWorld(p) { return [(p[0] - 50) * GRANJA_SCALE, (p[1] - 27.5) * GR
    da volta a partir da reta principal dos boxes (embaixo, sentido oeste):
    curva 1 à direita p/ o miolo oval, grampo do miolo, diagonal noroeste,
    volta do fundo, "S" do meio, diagonal da arquibancada e o grampo final
-   de volta à reta principal. Trechos paralelos afastados só o suficiente
-   p/ o asfalto jogável não se sobrepor. */
+   de volta à reta principal.
+   O grampo final e o "S" do meio foram redesenhados abertos, fiéis ao
+   desenho real (ilha de grama triangular no grampo, "S" fluido sem ponta
+   p/ oeste): antes os dois fechavam em quina aguda (raio ~12 no grampo),
+   o asfalto se fundia com a reta principal e o kart enroscava sem espaço
+   p/ passar. Agora o raio mínimo da pista inteira é ~70, os trechos
+   vizinhos ficam a 210+ de distância (grama visível entre eles) e a
+   escala vertical um pouco maior (33) separa os trechos paralelos. */
 var INTERLAGOS_NORM = [
-  [88,39.4],[80,39.2],[72,39.2],[64,39],                    // reta principal (boxes)
-  [57,38.2],[53,35.5],[52.5,32.5],                          // curva 1 à direita
-  [56,30.8],[62,30.5],[67,30],                              // miolo oval, lado sul
-  [71,28.5],[72,25],[70,22.3],                              // grampo do miolo
-  [65,21.3],[58,21],[52,20.5],                              // miolo oval, lado norte
-  [45,18.5],[38,16],[31,13.5],[24,11.5],                    // diagonal noroeste
-  [18.5,9.5],[15.5,6.5],[17,4],                             // volta do fundo
-  [23,3.2],[32,3],[42,3.2],[50,4],                          // reta do fundo
-  [55,5.5],[56,8.5],[53,11],[49.5,12.8],                    // "S" do meio
-  [54,14.8],[60,15.3],[67,15.8],[73,17],                    // trecho p/ leste
-  [79,20],[84,24],[87.5,28],                                // diagonal da arquibancada
-  [90.5,30.5],[89,33.5],[86,35],                            // grampo final em "S"
-  [89.5,35.8],[92.5,36.8],[94.5,38.2]                       // curva final p/ a reta
+  [88,42.6],[80,42.4],[72,42.4],[64,42.2],                  // reta principal (boxes)
+  [57,41],[53,37.8],[52.5,33.8],                            // curva 1 à direita
+  [56,31.4],[62,31],[67,30.4],                              // miolo oval, lado sul
+  [71,28.8],[72,25],[70,22.6],                              // grampo do miolo
+  [65,21.7],[58,21.4],[52,20.8],                            // miolo oval, lado norte
+  [45,18.6],[38,16.1],[31,13.6],[24.5,11.8],                // diagonal noroeste
+  [19.8,10.2],[16.2,7.6],[16.6,4.6],[19.8,3.4],             // volta do fundo
+  [26,3],[36,3],[45.5,3.4],[50.5,4.4],                      // reta do fundo
+  [53.8,6.1],[55.4,8.9],[55.2,11.9],[57.2,13.9],            // "S" do meio (fluido)
+  [61.5,14.7],[68,15.4],[74,16.9],                          // trecho p/ leste
+  [79.5,19.4],[83.5,22.2],                                  // diagonal da arquibancada
+  [85.2,24.6],[85,27],[83.8,29.2],[82.4,31.2],              // grampo final: arco aberto p/ sudoeste
+  [82.6,33.2],[84.2,34.6],[87,35.2],[90.5,35.6],            // volta p/ leste, ilha de grama no meio
+  [93.8,36.1],[96.4,37.4],[97.7,39.5],[97,41.6],[94.6,42.5] // curva final ampla p/ a reta
 ];
-var INTERLAGOS_SCALE = 30;
-function interToWorld(p) { return [(p[0] - 55) * INTERLAGOS_SCALE, (p[1] - 21.5) * INTERLAGOS_SCALE]; }
+function interToWorld(p) { return [(p[0] - 55) * 30, (p[1] - 22.8) * 33]; }
 
 var TRACKS = {
   granja: {
@@ -594,7 +600,7 @@ var TRACKS = {
     half: 82, barrier: 118, tireOff: 124, samples: 2600,
     startAnchor: normToWorld([32.6, 1.1]),          // largada na reta principal, sentido leste
     corners: [ // placas numeradas como no esquema oficial
-      [1,93,7.5],[2,86,44.5],[3,49,43.5],[4,39.5,26.5],[5,68,25.5],[6,80.2,36.5],
+      [1,93,7.5],[2,86,44.5],[3,49,43.5],[4,41,27],[5,68,25.5],[6,80.2,36.5],
       [7,78,15],[8,32,18.5],[9,34.5,46],[10,8,47.5],[11,13,12.5]
     ].map(function (c) { var w = normToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
   },
@@ -602,11 +608,11 @@ var TRACKS = {
     name: "Interlagos — Kartódromo Ayrton Senna", kicker: "Escola de Kart · Etapa 3", gantry: "INTERLAGOS",
     tagline: "O Kartódromo Ayrton Senna, ao lado do autódromo de Interlagos: 1.150 m e 12 curvas — 8 para a direita e 4 para a esquerda — num traçado técnico cheio de sequências de \"S\", onde o Senna aprendeu a pilotar. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
     ctrl: INTERLAGOS_NORM.map(interToWorld),
-    half: 78, barrier: 112, tireOff: 118, samples: 2600,
-    startAnchor: interToWorld([72, 39.2]),          // largada na reta dos boxes, sentido oeste
-    corners: [ // placas numeradas das 12 curvas, na ordem da volta
-      [1,57,35],[2,67,26],[3,45,14.5],[4,34,11],[5,22,8],[6,60,4.5],
-      [7,47,11],[8,63,11],[9,80,18],[10,90,26.5],[11,82,33],[12,90,43]
+    half: 80, barrier: 118, tireOff: 124, samples: 2600,
+    startAnchor: interToWorld([72, 42.4]),          // largada na reta dos boxes, sentido oeste
+    corners: [ // placas numeradas das 12 curvas, na grama fora do asfalto
+      [1,60,36.5],[2,66,26],[3,45,14],[4,34,10],[5,25,7.5],[6,61,3.5],
+      [7,49.5,10],[8,64,10.5],[9,80,15],[10,91,24],[11,78,33],[12,94,47]
     ].map(function (c) { var w = interToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
   },
   escola: {
