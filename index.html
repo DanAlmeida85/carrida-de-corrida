@@ -149,17 +149,42 @@
   body.hud-hidden #toast,
   body.hud-hidden #top-btns .icon-btn:not(#btn-hud) { display: none !important; }
 
-  #banner { top: 22%; left: 50%; transform: translate(-50%,-50%); text-align: center; z-index: 8;
+  /* Recolhimento por painel: cada painel de informação tem uma setinha
+     na borda voltada pro centro da tela (⬅ nos da esquerda, ➡ nos da
+     direita). Tocar desliza o painel pra fora, sobrando só a setinha
+     encostada na lateral; tocar de novo traz o painel de volta.
+     --edge é a distância do painel até a borda da tela. */
+  .panel-slide { transition: transform .38s cubic-bezier(.3,.8,.3,1); }
+  .panel-slide:not(.hud) { position: relative; }
+  #hud-left, #quali-tower, #hud-right .panel-slide { --edge: 14px; }
+  #speedo { --edge: 16px; }
+  .panel-slide.side-left.collapsed { transform: translateX(calc(-100% - var(--edge))); }
+  .panel-slide.side-right.collapsed { transform: translateX(calc(100% + var(--edge))); }
+  .panel-tab { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6;
+    width: 32px; height: 56px; padding: 0; display: grid; place-items: center;
+    background: rgba(13,18,26,.82); border: 1px solid rgba(255,255,255,.24);
+    color: #ffd23f; font-size: 21px; font-weight: 800; line-height: 1;
+    backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0,0,0,.35);
+    pointer-events: auto; touch-action: manipulation; }
+  .side-left .panel-tab { right: -32px; border-radius: 0 13px 13px 0; border-left: 0; }
+  .side-right .panel-tab { left: -32px; border-radius: 13px 0 0 13px; border-right: 0; }
+  .panel-tab .arr { display: inline-block; transition: transform .38s cubic-bezier(.3,.8,.3,1); }
+  .panel-slide.collapsed .panel-tab .arr { transform: rotate(180deg); }
+  .panel-tab:active { filter: brightness(1.35); }
+  .panel-tab:focus-visible { outline: 2px solid #ffd23f; outline-offset: 2px; }
+
+  #banner { top: 20%; left: 50%; transform: translate(-50%,-50%); text-align: center; z-index: 8;
     font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
     font-size: clamp(64px, 16vw, 150px); line-height: 1; color: #fff;
     text-shadow: 0 6px 0 rgba(0,0,0,.35), 0 14px 44px rgba(0,0,0,.55); opacity: 0; }
   #banner.show { opacity: 1; }
-  #banner.small { font-size: clamp(38px, 10vw, 84px); white-space: nowrap; }
+  #banner.small { top: 27%; font-size: clamp(30px, 8vw, 62px); white-space: nowrap; }
   #banner.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
   @keyframes pop { 0% { transform: translate(-50%,-50%) scale(1.7); } 100% { transform: translate(-50%,-50%) scale(1); } }
-  #toast { top: 34%; left: 50%; transform: translateX(-50%); z-index: 8; padding: 8px 20px; border-radius: 18px;
-    font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .04em;
-    background: rgba(13,18,26,.85); border: 1px solid rgba(255,255,255,.2); opacity: 0; transition: opacity .25s; width: max-content; max-width: 92vw; text-align: center; line-height: 1.15; }
+  /* aviso curto e discreto no topo, sem cobrir o meio da tela */
+  #toast { top: 122px; left: 50%; transform: translateX(-50%); z-index: 8; padding: 7px 16px; border-radius: 14px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .04em;
+    background: rgba(13,18,26,.85); border: 1px solid rgba(255,255,255,.2); opacity: 0; transition: opacity .25s; width: max-content; max-width: min(560px, 86vw); text-align: center; line-height: 1.15; }
   #toast.show { opacity: 1; }
   #wrongway { top: 16%; left: 50%; transform: translateX(-50%); z-index: 8; display: none;
     font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: .06em;
@@ -324,19 +349,42 @@
     font-weight: 800; font-size: 24px; letter-spacing: .05em; color: #fff; text-transform: uppercase; }
 
   @media (max-width: 640px) {
-    #minimap { width: 104px; height: 84px; }
-    #times { min-width: 166px; padding: 6px 11px; }
-    #tire-temp { font-size: 11.5px; }
-    #times .t { font-size: 21px; }
-    #live-weather { max-width: 196px; font-size: 12px; }
-    #pos-box .pos { font-size: 34px; }
-    #quali-tower { top: 100px; left: 10px; width: 182px; padding: 8px 9px 6px; }
-    .qt-row { font-size: 12.5px; padding: 2px 4px; gap: 5px; }
-    .qt-row .qp { width: 16px; font-size: 15px; }
-    .qt-row .qg { width: 46px; font-size: 11px; }
+    /* painéis compactos no celular: a pista respira */
+    #hud-left { top: 10px; left: 10px; gap: 7px; }
+    #hud-right { top: 10px; right: 10px; gap: 7px; }
+    #hud-left, #quali-tower, #hud-right .panel-slide { --edge: 10px; }
+    #pos-box { padding: 4px 10px 6px; }
+    #pos-box .pos { font-size: 30px; }
+    #pos-box .pos small { font-size: 16px; }
+    #pos-box .lbl, #lap-box .lbl, #times .lbl { font-size: 9.5px; letter-spacing: .1em; }
+    #lap-box { padding: 6px 10px; }
+    #minimap { width: 88px; height: 72px; padding: 5px; }
+    #times { min-width: 140px; padding: 6px 10px; }
+    #times .t { font-size: 19px; }
+    #times .sub { font-size: 11.5px; line-height: 1.35; }
+    #condition-box { margin-top: 6px; padding-top: 6px; }
+    #tire-pct, #damage-pct { font-size: 16px; }
+    #tire-bar, #damage-bar { height: 6px; }
+    #tire-temp { font-size: 11px; margin-top: 4px; }
+    #damage-head { margin-top: 5px; }
+    #damage-worst, #tire-warn { font-size: 11px; }
+    #live-weather { max-width: 172px; font-size: 11.5px; padding: 6px 9px; }
+    #quali-tower { top: 84px; left: 10px; width: 156px; padding: 7px 9px 6px; }
+    #quali-tower .qt-title { font-size: 10px; }
+    #quali-tower .qt-clock { font-size: 17px; }
+    .qt-row { font-size: 12px; padding: 2px 4px; gap: 5px; }
+    .qt-row .qp { width: 16px; font-size: 14px; }
+    .qt-row .qg { display: none; }   /* sem a coluna de diferença, nome e tempo cabem */
+    .qt-row .qt { font-size: 11.5px; }
+    #toast { top: 80px; font-size: 17px; padding: 6px 13px; max-width: 84vw; }
+    #speedo { right: 12px; --edge: 12px; }
+    body.touch #speedo { top: 318px; width: 84px; height: 84px; }
+    body.touch:has(#live-weather:not([hidden])) #speedo { top: 368px; }
+    body.touch #speedo .kmh { font-size: 30px; }
+    #speedo .bar { width: 62px; }
     #btn-quali-action { left: 10px; bottom: calc(148px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size: 17px; padding: 8px 14px; }
     body.touch #btn-quali-action { left: 12px; bottom: calc(252px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    #lap-box .lap { font-size: 23px; }
+    #lap-box .lap { font-size: 20px; }
     #top-btns { top: auto; bottom: calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     .panel { padding: 20px 20px 18px; }
     table.results { font-size: 13.5px; }
@@ -354,6 +402,7 @@
       bottom: calc(198px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
   }
   @media (prefers-reduced-motion: reduce) {
+    .panel-slide, .panel-tab .arr { transition: none; }
     #banner.pop { animation: none; }
     #wrongway { animation: none; }
     #flag-box.yellow { animation: none; }
@@ -367,13 +416,17 @@
   <div class="vignette"></div>
 
   <!-- HUD -->
-  <div class="hud" id="hud-left">
+  <div class="hud panel-slide side-left" id="hud-left">
     <div class="chip" id="pos-box"><div class="pos" id="hud-pos">8<small>/8</small></div><div class="lbl" id="hud-pos-lbl">Posição</div></div>
     <div class="chip" id="lap-box"><div class="lbl" id="hud-lap-lbl">Volta</div><div class="lap" id="hud-lap">1</div></div>
+    <button class="panel-tab" type="button" data-panel-btn="poslap" aria-expanded="true" aria-label="Recolher painel de posição e volta"><span class="arr" aria-hidden="true">←</span></button>
   </div>
   <div class="hud" id="hud-right">
-    <canvas class="chip" id="minimap" width="296" height="236" aria-hidden="true"></canvas>
-    <div class="chip" id="times">
+    <div class="panel-slide side-right" id="minimap-box">
+      <canvas class="chip" id="minimap" width="296" height="236" aria-hidden="true"></canvas>
+      <button class="panel-tab" type="button" data-panel-btn="minimap" aria-expanded="true" aria-label="Recolher painel do minimapa"><span class="arr" aria-hidden="true">→</span></button>
+    </div>
+    <div class="chip panel-slide side-right" id="times">
       <div class="lbl" id="hud-time-lbl">Tempo restante</div>
       <div class="t" id="hud-time">5:00</div>
       <div class="sub"><span id="hud-elapsed-lbl">Tempo de corrida</span> <span id="hud-elapsed">0:00</span></div>
@@ -390,8 +443,9 @@
           <div id="tire-warn" hidden></div>
         </div>
       </div>
+      <button class="panel-tab" type="button" data-panel-btn="times" aria-expanded="true" aria-label="Recolher painel de classificação, tempos, pneu e dano"><span class="arr" aria-hidden="true">→</span></button>
     </div>
-    <div class="chip" id="live-weather" hidden></div>
+    <div class="chip panel-slide side-right" id="live-weather" hidden><span id="live-weather-txt"></span><button class="panel-tab" type="button" data-panel-btn="weather" aria-expanded="true" aria-label="Recolher painel do clima em tempo real"><span class="arr" aria-hidden="true">→</span></button></div>
   </div>
   <div class="hud" id="top-btns">
     <button class="icon-btn" id="btn-hud" aria-pressed="false" aria-label="Recolher interface (HUD)" title="Recolher interface (HUD) — tecla H"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9C3.8 8.7 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg><span>HUD</span></button>
@@ -399,14 +453,16 @@
     <button class="icon-btn" id="btn-sound" aria-label="Ligar ou desligar o som">🔊</button>
     <button class="icon-btn" id="btn-restart" aria-label="Reiniciar a corrida">↻</button>
   </div>
-  <div class="hud chip" id="speedo">
+  <div class="hud chip panel-slide side-right" id="speedo">
     <div class="kmh" id="hud-speed">0</div>
     <div class="unit">KM/H</div>
     <div class="bar"><i id="speed-fill"></i></div>
+    <button class="panel-tab" type="button" data-panel-btn="speedo" aria-expanded="true" aria-label="Recolher painel do velocímetro"><span class="arr" aria-hidden="true">→</span></button>
   </div>
-  <div class="hud chip" id="quali-tower" hidden>
+  <div class="hud chip panel-slide side-left" id="quali-tower" hidden>
     <div class="qt-head"><span class="qt-title">Tomada de tempo</span><span class="qt-clock" id="qt-clock">2:00</span></div>
     <div id="qt-rows"></div>
+    <button class="panel-tab" type="button" data-panel-btn="tower" aria-expanded="true" aria-label="Recolher painel da torre da tomada de tempo"><span class="arr" aria-hidden="true">←</span></button>
   </div>
   <button id="btn-quali-action" hidden>Pular classificação</button>
   <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
@@ -518,7 +574,7 @@
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
       <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Cadete tudo é manso; na Sênior, exige mão.</p>
       <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). Dano alto entorta a direção, o kart puxa pra um lado e perde velocidade de reta. Ultrapasse no espaço, como na pista de verdade. Quando bate, o <b>kart fantasma</b> aparece no canto da tela por alguns segundos mostrando o dano por peça — e some sozinho — <b style="color:#37d67a">verde</b> leve, <b style="color:#ffd23f">amarelo</b> efeito leve, <b style="color:#ff6b6b">vermelho</b> quebrado: pneu perde grip, eixo torto puxa pra um lado, direção torta fica imprecisa e motor danificado perde reta.</p>
-      <p class="field-note">👁 <b>Tela limpa:</b> durante a tomada de tempo e a corrida, o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe toda a interface — posição, tempos, minimapa, velocímetro, pneu/dano e torre da classificação — deixando só a pista e os comandos. Toque de novo pra trazer tudo de volta; a escolha fica salva. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
+      <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
 
       <button class="btn-start" id="btn-start">🏁 LARGAR!</button>
@@ -899,7 +955,7 @@ var $ = function (id) { return document.getElementById(id); };
 /* ============================== Autosave ==============================
    Progresso salvo automaticamente no navegador (localStorage): cor do
    kart, pista, categoria, duração, clima (seco, chuva ou tempo real),
-   interface recolhida ou visível (botão HUD),
+   interface recolhida ou visível (botão HUD e setinha de cada painel),
    melhor volta de cada pista (seco e chuva), última classificação e
    histórico de resultados.
    Salva sozinho ao mudar qualquer opção, ao fim da classificação e ao
@@ -961,9 +1017,10 @@ function liveBadgeText() {
 }
 function renderLiveWeather() {
   var show = weatherMode === "real";
-  var menuBadge = $("weather-live"), hudBadge = $("live-weather");
+  var menuBadge = $("weather-live"), hudBadge = $("live-weather"), hudTxt = $("live-weather-txt");
   if (menuBadge) { menuBadge.hidden = !show; if (show) menuBadge.textContent = liveBadgeText(); }
-  if (hudBadge) { hudBadge.hidden = !show; if (show) hudBadge.textContent = liveBadgeText(); }
+  if (hudBadge) hudBadge.hidden = !show;
+  if (hudTxt && show) hudTxt.textContent = liveBadgeText();
 }
 function refreshLiveWeather() {
   if (weatherMode !== "real") { renderLiveWeather(); return Promise.resolve(false); }
@@ -1023,7 +1080,7 @@ function emptyCategoryStats() {
 }
 function defaultSave() {
   return { v: 2, color: 0, track: "granja", duration: 300,
-           weather: "seco", category: "cadete", hudHidden: false,
+           weather: "seco", category: "cadete", hudHidden: false, panels: {},
            unlocked: { cadete: true, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
            best: {}, history: [], lastQuali: null,
@@ -1079,6 +1136,7 @@ var save = defaultSave();
     if (!(d.color >= 0 && d.color < COLORS.length)) d.color = 0;
     if (d.weather !== "chuva" && d.weather !== "real") d.weather = "seco";
     d.hudHidden = d.hudHidden === true;
+    if (!d.panels || typeof d.panels !== "object") d.panels = {};
     if (!d.best || typeof d.best !== "object") d.best = {};
     if (!Array.isArray(d.history)) d.history = [];
     /* categorias: jogador novo (ou save antigo) começa na Cadete;
@@ -1136,6 +1194,47 @@ function setHudHidden(v, persist) {
   if (persist !== false) persistSave();
 }
 function toggleHud() { setHudHidden(!hudHidden); }
+
+/* Recolhimento por painel: a setinha na borda de cada painel desliza só
+   aquele painel pra fora da tela (sobra a setinha na lateral) e traz de
+   volta no toque seguinte. Estado de cada painel guardado no autosave;
+   o botão HUD continua recolhendo tudo de uma vez. */
+var PANEL_DEFS = {
+  poslap:  { el: "hud-left",     label: "posição e volta" },
+  tower:   { el: "quali-tower",  label: "torre da tomada de tempo" },
+  minimap: { el: "minimap-box",  label: "minimapa" },
+  times:   { el: "times",        label: "classificação, tempos, pneu e dano" },
+  weather: { el: "live-weather", label: "clima em tempo real" },
+  speedo:  { el: "speedo",       label: "velocímetro" }
+};
+function panelCollapsed(key) { return !!(save.panels && save.panels[key]); }
+function applyPanelStates() {
+  Object.keys(PANEL_DEFS).forEach(function (key) {
+    var el = $(PANEL_DEFS[key].el);
+    if (!el) return;
+    var collapsed = panelCollapsed(key);
+    el.classList.toggle("collapsed", collapsed);
+    var btn = el.querySelector(".panel-tab");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.setAttribute("aria-label",
+        (collapsed ? "Mostrar" : "Recolher") + " painel de " + PANEL_DEFS[key].label);
+      btn.title = (collapsed ? "Mostrar" : "Recolher") + " painel";
+    }
+  });
+}
+function togglePanel(key) {
+  if (!save.panels || typeof save.panels !== "object") save.panels = {};
+  save.panels[key] = !panelCollapsed(key);
+  applyPanelStates();
+  persistSave();
+}
+document.querySelectorAll(".panel-tab").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    togglePanel(btn.getAttribute("data-panel-btn"));
+  });
+});
+applyPanelStates();
 window.addEventListener("beforeunload", persistSave);
 document.addEventListener("visibilitychange", function () { if (document.hidden) persistSave(); });
 
@@ -1227,11 +1326,14 @@ function renderSaveSummary() {
 }
 function clearSaveData() {
   var keep = { color: playerColor, track: currentTrack,
-               duration: raceDurationSec, weather: weatherMode, hudHidden: hudHidden };
+               duration: raceDurationSec, weather: weatherMode, hudHidden: hudHidden,
+               panels: save.panels };
   save = defaultSave();   // progresso zerado: volta pra Cadete, Júnior/Sênior bloqueadas
   save.color = keep.color; save.track = keep.track;
   save.duration = keep.duration; save.weather = keep.weather;
   save.hudHidden = keep.hudHidden;
+  save.panels = keep.panels || {};
+  applyPanelStates();
   currentCategory = "cadete"; pendingUnlock = null;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
   persistSave(); renderSaveSummary(); renderCategoryCards();
@@ -2427,7 +2529,7 @@ function startRaceFromGrid(orderNames) {
     : (isRain() ? " · 🌧 pista molhada" : "");
   showToast("🏁 " + TRACK_SHORT[currentTrack] + " · " + categoryDef(currentCategory).name +
     " · " + Math.round(raceDurationSec / 60) + " min" + climaTxt +
-    " · você larga em " + playerGridPos + "º · 🛞 pneu frio!", 3000);
+    " · você larga em " + playerGridPos + "º · 🛞 pneu frio!", 2400);
 }
 var startPending = false;
 function startEvent(skipQuali) {
@@ -2540,12 +2642,12 @@ function startQuali() {
   $("quali-tower").hidden = false;
   var actionBtn = $("btn-quali-action");
   actionBtn.hidden = false; actionBtn.textContent = "Pular classificação";
-  showBanner("CLASSIFICAÇÃO", "#ffd23f", true, 1500);
+  showBanner("CLASSIFICAÇÃO", "#ffd23f", true, 1300);
   showToast((weatherMode === "real" && liveWeather.status === "ok")
     ? "⏱📡 Tomada de tempo " + categoryDef(currentCategory).name + " — " + TRACK_SHORT[currentTrack] + " agora: " + Math.round(liveWeather.temp) +
       "°C, " + liveWeather.label + " " + liveWeather.icon + ". Vale a melhor volta!"
     : isRain() ? "⏱🌧 Tomada de tempo " + categoryDef(currentCategory).name + " na chuva — vale a melhor volta, cuidado nas curvas!"
-               : "⏱ Tomada de tempo " + categoryDef(currentCategory).name + " — vale a melhor volta!", 3600);
+               : "⏱ Tomada de tempo " + categoryDef(currentCategory).name + " — vale a melhor volta!", 2300);
   beep(660, 0.2, 0.15, "triangle");
   updateHUD(true);
 }
@@ -2635,7 +2737,7 @@ function updateQuali(dt) {
   if (!quali.expired && quali.time >= quali.duration) {
     if (quali.lapStartMs == null) { endQuali(); return; }
     quali.expired = true;
-    showBanner("ÚLTIMA VOLTA", "#ffd23f", true, 1800);
+    showBanner("ÚLTIMA VOLTA", "#ffd23f", true, 1500);
     showToast("⏱ Tempo da sessão esgotado — complete a volta!", 2800);
     beep(990, 0.22, 0.16, "triangle");
   } else if (quali.expired && quali.time > quali.duration + 75) {
@@ -2693,7 +2795,7 @@ function expireTime() {
   var leader = karts[0];
   for (var i = 1; i < karts.length; i++) if (karts[i].total > leader.total) leader = karts[i];
   finalLineTotal = (Math.floor(leader.total / TRACK_LEN) + 1) * TRACK_LEN;
-  showBanner("ÚLTIMA VOLTA", "#ffd23f", true, 1800);
+  showBanner("ÚLTIMA VOLTA", "#ffd23f", true, 1500);
   showToast("⏱ Tempo esgotado — bandeirada na próxima passagem pela linha", 2800);
   beep(990, 0.22, 0.16, "triangle");
   setTimeout(function () { beep(990, 0.3, 0.16, "triangle"); }, 260);
