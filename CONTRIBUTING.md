@@ -1,6 +1,6 @@
 # Como contribuir
 
-Obrigado pelo interesse no Jogos de Corrida!
+Obrigado pelo interesse no Kart School — Escola de Kart!
 
 1. Faça um fork do repositório.
 2. Crie uma branch para a sua mudança.

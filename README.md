@@ -1,9 +1,9 @@
-# Jogos de Corrida — Kart GP 🏎️
+# Kart School — Escola de Kart — Kart School 🏎️
 
 Site de jogos de corrida para jogar direto no navegador, em código aberto.
 Começamos pelo kart e vamos evoluindo por etapas, do inicial ao avançado.
 
-## Etapa 1 — Kart GP (jogável)
+## Etapa 1 — Kart School (jogável)
 
 Você escolhe a cor do kart, a dificuldade e 3 ou 5 voltas, e larga em último
 contra 7 adversários numa pista com zebras, pneus, faixas de impulso e drift
