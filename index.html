@@ -561,7 +561,10 @@
     background: radial-gradient(ellipse at center, rgba(255,255,255,.10), rgba(255,255,255,.02) 72%); }
   .nr-opponents { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: #dbe6f2; }
   .nr-opponents b { color: #ffd23f; }
-  .calendar { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .calendar { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    max-height: 340px; overflow-y: auto; padding-right: 4px; }
+  .cal-head { grid-column: 1 / -1; font-size: 14px; color: #c3d0df; padding: 2px 2px 4px; }
+  .cal-head b { color: #ffd23f; }
   .cal-round { padding: 8px 10px; border-radius: 12px; font-size: 13px; line-height: 1.35;
     background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: #a9bccd; }
   .cal-round b { display: block; font-family: "Barlow Condensed", sans-serif; font-style: italic;
@@ -1038,12 +1041,12 @@
             <svg viewBox="0 0 520 292"><use href="#kart3d" /></svg>
           </span>
           <span class="mode-name">Carreira</span>
-          <span class="mode-desc">O campeonato da sua vida: temporada de 6 etapas nos 5 circuitos reais onde a Cadete correu em 2026 — Interlagos, Granja Viana, San Marino, Imperatriz e Speed Park Birigui — com ranking de pontos contra todo o elenco do Brasileiro, sempre no clima real do circuito. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
+          <span class="mode-desc">O campeonato da sua vida: temporada completa de 46 etapas em todos os campeonatos reais da Cadete em 2026 — Interlagos, Aldeia da Serra, Granja Viana, San Marino, Imperatriz e Speed Park Birigui — com ranking de pontos contra todo o elenco do Brasileiro, sempre no clima real do circuito. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
           <span class="mode-status" id="cover-career-status"></span>
           <span class="mode-cta" id="cover-career-cta">🏆 Carreira →</span>
         </button>
       </div>
-      <p class="cover-foot">Interlagos · Granja Viana · San Marino (Paulínia) · Imperatriz · Speed Park Birigui — e a Pista da Escola pra treinar. Tomada de tempo, corrida por tempo e pilotagem de kart de verdade, sem impulso.</p>
+      <p class="cover-foot">Interlagos · Aldeia da Serra · Granja Viana · San Marino (Paulínia) · Imperatriz · Speed Park Birigui — e a Pista da Escola pra treinar. Tomada de tempo, corrida por tempo e pilotagem de kart de verdade, sem impulso.</p>
     </div>
   </div>
 
@@ -1120,7 +1123,12 @@
         <button class="track-card" data-track="sanmarino" aria-pressed="false">
           <canvas width="440" height="176" aria-hidden="true"></canvas>
           <span class="tname">San Marino — Paulínia</span>
-          <span class="tinfo">Kartódromo Internacional San Marino (SP) · traçado 01 · 1.086 m · técnico, cheio de variações</span>
+          <span class="tinfo">Kartódromo Internacional San Marino (SP) · traçado 01 · 1.086 m · sentido anti-horário · S deitado no miolo</span>
+        </button>
+        <button class="track-card" data-track="aldeia" aria-pressed="false">
+          <canvas width="440" height="176" aria-hidden="true"></canvas>
+          <span class="tname">Aldeia da Serra — Barueri</span>
+          <span class="tinfo">Kartódromo Aldeia da Serra (SP) · pista na encosta, cercada de mata · grampo no canto superior esquerdo e curva longa de alta</span>
         </button>
         <button class="track-card" data-track="escola" aria-pressed="false">
           <canvas width="440" height="176" aria-hidden="true"></canvas>
@@ -1175,7 +1183,7 @@
       <div class="roadmap">
         <span>Na capa inicial:</span>
         <span class="soon">🏆 Carreira e campeonato</span>
-        <span class="soon">🏁 6 pistas</span>
+        <span class="soon">🏁 7 pistas</span>
         <span class="soon">🌙 Final noturna em Imperatriz</span>
       </div>
     </div>
@@ -1260,7 +1268,7 @@
         <div class="field-lbl" style="margin-top:20px">Sua trajetória</div>
         <div class="history-rows" id="career-history"></div>
       </div>
-      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada de <b>6 etapas</b> no calendário real da Cadete em 2026 — Interlagos (Copa São Paulo Light), Granja Viana (Copa São Paulo), San Marino em Paulínia, Imperatriz (Copa Brasil, final noturna 🌙), Speed Park Birigui (Campeonato Brasileiro) e a Super Final em Interlagos. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco completo do <b>Brasileiro de Kart 2026</b>; os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine no <b>top 3</b> para garantir a vaga na categoria seguinte (Cadete → Júnior → Sênior) — a subida libera quando a idade chega: Júnior aos 12, Sênior aos 15, com <b>+1 ano a cada temporada</b>. Na raça, como na pista de verdade.</p>
+      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada completa de <b>46 etapas</b> com TODAS as corridas reais da Cadete em 2026, em ordem de data: Copa São Paulo Light em Interlagos (10), Aldeia Kart Cup na Aldeia da Serra (10), Campeonato San Marino em Paulínia (10, Super Final com pontos dobrados), Copa São Paulo na Granja Viana (9), Circuito Paulista em Birigui (5), Copa Brasil em Imperatriz (final noturna 🌙) e o Campeonato Brasileiro em Birigui. A lista completa está no calendário acima, com a etapa atual destacada. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco completo do <b>Brasileiro de Kart 2026</b>; os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine no <b>top 3</b> para garantir a vaga na categoria seguinte (Cadete → Júnior → Sênior) — a subida libera quando a idade chega: Júnior aos 12, Sênior aos 15, com <b>+1 ano a cada temporada</b>. Na raça, como na pista de verdade.</p>
     </div>
   </div>
 
@@ -1374,49 +1382,85 @@ var INTERLAGOS_NORM = [
 ];
 function interToWorld(p) { return [(p[0] - 55) * 30, (p[1] - 22.8) * 33]; }
 
-/* Circuitos reais que completam o calendário da Cadete em 2026,
-   recriados com fidelidade de forma (traçado plausível e jogável, no
-   mesmo espírito das medições de Granja/Interlagos): coordenadas
-   normalizadas x: 0–100, y: 0–50, na ordem da volta. */
+/* Circuitos reais do calendário da Cadete em 2026, recriados a partir
+   das fotos aéreas e diagramas oficiais de cada pista (mesmo espírito
+   das medições de Granja/Interlagos): coordenadas normalizadas na
+   ordem da volta, escaladas p/ o mundo do jogo com trechos paralelos
+   afastados só o suficiente p/ o asfalto jogável não se sobrepor. */
 function realToWorld(p) { return [(p[0] - 50) * 29, (p[1] - 25) * 31]; }
+function biriguiToWorld(p) { return [(p[0] - 58) * 44, (p[1] - 27) * 47]; }
+function imperatrizToWorld(p) { return [(p[0] - 50) * 38, (p[1] - 23) * 40]; }
+function aldeiaToWorld(p) { return [(p[0] - 49) * 34, (p[1] - 28) * 38]; }
 
-/* Speed Park — Kartódromo Internacional de Birigui (SP): traçado "Ímola"
-   do Brasileiro de Kart 2026, 1.214 m, 12 curvas, sentido ANTI-HORÁRIO
-   (reta principal embaixo, sentido leste) e curvas inclinadas. */
+/* Speed Park — Kartódromo Internacional de Birigui (SP), traçado
+   "Ímola" do Brasileiro 2026: 1.214 m, 12 curvas, sentido ANTI-HORÁRIO.
+   Da foto aérea: reta longa subindo pelo lado direito, sequência de
+   curvas fechadas e chicanes no topo junto aos boxes, miolo em esses
+   na esquerda/central junto ao prédio principal, curva longa de volta
+   pelo lado esquerdo e o GRAMPÃO enorme em U no fundo, com a ilha
+   interna pintada de azul, branco e vermelho (assinatura da pista) e
+   barreiras de pneus nas mesmas cores. Curvas inclinadas. */
 var BIRIGUI_NORM = [
-  [18,46],[38,46],[58,46],[72,45],                    // reta principal (largada)
-  [82,44],[90,38],[92,30],                            // curvas 1–2 subindo a direita
-  [90,22],[82,17],[70,14],                            // curva 3 p/ noroeste
-  [62,14],[55,17],[52,24],[55,31],[50,35],[42,35],[34,34],  // curvas 4–5: mergulho no miolo
-  [28,33],[21,29],[20,21],[25,16],                    // curvas 6–7: grampo
-  [33,14],[41,12],[43,6],[34,3],[22,4],[14,7],        // curvas 8–9: subida + reta do fundo
-  [8,12],[5,20],[7,32],[12,42]                        // curvas 10–12: descida esquerda
+  [90,38],[91,28],[91,19],[89,13.5],                  // reta longa direita (largada), norte
+  [82,9.5],[75,12],[68,9],[61,11.5],[54,9],[47,9.5], // topo: fechadas + chicanes dos boxes
+  [52,15],[46,20],[52,25],[45,30],                   // miolo em esses
+  [37,33],[33,37.5],[36,41.5],                       // curva longa esquerda
+  [43,44],[54,45.5],[66,45.5],[78,45],[85,42.5]      // grampão em U + fundo rumo leste
 ];
+var BIRIGUI_ISLAND = [[63,41],[54,39.3],[47,39.8],[44.8,41.8],[49,42.8],[58,43]];
 
-/* Kartódromo Internacional de Imperatriz (MA): traçado da Copa Brasil
-   2026, 1.208 m, sentido HORÁRIO (reta principal no topo, sentido
-   leste), 8 m de largura — e as finais são NOTURNAS, sob refletores. */
+/* Kartódromo Internacional de Imperatriz (MA), traçado da Copa Brasil
+   2026: 1.208 m, sentido HORÁRIO, 8 m de largura. Da foto da reta
+   principal: grid pintado no asfalto e a área "MILENIUM" pintada ao
+   lado da reta; depois curva fechada, sequência de esses e grampo no
+   miolo, reta oposta e curva final. Finais NOTURNAS sob refletores. */
 var IMPERATRIZ_NORM = [
-  [25,6],[45,5],[62,5],[72,7],                        // reta principal (largada)
-  [82,8],[90,15],[91,24],                             // curvas 1–2: descida direita
-  [88,33],[80,38],[66,42],[52,44],                    // curva 3 + diagonal dos fundos
-  [44,44],[35,40],[34,32],[40,26],[48,25],[56,27],    // curvas 4–5: grampo e miolo
-  [58,21],[53,15],[44,14],                            // curva 6 p/ oeste
-  [32,14],[24,17],[20,24],[21,32],[20,39],            // curva 7: descida interna
-  [15,43],[9,41],[7,33],[8,24],[11,15],[16,9]         // curva 8 + lateral esquerda
+  [22,6],[38,5.5],[54,5.5],[68,6],                    // reta principal (largada/grid), leste
+  [79,8],[86,13],[87,20],                             // curva 1 fechada + descida direita
+  [83,27],[75,30],[68,35],                            // esses p/ o fundo
+  [58,39],[46,40],[36,39.5],                          // reta oposta, oeste
+  [28,37],[26,31],[30,26],[37,25],[44,27],            // grampo do miolo
+  [47,21],[43,16],[36,14],[29,15],                    // esses do miolo
+  [22,17],[15.5,13],[14,9],[17,6]                     // curva final p/ a reta
+];
+var IMPERATRIZ_SLAB = [[39,9.3],[51,9.3],[51,11.7],[39,11.7]];
+
+/* Kartódromo Internacional San Marino — Paulínia (SP): traçado 01 de
+   1.086 m, redesenhado do DIAGRAMA OFICIAL (sentido ANTI-HORÁRIO,
+   largada na reta inferior andando p/ a esquerda): reta principal
+   inferior longa junto aos boxes, subida pelo lado esquerdo com
+   diagonal e descida interna, reta do miolo, diagonal p/ o "S"
+   deitado do miolo direito (U p/ dentro e volta), curva central,
+   diagonal pelo centro-esquerdo, grampo no canto superior esquerdo,
+   reta superior longa da esquerda p/ a direita, descida pelo lado
+   direito e retorno à reta principal. Zebras vermelhas/brancas. */
+var SANMARINO_NORM = [
+  [50,44.5],[32,44.5],[17,44.5],[10,42.5],[7.5,35],[7.5,27],   // reta inferior p/ oeste + subida esquerda
+  [11.5,25.5],[16,28],[17.5,32.5],[20,36.5],                    // diagonal + descida interna
+  [32,37.5],[48,37.5],[62,37],[71,35.5],                        // reta do miolo p/ leste
+  [77,31],[80,24],[79,18],[74,14.5],                            // diagonal p/ o S deitado
+  [66,13],[59,13.5],[55,17],[56,20.5],[62,21.8],[67,21.2],      // S: oeste, U p/ dentro
+  [70.5,22.2],[71.5,24.3],[70,26.4],[65,27.3],[56,27.5],        // S: volta p/ oeste
+  [49,28],[44.5,30.5],[41.5,28],[40,22],[41,15],                // curva central + subida
+  [34,13.5],[26,15],[18,19],[10.5,21],[8,16.5],[9.5,11.5],      // diagonal centro-esquerdo + grampo sup. esq.
+  [16,7.5],[32,7],[50,7],[66,7.5],[78,8.5],                     // reta superior p/ leste
+  [86,12],[89,20],[89,30],[88,39],[82,43.5],[66,44.5]           // descida direita + retorno inferior
 ];
 
-/* Kartódromo Internacional San Marino — Paulínia (SP): traçado 01, o
-   longo principal de 1.086 m, técnico e cheio de variações (o circuito
-   tem dezenas de desenhos). Sentido horário, reta principal embaixo
-   rumo oeste, "S" no topo e miolo em dois andares. */
-var SANMARINO_NORM = [
-  [76,47],[58,46],[40,46],[30,46],                    // reta principal (largada)
-  [18,43],[11,36],[10,27],                            // curva 1: subida esquerda
-  [13,18],[21,13],[30,9],[40,11],[50,8],[64,7],       // curva 2 + "S" do topo
-  [74,10],[77,17],[71,24],[61,26],                    // curvas 3–4: mergulho
-  [46,25],[36,24],[27,26],[24,32],[29,37],[38,38],    // trecho do meio + curva 5 (grampo)
-  [50,38],[60,37],[72,37],[80,40],[82,44]             // curvas 6–8: andar de baixo + final
+/* Kartódromo Aldeia da Serra — Barueri (SP), das vistas aéreas de
+   cima: reta principal inferior junto aos boxes (largada nela,
+   sentido oeste), subida pelo lado esquerdo, grampo fechado no canto
+   superior esquerdo, descida em S pelo miolo esquerdo, reta do miolo
+   com lobo de curvas, curva longa de alta no canto superior direito,
+   descida pelo lado direito com sequência de curvas no miolo direito
+   e retorno à reta principal. Pista na encosta, cercada de mata. */
+var ALDEIA_NORM = [
+  [50,45],[32,45],[18,44.5],[11,42],[8,35],[8.5,26],[11,19],    // reta inferior p/ oeste + subida esquerda
+  [16,14.5],[24,12.5],                                          // grampo superior esquerdo
+  [30,17],[26,23],[31,28.5],                                    // descida em S do miolo esquerdo
+  [42,30],[51,27.5],[57,31],[58.5,36],[62,38],[68,32],[73,25],  // reta do miolo + lobo de curvas
+  [79,18],[85,12.5],[89,14],                                    // curva longa de alta (sup. direito)
+  [90.5,22],[88,27],[82.5,31.5],[84,37.5],[80,42.5],[71,45],[58,45.2]  // descida direita + retorno
 ];
 
 var TRACKS = {
@@ -1444,36 +1488,50 @@ var TRACKS = {
   },
   birigui: {
     name: "Speed Park — Birigui", kicker: "Escola de Kart · Speed Park Birigui", gantry: "SPEED PARK",
-    tagline: "O Speed Park de Birigui, palco do Campeonato Brasileiro de Kart 2026: traçado Ímola de 1.214 m, 12 curvas, sentido anti-horário e curvas inclinadas que seguram o kart na tangência. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
-    ctrl: BIRIGUI_NORM.map(realToWorld),
+    tagline: "O Speed Park de Birigui, palco do Campeonato Brasileiro de Kart 2026: traçado Ímola de 1.214 m, 12 curvas, sentido anti-horário, curvas inclinadas e o grampão em U com a ilha pintada de azul, branco e vermelho. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    ctrl: BIRIGUI_NORM.map(biriguiToWorld),
     half: 82, barrier: 118, tireOff: 124, samples: 2600, banked: true,
-    startAnchor: realToWorld([38, 46]),             // largada na reta principal, sentido leste
+    island: BIRIGUI_ISLAND.map(biriguiToWorld),
+    tireColors: ["#2563eb", "#f2f4f7", "#d92b2b"],  // pneus azul/branco/vermelho
+    startAnchor: biriguiToWorld([91, 28]),          // largada na reta longa direita, sentido norte
     corners: [ // placas numeradas das 12 curvas, na grama fora do asfalto
-      [1,84,49],[2,97,30],[3,84,12],[4,47,20],[5,58,38],[6,15,35],
-      [7,14,15],[8,47,16],[9,47,2],[10,3,7],[11,2,33],[12,8,48]
-    ].map(function (c) { var w = realToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+      [1,94,16],[2,75,7],[3,64,15],[4,43,13],[5,56,21],[6,41,24.5],
+      [7,50,33.5],[8,40,35.5],[9,28,41],[10,40,48.5],[11,66,49.5],[12,88,48]
+    ].map(function (c) { var w = biriguiToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
   },
   imperatriz: {
     name: "Imperatriz — Kartódromo Internacional", kicker: "Escola de Kart · Imperatriz (MA)", gantry: "IMPERATRIZ",
-    tagline: "O Kartódromo Internacional de Imperatriz, palco da Copa Brasil de Kart 2026: 1.208 m em sentido horário, só 8 m de largura e a final noturna sob os refletores — como na Copa Brasil, você corre de noite, com a pista iluminada e a grama escura ao redor. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
-    ctrl: IMPERATRIZ_NORM.map(realToWorld),
-    half: 78, barrier: 114, tireOff: 120, samples: 2600, night: true,
-    startAnchor: realToWorld([45, 5]),              // largada na reta principal, sentido leste
+    tagline: "O Kartódromo Internacional de Imperatriz, palco da Copa Brasil de Kart 2026: 1.208 m em sentido horário, só 8 m de largura, grid pintado e a área MILENIUM ao lado da reta principal — e a final noturna sob os refletores, como na Copa Brasil. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    ctrl: IMPERATRIZ_NORM.map(imperatrizToWorld),
+    half: 78, barrier: 114, tireOff: 120, samples: 2600, night: true, gridPaint: true,
+    slab: { poly: IMPERATRIZ_SLAB.map(imperatrizToWorld), text: "MILENIUM" },
+    startAnchor: imperatrizToWorld([54, 5.5]),      // largada na reta principal, sentido leste
     corners: [ // placas numeradas das 8 curvas, na grama fora do asfalto
-      [1,84,3],[2,97,24],[3,84,43],[4,29,45],
-      [5,49,20],[6,63,12],[7,14,21],[8,14,48]
-    ].map(function (c) { var w = realToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+      [1,82,3.5],[2,92,20],[3,80,36],[4,52,44.5],
+      [5,23,42],[6,49,30.5],[7,35,10],[8,9,10]
+    ].map(function (c) { var w = imperatrizToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
   },
   sanmarino: {
     name: "San Marino — Paulínia", kicker: "Escola de Kart · Paulínia (SP)", gantry: "SAN MARINO",
-    tagline: "O Kartódromo Internacional San Marino, em Paulínia: traçado 01 de 1.086 m, técnico e cheio de variações — \"S\" no topo, mergulho pro miolo e grampo apertado. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    tagline: "O Kartódromo Internacional San Marino, em Paulínia: traçado 01 de 1.086 m do diagrama oficial, sentido anti-horário — largada na reta inferior andando pra esquerda, \"S\" deitado no miolo direito, grampo no canto superior esquerdo e reta superior longa. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
     ctrl: SANMARINO_NORM.map(realToWorld),
     half: 80, barrier: 118, tireOff: 124, samples: 2600,
-    startAnchor: realToWorld([58, 46]),             // largada na reta principal, sentido oeste
-    corners: [ // placas numeradas das 8 curvas, na grama fora do asfalto
-      [1,12,48],[2,6,14],[3,81,6],[4,65,19],
-      [5,18,31],[6,42,32],[7,64,32],[8,88,48]
+    startAnchor: realToWorld([50, 44.5]),           // largada na reta inferior, sentido oeste
+    corners: [ // placas numeradas das curvas, na grama fora do asfalto
+      [1,14,48],[2,3,22],[3,12,4],[4,50,2.8],[5,84,4.5],
+      [6,94,24],[7,50,20],[8,34,33],[9,24,33]
     ].map(function (c) { var w = realToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+  },
+  aldeia: {
+    name: "Aldeia da Serra — Barueri", kicker: "Escola de Kart · Aldeia da Serra", gantry: "ALDEIA DA SERRA",
+    tagline: "O Kartódromo Aldeia da Serra, em Barueri: pista na encosta cercada de mata — reta principal junto aos boxes, subida pelo lado esquerdo, grampo fechado no canto superior esquerdo, descida em \"S\" pelo miolo e a curva longa de alta no canto superior direito. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    ctrl: ALDEIA_NORM.map(aldeiaToWorld),
+    half: 80, barrier: 118, tireOff: 124, samples: 2600, forest: true,
+    startAnchor: aldeiaToWorld([50, 45]),           // largada na reta principal inferior, sentido oeste
+    corners: [ // placas numeradas das curvas, na grama fora do asfalto
+      [1,14,48],[2,4,30],[3,13,10],[4,34,20],[5,48,25],
+      [6,88,8],[7,95,26],[8,76,29],[9,63,41]
+    ].map(function (c) { var w = aldeiaToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
   },
   escola: {
     name: "Pista da Escola", kicker: "Escola de Kart · Etapa 1", gantry: "KART SCHOOL",
@@ -1566,7 +1624,11 @@ function buildTireStacks() {
         var dx = pts[i][0] - tx, dy = pts[i][1] - ty;
         if (dx * dx + dy * dy < clear2) { ok = false; break; }
       }
-      if (ok) tireStacks.push({ x: tx, y: ty, red: Math.floor(cum[ti] / 110) % 2 !== 0 });
+      if (ok) {
+        var cols = currentDef.tireColors;
+        tireStacks.push({ x: tx, y: ty, red: Math.floor(cum[ti] / 110) % 2 !== 0,
+          color: cols ? cols[Math.floor(cum[ti] / 110) % cols.length] : null });
+      }
     }
   }
 }
@@ -1576,17 +1638,19 @@ function buildTrees() {
   trees = [];
   var seed = 1234567;
   function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-  var mx = 420, tries = 0;
-  while (trees.length < 150 && tries < 6000) {
+  var forest = !!currentDef.forest;   // Aldeia da Serra: mata fechada ao redor
+  var mx = forest ? 640 : 420, tries = 0;
+  while (trees.length < (forest ? 340 : 150) && tries < (forest ? 14000 : 6000)) {
     tries++;
     var x = bounds.minX - mx + rnd() * (bounds.maxX - bounds.minX + mx * 2);
     var y = bounds.minY - mx + rnd() * (bounds.maxY - bounds.minY + mx * 2);
     var ok = true;
     for (var i = 0; i < N; i += 6) {
       var dx = pts[i][0] - x, dy = pts[i][1] - y;
-      if (dx*dx + dy*dy < 240*240) { ok = false; break; }
+      var clearR = forest ? 215 : 240;
+      if (dx*dx + dy*dy < clearR*clearR) { ok = false; break; }
     }
-    if (ok) trees.push({ x: x, y: y, r: 19 + rnd() * 20, tone: rnd() });
+    if (ok) trees.push({ x: x, y: y, r: forest ? 24 + rnd() * 26 : 19 + rnd() * 20, tone: rnd() });
   }
 }
 /* Refletores da final noturna (Imperatriz): postes fora do asfalto e da
@@ -1884,7 +1948,8 @@ function restoreFreeWeather() {
 var SAVE_KEY = "kart-school-autosave-v1";
 var TRACK_SHORT = { granja: "Granja Viana", interlagos: "Interlagos",
                     birigui: "Speed Park Birigui", imperatriz: "Imperatriz",
-                    sanmarino: "San Marino · Paulínia", escola: "Pista da Escola" };
+                    sanmarino: "San Marino · Paulínia", aldeia: "Aldeia da Serra",
+                    escola: "Pista da Escola" };
 
 /* ========================= Clima em tempo real =========================
    O jogo consulta o clima de agora no local real da pista (Open-Meteo,
@@ -1902,6 +1967,7 @@ var TRACK_GEO = {
   birigui:    { lat: -21.29, lon: -50.34 },     // Speed Park, Birigui/SP
   imperatriz: { lat: -5.53, lon: -47.47 },      // Kartódromo Internacional de Imperatriz/MA
   sanmarino:  { lat: -22.76, lon: -47.15 },     // Kartódromo San Marino, Paulínia/SP
+  aldeia:     { lat: -23.48, lon: -46.84 },     // Kartódromo Aldeia da Serra, Barueri/SP
   escola:     { lat: -23.595, lon: -46.825 }    // Pista da Escola: mesma região da Granja
 };
 var liveWeather = { status: "idle", track: null, temp: null, label: "", icon: "",
@@ -2322,7 +2388,7 @@ function renderSaveSummary() {
     rows.push("<div><span class='sv-lbl'>Última classificação:</span> <b>P" + save.lastQuali.pos + "</b> em " +
       TRACK_SHORT[save.lastQuali.track] + (save.lastQuali.bestMs != null ? " · " + fmtTime(save.lastQuali.bestMs) : "") + "</div>");
   }
-  ["interlagos", "granja", "sanmarino", "imperatriz", "birigui", "escola"].forEach(function (t) {
+  ["interlagos", "aldeia", "granja", "sanmarino", "imperatriz", "birigui", "escola"].forEach(function (t) {
     var b = save.best[t]; if (!b || (b.seco == null && b.chuva == null)) return;
     var parts = [];
     if (b.seco != null) parts.push("☀ " + fmtTime(b.seco));
@@ -2494,12 +2560,14 @@ function syncMenuFromState() {
 
 
 /* ================= Carreira e Campeonato =================
-   A jornada do piloto: temporada de 6 etapas no calendário real da
-   Cadete em 2026 — Interlagos (Copa São Paulo Light), Granja Viana
-   (Copa São Paulo), San Marino/Paulínia, Imperatriz (Copa Brasil,
-   final noturna), Speed Park Birigui (Campeonato Brasileiro) e a
-   Super Final em Interlagos; a Pista da Escola é só treino, fora do
-   calendário. Disputada contra todo o elenco do
+   A jornada do piloto: temporada COMPLETA de 46 etapas com todas as
+   corridas reais da Cadete em 2026, em ordem de data — Copa São
+   Paulo Light (Interlagos, 10), Aldeia Kart Cup (Aldeia da Serra,
+   10), Campeonato San Marino (Paulínia, 10, Super Final com pontos
+   dobrados), Copa São Paulo (Granja Viana, 9), Circuito Paulista
+   (Birigui, 5), Copa Brasil (Imperatriz, final noturna) e o
+   Campeonato Brasileiro (Birigui); a Pista da Escola é só treino,
+   fora do calendário. Disputada contra todo o elenco do
    Brasileiro de Kart 2026 — só nomes, sem fotos. Em cada etapa o
    jogador corre a bateria principal contra 7 adversários sorteados;
    os outros 18 disputam a bateria B simulada e pontuam pela mesma
@@ -2511,18 +2579,56 @@ function syncMenuFromState() {
    real do circuito (temperatura, frio, chuva, vento), sem simulação.
    A corrida avulsa segue existindo fora da carreira, com as opções de
    clima e os desbloqueios de sempre. */
-var CHAMP_ROUNDS = ["interlagos", "granja", "sanmarino", "imperatriz", "birigui", "interlagos"];
-var CHAMP_EVENTS = ["Copa São Paulo Light", "Copa São Paulo de Kart",
-                    "Campeonato San Marino", "Copa Brasil de Kart",
-                    "Campeonato Brasileiro de Kart", "Copa São Paulo Light — Super Final"];
-function champEventName(i) { return CHAMP_EVENTS[i] || ""; }
+/* Calendário completo da Cadete em 2026 (46 etapas, ordem de data).
+   Datas confirmadas dos campeonatos; na Copa São Paulo (Granja) a
+   2ª (28/03), a 8ª (03/10) e a 9ª (07/11) são as confirmadas e as
+   demais foram distribuídas nos meses restantes mantendo a ordem. */
+var CHAMP_CALENDAR = (function () {
+  var list = [];
+  function add(event, track, dates, labels) {
+    dates.forEach(function (d, i) {
+      list.push({ date: d, event: event, track: track,
+                  label: (labels && labels[i]) || ((i + 1) + "ª etapa"),
+                  dbl: !!(labels && labels[i] && labels[i].indexOf("dobrados") >= 0) });
+    });
+  }
+  add("Copa São Paulo Light", "interlagos",
+      ["07/02","07/03","11/04","16/05","13/06","04/07","22/08","19/09","10/12","12/12"],
+      [null,null,null,null,null,null,null,null,"9ª etapa · Super Final","10ª etapa · Super Final"]);
+  add("Aldeia Kart Cup", "aldeia",
+      ["15/02","15/03","19/04","24/05","28/06","12/07","16/08","27/09","25/10","06/12"]);
+  add("Campeonato San Marino", "sanmarino",
+      ["21/02","21/03","18/04","09/05","06/06","11/07","08/08","12/09","03/10","07/11"],
+      [null,null,null,null,null,null,null,null,null,"Super Final · pontos dobrados"]);
+  add("Copa São Paulo de Kart", "granja",
+      ["14/02","28/03","04/04","02/05","27/06","18/07","29/08","03/10","07/11"]);
+  add("Circuito Paulista de Kart", "birigui",
+      ["28/02","25/04","20/06","26/09","24/10"],
+      [null,null,null,null,"5ª etapa · Open"]);
+  add("Copa Brasil de Kart", "imperatriz", ["01/08"], ["Final · evento 22/07–01/08"]);
+  add("Campeonato Brasileiro de Kart", "birigui", ["28/11"], ["Final · evento 16–28/11"]);
+  list.sort(function (a, b) {
+    var ka = a.date.slice(3) + a.date.slice(0, 2), kb = b.date.slice(3) + b.date.slice(0, 2);
+    return ka < kb ? -1 : ka > kb ? 1 : 0;
+  });
+  return list;
+})();
+var CHAMP_ROUNDS = CHAMP_CALENDAR.map(function (r) { return r.track; });
+function champEventName(i) {
+  var r = CHAMP_CALENDAR[i];
+  return r ? r.event + " · " + r.label : "";
+}
 var CHAMP_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 3, 2, 1];
 var appScreen = "cover";        // cover | menu | career
 var raceContext = null;         // null = corrida avulsa · {type:"championship"} = etapa da carreira
 var champOrderNames = null;     // classificação congelada da etapa (pontos = tabela exibida)
 var champInfo = null;           // resumo da etapa p/ a tela de resultado
 var champApplied = false;
-function champPointsFor(pos) { return CHAMP_POINTS[pos - 1] || 0; }
+function champPointsFor(pos, roundIdx) {
+  var pts = CHAMP_POINTS[pos - 1] || 0;
+  var r = CHAMP_CALENDAR[roundIdx];
+  return r && r.dbl ? pts * 2 : pts;   // Super Final San Marino: pontos dobrados
+}
 function emptyStanding() { return { pts: 0, wins: 0, podiums: 0, races: 0 }; }
 function defaultCareer() {
   return { category: "cadete", season: 1, round: 0, standings: {},
@@ -2635,13 +2741,14 @@ function setRosterFromNames(names) {
   rosterCategory = currentCategory;
   return currentRoster;
 }
-function awardStanding(key, pos) {
+function awardStanding(key, pos, roundIdx) {
   var st = standingOf(key);
-  st.pts += champPointsFor(pos);
+  var pts = champPointsFor(pos, roundIdx);
+  st.pts += pts;
   st.races++;
   if (pos === 1) st.wins++;
   if (pos <= 3) st.podiums++;
-  return champPointsFor(pos);
+  return pts;
 }
 /* Fecha a etapa: pontos da bateria principal + bateria B simulada */
 function applyChampionshipResult(orderNames) {
@@ -2651,7 +2758,7 @@ function applyChampionshipResult(orderNames) {
   var playerPos = orderNames.indexOf(PLAYER_TOKEN) + 1;
   var playerPts = 0;
   orderNames.forEach(function (key, i) {
-    var pts = awardStanding(key, i + 1);
+    var pts = awardStanding(key, i + 1, roundIdx);
     if (key === PLAYER_TOKEN) playerPts = pts;
   });
   /* bateria B: os 18 que não correram com você, simulados pelo ritmo */
@@ -2660,7 +2767,7 @@ function applyChampionshipResult(orderNames) {
   var bHeat = ALL_PILOTS.filter(function (d) { return !inHeat[d.name]; })
     .map(function (d) { return { name: d.name, score: d.skill + (Math.random() - 0.5) * 0.032 }; })
     .sort(function (a, b) { return b.score - a.score; });
-  bHeat.forEach(function (d, i) { awardStanding(d.name, i + 1); });
+  bHeat.forEach(function (d, i) { awardStanding(d.name, i + 1, roundIdx); });
   c.races++;
   if (playerPos === 1) c.wins++;
   if (playerPos <= 3) c.podiums++;
@@ -2846,7 +2953,7 @@ function renderCareer() {
   $("career-sub").textContent = (hasCustomName() ? playerName() : "Você") +
     ", " + c.age + " anos, na categoria " + cat.name + " (" + categoryAgeLabel(c.category) +
     ") — temporada de " + CHAMP_ROUNDS.length +
-    " etapas nos 5 circuitos reais da Cadete em 2026, contra o elenco do Brasileiro de Kart. " +
+    " etapas em todos os campeonatos reais da Cadete em 2026, contra o elenco do Brasileiro de Kart. " +
     (c.promotionEarned && !c.seasonDone && CATEGORY_ORDER.indexOf(c.category) < CATEGORY_ORDER.length - 1
       ? "Vaga na " + categoryDef(CATEGORY_ORDER[CATEGORY_ORDER.indexOf(c.category) + 1]).name +
         " já garantida pelo top 3 — libera aos " +
@@ -2894,13 +3001,14 @@ function renderCareer() {
       "<span class='nr-cat'>" + cat.name + "</span></div>" +
       "<p class='nr-opponents'>Confira o ranking final abaixo e comece a <b>temporada " + (c.season + 1) +
       "</b>" + (c.promotedTo ? " já na categoria <b>" + categoryDef(c.promotedTo).name + "</b>" : "") +
-      ": " + CHAMP_ROUNDS.length + " novas etapas nos 5 circuitos reais, ranking zerado e o elenco inteiro de novo na disputa.</p>";
+      ": " + CHAMP_ROUNDS.length + " novas etapas no calendário completo, ranking zerado e o elenco inteiro de novo na disputa.</p>";
   } else {
     var track = careerTrack();
     next.innerHTML = "<div class='nr-head'><span class='nr-title'>Etapa " + (c.round + 1) +
       "/" + CHAMP_ROUNDS.length + " · <b>" + TRACK_SHORT[track] + "</b></span>" +
       "<span class='nr-cat'>Categoria " + cat.name + " · " + c.age + " anos</span></div>" +
-      "<div class='nr-event'>🏆 " + champEventName(c.round) +
+      "<div class='nr-event'>🏆 " + champEventName(c.round) + " · " +
+      CHAMP_CALENDAR[c.round].date + "/2026" +
       (track === "imperatriz" ? " · final noturna 🌙" : "") + "</div>" +
       "<div class='nr-art'><canvas id='career-track-preview' width='440' height='176' aria-hidden='true'></canvas>" +
       "<canvas id='career-kart-preview' width='440' height='228' aria-hidden='true'></canvas></div>" +
@@ -2919,15 +3027,19 @@ function renderCareer() {
       kc.restore();
     }
   }
-  $("career-calendar").innerHTML = CHAMP_ROUNDS.map(function (t, i) {
-    var res = c.roundResults[i];
-    var cls = res ? "done" : (!c.seasonDone && i === c.round ? "now" : "");
-    var detail = res ? "Você: " + res.pos + "º · +" + res.pts + " pts" +
-        (res.track && res.track !== t ? " · em " + TRACK_SHORT[res.track] : "")
-      : (!c.seasonDone && i === c.round ? "Próxima etapa" : "A disputar");
-    return "<div class='cal-round " + cls + "'><b>Etapa " + (i + 1) + " · " + TRACK_SHORT[t] +
-      "</b><span class='cal-event'>" + champEventName(i) + "</span>" + detail + "</div>";
-  }).join("");
+  $("career-calendar").innerHTML =
+    "<div class='cal-head'>📅 Temporada completa 2026 · <b>" +
+    Math.min(c.round, CHAMP_CALENDAR.length) + "/" + CHAMP_CALENDAR.length +
+    " etapas</b> · todas as corridas reais da Cadete, em ordem de data</div>" +
+    CHAMP_CALENDAR.map(function (r, i) {
+      var res = c.roundResults[i];
+      var cls = res ? "done" : (!c.seasonDone && i === c.round ? "now" : "");
+      var detail = res ? "Você: " + res.pos + "º · +" + res.pts + " pts"
+        : (!c.seasonDone && i === c.round ? "▶ Próxima etapa" : "A disputar");
+      return "<div class='cal-round " + cls + "'><b>" + (i + 1) + ". " + r.date +
+        " · " + TRACK_SHORT[r.track] + "</b><span class='cal-event'>" +
+        r.event + " · " + r.label + "</span>" + detail + "</div>";
+    }).join("");
   var startBtn = $("btn-career-start"), skipBtn = $("btn-career-skip");
   if (c.seasonDone) {
     startBtn.textContent = "🏆 Começar a temporada " + (c.season + 1) +
@@ -4953,6 +5065,50 @@ function render() {
   offsetLine(-(HALF - 5), 4, "rgba(255,255,255,.75)", null);
   offsetLine(0, 5, "rgba(255,255,255,.4)", [30, 34]);
 
+  // ilha pintada do grampão (Birigui): azul, branco e vermelho do Speed Park
+  if (currentDef.island) {
+    var isl = currentDef.island, icx = 0, icy = 0;
+    isl.forEach(function (p) { icx += p[0]; icy += p[1]; });
+    icx /= isl.length; icy /= isl.length;
+    [["#f2f4f7", 1], ["#2563eb", 0.76], ["#d92b2b", 0.5]].forEach(function (band) {
+      ctx.fillStyle = band[0];
+      ctx.beginPath();
+      isl.forEach(function (p, i) {
+        var x = icx + (p[0] - icx) * band[1], y = icy + (p[1] - icy) * band[1];
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath(); ctx.fill();
+    });
+  }
+  // área pintada ao lado da reta principal (Imperatriz: "MILENIUM")
+  if (currentDef.slab) {
+    var slab = currentDef.slab, scx = 0, scy = 0;
+    ctx.fillStyle = night ? "#cfd4da" : "#e9e7de";
+    ctx.beginPath();
+    slab.poly.forEach(function (p, i) {
+      scx += p[0]; scy += p[1];
+      if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+    });
+    ctx.closePath(); ctx.fill();
+    ctx.save();
+    ctx.translate(scx / slab.poly.length, scy / slab.poly.length);
+    ctx.fillStyle = "#2b2f36";
+    ctx.font = "italic 800 46px 'Barlow Condensed', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(slab.text, 0, 2);
+    ctx.restore();
+  }
+  // grid pintado atrás da linha de largada (Imperatriz)
+  if (currentDef.gridPaint) {
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 4;
+    for (var gr = 0; gr < 4; gr++) for (var gc = -1; gc <= 1; gc += 2) {
+      var gp = pointAt(-150 - gr * 165);
+      ctx.save(); ctx.translate(gp.x, gp.y); ctx.rotate(gp.ang);
+      ctx.strokeRect(-58, gc * HALF * 0.48 - 27, 116, 54);
+      ctx.restore();
+    }
+  }
+
   // poças de luz dos refletores sobre o asfalto (final noturna)
   if (night) {
     for (var fli = 0; fli < floodlights.length; fli++) {
@@ -4989,7 +5145,7 @@ function render() {
     if (ddx*ddx + ddy*ddy > viewR2) continue;
     ctx.fillStyle = "rgba(0,0,0,.25)";
     ctx.beginPath(); ctx.ellipse(ts.x + 3, ts.y + 4, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = ts.red ? "#d92b2b" : "#e8ecf1";
+    ctx.fillStyle = ts.color || (ts.red ? "#d92b2b" : "#e8ecf1");
     ctx.beginPath(); ctx.arc(ts.x, ts.y, 12.5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#23272f";
     ctx.beginPath(); ctx.arc(ts.x, ts.y, 6, 0, Math.PI * 2); ctx.fill();
@@ -5003,6 +5159,7 @@ function render() {
     ctx.fillStyle = "rgba(0,0,0,.22)";
     ctx.beginPath(); ctx.ellipse(tr.x + 8, tr.y + 12, tr.r, tr.r * 0.72, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = night ? (tr.tone < 0.5 ? "#14351f" : "#1a4529")
+                    : currentDef.forest ? (tr.tone < 0.33 ? "#1d5c2e" : tr.tone < 0.66 ? "#256f38" : "#2e8a46")
                           : (tr.tone < 0.5 ? "#256f38" : "#2e8a46");
     ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,.10)";
