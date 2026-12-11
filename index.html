@@ -43,17 +43,42 @@
   #lap-box .lap { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.05; }
   #hud-right { top: 14px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
   #minimap { width: 148px; height: 118px; padding: 6px; }
-  #times { padding: 8px 14px; font-variant-numeric: tabular-nums; text-align: right; min-width: 168px; }
+  #times { padding: 8px 14px; font-variant-numeric: tabular-nums; text-align: right; min-width: 198px; }
   #times .t { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; }
   #times .sub { font-size: 13px; color: #b9c7d8; font-variant-numeric: tabular-nums; }
   #times .sub b { color: #7ee2a0; font-weight: 600; }
   #times .lbl { font-size: 11px; letter-spacing: .14em; font-weight: 700; color: #9fb0c3; text-transform: uppercase; }
-  /* pneus: desgaste, temperatura e sujeira */
-  #tire-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14); text-align: left; }
-  #tire-head { display: flex; justify-content: space-between; align-items: baseline; }
-  #tire-pct { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; line-height: 1; }
-  #tire-bar { height: 7px; margin-top: 4px; border-radius: 4px; background: rgba(255,255,255,.16); overflow: hidden; }
+  /* pneus + dano por peça, com mini-diagrama fantasma do kart */
+  #condition-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14);
+    text-align: left; display: flex; gap: 10px; align-items: center; }
+  #kart-diagram-mini { flex: none; width: 54px; height: 68px; }
+  #condition-rows { flex: 1 1 auto; min-width: 0; }
+  #damage-worst { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #9fb0c3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* diagrama fantasma grande: aparece no canto a cada dano novo */
+  #damage-ghost { position: absolute; z-index: 8; left: 16px; bottom: 16px; width: 150px;
+    padding: 9px 12px 10px; border-radius: 16px; text-align: center; pointer-events: none;
+    background: rgba(13,18,26,.72); border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity .25s; }
+  #damage-ghost.show { opacity: 1; }
+  #damage-ghost[hidden] { display: none; }
+  body.in-menu #damage-ghost { display: none !important; }
+  #damage-ghost.quali-shift { bottom: 152px; }
+  body.touch #damage-ghost { left: 12px; width: 134px;
+    bottom: calc(372px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  body.touch #damage-ghost.quali-shift {
+    bottom: calc(314px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  #damage-ghost-title { font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: 19px; letter-spacing: .06em; color: #ffd23f; line-height: 1; }
+  #kart-diagram-big { display: block; margin: 4px auto 2px; width: 122px; height: 155px; }
+  body.touch #kart-diagram-big { width: 106px; height: 135px; }
+  #damage-ghost-parts { font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #dbe6f2; }
+  #tire-head, #damage-head { display: flex; justify-content: space-between; align-items: baseline; }
+  #damage-head { margin-top: 7px; }
+  #tire-pct, #damage-pct { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; line-height: 1; }
+  #tire-bar, #damage-bar { height: 7px; margin-top: 4px; border-radius: 4px; background: rgba(255,255,255,.16); overflow: hidden; }
   #tire-fill { display: block; height: 100%; width: 100%; border-radius: 4px; background: #37d67a; transition: width .3s linear, background .3s; }
+  #damage-fill { display: block; height: 100%; width: 0%; border-radius: 4px; background: #37d67a; transition: width .25s linear, background .3s; }
   #tire-temp { margin-top: 5px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: #8db9ff; }
   #tire-warn { margin-top: 3px; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; color: #f2c14e; }
   #tire-warn[hidden] { display: none; }
@@ -132,8 +157,8 @@
     justify-content: space-between; align-items: flex-end; padding: 0 14px calc(86px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     pointer-events: none; }
   body.touch #touch { display: flex; }
-  body.touch #speedo { bottom: auto; top: 312px; width: 96px; height: 96px; }
-  body.touch:has(#live-weather:not([hidden])) #speedo { top: 366px; }
+  body.touch #speedo { bottom: auto; top: 374px; width: 96px; height: 96px; }
+  body.touch:has(#live-weather:not([hidden])) #speedo { top: 426px; }
   body.touch #speedo .kmh { font-size: 34px; }
   .tgroup { display: flex; gap: 12px; align-items: flex-end; pointer-events: auto; }
   .tbtn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
@@ -286,7 +311,9 @@
 
   @media (max-width: 640px) {
     #minimap { width: 104px; height: 84px; }
-    #times { min-width: 132px; padding: 6px 11px; }
+    #times { min-width: 166px; padding: 6px 11px; }
+    #kart-diagram-mini { width: 46px; height: 58px; }
+    #tire-temp { font-size: 11.5px; }
     #times .t { font-size: 21px; }
     #live-weather { max-width: 196px; font-size: 12px; }
     #pos-box .pos { font-size: 34px; }
@@ -339,11 +366,17 @@
       <div class="sub"><span id="hud-elapsed-lbl">Tempo de corrida</span> <span id="hud-elapsed">0:00</span></div>
       <div class="sub">Volta atual <span id="hud-laptime">0:00.000</span></div>
       <div class="sub">Melhor volta <b id="hud-best">—</b></div>
-      <div id="tire-box">
-        <div id="tire-head"><span class="lbl">Pneu</span><span id="tire-pct">100%</span></div>
-        <div id="tire-bar"><i id="tire-fill"></i></div>
-        <div id="tire-temp">❄ PNEU FRIO</div>
-        <div id="tire-warn" hidden></div>
+      <div id="condition-box">
+        <canvas id="kart-diagram-mini" width="108" height="136" aria-label="Diagrama de dano do kart por peça"></canvas>
+        <div id="condition-rows">
+          <div id="tire-head"><span class="lbl">Pneu</span><span id="tire-pct">100%</span></div>
+          <div id="tire-bar"><i id="tire-fill"></i></div>
+          <div id="tire-temp">❄ PNEU FRIO</div>
+          <div id="damage-head"><span class="lbl">Dano</span><span id="damage-pct">0%</span></div>
+          <div id="damage-bar"><i id="damage-fill"></i></div>
+          <div id="damage-worst">Sem dano</div>
+          <div id="tire-warn" hidden></div>
+        </div>
       </div>
     </div>
     <div class="chip" id="live-weather" hidden></div>
@@ -365,6 +398,11 @@
   <button id="btn-quali-action" hidden>Pular classificação</button>
   <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
   <div class="hud" id="flag-box" hidden><span id="flag-icon"></span><span id="flag-text"></span></div>
+  <div id="damage-ghost" hidden>
+    <div id="damage-ghost-title">💥 DANO</div>
+    <canvas id="kart-diagram-big" width="244" height="310" aria-hidden="true"></canvas>
+    <div id="damage-ghost-parts"></div>
+  </div>
   <div class="hud" id="banner"></div>
   <div class="hud" id="toast"></div>
 
@@ -466,6 +504,7 @@
       <p class="field-note" id="weather-note">☀ Pista seca: aderência total, freada curta e tempos no limite.</p>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
       <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Cadete tudo é manso; na Sênior, exige mão.</p>
+      <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). Dano alto entorta a direção, o kart puxa pra um lado e perde velocidade de reta. Ultrapasse no espaço, como na pista de verdade. O <b>diagrama fantasma</b> no HUD mostra o dano por peça — <b style="color:#37d67a">verde</b> leve, <b style="color:#ffd23f">amarelo</b> efeito leve, <b style="color:#ff6b6b">vermelho</b> quebrado: pneu perde grip, eixo torto puxa pra um lado, direção torta fica imprecisa e motor danificado perde reta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
 
       <button class="btn-start" id="btn-start">🏁 LARGAR!</button>
@@ -802,7 +841,7 @@ var CATEGORIES = {
     aiPace: 0.90, aiError: 2.3,
     turn: 2.58, grip: 10.6, scaleX: 0.82, scaleY: 0.77, fairing: 0,
     tireWear: 0.55, tempSens: 0.65, rearSlide: 0.45, brakeSlide: 0.5, kerb: 0.5,
-    gridStep: 34, collision: 37,
+    gridStep: 34, bodyL: 29, bodyW: 18, aiGap: 17, aiLook: 155, dmgScale: 0.7,
     note: "Você começa na <b>Cadete</b>: kart menor, carenagem simples, até 94 km/h e aceleração suave — feita pra aprender. Os adversários também são de Cadete: mais lentos e errando mais. Faça <b>3 pódios</b> nela para desbloquear a Júnior."
   },
   junior: {
@@ -810,7 +849,7 @@ var CATEGORIES = {
     aiPace: 0.965, aiError: 1.15,
     turn: 2.72, grip: 9.5, scaleX: 0.94, scaleY: 0.90, fairing: 1,
     tireWear: 1.0, tempSens: 1.0, rearSlide: 1.0, brakeSlide: 1.0, kerb: 1.0,
-    gridStep: 40, collision: 43,
+    gridStep: 40, bodyL: 33, bodyW: 22, aiGap: 11, aiLook: 142, dmgScale: 1.0,
     note: "<b>Júnior</b>: kart médio, carenagem maior e até 116 km/h, com adversários de ritmo intermediário. Vença <b>3 corridas</b> nela para desbloquear a Sênior."
   },
   senior: {
@@ -818,7 +857,7 @@ var CATEGORIES = {
     aiPace: 1.02, aiError: 0.5,
     turn: 2.86, grip: 8.8, scaleX: 1.06, scaleY: 1.04, fairing: 2,
     tireWear: 1.45, tempSens: 1.35, rearSlide: 1.5, brakeSlide: 1.45, kerb: 1.35,
-    gridStep: 45, collision: 48,
+    gridStep: 45, bodyL: 37, bodyW: 27, aiGap: 6, aiLook: 130, dmgScale: 1.25,
     note: "<b>Sênior</b>: kart grande com carenagem completa, igual aos das fotos — até 136 km/h, aceleração forte e os adversários mais rápidos e consistentes da escola."
   }
 };
@@ -1401,7 +1440,12 @@ function makeKart(name, colorIdx, isPlayer, skill, number) {
     drifting: false, offTrack: false, onKerb: false,
     tire: 1, tireTemp: 0.18, dirt: 0, slide: 0, kerbT: 0, spinT2: 0,
     finishMs: null, lapsCompleted: 0, bestLapMs: null, lapStartMs: 0,
-    bumpT: 0, spinT: 0, spinAngle: 0, blueYield: 0, wobble: Math.random() * 10
+    bumpT: 0, spinT: 0, spinAngle: 0, blueYield: 0, wobble: Math.random() * 10,
+    /* colisão/dano por peça: zeram a cada sessão (kart novo no resetGrid) */
+    damage: 0, pullSign: 0, hitT: 0, yaw: 0,
+    parts: { tireFL: 0, tireFR: 0, tireRL: 0, tireRR: 0, axle: 0, steering: 0,
+             fairingF: 0, fairingL: 0, fairingR: 0, chassis: 0, engine: 0 },
+    knockX: 0, knockY: 0, knockVx: 0, knockVy: 0
   };
 }
 
@@ -1436,8 +1480,10 @@ function resetGrid(orderNames) {
   flags = { yellow: null, blueTarget: null, checker: null };
   yellowCooldown = 10; playerStoppedT = 0; resultSaved = false; pendingUnlock = null;
   hideFlagBox();
+  hideDamageGhost();
   camAngle = player.angle;
   updateHUD(true);
+  drawMiniDiagram(true);
 }
 
 /* Modo demonstração atrás do menu: todos circulam pela pista */
@@ -1583,7 +1629,16 @@ function tireGripFactor(k) {
   var wear = 1 - (1 - k.tire) * 0.38;                      // pneu gasto perde até ~38%
   var dirt = 1 - k.dirt * 0.28;                            // pneu sujo
   var kerb = k.kerbT > 0 ? 1 - 0.20 * categoryDef(currentCategory).kerb : 1;
-  return clamp(wear * tireTempFactor(k.tireTemp) * dirt * kerb, 0.42, 1);
+  /* pneu danificado (amarelo/vermelho no diagrama) perde aderência */
+  var tireDmg = 1;
+  if (k.parts) {
+    var effs = [partEffect(k.parts.tireFL), partEffect(k.parts.tireFR),
+                partEffect(k.parts.tireRL), partEffect(k.parts.tireRR)];
+    var avgEff = (effs[0] + effs[1] + effs[2] + effs[3]) / 4;
+    var worstEff = Math.max(effs[0], effs[1], effs[2], effs[3]);
+    tireDmg = 1 - avgEff * 0.26 - worstEff * 0.10;
+  }
+  return clamp(wear * tireTempFactor(k.tireTemp) * dirt * kerb * tireDmg, 0.38, 1);
 }
 function tireTempLabel(t) {
   if (t < 0.35) return ["❄ PNEU FRIO", "#8db9ff"];
@@ -1658,18 +1713,33 @@ function updatePlayer(dt, inp, autopilot) {
   /* pneu frio/gasto/sujo: direção imprecisa (vira menos e responde pior) */
   var turn = cat.turn * speedFactor * (0.75 + gripF * 0.25) *
     (drifting ? (isRain() ? 1.74 : 1.5) : (isRain() ? 0.94 : 1)) * (fwd < -5 ? -1 : 1);
+  /* barra de direção torta: vira menos e impreciso (folga no volante) */
+  var steerEff = partEffect(k.parts.steering);
+  turn *= 1 - steerEff * 0.22;
+  var steerIn = steer * (1 - steerEff * 0.18);
+  if (steerEff > 0 && fwd > 60)
+    steerIn += Math.sin(performance.now() / 95 + k.wobble) * steerEff * 0.07 * speedRatio;
   if (isRain() && drifting) k.angle += steer * 0.4 * dt;  // traseira solta: fácil de rodar
-  k.angle += steer * turn * dt;
+  k.angle += steerIn * turn * dt;
+  /* eixo traseiro torto: o kart puxa pro lado da batida — corrigir no volante */
+  if (!autopilot && fwd > 40) {
+    var pull = partEffect(k.parts.axle) * 0.20 + partEffect(k.parts.chassis) * 0.05;
+    if (pull > 0) k.angle += k.pullSign * pull * speedFactor * dt;
+  }
   fx = Math.cos(k.angle); fy = Math.sin(k.angle);
 
   var maxSpeed = isRain() ? cat.playerMax * 0.93 : cat.playerMax;
   /* pneu gasto também custa velocidade de curva/reta no fim da corrida */
   maxSpeed *= 1 - (1 - k.tire) * 0.045;
+  /* motor danificado perde reta; carenagem quebrada arrasta */
+  maxSpeed *= 1 - partEffect(k.parts.engine) * 0.13
+    - (partEffect(k.parts.fairingF) + partEffect(k.parts.fairingL) + partEffect(k.parts.fairingR)) / 3 * 0.03;
   if (k.offTrack) maxSpeed = Math.min(maxSpeed, cat.playerMax * (isRain() ? 0.40 : 0.46));
   if (inp.gas) {
     /* acelerar virando com a traseira escapando desperdiça tração */
     var traction = 1 - k.slide * 0.35;
     var accel = (isRain() ? 290 : 400) * cat.accel * traction *
+      (1 - partEffect(k.parts.engine) * 0.18) *
       (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55);
     if (fwd < maxSpeed) fwd += accel * dt;
   } else if (inp.brake) {
@@ -1734,6 +1804,20 @@ function updatePlayer(dt, inp, autopilot) {
     if (k.onKerb) wear += 0.0006;
     var durationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
     k.tire = clamp(k.tire - wear * cat.tireWear * durationScale * (isRain() ? 0.65 : 1) * dt, 0.08, 1);
+    /* abuso também machuca o pneu como peça (diagrama): derrapar e
+       frear virando rasgam principalmente os traseiros (freio só atrás) */
+    var abuseRear = 0, abuseFront = 0;
+    if (drifting) { abuseRear += 0.0052; abuseFront += 0.0030; }
+    if (k.slide > 0.3) abuseRear += k.slide * 0.0042;
+    if (inp.brake && fwd > cat.playerMax * 0.35 && steer !== 0) { abuseRear += 0.0042; abuseFront += 0.0014; }
+    if (k.onKerb && speedRatio > 0.5) { abuseRear += 0.0016; abuseFront += 0.0016; }
+    if (abuseRear > 0 || abuseFront > 0) {
+      var abuseScale = cat.tireWear * durationScale * (isRain() ? 0.65 : 1) * dt;
+      addPartDamage(k, "tireRL", abuseRear * abuseScale, false);
+      addPartDamage(k, "tireRR", abuseRear * abuseScale, false);
+      addPartDamage(k, "tireFL", abuseFront * abuseScale, false);
+      addPartDamage(k, "tireFR", abuseFront * abuseScale, false);
+    }
   }
 
   // barreira de pneus
@@ -1744,6 +1828,13 @@ function updatePlayer(dt, inp, autopilot) {
     if (outward > 0) { k.vx -= outward * dx / d * 1.4; k.vy -= outward * dy / d * 1.4; }
     k.vx *= 0.72; k.vy *= 0.72; shake = Math.min(shake + 5, 9);
     beep(90, 0.12, 0.14, "square");
+    /* bater na barreira de pneus também entorta: dano pelo impacto */
+    if (outward > 90 && k.hitT <= 0) {
+      k.hitT = 0.4;
+      var blx = (dx / d) * Math.cos(k.angle) + (dy / d) * Math.sin(k.angle);
+      var bly = -(dx / d) * Math.sin(k.angle) + (dy / d) * Math.cos(k.angle);
+      distributeImpactDamage(k, Math.pow((outward - 90) / 300, 1.3) * 0.10 * cat.dmgScale, blx, bly);
+    }
     nearestOnTrack(k);
   }
   if (k.offTrack && Math.abs(fwd) > 120) shake = Math.max(shake, 1.6);
@@ -1760,6 +1851,11 @@ function updatePlayer(dt, inp, autopilot) {
   } else if (k.dirt > 0.25 && Math.abs(fwd) > 160 && Math.random() < dt * 14) {
     /* sujeira soltando do pneu ao voltar pro asfalto */
     spawnParticle(rx, ry, (Math.random()-0.5)*60, (Math.random()-0.5)*60, 0.45, 6 + Math.random()*6, "rgba(150,120,80,");
+  }
+  if (k.parts.engine > 0.67 && Math.abs(fwd) > 90 && Math.random() < dt * 9) {
+    /* fumaça discreta do kart muito danificado */
+    spawnParticle(rx, ry, -k.vx * 0.12 + (Math.random()-0.5)*30,
+      -k.vy * 0.12 + (Math.random()-0.5)*30, 0.8, 8 + Math.random()*7, "rgba(70,76,86,");
   }
   if (isRain() && Math.abs(fwd) > 165 && Math.random() < dt * 30) {
     for (var sp = 0; sp < 2; sp++) {
@@ -1784,13 +1880,21 @@ function updateAI(dt, demo) {
       var gap = k.total - player.total;
       if (gap > 900) base *= 0.965; else if (gap < -900) base *= 1.03;
     }
-    /* pneu do adversário: frio no começo, gasto no fim — ritmo varia */
-    if (!demo) base *= 0.965 + tireTempFactor(k.tireTemp) * 0.035 - (1 - k.tire) * 0.055;
+    /* pneu do adversário: frio no começo, gasto no fim — ritmo varia;
+       dano de batida também custa ritmo, igual ao jogador */
+    if (!demo) base *= (0.965 + tireTempFactor(k.tireTemp) * 0.035 - (1 - k.tire) * 0.055)
+      * (1 - Math.max(0, k.damage - 0.2) * 0.09);
     /* Cadete freia mais cedo nas curvas; Sênior mantém o ritmo */
     var curveLoss = (isRain() ? 0.63 : 0.52) + (cat.aiError - 1) * 0.035
       + (demo ? 0 : (1 - k.tire) * 0.10 + (1 - tireTempFactor(k.tireTemp)) * 0.08);
     var target = base * clamp(1 - curve * curveLoss, isRain() ? 0.33 : 0.40, 1);
-    if (k.bumpT > 0) { target *= 0.55; k.bumpT -= dt; }
+    /* tranco de colisão: perde ritmo proporcional à batida e se recupera */
+    if (k.bumpT > 0) { target *= clamp(1 - k.bumpT * 0.45, 0.55, 1); k.bumpT -= dt; }
+    /* empurrado pra fora da pista: grama segura o kart até voltar */
+    var knockLat = -k.knockX * Math.sin(k.tangent) + k.knockY * Math.cos(k.tangent);
+    var effLane = k.lane + knockLat;
+    if (Math.abs(effLane) > HALF + 4)
+      target = Math.min(target, cat.aiMax * (isRain() ? 0.38 : 0.45));
     /* rodada: na chuva o risco é bem maior — gera bandeira amarela */
     if (!demo && state === "racing" && raceTime > 12 && yellowCooldown <= 0 && !flags.yellow &&
         k.spinT <= 0 && k.finishMs == null && curve > 0.22 && k.speed > cat.aiMax * 0.52 &&
@@ -1819,40 +1923,149 @@ function updateAI(dt, demo) {
     }
     /* bandeira azul: retardatário abre passagem pro líder */
     if (!demo && state === "racing" && k.blueYield) target *= 0.78;
+
+    /* --- DESVIO: kart é sólido, então a IA procura espaço em vez de
+       atravessar quem está na frente/ao lado (jogador incluído).
+       Cadete deixa margem maior e tira o pé ao lado do jogador;
+       Sênior disputa roda a roda com margem mínima. Atrás de alguém
+       sem espaço lateral, segue no ritmo dele até abrir a ultrapassagem
+       — nada de bater de propósito nem virar alvo parado. --- */
+    var laneLimit = 63 - cat.fairing * 4;   // kart maior usa menos a largura da pista
+    var desiredGap = cat.bodyW * 2 + cat.aiGap;          // distância lateral centro a centro
+    var look = Math.min(cat.aiLook, 58 + k.speed * 0.30); // olha mais longe em velocidade
+    var tx = Math.cos(k.tangent), ty = Math.sin(k.tangent);
+    var threat = null, threatScore = -1;
+    if (k.spinT <= 0) {
+      for (var j = 0; j < karts.length; j++) {
+        var o = karts[j]; if (o === k) continue;
+        var dx = o.x - k.x, dy = o.y - k.y;
+        var ahead = dx * tx + dy * ty;
+        var side = -dx * ty + dy * tx;
+        if (ahead < -cat.bodyL * 2 - 24 || ahead > look) continue;
+        if (Math.abs(side) > desiredGap + 22) continue;
+        var score = (ahead < 0 ? 0.35 : 1 - ahead / look)
+          + (1 - Math.abs(side) / (desiredGap + 22)) * 0.6;
+        if (score > threatScore) {
+          threatScore = score;
+          threat = { kart: o, ahead: ahead, side: side };
+        }
+      }
+    }
+    var avoiding = false;
+    if (threat) {
+      var oSpeed = threat.kart.isPlayer ? Math.max(0, threat.kart.speed) : threat.kart.speed;
+      if (threat.kart.spinT > 0) oSpeed = Math.min(oSpeed, 40);
+      var dir = threat.side >= 0 ? -1 : 1;
+      if (Math.abs(threat.side) < 6) dir = k.lane > laneLimit * 0.4 ? -1 : k.lane < -laneLimit * 0.4 ? 1 : (k.lane >= 0 ? -1 : 1);
+      var oLane = k.lane + threat.side;
+      var desiredLane = clamp(oLane + dir * desiredGap, -laneLimit, laneLimit);
+      /* se o lado escolhido está ocupado por outro kart, tenta o outro
+         lado em vez de espremer os três na mesma faixa */
+      var laneOccupied = function (cand) {
+        for (var oj = 0; oj < karts.length; oj++) {
+          var oo = karts[oj]; if (oo === k || oo === threat.kart) continue;
+          var odx = oo.x - k.x, ody = oo.y - k.y;
+          var oahead = odx * tx + ody * ty;
+          var oside = -odx * ty + ody * tx;
+          if (oahead > -cat.bodyL * 2 - 16 && oahead < cat.bodyL * 2 + 30 &&
+              Math.abs((k.lane + oside) - cand) < desiredGap - 4) return true;
+        }
+        return false;
+      };
+      var squeezed = false;
+      if (laneOccupied(desiredLane)) {
+        var altLane = clamp(oLane - dir * desiredGap, -laneLimit, laneLimit);
+        if (!laneOccupied(altLane) && Math.abs(altLane - oLane) > cat.bodyW * 2) {
+          dir = -dir; desiredLane = altLane;
+        } else {
+          /* sem espaço livre dos dois lados: segura a linha e segue
+             atrás, em vez de espremer o bolo inteiro */
+          desiredLane = k.lane; squeezed = true;
+        }
+      }
+      var launchHold = !demo && state === "racing" && raceTime < 2.0;
+      if (!launchHold) { k.laneTarget = desiredLane; avoiding = true; }
+      /* sem espaço lateral (borda da pista): segue atrás em vez de espremer */
+      if (threat.ahead > 0 && (squeezed || Math.abs(desiredLane - oLane) < cat.bodyW * 2 + 2))
+        target = Math.min(target, oSpeed + 16);
+      /* atrás e alinhado: aproxima só até a distância segura; conforme
+         abre o lado pra ultrapassar, o limite de ritmo vai soltando */
+      if (threat.ahead > 0 && Math.abs(threat.side) < cat.bodyW * 2 + 8) {
+        var gapAhead = threat.ahead - cat.bodyL * 2;
+        var allowedClosing = clamp((gapAhead - 4) * 1.1, 0, 85);
+        var sideFactor = clamp((Math.abs(threat.side) - (cat.bodyW * 2 - 4)) / 18, 0, 1);
+        target = Math.min(target, oSpeed + allowedClosing + sideFactor * 125);
+      }
+      /* Cadete espaçosa: ao lado do jogador, tira um pouco o pé */
+      if (cat.fairing === 0 && threat.kart.isPlayer && threat.ahead > 8 &&
+          threat.ahead < cat.bodyL * 2 && Math.abs(threat.side) < desiredGap)
+        target *= 0.93;
+    }
+    k.laneTimer -= dt;
+    if (k.laneTimer <= 0) {
+      k.laneTimer = 2.5 + Math.random() * 4;
+      if (!threat && Math.abs(k.lane) <= laneLimit && curve < 0.38) {
+        var candLane = clamp((Math.random() * 2 - 1) * laneLimit, -laneLimit, laneLimit);
+        var candFree = true;
+        for (var cj = 0; cj < karts.length; cj++) {
+          var co = karts[cj]; if (co === k) continue;
+          var cdx = co.x - k.x, cdy = co.y - k.y;
+          var cahead = cdx * tx + cdy * ty;
+          var cside = -cdx * ty + cdy * tx;
+          if (cahead > -80 && cahead < 115 &&
+              Math.abs((k.lane + cside) - candLane) < desiredGap) { candFree = false; break; }
+        }
+        /* no bolo, segura a linha: troca de faixa só com pista livre
+           ao redor — ultrapassagem quem resolve é o desvio */
+        for (var nj = 0; nj < karts.length; nj++) {
+          var no = karts[nj]; if (no === k) continue;
+          if (Math.hypot(no.x - k.x, no.y - k.y) < 175) { candFree = false; break; }
+        }
+        if (candFree) k.laneTarget = candLane;
+      }
+    }
+    if (!demo && state === "racing" && k.blueYield)
+      k.laneTarget = k.lane >= 0 ? laneLimit : -laneLimit;
+    else if (!demo && state === "racing" && inYellowZone(k) &&
+             !(threat && threat.ahead < cat.bodyL * 2 + 24))
+      k.laneTarget = k.lane;
+    else if (Math.abs(k.lane) > laneLimit && !avoiding)
+      k.laneTarget = (k.lane >= 0 ? 1 : -1) * laneLimit * 0.65;   // volta pra pista
+
     var rate = k.speed < target ? (isRain() ? 215 : 300) * cat.accel
       : (isRain() ? 450 : 620) * cat.brake;
     k.speed += clamp(target - k.speed, -rate * dt, rate * dt);
     k.s += k.speed * dt;
     k.total = k.s;
 
-    var laneLimit = 62 - cat.fairing * 5;   // kart maior usa menos a largura da pista
-    k.laneTimer -= dt;
-    if (k.laneTimer <= 0) {
-      k.laneTimer = 2.5 + Math.random() * 4;
-      k.laneTarget = clamp((Math.random() * 2 - 1) * laneLimit, -laneLimit, laneLimit);
-    }
-    // desvia de quem está logo à frente
-    for (var j = 0; j < karts.length; j++) {
-      var o = karts[j]; if (o === k) continue;
-      var ds = o.total - k.total;
-      var oLane = o.isPlayer ? (o.laneApprox || 0) : o.lane;
-      if (ds > 8 && ds < 95 && Math.abs(oLane - k.lane) < 34 && (!o.isPlayer || state === "quali"))
-        k.laneTarget = clamp(k.lane + (k.lane <= oLane ? -46 : 46), -laneLimit, laneLimit);
-    }
-    if (!demo && state === "racing" && k.blueYield) k.laneTarget = k.lane >= 0 ? laneLimit : -laneLimit;
-    else if (!demo && state === "racing" && inYellowZone(k)) k.laneTarget = k.lane;
-    k.lane += clamp(k.laneTarget - k.lane, -46 * dt, 46 * dt);
+    var laneRate = (avoiding ? 54 + cat.fairing * 12 : 46) * (curve > 0.38 && !avoiding ? 0.55 : 1);
+    var laneBefore = k.lane;
+    k.lane += clamp(k.laneTarget - k.lane, -laneRate * dt, laneRate * dt);
+    var laneVel = dt > 0 ? (k.lane - laneBefore) / dt : 0;
+
+    /* empurrão de colisão: deslocamento livre que a mola traz de volta
+       pra linha de corrida em ~1s — desliza, não trava */
+    k.knockVx += (-k.knockX * 2.6 - k.knockVx * 2.8) * dt;
+    k.knockVy += (-k.knockY * 2.6 - k.knockVy * 2.8) * dt;
+    k.knockX += k.knockVx * dt; k.knockY += k.knockVy * dt;
+    var knockMag = Math.hypot(k.knockX, k.knockY);
+    if (knockMag > 130) { k.knockX *= 130 / knockMag; k.knockY *= 130 / knockMag; }
+    k.yaw *= Math.exp(-3.0 * dt);
+
     var p = pointAt(k.s);
-    var nx = p.x + p.nx * k.lane, ny = p.y + p.ny * k.lane;
-    k.angle = Math.atan2(ny - k.y, nx - k.x) && k.speed > 5 ? Math.atan2(ny - k.y, nx - k.x) : p.ang;
-    if (Math.hypot(nx - k.x, ny - k.y) > 4 && k.speed > 5) k.angle = Math.atan2(ny - k.y, nx - k.x);
-    else k.angle = p.ang;
+    var nx = p.x + p.nx * k.lane + k.knockX, ny = p.y + p.ny * k.lane + k.knockY;
+    k.angle = p.ang + Math.atan2(laneVel * 0.65, Math.max(k.speed, 70)) + k.yaw;
     if (k.spinT > 0) k.angle = p.ang + k.spinAngle;
-    k.x = nx; k.y = ny; k.tangent = p.ang; k.nearIdx = p.idx; k.offTrack = false; k.drifting = false;
+    k.x = nx; k.y = ny; k.tangent = p.ang; k.nearIdx = p.idx; k.drifting = false;
+    knockLat = k.knockX * p.nx + k.knockY * p.ny;
+    k.laneApprox = k.lane + knockLat;
+    k.distCenter = Math.abs(k.laneApprox);
+    k.offTrack = k.distCenter > HALF + 6;
     if (!demo && k.speed > 40) {
       var aiRatio = clamp(k.speed / cat.aiMax, 0, 1);
       var aggression = 1.25 - k.skill;   // adversário mais lento força mais o kart
-      var aiWear = aiRatio * aiRatio * 0.00009 + curve * 0.00045 * aggression;
+      var aiWear = aiRatio * aiRatio * 0.00009 + curve * 0.00045 * aggression
+        + (k.offTrack ? 0.0006 : 0);
       var aiDurationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
       k.tire = clamp(k.tire - aiWear * cat.tireWear * aiDurationScale * (isRain() ? 0.65 : 1) * dt, 0.08, 1);
       var aiTarget = (0.18 + clamp(aiRatio * 0.55 + curve * 0.55 * aggression, 0, 1.3) * 0.75)
@@ -1860,32 +2073,268 @@ function updateAI(dt, demo) {
       k.tireTemp = clamp(k.tireTemp + (aiTarget - k.tireTemp) *
         0.025 * cat.tempSens * (isRain() ? 0.6 : 1) * dt, 0, 1.35);
     }
-    k.vx = Math.cos(k.angle) * k.speed; k.vy = Math.sin(k.angle) * k.speed;
+    k.vx = Math.cos(p.ang) * k.speed + p.nx * laneVel + k.knockVx;
+    k.vy = Math.sin(p.ang) * k.speed + p.ny * laneVel + k.knockVy;
     if (isRain() && k.speed > cat.aiMax * 0.42 && Math.random() < dt * 17) {
       spawnParticle(k.x - Math.cos(p.ang) * 24 * cat.scaleX + (Math.random() - 0.5) * 20,
         k.y - Math.sin(p.ang) * 24 * cat.scaleX + (Math.random() - 0.5) * 20,
         -k.vx * 0.3 + (Math.random() - 0.5) * 80, -k.vy * 0.3 + (Math.random() - 0.5) * 80,
         0.5, 10 + Math.random() * 10, "rgba(205,228,248,");
     }
-
+    if (k.offTrack && k.speed > 130 && Math.random() < dt * 16) {
+      spawnParticle(k.x, k.y, (Math.random() - 0.5) * 70, (Math.random() - 0.5) * 70,
+        0.6, 8 + Math.random() * 7, "rgba(150,120,80,");
+    }
   }
 }
 
-function collideKarts() {
-  for (var i = 0; i < karts.length; i++) {
-    var o = karts[i]; if (o.isPlayer) continue;
-    var dx = player.x - o.x, dy = player.y - o.y, d = Math.hypot(dx, dy);
-    var collideDist = categoryDef(currentCategory).collision;
-    if (d > 0.01 && d < collideDist) {
-      var push = (collideDist - d);
-      player.x += dx / d * push; player.y += dy / d * push;
-      var rel = (player.vx - o.vx) * dx / d + (player.vy - o.vy) * dy / d;
-      if (rel < 0) {
-        player.vx -= rel * dx / d * 0.9; player.vy -= rel * dy / d * 0.9;
-        player.vx *= 0.88; player.vy *= 0.88;
-        o.bumpT = 0.45; shake = Math.min(shake + 3.5, 8);
-        beep(110, 0.1, 0.12, "square");
+/* ================= Colisão e dano por peça =================
+   Kart de verdade é sólido e sem suspensão: encostão esfrega e perde
+   ritmo, batida de lado empurra o outro pra fora (ou roda, se pegar na
+   traseira), batida atrás transfere momento e desestabiliza os dois.
+   Nada trava seco: o contato resolve deslizando (separação + impulso
+   com pouco rebote + atrito tangencial que raspa velocidade e pneu).
+   O dano é POR PEÇA, conforme a geometria do impacto, em três graus:
+   verde (leve, sem efeito), amarelo (efeito leve), vermelho (forte).
+   Pneu amarelo/vermelho perde grip; eixo torto puxa pra um lado; barra
+   de direção torta deixa a direção imprecisa; motor perde reta. */
+var PART_NAMES = {
+  tireFL: "Pneu dianteiro esquerdo", tireFR: "Pneu dianteiro direito",
+  tireRL: "Pneu traseiro esquerdo", tireRR: "Pneu traseiro direito",
+  axle: "Eixo traseiro", steering: "Barra de direção",
+  fairingF: "Carenagem frontal", fairingL: "Carenagem esquerda",
+  fairingR: "Carenagem direita", chassis: "Chassi/banco", engine: "Motor"
+};
+var PART_SHORT = {
+  tireFL: "Pneu DE", tireFR: "Pneu DD", tireRL: "Pneu TE", tireRR: "Pneu TD",
+  axle: "Eixo", steering: "Direção", fairingF: "Carenagem frontal",
+  fairingL: "Carenagem esq.", fairingR: "Carenagem dir.",
+  chassis: "Chassi/banco", engine: "Motor"
+};
+function partGrade(v) { return v >= 0.67 ? 2 : v >= 0.34 ? 1 : 0; }  // 0 verde · 1 amarelo · 2 vermelho
+function partEffect(v) {  // verde não tem efeito prático; amarelo leve; vermelho forte
+  return v < 0.34 ? 0 : Math.pow((v - 0.34) / 0.66, 1.15);
+}
+function overallDamage(k) {
+  var p = k.parts;
+  return (p.tireFL + p.tireFR + p.tireRL + p.tireRR) / 4 * 0.22
+    + p.axle * 0.16 + p.steering * 0.16 + p.engine * 0.18
+    + (p.fairingF + p.fairingL + p.fairingR) / 3 * 0.14 + p.chassis * 0.14;
+}
+function worstPart(k) {
+  var best = null, bv = -1;
+  for (var key in k.parts) if (k.parts[key] > bv) { bv = k.parts[key]; best = key; }
+  return [best, bv];
+}
+var damageToastAt = 0;
+function addPartDamage(k, part, amount, showGhost) {
+  if (!k.parts || amount <= 0) return;
+  var prev = k.parts[part];
+  var next = clamp(prev + amount, 0, 1);
+  if (next === prev) return;
+  k.parts[part] = next;
+  k.damage = overallDamage(k);
+  if (!k.isPlayer || state === "finished" || state === "menu") return;
+  var crossed = partGrade(next) > partGrade(prev);
+  if (crossed && partGrade(next) >= 1 && performance.now() - damageToastAt > 2600) {
+    damageToastAt = performance.now();
+    showToast(partGrade(next) === 2
+      ? "🔴 " + PART_NAMES[part] + " quebrado — efeito forte!"
+      : "🟡 " + PART_NAMES[part] + " danificado — efeito leve", 2800);
+    beep(partGrade(next) === 2 ? 220 : 330, 0.22, 0.14, "square");
+  }
+  if (showGhost || crossed) showDamageGhost([part]);
+}
+/* Distribui o dano do impacto pelas peças conforme de onde veio a
+   batida, no referencial do kart: (lx, ly) aponta do centro do kart
+   pro ponto de contato (lx>0 frente, lx<0 trás, ly>0 direita). */
+function distributeImpactDamage(k, amount, lx, ly) {
+  if (amount <= 0) return null;
+  var side = ly >= 0 ? "R" : "L";
+  var list;
+  if (lx > 0.55) {           // batida de frente: carenagem + barra de direção
+    list = [["fairingF", 2.6], ["steering", 1.5], ["tireF" + side, 1.1], ["chassis", 0.5]];
+  } else if (lx < -0.55) {   // batida atrás: motor + eixo traseiro
+    list = [["engine", 2.2], ["axle", 1.8], ["tireR" + side, 1.1], ["fairing" + side, 0.7]];
+  } else {                   // batida de lado: carenagem/eixo ou direção daquele lado
+    list = [["fairing" + side, 2.6],
+            [lx < 0 ? "tireR" + side : "tireF" + side, 1.3],
+            [lx < 0 ? "axle" : "steering", 1.55],
+            [lx < 0 ? "tireF" + side : "tireR" + side, 0.6],
+            ["chassis", 0.6]];
+  }
+  if (Math.abs(ly) > 0.25) k.pullSign = ly > 0 ? 1 : -1;
+  var hitParts = [];
+  list.forEach(function (it) {
+    addPartDamage(k, it[0], amount * it[1], false);
+    hitParts.push(it[0]);
+  });
+  /* diagrama fantasma aparece a cada dano relevante do jogador */
+  if (k.isPlayer && amount * 2.6 > 0.018 && state !== "finished" && state !== "menu")
+    showDamageGhost(hitParts);
+  return list[0][0];
+}
+
+function moveKart(k, mx, my) {
+  k.x += mx; k.y += my;
+  if (k.isPlayer) return;
+  /* adversário anda em (s, lane): converte o empurrão pra esse
+     referencial pra ele ficar deslocado de verdade (pode sair da
+     pista) e voltar no ritmo dele, sem a mola brigar com o contato */
+  var tx = Math.cos(k.tangent), ty = Math.sin(k.tangent);
+  var ds = mx * tx + my * ty;
+  var dl = -mx * ty + my * tx;
+  k.s += ds * 0.65; k.total = k.s;
+  k.lane = clamp(k.lane + dl * 0.65, -(BARRIER - 10), BARRIER - 10);
+  k.knockX += mx * 0.35; k.knockY += my * 0.35;
+  if (Math.abs(k.lane) > 62 - categoryDef(currentCategory).fairing * 5)
+    k.laneTarget = clamp(k.laneTarget, -62, 62);
+}
+function applyImpulse(k, ix, iy) {
+  if (k.isPlayer) { k.vx += ix; k.vy += iy; return; }
+  var tx = Math.cos(k.tangent), ty = Math.sin(k.tangent);
+  k.speed = clamp(k.speed + ix * tx + iy * ty, 0, categoryDef(currentCategory).aiMax * 1.2);
+  k.knockVx += ix * 0.55; k.knockVy += iy * 0.55;
+  k.vx += ix; k.vy += iy;
+}
+function destabilize(k, closing, lx, ly) {
+  var sideHit = Math.abs(lx) <= 0.55;
+  var dir = ly >= 0 ? 1 : -1;
+  if (k.isPlayer) {
+    if (closing > 85) {
+      k.slide = clamp(k.slide + clamp((closing - 85) / 260, 0, 0.65) * (sideHit ? 1 : 0.45), 0, 1.15);
+      k.angle += dir * clamp(closing / 950, 0, 0.16) * (sideHit ? 1 : 0.4);
+      if (k.slide >= 0.85) k.spinDir = dir;
+    }
+    return;
+  }
+  k.bumpT = Math.max(k.bumpT, clamp(0.10 + closing / 380, 0.10, 0.85));
+  k.yaw += dir * clamp(closing / 1100, 0, 0.22) * (sideHit ? 1 : 0.4);
+  /* toque forte na traseira de lado (o clássico "pit maneuver"): roda.
+     Cadete perdoa mais; Sênior, mais rápido, roda mais fácil. */
+  var cat = categoryDef(currentCategory);
+  var spinAt = cat.fairing === 0 ? 238 : cat.fairing === 1 ? 208 : 188;
+  if (lx < -0.25 && Math.abs(ly) > 0.45 && closing > spinAt &&
+      k.speed > 120 && k.spinT <= 0) {
+    k.spinT = Math.min(2.4, 1.6 + closing / 420); k.spinAngle = 0;
+    if (state === "racing") showToast("💥 " + k.name + " rodou no contato!", 2600);
+  }
+}
+var hitSoundT = 0;
+function collideKarts(dt) {
+  dt = dt || 0.016;
+  var cat = categoryDef(currentCategory);
+  var hl = cat.bodyL, hw = cat.bodyW;
+  karts.forEach(function (k) { if (k.hitT > 0) k.hitT -= dt; });
+  if (hitSoundT > 0) hitSoundT -= dt;
+  /* duas passadas de separação: no bolo de karts, ninguém fica
+     sobreposto nem travado — todo mundo desliza pra fora */
+  for (var iter = 0; iter < 2; iter++) {
+    for (var i = 0; i < karts.length; i++) {
+      for (var j = i + 1; j < karts.length; j++) {
+        var a = karts[i], b = karts[j];
+        var dx = b.x - a.x, dy = b.y - a.y;
+        var dist2 = dx * dx + dy * dy;
+        var broad = (hl + hw) * 2 + 14;
+        if (dist2 > broad * broad) continue;
+        var afx = Math.cos(a.angle), afy = Math.sin(a.angle);
+        var bfx = Math.cos(b.angle), bfy = Math.sin(b.angle);
+        /* SAT em retângulos orientados (o corpo real do kart, bico à
+           traseira): acha o eixo de menor penetração */
+        var axes = [[afx, afy], [-afy, afx], [bfx, bfy], [-bfy, bfx]];
+        var minOverlap = 1e9, nx = 0, ny = 0, separated = false;
+        for (var ax = 0; ax < 4; ax++) {
+          var ux = axes[ax][0], uy = axes[ax][1];
+          var ra = hl * Math.abs(ux * afx + uy * afy) + hw * Math.abs(-ux * afy + uy * afx);
+          var rb = hl * Math.abs(ux * bfx + uy * bfy) + hw * Math.abs(-ux * bfy + uy * bfx);
+          var proj = dx * ux + dy * uy;
+          var overlap = ra + rb - Math.abs(proj);
+          if (overlap < 0) { separated = true; break; }
+          if (overlap < minOverlap) {
+            minOverlap = overlap;
+            var sgn = proj >= 0 ? 1 : -1;
+            nx = ux * sgn; ny = uy * sgn;   // normal de a pra b
+          }
+        }
+        if (separated) continue;
+        /* separação posicional meio a meio, com folguinha pra deslizar */
+        var push = (minOverlap + 0.6) / 2;
+        moveKart(a, -nx * push, -ny * push);
+        moveKart(b, nx * push, ny * push);
+        if (iter > 0) continue;
+        /* troca de momento: pouco rebote (para-choque de kart), o resto
+           vira perda de velocidade e escorregada lateral */
+        var rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+        var vn = rvx * nx + rvy * ny;
+        var closing = -vn;
+        var txv = -ny, tyv = nx;
+        var vt = rvx * txv + rvy * tyv;
+        var impulse = 0;
+        if (vn < 0) {
+          var rest = closing > 140 ? 0.16 : 0.07;
+          impulse = -(1 + rest) * vn / 2;
+          applyImpulse(a, -impulse * nx, -impulse * ny);
+          applyImpulse(b, impulse * nx, impulse * ny);
+        }
+        /* atrito do esfregão: raspa velocidade tangencial dos dois */
+        if (Math.abs(vt) > 24) {
+          var jt = clamp(-vt * 0.15, -Math.max(impulse, 16) * 0.75, Math.max(impulse, 16) * 0.75);
+          applyImpulse(a, -jt * txv, -jt * tyv);
+          applyImpulse(b, jt * txv, jt * tyv);
+          /* esfregar gasta pneu e machuca carenagem/pneu do lado */
+          var rubWear = Math.abs(vt) * dt * 0.000012 * cat.tireWear;
+          a.tire = clamp(a.tire - rubWear, 0.08, 1);
+          b.tire = clamp(b.tire - rubWear, 0.08, 1);
+          var rubDmg = Math.abs(vt) * dt * 0.00010 * cat.dmgScale
+            * ((a.isPlayer || b.isPlayer) ? 1 : 0.35);
+          var aLy = -nx * afy + ny * afx, bLy = nx * bfy - ny * bfx;
+          addPartDamage(a, aLy >= 0 ? "fairingR" : "fairingL", rubDmg, false);
+          addPartDamage(b, bLy >= 0 ? "fairingR" : "fairingL", rubDmg, false);
+          addPartDamage(a, aLy >= 0 ? "tireRR" : "tireRL", rubDmg * 0.6, false);
+          addPartDamage(b, bLy >= 0 ? "tireRR" : "tireRL", rubDmg * 0.6, false);
+        }
+        if (closing > 35) {
+          var dmg = Math.min(0.30, Math.pow((closing - 35) / 260, 1.35) * 0.16 * cat.dmgScale)
+            * ((a.isPlayer || b.isPlayer) ? 1 : clamp((closing - 55) / 140, 0, 0.5));
+          var aLx = nx * afx + ny * afy, aLy2 = -nx * afy + ny * afx;
+          var bLx = -nx * bfx - ny * bfy, bLy2 = nx * bfy - ny * bfx;
+          if (a.hitT <= 0) { a.hitT = 0.35; distributeImpactDamage(a, dmg, aLx, aLy2); }
+          if (b.hitT <= 0) { b.hitT = 0.35; distributeImpactDamage(b, dmg, bLx, bLy2); }
+          destabilize(a, closing, aLx, aLy2);
+          destabilize(b, closing, bLx, bLy2);
+          /* faísca/poeira curta no ponto de contato */
+          var cxp = (a.x + b.x) / 2, cyp = (a.y + b.y) / 2;
+          var nParts = Math.round(clamp(closing / 30, 3, 11));
+          for (var pi2 = 0; pi2 < nParts; pi2++) {
+            var spark = pi2 % 3 !== 2;
+            spawnParticle(cxp, cyp,
+              (Math.random() - 0.5) * 150 + nx * (Math.random() - 0.5) * 90,
+              (Math.random() - 0.5) * 150 + ny * (Math.random() - 0.5) * 90,
+              spark ? 0.32 : 0.55, spark ? 3.5 + Math.random() * 3 : 7 + Math.random() * 6,
+              spark ? "rgba(255,196,84," : "rgba(190,198,208,");
+          }
+          if ((a.isPlayer || b.isPlayer) && closing > 42) {
+            shake = Math.min(shake + clamp(closing / 60, 0.8, 4.2), 8);
+            if (hitSoundT <= 0) {
+              hitSoundT = 0.14;
+              beep(78, 0.13, clamp(0.07 + closing / 1600, 0.07, 0.22), "square");
+              beep(52, 0.16, clamp(0.05 + closing / 2200, 0.05, 0.16), "triangle");
+            }
+          }
+        }
       }
+    }
+  }
+  /* empurrado pra barreira: para na pilha de pneus, sem atravessar */
+  if (player) {
+    var center = nearestOnTrack(player);
+    if (player.distCenter > BARRIER) {
+      var pdx = player.x - center[0], pdy = player.y - center[1];
+      var pd = Math.hypot(pdx, pdy) || 1;
+      player.x = center[0] + pdx / pd * BARRIER;
+      player.y = center[1] + pdy / pd * BARRIER;
+      var outward2 = player.vx * pdx / pd + player.vy * pdy / pd;
+      if (outward2 > 0) { player.vx -= outward2 * pdx / pd; player.vy -= outward2 * pdy / pd; }
       nearestOnTrack(player);
     }
   }
@@ -2104,6 +2553,7 @@ function updateQuali(dt) {
   var prevTotal = player.total;
   updateAI(dt, false);
   updatePlayer(dt, input(), false);
+  collideKarts(dt);
   var nowMs = quali.time * 1000;
 
   // tempos dos adversários aparecendo e melhorando durante a sessão
@@ -2292,7 +2742,11 @@ function showResults() {
   $("finish-sub").textContent = "Categoria " + categoryDef(currentCategory).name +
     " · Largou em " + playerGridPos + "º · Corrida de " + Math.round(raceDurationSec / 60) + " min · " +
     player.lapsCompleted + (player.lapsCompleted === 1 ? " volta" : " voltas") + " · Tempo total " + fmtTime(playerFinishMs) +
-    " · Melhor volta " + fmtTime(bestLap);
+    " · Melhor volta " + fmtTime(bestLap) +
+    " · Dano " + Math.round(player.damage * 100) + "%" +
+    (worstPart(player)[1] >= 0.34
+      ? " (" + PART_SHORT[worstPart(player)[0]] + " " + Math.round(worstPart(player)[1] * 100) + "%)"
+      : player.damage < 0.02 ? " — corrida limpa! ✨" : "");
   var html = "";
   sorted.forEach(function (k, i) {
     var laps = Math.max(k.lapsCompleted, Math.floor(Math.max(0, k.total) / TRACK_LEN));
@@ -2456,7 +2910,8 @@ function drawKartShape(c, k) {
     ell(0, 0, wid * 0.15, wid * 0.15, "#14181f");
     c.restore();
   }
-  var steerVis = (k.isPlayer ? (k.steerVis || 0) : 0) * 0.45;
+  var steerVis = (k.isPlayer ? (k.steerVis || 0) : 0) * 0.45
+    + (k.parts ? partEffect(k.parts.steering) * (k.pullSign || 0) * 0.30 : 0);
   var frontWid = 9 + fair, rearWid = 12.5 + fair * 1.8;
   wheel(23, -(18 + fair), 17 + fair, frontWid, steerVis);
   wheel(23, 18 + fair, 17 + fair, frontWid, steerVis);
@@ -2797,6 +3252,146 @@ function drawMinimap() {
   mmCtx.beginPath(); mmCtx.arc(X(player.x), Y(player.y), 8.5, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
 }
 
+/* ================= Diagrama fantasma de dano =================
+   Kart visto de cima, em contorno translúcido, com cada peça na cor do
+   grau: verde leve (sem efeito), amarelo médio, vermelho pesado.
+   Mini-diagrama permanente no HUD + versão grande no canto da tela por
+   alguns segundos a cada dano novo, com a peça atingida piscando. */
+var GRADE_COLORS = ["#37d67a", "#ffd23f", "#ff4747"];
+function drawKartDiagram(canvas, flashParts, flashOn) {
+  if (!canvas || !player || !player.parts) return;
+  var c = canvas.getContext("2d");
+  var Wd = canvas.width, Hd = canvas.height;
+  c.clearRect(0, 0, Wd, Hd);
+  var sc = Math.min(Wd / 104, Hd / 132);
+  c.save();
+  c.translate(Wd / 2, Hd / 2);
+  c.scale(sc, sc);
+  c.lineJoin = "round"; c.lineCap = "round";
+  function style(part) {
+    var v = player.parts[part];
+    var col = GRADE_COLORS[partGrade(v)];
+    var flashing = flashParts && flashParts.indexOf(part) >= 0;
+    var alpha = 0.16 + v * 0.48;
+    if (flashing) alpha = flashOn ? 0.82 : 0.22;
+    c.fillStyle = col;
+    c.globalAlpha = alpha;
+    c.strokeStyle = col;
+    c.lineWidth = flashing && flashOn ? 3.4 : 2.1;
+    return flashing;
+  }
+  function shape(part, pathFn) {
+    var flashing = style(part);
+    c.beginPath(); pathFn();
+    c.fill();
+    c.globalAlpha = flashing && flashOn ? 1 : 0.92;
+    c.stroke();
+    c.globalAlpha = 1;
+  }
+  function rr(x, y, w, h, r) {
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function lineShape(part, ptsArr, width) {
+    var flashing = style(part);
+    c.globalAlpha = flashing && flashOn ? 1 : 0.75 + player.parts[part] * 0.25;
+    c.lineWidth = width;
+    c.beginPath();
+    ptsArr.forEach(function (pt, idx) {
+      if (idx === 0) c.moveTo(pt[0], pt[1]); else c.lineTo(pt[0], pt[1]);
+    });
+    c.stroke();
+    c.globalAlpha = 1;
+  }
+  /* silhueta fantasma do kart inteiro */
+  c.strokeStyle = "rgba(235,242,250,.35)";
+  c.lineWidth = 1.6;
+  c.setLineDash([5, 4]);
+  c.beginPath(); rr(-47, -64, 94, 126, 20); c.stroke();
+  c.setLineDash([]);
+  /* eixo traseiro ligando as rodas de trás */
+  shape("axle", function () { rr(-37, 33, 74, 9, 4); });
+  /* barra de direção: tirantes das rodas dianteiras até a coluna + volante */
+  lineShape("steering", [[-34, -38], [34, -38]], 5);
+  lineShape("steering", [[-30, -36], [0, -15]], 3.4);
+  lineShape("steering", [[30, -36], [0, -15]], 3.4);
+  lineShape("steering", [[0, -15], [0, 0]], 3.4);
+  shape("steering", function () { c.ellipse(0, -9, 11, 6.5, 0, 0, Math.PI * 2); });
+  /* chassi/banco no meio */
+  shape("chassis", function () { rr(-20, -30, 40, 64, 11); });
+  shape("chassis", function () { rr(-16, 10, 32, 24, 8); });
+  shape("chassis", function () { c.ellipse(0, -3, 9, 13, 0, 0, Math.PI * 2); });
+  /* motor atrás do banco, com escapamento */
+  shape("engine", function () { rr(-5, 36, 27, 19, 5); });
+  lineShape("engine", [[20, 48], [30, 54], [33, 60]], 4.5);
+  /* carenagens laterais e frontal */
+  shape("fairingL", function () { rr(-33, -24, 14, 52, 7); });
+  shape("fairingR", function () { rr(19, -24, 14, 52, 7); });
+  shape("fairingF", function () {
+    c.moveTo(-25, -32);
+    c.lineTo(25, -32);
+    c.quadraticCurveTo(24, -52, 10, -59);
+    c.quadraticCurveTo(0, -63, -10, -59);
+    c.quadraticCurveTo(-24, -52, -25, -32);
+    c.closePath();
+  });
+  /* os 4 pneus: dianteiros menores, traseiros mais largos */
+  shape("tireFL", function () { rr(-42, -50, 15, 25, 6); });
+  shape("tireFR", function () { rr(27, -50, 15, 25, 6); });
+  shape("tireRL", function () { rr(-46, 25, 19, 28, 7); });
+  shape("tireRR", function () { rr(27, 25, 19, 28, 7); });
+  c.restore();
+}
+var ghostTimer = null, ghostInterval = null, ghostFlashParts = [], ghostFlashOn = true;
+var miniDiagramSig = "";
+function drawMiniDiagram(force) {
+  if (!player || !player.parts) return;
+  var sig = Object.keys(player.parts).map(function (key) {
+    return Math.round(player.parts[key] * 50);
+  }).join(",");
+  if (!force && sig === miniDiagramSig) return;
+  miniDiagramSig = sig;
+  drawKartDiagram($("kart-diagram-mini"), null, false);
+}
+function showDamageGhost(parts) {
+  var box = $("damage-ghost");
+  if (!box || !player) return;
+  ghostFlashParts = parts.slice();
+  ghostFlashOn = true;
+  box.classList.toggle("quali-shift", state === "quali");
+  var listed = parts.slice().sort(function (x, y) {
+    return player.parts[y] - player.parts[x];
+  }).slice(0, 3).map(function (key) {
+    return PART_SHORT[key] + " " + Math.round(player.parts[key] * 100) + "%";
+  });
+  $("damage-ghost-parts").textContent = listed.join(" · ");
+  box.hidden = false;
+  void box.offsetWidth;
+  box.classList.add("show");
+  drawKartDiagram($("kart-diagram-big"), ghostFlashParts, true);
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  clearInterval(ghostInterval);
+  if (!reduceMotion) {
+    ghostInterval = setInterval(function () {
+      ghostFlashOn = !ghostFlashOn;
+      drawKartDiagram($("kart-diagram-big"), ghostFlashParts, ghostFlashOn);
+    }, 200);
+  }
+  clearTimeout(ghostTimer);
+  ghostTimer = setTimeout(hideDamageGhost, 3800);
+}
+function hideDamageGhost() {
+  var box = $("damage-ghost");
+  clearInterval(ghostInterval); ghostInterval = null;
+  clearTimeout(ghostTimer); ghostTimer = null;
+  if (box) { box.classList.remove("show"); box.hidden = true; }
+}
+
 /* ============================== HUD ============================== */
 function updateHUD(force) {
   if (!player) return;
@@ -2862,8 +3457,26 @@ function updateHUD(force) {
   var tempEl = $("tire-temp");
   tempEl.textContent = tempInfo[0];
   tempEl.style.color = tempInfo[1];
+  /* dano por peça: % geral, pior peça e mini-diagrama */
+  var dmgPct = Math.round(player.damage * 100);
+  $("damage-pct").textContent = dmgPct + "%";
+  var worst = worstPart(player);
+  var dmgFill = $("damage-fill");
+  dmgFill.style.width = dmgPct + "%";
+  dmgFill.style.background = GRADE_COLORS[partGrade(worst[1])];
+  var worstEl = $("damage-worst");
+  if (worst[1] < 0.02) { worstEl.textContent = "Sem dano"; worstEl.style.color = "#9fb0c3"; }
+  else {
+    worstEl.textContent = PART_SHORT[worst[0]] + " " + Math.round(worst[1] * 100) + "%";
+    worstEl.style.color = GRADE_COLORS[partGrade(worst[1])];
+  }
+  drawMiniDiagram(false);
   var warnEl = $("tire-warn"), warnTxt = "";
   if (player.slide > 0.45) warnTxt = "⚠ TRASEIRA ESCAPANDO";
+  else if (partEffect(player.parts.axle) > 0.25)
+    warnTxt = "⚠ EIXO TORTO — puxando p/ " + (player.pullSign > 0 ? "direita" : "esquerda");
+  else if (partEffect(player.parts.steering) > 0.25) warnTxt = "⚠ DIREÇÃO IMPRECISA";
+  else if (partEffect(player.parts.engine) > 0.25) warnTxt = "⚠ MOTOR DANIFICADO — sem reta";
   else if (player.dirt > 0.18) warnTxt = "⚠ PNEU SUJO — grip reduzido";
   else if (player.tire < 0.4) warnTxt = "⚠ PNEU GASTO — tempos subindo";
   warnEl.hidden = !warnTxt;
@@ -2906,7 +3519,7 @@ function frame(ts) {
     var prevTotals = karts.map(function (k) { return k.total; });
     updateAI(dt, false);
     updatePlayer(dt, input(), false);
-    collideKarts();
+    collideKarts(dt);
     if (!timeExpired && raceTime >= raceDurationSec) expireTime();
     else if (!timeExpired && !warnedMinute && raceDurationSec > 60 &&
              raceDurationSec - raceTime <= 60) {
@@ -2921,7 +3534,7 @@ function frame(ts) {
     var prevTotalsF = karts.map(function (k) { return k.total; });
     updateAI(dt, false);
     updatePlayer(dt, input(), true);
-    collideKarts();
+    collideKarts(dt);
     processCrossings(prevTotalsF);
     if ($("finish").hidden) {
       var allDone = karts.every(function (k) { return k.finishMs != null; });
