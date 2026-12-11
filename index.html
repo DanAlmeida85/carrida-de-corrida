@@ -48,11 +48,9 @@
   #times .sub { font-size: 13px; color: #b9c7d8; font-variant-numeric: tabular-nums; }
   #times .sub b { color: #7ee2a0; font-weight: 600; }
   #times .lbl { font-size: 11px; letter-spacing: .14em; font-weight: 700; color: #9fb0c3; text-transform: uppercase; }
-  /* pneus + dano por peça, com mini-diagrama fantasma do kart */
+  /* pneus + dano por peça (o diagrama fantasma só aparece no dano) */
   #condition-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14);
-    text-align: left; display: flex; gap: 10px; align-items: center; }
-  #kart-diagram-mini { flex: none; width: 54px; height: 68px; }
-  #condition-rows { flex: 1 1 auto; min-width: 0; }
+    text-align: left; }
   #damage-worst { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #9fb0c3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* diagrama fantasma grande: aparece no canto a cada dano novo */
   #damage-ghost { position: absolute; z-index: 8; left: 16px; bottom: 16px; width: 150px;
@@ -134,6 +132,22 @@
   .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16);
     background: rgba(13,18,26,.78); color: #eef4fb; font-size: 19px; display: grid; place-items: center; backdrop-filter: blur(6px); }
   .icon-btn:active { transform: scale(.94); }
+  /* Botão de recolher/mostrar a interface: fica sempre visível durante a
+     pilotagem; recolhida, sobram só a pista, os comandos de pilotagem,
+     este botão e os alertas críticos (bandeiras, sentido errado, dano). */
+  #btn-hud { width: auto; padding: 0 13px; gap: 6px; display: flex; align-items: center;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 16px; letter-spacing: .06em; }
+  #btn-hud svg { width: 20px; height: 20px; flex: none; }
+  #btn-hud .eye-off { display: none; }
+  body.hud-hidden #btn-hud .eye-on { display: none; }
+  body.hud-hidden #btn-hud .eye-off { display: block; }
+  body.hud-hidden #btn-hud { opacity: .55; }
+  body.hud-hidden #btn-hud:hover, body.hud-hidden #btn-hud:focus-visible { opacity: 1; }
+  body.hud-hidden #hud-left, body.hud-hidden #hud-right,
+  body.hud-hidden #speedo, body.hud-hidden #quali-tower,
+  body.hud-hidden #toast,
+  body.hud-hidden #top-btns .icon-btn:not(#btn-hud) { display: none !important; }
 
   #banner { top: 22%; left: 50%; transform: translate(-50%,-50%); text-align: center; z-index: 8;
     font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
@@ -312,7 +326,6 @@
   @media (max-width: 640px) {
     #minimap { width: 104px; height: 84px; }
     #times { min-width: 166px; padding: 6px 11px; }
-    #kart-diagram-mini { width: 46px; height: 58px; }
     #tire-temp { font-size: 11.5px; }
     #times .t { font-size: 21px; }
     #live-weather { max-width: 196px; font-size: 12px; }
@@ -367,7 +380,6 @@
       <div class="sub">Volta atual <span id="hud-laptime">0:00.000</span></div>
       <div class="sub">Melhor volta <b id="hud-best">—</b></div>
       <div id="condition-box">
-        <canvas id="kart-diagram-mini" width="108" height="136" aria-label="Diagrama de dano do kart por peça"></canvas>
         <div id="condition-rows">
           <div id="tire-head"><span class="lbl">Pneu</span><span id="tire-pct">100%</span></div>
           <div id="tire-bar"><i id="tire-fill"></i></div>
@@ -382,6 +394,7 @@
     <div class="chip" id="live-weather" hidden></div>
   </div>
   <div class="hud" id="top-btns">
+    <button class="icon-btn" id="btn-hud" aria-pressed="false" aria-label="Recolher interface (HUD)" title="Recolher interface (HUD) — tecla H"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9C3.8 8.7 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg><span>HUD</span></button>
     <button class="icon-btn" id="btn-pause" aria-label="Pausar">⏸</button>
     <button class="icon-btn" id="btn-sound" aria-label="Ligar ou desligar o som">🔊</button>
     <button class="icon-btn" id="btn-restart" aria-label="Reiniciar a corrida">↻</button>
@@ -504,7 +517,8 @@
       <p class="field-note" id="weather-note">☀ Pista seca: aderência total, freada curta e tempos no limite.</p>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
       <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Cadete tudo é manso; na Sênior, exige mão.</p>
-      <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). Dano alto entorta a direção, o kart puxa pra um lado e perde velocidade de reta. Ultrapasse no espaço, como na pista de verdade. O <b>diagrama fantasma</b> no HUD mostra o dano por peça — <b style="color:#37d67a">verde</b> leve, <b style="color:#ffd23f">amarelo</b> efeito leve, <b style="color:#ff6b6b">vermelho</b> quebrado: pneu perde grip, eixo torto puxa pra um lado, direção torta fica imprecisa e motor danificado perde reta.</p>
+      <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). Dano alto entorta a direção, o kart puxa pra um lado e perde velocidade de reta. Ultrapasse no espaço, como na pista de verdade. Quando bate, o <b>kart fantasma</b> aparece no canto da tela por alguns segundos mostrando o dano por peça — e some sozinho — <b style="color:#37d67a">verde</b> leve, <b style="color:#ffd23f">amarelo</b> efeito leve, <b style="color:#ff6b6b">vermelho</b> quebrado: pneu perde grip, eixo torto puxa pra um lado, direção torta fica imprecisa e motor danificado perde reta.</p>
+      <p class="field-note">👁 <b>Tela limpa:</b> durante a tomada de tempo e a corrida, o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe toda a interface — posição, tempos, minimapa, velocímetro, pneu/dano e torre da classificação — deixando só a pista e os comandos. Toque de novo pra trazer tudo de volta; a escolha fica salva. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
 
       <button class="btn-start" id="btn-start">🏁 LARGAR!</button>
@@ -514,7 +528,7 @@
         <div><kbd>↑</kbd> <kbd>W</kbd> acelerar · <kbd>↓</kbd> <kbd>S</kbd> frear</div>
         <div><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> virar</div>
         <div><kbd>Shift</kbd> drift nas curvas (gasta pneu!)</div>
-        <div><kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar</div>
+        <div><kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar · <kbd>H</kbd> recolher/mostrar HUD</div>
       </div>
       <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar e frear.</p>
       <div class="roadmap">
@@ -885,6 +899,7 @@ var $ = function (id) { return document.getElementById(id); };
 /* ============================== Autosave ==============================
    Progresso salvo automaticamente no navegador (localStorage): cor do
    kart, pista, categoria, duração, clima (seco, chuva ou tempo real),
+   interface recolhida ou visível (botão HUD),
    melhor volta de cada pista (seco e chuva), última classificação e
    histórico de resultados.
    Salva sozinho ao mudar qualquer opção, ao fim da classificação e ao
@@ -1008,7 +1023,7 @@ function emptyCategoryStats() {
 }
 function defaultSave() {
   return { v: 2, color: 0, track: "granja", duration: 300,
-           weather: "seco", category: "cadete",
+           weather: "seco", category: "cadete", hudHidden: false,
            unlocked: { cadete: true, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
            best: {}, history: [], lastQuali: null,
@@ -1063,6 +1078,7 @@ var save = defaultSave();
     if (!TRACKS[d.track]) d.track = "granja";
     if (!(d.color >= 0 && d.color < COLORS.length)) d.color = 0;
     if (d.weather !== "chuva" && d.weather !== "real") d.weather = "seco";
+    d.hudHidden = d.hudHidden === true;
     if (!d.best || typeof d.best !== "object") d.best = {};
     if (!Array.isArray(d.history)) d.history = [];
     /* categorias: jogador novo (ou save antigo) começa na Cadete;
@@ -1099,6 +1115,27 @@ function persistSave() {
   save.updatedAt = Date.now();
   try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
 }
+/* Interface recolhível: o botão HUD esconde/mostra todos os painéis da
+   tela de jogo (posição, tempos, minimapa, velocímetro, pneu/dano, torre
+   da classificação, clima e avisos), deixando só a pista, os comandos de
+   pilotagem e os alertas críticos. Preferência guardada no autosave. */
+var hudHidden = false;
+function applyHudVisibility() {
+  document.body.classList.toggle("hud-hidden", hudHidden);
+  var btn = $("btn-hud");
+  if (!btn) return;
+  btn.setAttribute("aria-pressed", hudHidden ? "true" : "false");
+  var label = hudHidden ? "Mostrar interface (HUD)" : "Recolher interface (HUD)";
+  btn.setAttribute("aria-label", label);
+  btn.title = label + " — tecla H";
+}
+function setHudHidden(v, persist) {
+  hudHidden = !!v;
+  save.hudHidden = hudHidden;
+  applyHudVisibility();
+  if (persist !== false) persistSave();
+}
+function toggleHud() { setHudHidden(!hudHidden); }
 window.addEventListener("beforeunload", persistSave);
 document.addEventListener("visibilitychange", function () { if (document.hidden) persistSave(); });
 
@@ -1190,10 +1227,11 @@ function renderSaveSummary() {
 }
 function clearSaveData() {
   var keep = { color: playerColor, track: currentTrack,
-               duration: raceDurationSec, weather: weatherMode };
+               duration: raceDurationSec, weather: weatherMode, hudHidden: hudHidden };
   save = defaultSave();   // progresso zerado: volta pra Cadete, Júnior/Sênior bloqueadas
   save.color = keep.color; save.track = keep.track;
   save.duration = keep.duration; save.weather = keep.weather;
+  save.hudHidden = keep.hudHidden;
   currentCategory = "cadete"; pendingUnlock = null;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
   persistSave(); renderSaveSummary(); renderCategoryCards();
@@ -1306,6 +1344,8 @@ function syncMenuFromState() {
   currentCategory = isCategoryUnlocked(save.category) ? save.category : "cadete";
   save.category = currentCategory;
   weather = weatherMode === "chuva" ? "chuva" : "seco";
+  hudHidden = save.hudHidden === true;
+  applyHudVisibility();
   if (save.track !== currentTrack) buildTrack(save.track);
   syncMenuFromState();
   renderSaveSummary();
@@ -1483,7 +1523,6 @@ function resetGrid(orderNames) {
   hideDamageGhost();
   camAngle = player.angle;
   updateHUD(true);
-  drawMiniDiagram(true);
 }
 
 /* Modo demonstração atrás do menu: todos circulam pela pista */
@@ -1553,6 +1592,7 @@ window.addEventListener("keydown", function (e) {
   keys[e.code] = true;
   if ((e.code === "KeyP" || e.code === "Escape")) togglePause();
   if (e.code === "KeyR" && (state === "racing" || state === "finished" || state === "quali")) restartCurrent();
+  if (e.code === "KeyH" && !e.repeat && state !== "menu" && state !== "grid") toggleHud();
   if ((e.code === "Enter" || e.code === "Space") && state === "grid") {
     e.preventDefault(); startRaceFromGrid(gridOrderNames);
   }
@@ -3255,8 +3295,9 @@ function drawMinimap() {
 /* ================= Diagrama fantasma de dano =================
    Kart visto de cima, em contorno translúcido, com cada peça na cor do
    grau: verde leve (sem efeito), amarelo médio, vermelho pesado.
-   Mini-diagrama permanente no HUD + versão grande no canto da tela por
-   alguns segundos a cada dano novo, com a peça atingida piscando. */
+   Nada de diagrama fixo na tela: ele aparece no canto só quando ocorre
+   dano novo, por alguns segundos com a peça atingida piscando, e some —
+   inclusive com a interface recolhida, porque é um alerta. */
 var GRADE_COLORS = ["#37d67a", "#ffd23f", "#ff4747"];
 function drawKartDiagram(canvas, flashParts, flashOn) {
   if (!canvas || !player || !player.parts) return;
@@ -3347,16 +3388,6 @@ function drawKartDiagram(canvas, flashParts, flashOn) {
   c.restore();
 }
 var ghostTimer = null, ghostInterval = null, ghostFlashParts = [], ghostFlashOn = true;
-var miniDiagramSig = "";
-function drawMiniDiagram(force) {
-  if (!player || !player.parts) return;
-  var sig = Object.keys(player.parts).map(function (key) {
-    return Math.round(player.parts[key] * 50);
-  }).join(",");
-  if (!force && sig === miniDiagramSig) return;
-  miniDiagramSig = sig;
-  drawKartDiagram($("kart-diagram-mini"), null, false);
-}
 function showDamageGhost(parts) {
   var box = $("damage-ghost");
   if (!box || !player) return;
@@ -3457,7 +3488,7 @@ function updateHUD(force) {
   var tempEl = $("tire-temp");
   tempEl.textContent = tempInfo[0];
   tempEl.style.color = tempInfo[1];
-  /* dano por peça: % geral, pior peça e mini-diagrama */
+  /* dano por peça: % geral e pior peça (diagrama só aparece no dano) */
   var dmgPct = Math.round(player.damage * 100);
   $("damage-pct").textContent = dmgPct + "%";
   var worst = worstPart(player);
@@ -3470,7 +3501,6 @@ function updateHUD(force) {
     worstEl.textContent = PART_SHORT[worst[0]] + " " + Math.round(worst[1] * 100) + "%";
     worstEl.style.color = GRADE_COLORS[partGrade(worst[1])];
   }
-  drawMiniDiagram(false);
   var warnEl = $("tire-warn"), warnTxt = "";
   if (player.slide > 0.45) warnTxt = "⚠ TRASEIRA ESCAPANDO";
   else if (partEffect(player.parts.axle) > 0.25)
@@ -3703,6 +3733,7 @@ $("btn-finish-menu").addEventListener("click", toMenu);
 $("btn-pause-menu").addEventListener("click", toMenu);
 $("btn-resume").addEventListener("click", togglePause);
 $("btn-pause-restart").addEventListener("click", restartCurrent);
+$("btn-hud").addEventListener("click", toggleHud);
 $("btn-pause").addEventListener("click", function () {
   if (state === "racing" || state === "countdown" || state === "quali" || state === "paused") togglePause();
 });
