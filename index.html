@@ -500,6 +500,43 @@
 
   /* carreira / campeonato */
   .career-panel { width: min(680px, 100%); }
+  /* salvar a carreira: botão grande, sempre à vista no topo do hub */
+  .career-savebar { margin-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: 16px;
+    background: rgba(55,214,122,.10); border: 1px solid rgba(55,214,122,.5); }
+  .btn-save-career { flex: none; min-height: 56px; padding: 10px 24px; border-radius: 999px; border: 2px solid #a7f3c5;
+    background: linear-gradient(180deg, #3ee08a, #1f9d55); color: #04240f;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 25px; letter-spacing: .04em; text-transform: uppercase;
+    box-shadow: 0 12px 26px rgba(31,157,85,.4), inset 0 1px 0 rgba(255,255,255,.55); }
+  .btn-save-career:hover, .btn-save-career:focus-visible { filter: brightness(1.07); outline: 3px solid #fff; outline-offset: 2px; }
+  .btn-save-career:active { transform: scale(.96); }
+  .career-save-info { flex: 1 1 240px; font-size: 14.5px; line-height: 1.45; color: #c9f2da; }
+  .career-save-info b { color: #fff; }
+  /* clima real da próxima etapa (sem opção manual na carreira) */
+  .career-weather { margin-top: 8px; padding: 14px 16px; border-radius: 16px;
+    background: linear-gradient(160deg, rgba(96,165,250,.18), rgba(255,255,255,.04) 60%);
+    border: 1px solid rgba(96,165,250,.55); color: #dbeafe; }
+  .career-weather .cw-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .career-weather .cw-place { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 24px; line-height: 1; text-transform: uppercase; color: #fff; }
+  .career-weather .cw-tag { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #8db9ff; }
+  .career-weather .cw-main { margin-top: 8px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .career-weather .cw-temp { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 52px; line-height: .95; color: #fff; }
+  .career-weather .cw-cond { font-size: 18px; font-weight: 700; color: #eaf3ff; }
+  .career-weather .cw-rows { margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: #c3d9f5; }
+  .career-weather .cw-rows b { color: #fff; }
+  .career-weather .cw-effect { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: #ffe9a3; }
+  .career-weather .cw-warn { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: #ffb4a2; font-weight: 700; }
+  .pause-save-info { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #c9f2da; text-align: center; }
+  .pause-save-info[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .career-savebar { flex-direction: column; align-items: stretch; }
+    .btn-save-career { width: 100%; }
+    .career-save-info { flex: none; text-align: center; }
+    .career-weather .cw-temp { font-size: 44px; }
+  }
   .career-stats { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
   .cstat { padding: 10px 8px 8px; border-radius: 14px; text-align: center;
     background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); }
@@ -559,6 +596,7 @@
     .mode-desc { display: none; }
     .mode-status { padding: 5px 12px 0; font-size: 12px; }
     .mode-cta { margin: 10px 10px 0; padding: 8px 10px; font-size: 15.5px; white-space: nowrap; }
+    #cover-career-cta { white-space: normal; text-align: center; line-height: 1.15; }
     .mode-card { padding-bottom: 12px; }
     .legends .sub { display: none; }
     .career-stats { grid-template-columns: repeat(2, 1fr); }
@@ -970,9 +1008,9 @@
             <svg viewBox="0 0 520 292"><use href="#kart3d" /></svg>
           </span>
           <span class="mode-name">Carreira</span>
-          <span class="mode-desc">O campeonato da sua vida: temporada de 6 etapas com ranking de pontos contra todo o elenco do Brasileiro. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
+          <span class="mode-desc">O campeonato da sua vida: temporada de 6 etapas com ranking de pontos contra todo o elenco do Brasileiro, sempre no clima real do circuito. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
           <span class="mode-status" id="cover-career-status"></span>
-          <span class="mode-cta">🏆 Carreira →</span>
+          <span class="mode-cta" id="cover-career-cta">🏆 Carreira →</span>
         </button>
       </div>
       <p class="cover-foot">Granja Viana · Interlagos · Pista da Escola — tomada de tempo, corrida por tempo e pilotagem de kart de verdade, sem impulso.</p>
@@ -1108,6 +1146,11 @@
       <p class="tagline" id="career-sub"></p>
       <div class="champ-banner" id="career-champion" hidden></div>
       <div class="career-stats" id="career-stats"></div>
+      <div class="career-savebar">
+        <button class="btn-save-career" id="btn-career-save" data-label="💾 Salvar carreira"
+          aria-label="Salvar a carreira agora, para continuar de onde parou">💾 Salvar carreira</button>
+        <div class="career-save-info" id="career-save-info" role="status" aria-live="polite"></div>
+      </div>
 
       <div class="next-round" id="career-next"></div>
       <div class="calendar" id="career-calendar" aria-label="Calendário da temporada"></div>
@@ -1128,12 +1171,10 @@
         <button data-duration="900" aria-pressed="false">15 min</button>
         <button data-duration="1800" aria-pressed="false">30 min</button>
       </div>
-      <div class="field-lbl">Clima das etapas</div>
-      <div class="seg" id="seg-weather-career">
-        <button data-weather="seco" aria-pressed="true">☀ Seco</button>
-        <button data-weather="chuva" aria-pressed="false">🌧 Chuva</button>
-        <button data-weather="real" aria-pressed="false">📡 Tempo real</button>
-      </div>
+      <div class="field-lbl">Clima da etapa · tempo real do circuito</div>
+      <div class="career-weather" id="career-weather" role="status" aria-live="polite"></div>
+      <button class="btn-ghost" id="btn-career-weather-refresh">📡 Atualizar o clima agora</button>
+      <p class="field-note">🌡️ Na carreira <b>não existe clima simulado nem escolhido</b>: cada etapa corre com o tempo de verdade do circuito — temperatura, frio, chuva e vento consultados na hora. Chovendo lá, a pista molha aqui; frio de verdade deixa o pneu demorando a aquecer; calor de verdade esquenta o pneu mais rápido e gasta mais.</p>
 
       <button class="btn-start" id="btn-career-start">🏁 Correr a etapa</button>
       <button class="btn-ghost" id="btn-career-skip">Pular classificação — largar em último</button>
@@ -1160,6 +1201,9 @@
       <div class="checker"></div>
       <h2 class="panel-title">Pausa</h2>
       <button class="btn-start" id="btn-resume">Continuar</button>
+      <button class="btn-ghost" id="btn-pause-save-career" data-label="💾 Salvar carreira" hidden
+        aria-label="Salvar a carreira agora, para continuar de onde parou">💾 Salvar carreira</button>
+      <div class="pause-save-info" id="pause-save-info" role="status" aria-live="polite" hidden></div>
       <button class="btn-ghost" id="btn-pause-restart">Reiniciar corrida</button>
       <button class="btn-ghost" id="btn-pause-menu">Voltar ao menu</button>
     </div>
@@ -1614,25 +1658,89 @@ var $ = function (id) { return document.getElementById(id); };
    histórico de resultados.
    Salva sozinho ao mudar qualquer opção, ao fim da classificação e ao
    fim de cada corrida — sem o jogador precisar clicar em nada. */
-var weatherMode = "seco";           // escolha do jogador: seco | chuva | real
+var weatherMode = "seco";           // escolha do jogador na corrida avulsa: seco | chuva | real
 var weather = "seco";               // clima efetivo na pista: seco | chuva
 function isRain() { return weather === "chuva"; }
+/* Na CARREIRA o clima é SEMPRE o tempo real do circuito — nada de seco/
+   chuva escolhidos nem simulados. A corrida avulsa mantém as 3 opções. */
+function inCareerContext() {
+  return (typeof raceContext !== "undefined" && raceContext &&
+          raceContext.type === "championship") ||
+         (typeof appScreen !== "undefined" && appScreen === "career");
+}
+function effectiveWeatherMode() { return inCareerContext() ? "real" : weatherMode; }
+/* Temperatura do ar de verdade (tempo real): frio demora a aquecer o
+   pneu e baixa o teto de temperatura dele; calor esquenta mais rápido,
+   sobe o teto e gasta mais pneu. Sem leitura (clima manual), neutro. */
+var ambientTempC = null;
+function ambientTireFactors() {
+  if (ambientTempC == null || !isFinite(ambientTempC))
+    return { target: 1, rate: 1, wear: 1 };
+  var d = ambientTempC - 22;
+  return { target: clamp(1 + d * 0.012, 0.78, 1.22),
+           rate: clamp(1 + d * 0.03, 0.55, 1.6),
+           wear: clamp(1 + Math.max(0, d) * 0.015, 1, 1.25) };
+}
+function initialTireTemp() {
+  if (ambientTempC == null || !isFinite(ambientTempC)) return 0.18;
+  return clamp(0.18 + (ambientTempC - 22) * 0.004, 0.08, 0.30);
+}
+function restoreFreeWeather() {
+  if (weatherMode === "real") return;   // a consulta fresca resolve
+  weather = weatherMode; ambientTempC = null;
+}
 var SAVE_KEY = "kart-school-autosave-v1";
 var TRACK_SHORT = { granja: "Granja Viana", interlagos: "Interlagos", escola: "Pista da Escola" };
 
 /* ========================= Clima em tempo real =========================
-   No modo "Tempo real", o jogo consulta o clima de agora no local real
-   da pista (Open-Meteo, API pública sem chave). Chovendo lá, chove aqui:
-   o clima efetivo vira "chuva" e todos os efeitos do molhado valem.
-   Sem conexão, cai para pista seca e avisa no selinho. A consulta é
-   refeita ao trocar de pista, ao voltar ao menu e ao largar. */
+   O jogo consulta o clima de agora no local real da pista (Open-Meteo,
+   API pública sem chave): temperatura, sensação, chuva e vento.
+   Chovendo lá, chove aqui — o clima efetivo vira "chuva" e todos os
+   efeitos do molhado valem; a temperatura mexe no pneu (frio demora a
+   aquecer, calor esquenta e gasta mais). Na carreira é sempre assim,
+   sem opção manual. Cada leitura boa fica salva por pista: sem conexão,
+   vale a última leitura salva, com aviso — nunca clima inventado. Sem
+   nenhuma leitura, condições neutras e aviso claro. A consulta é refeita
+   ao entrar na tela, ao trocar de pista e ao largar. */
 var TRACK_GEO = {
   granja:     { lat: -23.595, lon: -46.825 },   // Kartódromo Granja Viana, Cotia/SP
   interlagos: { lat: -23.703, lon: -46.697 },   // Kartódromo Ayrton Senna, São Paulo/SP
   escola:     { lat: -23.595, lon: -46.825 }    // Pista da Escola: mesma região da Granja
 };
 var liveWeather = { status: "idle", track: null, temp: null, label: "", icon: "",
-                    raining: false, checkedAt: null };
+                    raining: false, windKmh: null, apparent: null, precipMm: null,
+                    stale: false, checkedAt: null };
+function savedLiveReading(track) {
+  var all = save && save.liveWeather;
+  var r = all && typeof all === "object" ? all[track] : null;
+  return (r && typeof r === "object" && r.temp != null && isFinite(r.temp)) ? r : null;
+}
+function applyLiveReading(track, r, stale) {
+  liveWeather.status = "ok"; liveWeather.track = track;
+  liveWeather.temp = parseFloat(r.temp);
+  liveWeather.apparent = r.apparent != null ? parseFloat(r.apparent) : null;
+  liveWeather.windKmh = r.windKmh != null ? parseFloat(r.windKmh) : null;
+  liveWeather.precipMm = r.precipMm != null ? parseFloat(r.precipMm) : null;
+  liveWeather.label = r.label || ""; liveWeather.icon = r.icon || "";
+  liveWeather.raining = r.raining === true;
+  liveWeather.stale = stale === true;
+  liveWeather.checkedAt = r.checkedAt ? new Date(r.checkedAt) : new Date();
+  weather = liveWeather.raining ? "chuva" : "seco";
+  ambientTempC = liveWeather.temp;
+}
+/* Enquanto a consulta fresca não volta, vale a última leitura salva. */
+function primeLiveWeather(track) {
+  var r = savedLiveReading(track);
+  if (r && (liveWeather.track !== track || liveWeather.temp == null))
+    applyLiveReading(track, r, true);
+}
+function liveClimaTxt() {
+  if (effectiveWeatherMode() !== "real") return "";
+  if (liveWeather.temp == null)
+    return " · 📡 sem leitura do tempo real (condições neutras)";
+  return " · 📡 " + Math.round(liveWeather.temp) + "°C, " + liveWeather.label +
+    " " + liveWeather.icon + (liveWeather.raining ? " · chovendo" : " · sem chuva");
+}
 var liveSeq = 0;
 function wmoInfo(code) {
   var map = {
@@ -1661,39 +1769,65 @@ function fmtCheckedAt(d) {
 }
 function liveBadgeText() {
   var short = TRACK_SHORT[liveWeather.track || currentTrack];
-  if (liveWeather.status === "loading") return "Consultando o tempo agora em " + short + "…";
-  if (liveWeather.status === "error") return "Tempo real indisponível agora — pista seca nesta corrida";
+  if (liveWeather.status === "loading") {
+    return liveWeather.temp != null
+      ? short + " agora: " + Math.round(liveWeather.temp) + "°C, " + liveWeather.label +
+        " " + liveWeather.icon + " · atualizando a leitura…"
+      : "Consultando o tempo agora em " + short + "…";
+  }
+  if (liveWeather.status === "error") {
+    return liveWeather.temp != null
+      ? "⚠ Sem conexão — última leitura salva de " + short + ": " +
+        Math.round(liveWeather.temp) + "°C, " + liveWeather.label + " " + liveWeather.icon +
+        " (" + fmtSaveDate(liveWeather.checkedAt.getTime()) + ")"
+      : "⚠ Tempo real indisponível e sem leitura salva — condições neutras, sem clima inventado";
+  }
   if (liveWeather.status === "ok") {
     return short + " agora: " + Math.round(liveWeather.temp) + "°C, " + liveWeather.label + " " +
-      liveWeather.icon + " · consultado às " + fmtCheckedAt(liveWeather.checkedAt);
+      liveWeather.icon + (liveWeather.raining ? " · chovendo 🌧" : " · sem chuva") + " · " +
+      (liveWeather.stale
+        ? "última leitura salva (" + fmtSaveDate(liveWeather.checkedAt.getTime()) + ")"
+        : "consultado às " + fmtCheckedAt(liveWeather.checkedAt));
   }
   return "Tempo real: o clima da corrida é o de agora no local da pista";
 }
 function renderLiveWeather() {
-  var show = weatherMode === "real";
+  var show = effectiveWeatherMode() === "real";
   var menuBadge = $("weather-live"), hudBadge = $("live-weather"), hudTxt = $("live-weather-txt");
   if (menuBadge) { menuBadge.hidden = !show; if (show) menuBadge.textContent = liveBadgeText(); }
   if (hudBadge) hudBadge.hidden = !show;
   if (hudTxt && show) hudTxt.textContent = liveBadgeText();
+  renderCareerWeather();
 }
 function refreshLiveWeather() {
-  if (weatherMode !== "real") { renderLiveWeather(); return Promise.resolve(false); }
+  if (effectiveWeatherMode() !== "real") { renderLiveWeather(); return Promise.resolve(false); }
   var track = currentTrack, geo = TRACK_GEO[track] || TRACK_GEO.granja;
   var seq = ++liveSeq;
+  primeLiveWeather(track);   // última leitura salva segura o clima até a fresca chegar
   liveWeather.status = "loading"; liveWeather.track = track;
   renderLiveWeather(); syncMenuFromState();
   function settleError() {
     if (seq !== liveSeq) return false;
-    liveWeather.status = "error"; liveWeather.raining = false;
-    liveWeather.checkedAt = new Date();
-    weather = "seco";   // sem consulta, pista seca
+    var saved = savedLiveReading(track);
+    if (saved) {
+      applyLiveReading(track, saved, true);   // offline: última leitura, sem inventar
+      liveWeather.status = "error";
+    } else {
+      liveWeather.status = "error"; liveWeather.track = track;
+      liveWeather.temp = null; liveWeather.label = ""; liveWeather.icon = "";
+      liveWeather.raining = false; liveWeather.windKmh = null;
+      liveWeather.apparent = null; liveWeather.precipMm = null;
+      liveWeather.stale = false; liveWeather.checkedAt = new Date();
+      weather = "seco"; ambientTempC = null;   // neutro e avisado, nada simulado
+    }
     renderLiveWeather(); syncMenuFromState();
     if (state === "menu") demoSetup();
     return false;
   }
   if (typeof fetch !== "function") return Promise.resolve(settleError());
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + geo.lat + "&longitude=" + geo.lon +
-    "&current=temperature_2m,precipitation,rain,weather_code&timezone=America%2FSao_Paulo";
+    "&current=temperature_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m" +
+    "&timezone=America%2FSao_Paulo";
   var opts = {}, timer = null;
   if (typeof AbortController === "function") {
     var ctrl = new AbortController();
@@ -1711,12 +1845,19 @@ function refreshLiveWeather() {
     var info = wmoInfo(cur.weather_code);
     var precip = parseFloat(cur.precipitation) || 0;
     var rainMm = parseFloat(cur.rain) || 0;
-    liveWeather.status = "ok"; liveWeather.track = track;
-    liveWeather.temp = parseFloat(cur.temperature_2m);
-    liveWeather.label = info.label; liveWeather.icon = info.icon;
-    liveWeather.raining = precip > 0 || rainMm > 0 || info.wet;
-    liveWeather.checkedAt = new Date();
-    weather = liveWeather.raining ? "chuva" : "seco";
+    var reading = {
+      temp: parseFloat(cur.temperature_2m),
+      apparent: cur.apparent_temperature != null ? parseFloat(cur.apparent_temperature) : null,
+      precipMm: precip,
+      windKmh: cur.wind_speed_10m != null ? parseFloat(cur.wind_speed_10m) : null,
+      label: info.label, icon: info.icon,
+      raining: precip > 0 || rainMm > 0 || info.wet,
+      checkedAt: Date.now()
+    };
+    applyLiveReading(track, reading, false);
+    if (!save.liveWeather || typeof save.liveWeather !== "object") save.liveWeather = {};
+    save.liveWeather[track] = reading;   // guardada p/ quando estiver offline
+    persistSave();
     renderLiveWeather(); syncMenuFromState();
     if (state === "menu") demoSetup();   // prévia atrás do menu no clima real
     return true;
@@ -1738,7 +1879,7 @@ function defaultSave() {
            unlocked: { cadete: true, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
            best: {}, history: [], lastQuali: null, career: null,
-           updatedAt: null, progressAt: null };
+           liveWeather: {}, updatedAt: null, progressAt: null };
 }
 function categoryStats(key) {
   if (!save.categoryStats || typeof save.categoryStats !== "object")
@@ -1795,6 +1936,7 @@ var save = defaultSave();
     if (!d.panels || typeof d.panels !== "object") d.panels = {};
     if (!d.best || typeof d.best !== "object") d.best = {};
     if (!Array.isArray(d.history)) d.history = [];
+    if (!d.liveWeather || typeof d.liveWeather !== "object") d.liveWeather = {};
     /* categorias: jogador novo (ou save antigo) começa na Cadete;
        resultados antigos contam como Cadete, a categoria de entrada */
     if (!CATEGORIES[d.category]) d.category = "cadete";
@@ -1997,13 +2139,15 @@ function renderSaveSummary() {
 function clearSaveData() {
   var keep = { color: playerColor, track: currentTrack,
                duration: raceDurationSec, weather: weatherMode, hudHidden: hudHidden,
-               panels: save.panels, pilotName: save.pilotName, pilotNumber: save.pilotNumber };
+               panels: save.panels, pilotName: save.pilotName, pilotNumber: save.pilotNumber,
+               liveWeather: save.liveWeather };
   save = defaultSave();   // progresso zerado: volta pra Cadete, Júnior/Sênior bloqueadas
   save.color = keep.color; save.track = keep.track;
   save.pilotName = keep.pilotName || ""; save.pilotNumber = keep.pilotNumber || 7;
   save.duration = keep.duration; save.weather = keep.weather;
   save.hudHidden = keep.hudHidden;
   save.panels = keep.panels || {};
+  save.liveWeather = keep.liveWeather || {};   // leituras do tempo real não são progresso
   applyPanelStates();
   currentCategory = "cadete"; pendingUnlock = null;
   raceContext = null; champOrderNames = null; champInfo = null;
@@ -2106,8 +2250,7 @@ function syncMenuFromState() {
   });
   [["seg-duration", "data-duration", raceDurationSec],
    ["seg-duration-career", "data-duration", raceDurationSec],
-   ["seg-weather", "data-weather", weatherMode],
-   ["seg-weather-career", "data-weather", weatherMode]].forEach(function (cfg) {
+   ["seg-weather", "data-weather", weatherMode]].forEach(function (cfg) {
     var wrap = $(cfg[0]); if (!wrap) return;
     wrap.querySelectorAll("button").forEach(function (b) {
       var v = b.getAttribute(cfg[1]);
@@ -2121,7 +2264,9 @@ function syncMenuFromState() {
       if (liveWeather.status === "loading")
         note.textContent = "📡 Tempo real: consultando o céu de " + TRACK_SHORT[currentTrack] + " agora…";
       else if (liveWeather.status === "error")
-        note.textContent = "📡 Não deu pra consultar o tempo real agora — a corrida vai de pista seca. A consulta tenta de novo ao largar.";
+        note.textContent = liveWeather.temp != null
+          ? "📡 Sem conexão agora — vale a última leitura salva da pista, sem inventar clima. Nova consulta ao largar."
+          : "📡 Tempo real indisponível e sem leitura salva — condições neutras nesta corrida, sem clima inventado. Nova consulta ao largar.";
       else if (liveWeather.status === "ok" && liveWeather.raining)
         note.textContent = "🌧 Tá chovendo de verdade em " + TRACK_SHORT[currentTrack] + " — pista molhada igual lá fora: menos aderência, freada mais longa, spray e tempos mais lentos. Cuidado com as rodadas!";
       else if (liveWeather.status === "ok")
@@ -2129,7 +2274,7 @@ function syncMenuFromState() {
       else
         note.textContent = "📡 Tempo real: a corrida usa o clima de agora no local da pista — se estiver chovendo lá, chove aqui.";
     } else {
-      note.textContent = isRain()
+      note.textContent = weatherMode === "chuva"
         ? "🌧 Pista molhada: menos aderência, freada mais longa, spray atrás dos karts e tempos mais lentos — pra você e pra IA. Cuidado com as rodadas!"
         : "☀ Pista seca: aderência total, freada curta e tempos no limite.";
     }
@@ -2160,8 +2305,11 @@ function syncMenuFromState() {
    tabela, então o ranking fica vivo o campeonato inteiro. Top 3 no
    fim da temporada sobe de categoria (Cadete → Júnior → Sênior);
    quem não sobe repete a temporada na mesma categoria. Tudo no
-   autosave, continuando de onde parou. A corrida avulsa segue
-   existindo fora da carreira, com os desbloqueios de sempre. */
+   autosave, continuando de onde parou — e o botão SALVAR grava o ponto
+   exato na hora, com confirmação. O clima das etapas é SOMENTE o tempo
+   real do circuito (temperatura, frio, chuva, vento), sem simulação.
+   A corrida avulsa segue existindo fora da carreira, com as opções de
+   clima e os desbloqueios de sempre. */
 var CHAMP_ROUNDS = ["granja", "interlagos", "escola", "granja", "interlagos", "escola"];
 var CHAMP_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 3, 2, 1];
 var appScreen = "cover";        // cover | menu | career
@@ -2175,7 +2323,8 @@ function defaultCareer() {
   return { category: "cadete", season: 1, round: 0, standings: {},
            titles: 0, wins: 0, podiums: 0, races: 0,
            opponents: [], roundResults: [], history: [],
-           seasonDone: false, championKey: "", promotedTo: null, lastRound: null };
+           seasonDone: false, championKey: "", promotedTo: null, lastRound: null,
+           savedAt: null };
 }
 function career() {
   if (!save.career || typeof save.career !== "object") save.career = defaultCareer();
@@ -2221,6 +2370,7 @@ function normalizeCareer() {
   if (c.opponents.length !== 7) c.opponents = drawOpponentNames();
   c.seasonDone = c.seasonDone === true && c.round >= totalRounds;
   if (c.promotedTo && !CATEGORIES[c.promotedTo]) c.promotedTo = null;
+  c.savedAt = (typeof c.savedAt === "number" && c.savedAt > 0) ? c.savedAt : null;
 }
 function ensureCareer() {
   var c = career();
@@ -2229,6 +2379,8 @@ function ensureCareer() {
 }
 function careerTrack() {
   var c = career();
+  /* temporada encerrada: a próxima abre na primeira pista do calendário */
+  if (c.seasonDone) return CHAMP_ROUNDS[0];
   return CHAMP_ROUNDS[Math.min(c.round, CHAMP_ROUNDS.length - 1)];
 }
 function pilotTitle(name) {
@@ -2380,16 +2532,19 @@ function showScreen(name) {
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   hideBanner();
   demoSetup();
-  if (weatherMode === "real") refreshLiveWeather();
+  if (effectiveWeatherMode() === "real") refreshLiveWeather();
+  else renderLiveWeather();
 }
 function showCover() {
   raceContext = null; champOrderNames = null; champInfo = null;
+  restoreFreeWeather();
   applyFreeSettings();
   renderCoverSummary();
   showScreen("cover");
 }
 function showMenu() {
   raceContext = null; champOrderNames = null; champInfo = null;
+  restoreFreeWeather();
   applyFreeSettings();
   syncMenuFromState();
   renderSaveSummary();
@@ -2399,6 +2554,7 @@ function showCareer() {
   raceContext = { type: "championship" };
   champOrderNames = null; champInfo = null;
   applyCareerSettings();
+  primeLiveWeather(careerTrack());   // clima real já aparece; a consulta fresca vem no showScreen
   renderCareer();
   syncMenuFromState();
   showScreen("career");
@@ -2413,19 +2569,22 @@ function renderCoverSummary() {
   if (race) race.textContent = "Última escolha: " + TRACK_SHORT[save.track] + " · " +
     categoryDef(isCategoryUnlocked(save.category) ? save.category : "cadete").name + " · " +
     Math.round(save.duration / 60) + " min";
-  var car = $("cover-career-status");
+  var car = $("cover-career-status"), carCta = $("cover-career-cta");
   if (car) {
     if (!save.career) {
       car.textContent = "Nova carreira: comece na Cadete e suba até a Sênior.";
+      if (carCta) carCta.textContent = "🏆 Carreira →";
     } else {
       var c = ensureCareer();
-      car.textContent = c.seasonDone
+      car.textContent = (c.seasonDone
         ? "Temporada " + c.season + " encerrada · " + categoryDef(c.category).name +
           " · você terminou em " + playerRankingPos() + "º — nova temporada te espera!"
         : "Continuar: Temporada " + c.season + " · " + categoryDef(c.category).name +
           " · Etapa " + (c.round + 1) + "/6" +
           (c.round === 0 ? " · ranking zerado, tudo por disputar"
-            : " · " + playerRankingPos() + "º no ranking (" + standingOf(PLAYER_TOKEN).pts + " pts)");
+            : " · " + playerRankingPos() + "º no ranking (" + standingOf(PLAYER_TOKEN).pts + " pts)")) +
+        (c.savedAt ? " · 💾 salvo em " + fmtSaveDate(c.savedAt) : "");
+      if (carCta) carCta.textContent = "▶ Continuar carreira →";
     }
   }
 }
@@ -2532,6 +2691,8 @@ function renderCareer() {
       "<td class='c'>" + r.wins + "</td>" +
       "<td class='c'>" + r.podiums + "</td></tr>";
   }).join("");
+  renderCareerSaveInfo();
+  renderCareerWeather(true);
   var histWrap = $("career-history-wrap");
   if (c.history.length) {
     histWrap.hidden = false;
@@ -2543,6 +2704,107 @@ function renderCareer() {
   } else {
     histWrap.hidden = true;
   }
+}
+/* ================= Salvar a carreira =================
+   O autosave continua salvando sozinho; o botão SALVAR é a garantia
+   manual do jogador: grava na hora categoria, temporada, etapa, ranking,
+   pontos e trajetória, confere a gravação relendo o armazenamento e
+   mostra a confirmação com data e hora. Ao voltar, continua daí. */
+function careerSaveSummary(c) {
+  return "Temporada " + c.season + " · " + categoryDef(c.category).name + " · " +
+    (c.seasonDone ? "temporada encerrada" : "Etapa " + (c.round + 1) + "/6 · " +
+      TRACK_SHORT[careerTrack()]) +
+    (c.round === 0 && !c.seasonDone ? " · ranking zerado, tudo por disputar"
+      : " · " + playerRankingPos() + "º no ranking (" + standingOf(PLAYER_TOKEN).pts + " pts)");
+}
+function renderCareerSaveInfo() {
+  var el = $("career-save-info");
+  if (!el || !save.career) return;
+  var c = ensureCareer();
+  el.innerHTML = c.savedAt
+    ? "✓ <b>Carreira salva em " + fmtSaveDate(c.savedAt) + "</b> — " + careerSaveSummary(c) +
+      ". Ao voltar ao jogo, você continua exatamente daqui."
+    : "Autosave ligado — e o botão grava o ponto exato na hora: <b>" +
+      careerSaveSummary(c) + "</b>.";
+}
+function saveCareerNow(btn) {
+  ensureCareer(); normalizeCareer();
+  var c = career();
+  c.savedAt = Date.now();
+  save.progressAt = Date.now();
+  persistSave();
+  var ok = false;
+  try {
+    var raw = window.localStorage.getItem(SAVE_KEY);
+    var parsed = raw ? JSON.parse(raw) : null;
+    ok = !!(parsed && parsed.career && parsed.career.savedAt === c.savedAt);
+  } catch (e) { ok = false; }
+  if (ok) {
+    showToast("💾 Carreira salva ✓ · " + fmtSaveDate(c.savedAt), 3400);
+    if (btn) {
+      btn.textContent = "✓ Salvo!";
+      setTimeout(function () { btn.textContent = btn.getAttribute("data-label"); }, 2600);
+    }
+  } else {
+    showToast("⚠ Não consegui salvar neste navegador — o autosave segue tentando", 3800);
+  }
+  renderCareerSaveInfo();
+  renderCoverSummary();
+  var pauseInfo = $("pause-save-info");
+  if (pauseInfo && !pauseInfo.hidden)
+    pauseInfo.textContent = ok
+      ? "✓ Carreira salva em " + fmtSaveDate(c.savedAt) + " — " + careerSaveSummary(c) + "."
+      : "⚠ Não consegui salvar neste navegador.";
+  return ok;
+}
+/* Cartão do clima real da próxima etapa no hub da carreira */
+function renderCareerWeather(force) {
+  var el = $("career-weather");
+  if (!el || !save.career) return;
+  if (!force && !inCareerContext()) return;
+  var c = ensureCareer();
+  var track = careerTrack(), short = TRACK_SHORT[track];
+  var head = "<div class='cw-head'><span class='cw-place'>📡 " + short + " · agora</span>" +
+    "<span class='cw-tag'>TEMPO REAL · NADA DE SIMULAÇÃO</span></div>";
+  var seasonNote = c.seasonDone
+    ? "<div class='cw-rows'>Clima da abertura da próxima temporada, na " + short + ".</div>" : "";
+  if (liveWeather.track !== track || liveWeather.temp == null) {
+    el.innerHTML = head + seasonNote + (liveWeather.status === "error"
+      ? "<div class='cw-warn'>⚠ Sem conexão e sem leitura salva de " + short +
+        " — a etapa corre em condições neutras, sem clima inventado. " +
+        "Assim que a conexão voltar, o tempo real assume.</div>"
+      : "<div class='cw-rows'>Consultando o tempo de verdade em " + short + "…</div>");
+    return;
+  }
+  var temp = Math.round(liveWeather.temp);
+  var effect = liveWeather.raining
+    ? "🌧 <b>Chovendo de verdade:</b> a etapa vai de pista molhada — menos aderência, freada longa e pneu demorando a aquecer."
+    : liveWeather.temp <= 16
+      ? "🥶 <b>Frio de verdade (" + temp + "°C):</b> o pneu demora a aquecer e escorrega mais nas primeiras voltas — esquente com calma."
+      : liveWeather.temp >= 30
+        ? "🥵 <b>Calor de verdade (" + temp + "°C):</b> o pneu esquenta rápido, pode superaquecer se abusar e gasta mais — dose a derrapagem."
+        : "🌡️ <b>Temperatura amena:</b> o pneu aquece no ritmo normal e segura a janela ideal.";
+  var when = liveWeather.status === "error"
+    ? "<div class='cw-warn'>⚠ Sem conexão agora — usando a última leitura salva de " +
+      fmtSaveDate(liveWeather.checkedAt.getTime()) + ". Nada de clima inventado.</div>"
+    : liveWeather.status === "loading"
+      ? "<div class='cw-rows'>Atualizando a leitura…</div>"
+      : "<div class='cw-rows'>Consultado às <b>" + fmtCheckedAt(liveWeather.checkedAt) +
+        "</b> (Open-Meteo, nas coordenadas reais do circuito).</div>";
+  el.innerHTML = head + seasonNote +
+    "<div class='cw-main'><span class='cw-temp'>" + temp + "°C</span>" +
+    "<span class='cw-cond'>" + liveWeather.icon + " " + escHtml(liveWeather.label) + "</span></div>" +
+    "<div class='cw-rows'>" +
+    (liveWeather.raining
+      ? "🌧 <b>Chuva agora</b>" + (liveWeather.precipMm > 0
+          ? " (" + String(liveWeather.precipMm).replace(".", ",") + " mm)" : "")
+      : "☀ <b>Sem chuva agora</b>") +
+    (liveWeather.apparent != null
+      ? " · sensação de <b>" + Math.round(liveWeather.apparent) + "°C</b>" : "") +
+    (liveWeather.windKmh != null
+      ? " · vento de <b>" + Math.round(liveWeather.windKmh) + " km/h</b>" : "") +
+    "</div>" +
+    "<div class='cw-effect'>" + effect + "</div>" + when;
 }
 function startCareerRound(skipQuali) {
   var c = ensureCareer();
@@ -2681,7 +2943,7 @@ function makeKart(name, colorIdx, isPlayer, skill, number) {
     s: 0, lane: 0, laneTarget: 0, laneTimer: 0, speed: 0,
     total: 0, nearIdx: 0, distCenter: 0, tangent: 0,
     drifting: false, offTrack: false, onKerb: false,
-    tire: 1, tireTemp: 0.18, dirt: 0, slide: 0, kerbT: 0, spinT2: 0,
+    tire: 1, tireTemp: initialTireTemp(), dirt: 0, slide: 0, kerbT: 0, spinT2: 0,
     finishMs: null, lapsCompleted: 0, bestLapMs: null, lapStartMs: 0,
     bumpT: 0, spinT: 0, spinAngle: 0, blueYield: 0, wobble: Math.random() * 10,
     /* colisão/dano por peça: zeram a cada sessão (kart novo no resetGrid) */
@@ -3043,9 +3305,10 @@ function updatePlayer(dt, inp, autopilot) {
   var heatWork = clamp(speedRatio * 0.55 + clamp(Math.abs(lat) / 180, 0, 1) * 0.35
     + (drifting ? 0.45 : 0) + (k.slide > 0.3 ? 0.30 : 0)
     + (inp.brake && fwd > cat.playerMax * 0.35 ? 0.15 : 0), 0, 1.3);
-  var tempTarget = (0.18 + heatWork * 0.75) * (isRain() ? 0.82 : 1);
+  var amb = ambientTireFactors();   // frio/calor de verdade mexem no pneu
+  var tempTarget = (0.18 + heatWork * 0.75) * (isRain() ? 0.82 : 1) * amb.target;
   k.tireTemp = clamp(k.tireTemp + (tempTarget - k.tireTemp) *
-    0.025 * cat.tempSens * (isRain() ? 0.6 : 1) * dt, 0, 1.35);
+    0.025 * cat.tempSens * (isRain() ? 0.6 : 1) * amb.rate * dt, 0, 1.35);
 
   /* --- DESGASTE: rolando gasta pouco; derrapar, travar o freio e
          acelerar virando rasgam o pneu. Chuva preserva. --- */
@@ -3058,7 +3321,8 @@ function updatePlayer(dt, inp, autopilot) {
     if (k.slide > 0.3) wear += k.slide * 0.0020;
     if (k.onKerb) wear += 0.0006;
     var durationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
-    k.tire = clamp(k.tire - wear * cat.tireWear * durationScale * (isRain() ? 0.65 : 1) * dt, 0.08, 1);
+    k.tire = clamp(k.tire - wear * cat.tireWear * durationScale * (isRain() ? 0.65 : 1) *
+      ambientTireFactors().wear * dt, 0.08, 1);
     /* abuso também machuca o pneu como peça (diagrama): derrapar e
        frear virando rasgam principalmente os traseiros (freio só atrás) */
     var abuseRear = 0, abuseFront = 0;
@@ -3322,11 +3586,13 @@ function updateAI(dt, demo) {
       var aiWear = aiRatio * aiRatio * 0.00009 + curve * 0.00045 * aggression
         + (k.offTrack ? 0.0006 : 0);
       var aiDurationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
-      k.tire = clamp(k.tire - aiWear * cat.tireWear * aiDurationScale * (isRain() ? 0.65 : 1) * dt, 0.08, 1);
+      var aiAmb = ambientTireFactors();
+      k.tire = clamp(k.tire - aiWear * cat.tireWear * aiDurationScale * (isRain() ? 0.65 : 1) *
+        aiAmb.wear * dt, 0.08, 1);
       var aiTarget = (0.18 + clamp(aiRatio * 0.55 + curve * 0.55 * aggression, 0, 1.3) * 0.75)
-        * (isRain() ? 0.82 : 1);
+        * (isRain() ? 0.82 : 1) * aiAmb.target;
       k.tireTemp = clamp(k.tireTemp + (aiTarget - k.tireTemp) *
-        0.025 * cat.tempSens * (isRain() ? 0.6 : 1) * dt, 0, 1.35);
+        0.025 * cat.tempSens * (isRain() ? 0.6 : 1) * aiAmb.rate * dt, 0, 1.35);
     }
     k.vx = Math.cos(p.ang) * k.speed + p.nx * laneVel + k.knockVx;
     k.vy = Math.sin(p.ang) * k.speed + p.ny * laneVel + k.knockVy;
@@ -3638,9 +3904,7 @@ function startRaceFromGrid(orderNames) {
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   resetGrid(orderNames || defaultGridOrder());
   state = "countdown"; countdownT = 0; countdownStep = -1;
-  var climaTxt = (weatherMode === "real" && liveWeather.status === "ok")
-    ? " · 📡 " + Math.round(liveWeather.temp) + "°C, " + liveWeather.label + " " + liveWeather.icon
-    : (isRain() ? " · 🌧 pista molhada" : "");
+  var climaTxt = liveClimaTxt() || (isRain() ? " · 🌧 pista molhada" : "");
   showToast("🏁 " + TRACK_SHORT[currentTrack] + " · " + categoryDef(currentCategory).name +
     " · " + Math.round(raceDurationSec / 60) + " min" + climaTxt +
     " · " + (hasCustomName() ? playerName() + " larga" : "você larga") +
@@ -3658,7 +3922,7 @@ function startEvent(skipQuali) {
     if (skipQuali) startRaceFromGrid(defaultGridOrder());
     else startQuali();
   };
-  if (weatherMode !== "real") { go(); return; }
+  if (effectiveWeatherMode() !== "real") { go(); return; }
   /* tempo real: consulta fresca do céu da pista antes de largar */
   startPending = true;
   var btn = (raceContext && raceContext.type === "championship") ? $("btn-career-start") : $("btn-start"),
@@ -3692,6 +3956,16 @@ function togglePause() {
     $("btn-pause-restart").textContent = pausedFrom === "quali" ? "Reiniciar classificação" : "Reiniciar corrida";
     $("btn-pause-menu").textContent = (raceContext && raceContext.type === "championship")
       ? "Voltar à carreira" : "Voltar ao menu";
+    var inCareer = !!(raceContext && raceContext.type === "championship");
+    $("btn-pause-save-career").hidden = !inCareer;
+    var pauseInfo = $("pause-save-info");
+    pauseInfo.hidden = !inCareer;
+    if (inCareer && save.career) {
+      var c = ensureCareer();
+      pauseInfo.textContent = c.savedAt
+        ? "Último salvamento: " + fmtSaveDate(c.savedAt) + " — " + careerSaveSummary(c) + "."
+        : "Grava categoria, etapa, ranking e pontos — você continua daqui.";
+    }
     $("pause").hidden = false;
   } else if (state === "paused") {
     state = pausedFrom; $("pause").hidden = true;
@@ -3764,9 +4038,10 @@ function startQuali() {
   var actionBtn = $("btn-quali-action");
   actionBtn.hidden = false; actionBtn.textContent = "Pular classificação";
   showBanner("CLASSIFICAÇÃO", "#ffd23f", true, 1300);
-  showToast((weatherMode === "real" && liveWeather.status === "ok")
-    ? "⏱📡 Tomada de tempo " + categoryDef(currentCategory).name + " — " + TRACK_SHORT[currentTrack] + " agora: " + Math.round(liveWeather.temp) +
-      "°C, " + liveWeather.label + " " + liveWeather.icon + ". Vale a melhor volta!"
+  var qualiClima = liveClimaTxt();
+  showToast(qualiClima
+    ? "⏱ Tomada de tempo " + categoryDef(currentCategory).name + " — " +
+      TRACK_SHORT[currentTrack] + qualiClima + ". Vale a melhor volta!"
     : isRain() ? "⏱🌧 Tomada de tempo " + categoryDef(currentCategory).name + " na chuva — vale a melhor volta, cuidado nas curvas!"
                : "⏱ Tomada de tempo " + categoryDef(currentCategory).name + " — vale a melhor volta!", 2300);
   beep(660, 0.2, 0.15, "triangle");
@@ -5010,17 +5285,16 @@ function durationSegCb(v) {
   raceDurationSec = parseFloat(v); save.duration = raceDurationSec;
   persistSave(); renderSaveSummary(); renderCoverSummary(); syncMenuFromState();
 }
-function weatherSegCb(v) {
+function weatherSegCb(v) {   // só corrida avulsa: na carreira o clima é sempre real
   weatherMode = v; save.weather = v; persistSave(); renderSaveSummary();
   if (v === "real") { syncMenuFromState(); refreshLiveWeather(); return; }
   liveSeq++;   // cancela qualquer consulta pendente do tempo real
-  weather = v;
+  weather = v; ambientTempC = null;
   syncMenuFromState(); demoSetup();   // prévia do clima atrás do menu
 }
 seg("seg-duration", "data-duration", durationSegCb);
 seg("seg-duration-career", "data-duration", durationSegCb);
 seg("seg-weather", "data-weather", weatherSegCb);
-seg("seg-weather-career", "data-weather", weatherSegCb);
 var clearSaveArmed = false, clearSaveTimer = null;
 $("btn-clear-save").addEventListener("click", function () {
   if (!clearSaveArmed) {
@@ -5049,6 +5323,12 @@ $("btn-cover-race").addEventListener("click", showMenu);
 $("btn-cover-career").addEventListener("click", showCareer);
 $("btn-menu-cover").addEventListener("click", showCover);
 $("btn-career-cover").addEventListener("click", showCover);
+$("btn-career-save").addEventListener("click", function () { saveCareerNow(this); });
+$("btn-pause-save-career").addEventListener("click", function () { saveCareerNow(this); });
+$("btn-career-weather-refresh").addEventListener("click", function () {
+  primeLiveWeather(careerTrack());
+  refreshLiveWeather();
+});
 $("btn-career-start").addEventListener("click", function () { startCareerRound(false); });
 $("btn-career-skip").addEventListener("click", function () { startCareerRound(true); });
 var careerResetArmed = false, careerResetTimer = null;
