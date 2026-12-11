@@ -82,10 +82,11 @@
   .qt-row.me .qp { color: #ffd23f; }
   .qt-row.pole .qp { color: #ffd23f; }
   .qt-row .dot { margin-right: 0; flex: none; }
-  /* Botão de encerrar/pular a tomada: comando discreto no canto lateral
-     inferior esquerdo, fora do campo de visão central da pista. */
+  /* Botão de encerrar/pular a tomada: comando discreto na lateral esquerda,
+     fora do campo de visão central da pista e bem acima da zona dos
+     controles de pilotagem, pra não apertar sem querer. */
   #btn-quali-action { position: absolute; z-index: 7; left: 14px;
-    bottom: calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom: calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,210,63,.55);
     background: rgba(13,18,26,.68); color: #ffd23f; font-family: "Barlow Condensed", sans-serif;
     font-style: italic; font-weight: 800; font-size: 18px; letter-spacing: .04em; backdrop-filter: blur(6px);
@@ -93,9 +94,10 @@
   #btn-quali-action[hidden] { display: none; }
   #btn-quali-action:hover, #btn-quali-action:focus-visible { opacity: 1; background: rgba(13,18,26,.9); }
   #btn-quali-action:active { transform: scale(.96); }
-  /* No celular, fica logo acima dos botões de direção, ainda na lateral. */
+  /* No celular, fica bem acima dos botões de direção (que terminam a
+     ~158px da base), ainda na lateral e longe do polegar que pilota. */
   body.touch #btn-quali-action { left: 12px;
-    bottom: calc(170px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    bottom: calc(252px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
   body.in-menu #quali-tower, body.in-menu #btn-quali-action { display: none !important; }
   table.results tr.pole td { background: rgba(255,210,63,.20); }
   table.results tr.me.pole td { background: rgba(255,210,63,.30); }
@@ -292,8 +294,8 @@
     .qt-row { font-size: 12.5px; padding: 2px 4px; gap: 5px; }
     .qt-row .qp { width: 16px; font-size: 15px; }
     .qt-row .qg { width: 46px; font-size: 11px; }
-    #btn-quali-action { left: 10px; bottom: calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size: 17px; padding: 8px 14px; }
-    body.touch #btn-quali-action { left: 12px; bottom: calc(170px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #btn-quali-action { left: 10px; bottom: calc(148px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size: 17px; padding: 8px 14px; }
+    body.touch #btn-quali-action { left: 12px; bottom: calc(252px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #lap-box .lap { font-size: 23px; }
     #top-btns { top: auto; bottom: calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     .panel { padding: 20px 20px 18px; }
