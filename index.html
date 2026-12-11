@@ -103,30 +103,39 @@
   .panel { width: min(560px, 100%); max-height: 100%; overflow-y: auto; border-radius: 22px; padding: 26px 28px 24px;
     background: rgba(15,21,30,.92); border: 1px solid rgba(255,255,255,.14);
     box-shadow: 0 30px 70px rgba(0,0,0,.6); backdrop-filter: blur(10px); }
-  .checker { height: 16px; border-radius: 4px; margin-bottom: 18px;
+  .checker { height: 16px; border-radius: 4px; margin-bottom: 12px;
     background: repeating-conic-gradient(#f5f7fa 0% 25%, #14181f 0% 50%);
     background-size: 32px 16px; }
   .kicker { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #ffd23f; }
   h1.title { margin: 2px 0 0; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
-    font-size: clamp(52px, 13vw, 84px); line-height: .92; text-transform: uppercase; }
+    font-size: clamp(34px, 10.5vw, 64px); line-height: .95; white-space: nowrap; text-transform: uppercase; }
   h1.title .gp { color: #ff4747; }
-  .tagline { margin: 8px 0 0; color: #c3d0df; font-size: 16px; line-height: 1.45; }
-  .field-lbl { margin: 20px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #9fb0c3; }
-  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
-  .swatch { width: 46px; height: 46px; border-radius: 14px; border: 3px solid transparent; padding: 0; position: relative; }
+  .tagline { margin: 7px 0 0; color: #c3d0df; font-size: 15px; line-height: 1.45; }
+  .field-lbl { margin: 15px 0 7px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #9fb0c3; }
+  .swatches { display: flex; gap: 8px; }
+  .swatch { flex: 1 1 0; min-width: 0; height: 44px; border-radius: 14px; border: 3px solid transparent; padding: 0; position: relative; }
   .swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.35), 0 6px 16px rgba(0,0,0,.45); }
   .seg { display: flex; gap: 8px; flex-wrap: wrap; }
   .seg button { flex: 1 1 auto; min-height: 46px; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 15px;
     background: rgba(255,255,255,.07); color: #dbe6f2; border: 1px solid rgba(255,255,255,.16); }
   .seg button[aria-pressed="true"] { background: #ffd23f; color: #191204; border-color: #ffd23f; }
-  .btn-start { width: 100%; margin-top: 24px; min-height: 62px; border: 0; border-radius: 16px;
+  .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .track-card { text-align: left; padding: 10px 12px 11px; border-radius: 16px;
+    background: rgba(255,255,255,.06); color: #dbe6f2; border: 2px solid rgba(255,255,255,.16); }
+  .track-card[aria-pressed="true"] { border-color: #ffd23f; background: rgba(255,210,63,.10); }
+  .track-card canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; }
+  .track-card .tname { display: block; margin-top: 5px; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 21px; line-height: 1.02; text-transform: uppercase; color: #fff; }
+  .track-card[aria-pressed="true"] .tname { color: #ffd23f; }
+  .track-card .tinfo { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a9bccd; }
+  .btn-start { width: 100%; margin-top: 18px; min-height: 58px; border: 0; border-radius: 16px;
     background: linear-gradient(180deg, #ff5a4e, #d92b2b); color: #fff;
     font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800; font-size: 30px; letter-spacing: .05em;
     box-shadow: 0 12px 28px rgba(217,43,43,.45), inset 0 1px 0 rgba(255,255,255,.4); }
   .btn-start:active { transform: translateY(2px); }
   .btn-ghost { width: 100%; margin-top: 10px; min-height: 50px; border-radius: 14px; font-weight: 700; font-size: 16px;
     background: rgba(255,255,255,.08); color: #e8f0f8; border: 1px solid rgba(255,255,255,.18); }
-  .controls { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 18px; font-size: 14px; color: #b9c7d8; }
+  .controls { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 18px; font-size: 14px; color: #b9c7d8; }
   .controls b { color: #fff; font-weight: 600; }
   kbd { display: inline-block; min-width: 24px; text-align: center; padding: 1px 6px; border-radius: 6px;
     background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-bottom-width: 3px;
@@ -213,9 +222,23 @@
   <div class="overlay" id="menu">
     <div class="panel">
       <div class="checker"></div>
-      <div class="kicker">Escola de Kart · Etapa 1</div>
+      <div class="kicker" id="menu-kicker">Escola de Kart · Etapa 2</div>
       <h1 class="title">Kart <span class="gp">School</span></h1>
-      <p class="tagline">Sua primeira aula na pista: você larga em último contra 7 adversários. Faça as curvas no drift, ultrapasse os adversários e chegue em primeiro.</p>
+      <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Você larga em último contra 7 adversários — na raça, sem impulso.</p>
+
+      <div class="field-lbl">Pista</div>
+      <div class="tracks" id="tracks">
+        <button class="track-card" data-track="granja" aria-pressed="true">
+          <canvas width="440" height="176" aria-hidden="true"></canvas>
+          <span class="tname">Granja Viana</span>
+          <span class="tinfo">Kartódromo Internacional · 1.020 m · 11 curvas · sentido horário</span>
+        </button>
+        <button class="track-card" data-track="escola" aria-pressed="false">
+          <canvas width="440" height="176" aria-hidden="true"></canvas>
+          <span class="tname">Pista da Escola</span>
+          <span class="tinfo">Circuito de treino da Etapa 1 · curvas abertas pra aprender o drift</span>
+        </button>
+      </div>
 
       <div class="field-lbl">Cor do seu kart</div>
       <div class="swatches" id="swatches"></div>
@@ -244,7 +267,6 @@
       <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar e frear.</p>
       <div class="roadmap">
         <span>Próximas etapas:</span>
-        <span class="soon">Novas pistas</span>
         <span class="soon">Novos veículos</span>
         <span class="soon">Campeonatos</span>
       </div>
@@ -280,21 +302,63 @@
 
 <script>
 "use strict";
-/* ============================== Pista ============================== */
-var CTRL = [
-  [-900,500],[-400,560],[200,560],[700,480],[950,250],[900,-50],
-  [650,-180],[700,-500],[400,-720],[-50,-650],[-350,-800],[-750,-650],
-  [-950,-350],[-700,-100],[-950,150],[-1000,400]
+/* ============================== Pistas ============================== */
+/* Granja Viana: pontos de controle medidos sobre o esquema oficial do
+   traçado de 1.020 m (linha de corrida azul, curvas 1 a 11, sentido
+   horário a partir da reta principal no topo). Coordenadas normalizadas
+   do mapa (x: 0–100 da esquerda p/ direita, y: 0–55 de cima p/ baixo),
+   escaladas p/ o mundo do jogo; trechos paralelos foram afastados só o
+   suficiente p/ o asfalto jogável não se sobrepor. */
+var GRANJA_NORM = [
+  [8.7,9.0],[11.0,5.5],[14.0,2.6],[23.3,1.4],[39.5,1.1],[60.5,1.1],[81.4,1.1],[93.0,1.4],   // curva 11 + reta principal
+  [98.8,3.8],[100,9.0],[98.3,15.8],[97.1,22.6],[98.8,30.1],[99.4,37.7],[96.5,43.7],        // curva 1 + descida em S
+  [90.7,48.3],[79.1,49.8],[65.1,50.1],[53.5,50.1],[45.3,48.7],                             // curva 2 + reta dos fundos
+  [40.7,42.7],[36.7,35.2],[35.5,28.4],[37.2,23.1],                                         // curva 3 (diagonal) + curva 4
+  [43.1,19.8],[53.5,18.9],[65.1,19.3],[72.1,21.7],                                         // miolo p/ leste + curva 5
+  [74.4,27.0],[74.8,34.5],[76.2,40.0],[80.2,41.3],[84.9,39.2],                             // descida + grampo da curva 6
+  [86.4,31.6],[86.6,22.6],[86.0,15.8],[83.1,11.1],                                         // subida + curva 7
+  [72.1,10.3],[55.8,10.2],[41.9,10.3],                                                     // reta do meio p/ oeste
+  [32.7,11.8],[27.5,16.6],[25.7,23.4],[26.3,30.9],[28.7,37.7],[29.8,44.5],                 // curvas 8 e 9
+  [28.1,50.5],[20.9,53.5],[10.5,53.9],                                                     // fechamento p/ oeste
+  [3.5,51.2],[0.9,43.7],[0.6,34.7],[1.7,24.9],[4.7,16.6]                                   // curva 10 + lateral esquerda
 ];
-var N = 900, HALF = 96;               // amostras da linha central / meia-largura do asfalto
-var pts = [], cum = [], TRACK_LEN = 0;
+var GRANJA_SCALE = 28.5;
+function normToWorld(p) { return [(p[0] - 50) * GRANJA_SCALE, (p[1] - 27.5) * GRANJA_SCALE]; }
 
-function buildTrack() {
+var TRACKS = {
+  granja: {
+    name: "Granja Viana", kicker: "Escola de Kart · Etapa 2", gantry: "GRANJA VIANA",
+    tagline: "O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Você larga em último contra 7 adversários — na raça, sem impulso.",
+    ctrl: GRANJA_NORM.map(normToWorld),
+    half: 82, barrier: 118, tireOff: 124, samples: 2600,
+    startAnchor: normToWorld([32.6, 1.1]),          // largada na reta principal, sentido leste
+    corners: [ // placas numeradas como no esquema oficial
+      [1,93,7.5],[2,86,44.5],[3,49,43.5],[4,39.5,26.5],[5,68,25.5],[6,80.2,36.5],
+      [7,78,15],[8,32,18.5],[9,34.5,46],[10,8,47.5],[11,13,12.5]
+    ].map(function (c) { var w = normToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+  },
+  escola: {
+    name: "Pista da Escola", kicker: "Escola de Kart · Etapa 1", gantry: "KART SCHOOL",
+    tagline: "Sua primeira aula na pista: você larga em último contra 7 adversários. Faça as curvas no drift, ultrapasse os adversários e chegue em primeiro.",
+    ctrl: [
+      [-900,500],[-400,560],[200,560],[700,480],[950,250],[900,-50],
+      [650,-180],[700,-500],[400,-720],[-50,-650],[-350,-800],[-750,-650],
+      [-950,-350],[-700,-100],[-950,150],[-1000,400]
+    ],
+    half: 96, barrier: 172, tireOff: 168, samples: 900,
+    startAnchor: [-100, 560],
+    corners: []
+  }
+};
+var currentTrack = "granja", currentDef = TRACKS.granja;
+var N = 900, HALF = 96, BARRIER = 172;  // amostras da linha central / meia-largura / barreira
+var pts = [], cum = [], TRACK_LEN = 0, bounds = null, trees = [];
+
+function splinePoints(ctrl, per) {
   var raw = [], i, j;
-  var per = Math.floor(N / CTRL.length);
-  for (i = 0; i < CTRL.length; i++) {
-    var p0 = CTRL[(i - 1 + CTRL.length) % CTRL.length], p1 = CTRL[i],
-        p2 = CTRL[(i + 1) % CTRL.length], p3 = CTRL[(i + 2) % CTRL.length];
+  for (i = 0; i < ctrl.length; i++) {
+    var p0 = ctrl[(i - 1 + ctrl.length) % ctrl.length], p1 = ctrl[i],
+        p2 = ctrl[(i + 1) % ctrl.length], p3 = ctrl[(i + 2) % ctrl.length];
     for (j = 0; j < per; j++) {
       var t = j / per, t2 = t * t, t3 = t2 * t;
       raw.push([
@@ -303,10 +367,18 @@ function buildTrack() {
       ]);
     }
   }
-  // gira a lista para a largada (s=0) ficar na reta de baixo
-  var best = 0, bd = 1e18;
+  return raw;
+}
+
+function buildTrack(key) {
+  currentTrack = key; currentDef = TRACKS[key];
+  HALF = currentDef.half; BARRIER = currentDef.barrier;
+  var raw = splinePoints(currentDef.ctrl, Math.floor(currentDef.samples / currentDef.ctrl.length));
+  // gira a lista para a largada (s=0) ficar no ponto de largada da pista
+  var best = 0, bd = 1e18, i;
   for (i = 0; i < raw.length; i++) {
-    var dx = raw[i][0] + 100, dy = raw[i][1] - 560, d = dx*dx + dy*dy;
+    var dx = raw[i][0] - currentDef.startAnchor[0], dy = raw[i][1] - currentDef.startAnchor[1];
+    var d = dx*dx + dy*dy;
     if (d < bd) { bd = d; best = i; }
   }
   pts = raw.slice(best).concat(raw.slice(0, best));
@@ -317,8 +389,33 @@ function buildTrack() {
     cum.push(cum[i - 1] + Math.hypot(b[0]-a[0], b[1]-a[1]));
   }
   TRACK_LEN = cum[N];
+  bounds = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9 };
+  pts.forEach(function (p) {
+    bounds.minX = Math.min(bounds.minX, p[0]); bounds.maxX = Math.max(bounds.maxX, p[0]);
+    bounds.minY = Math.min(bounds.minY, p[1]); bounds.maxY = Math.max(bounds.maxY, p[1]);
+  });
+  buildTrees();
 }
-buildTrack();
+
+/* Cenário: árvores longe do asfalto (semente fixa) */
+function buildTrees() {
+  trees = [];
+  var seed = 1234567;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  var mx = 420, tries = 0;
+  while (trees.length < 150 && tries < 6000) {
+    tries++;
+    var x = bounds.minX - mx + rnd() * (bounds.maxX - bounds.minX + mx * 2);
+    var y = bounds.minY - mx + rnd() * (bounds.maxY - bounds.minY + mx * 2);
+    var ok = true;
+    for (var i = 0; i < N; i += 6) {
+      var dx = pts[i][0] - x, dy = pts[i][1] - y;
+      if (dx*dx + dy*dy < 240*240) { ok = false; break; }
+    }
+    if (ok) trees.push({ x: x, y: y, r: 19 + rnd() * 20, tone: rnd() });
+  }
+}
+buildTrack(currentTrack);
 
 function wrapS(s) { s = s % TRACK_LEN; return s < 0 ? s + TRACK_LEN : s; }
 function pointAt(s) {
@@ -343,24 +440,6 @@ function fmtTime(ms) {
   var m = Math.floor(ms / 60000), s = Math.floor(ms % 60000 / 1000), mm = Math.floor(ms % 1000);
   return m + ":" + (s < 10 ? "0" : "") + s + "." + (mm < 100 ? (mm < 10 ? "00" : "0") : "") + mm;
 }
-
-/* Cenário: árvores longe do asfalto (semente fixa) */
-var trees = [];
-(function () {
-  var seed = 1234567;
-  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-  var tries = 0;
-  while (trees.length < 150 && tries < 4000) {
-    tries++;
-    var x = -1450 + rnd() * 2900, y = -1150 + rnd() * 2050, ok = true;
-    for (var i = 0; i < N; i += 6) {
-      var dx = pts[i][0] - x, dy = pts[i][1] - y;
-      if (dx*dx + dy*dy < 240*240) { ok = false; break; }
-    }
-    if (ok) trees.push({ x: x, y: y, r: 19 + rnd() * 20, tone: rnd() });
-  }
-})();
-
 
 /* ============================== Estado ============================== */
 var canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
@@ -599,9 +678,9 @@ function updatePlayer(dt, inp, autopilot) {
   var center = nearestOnTrack(k);
 
   // barreira de pneus
-  if (k.distCenter > 172) {
+  if (k.distCenter > BARRIER) {
     var dx = k.x - center[0], dy = k.y - center[1], d = Math.hypot(dx, dy) || 1;
-    k.x = center[0] + dx / d * 172; k.y = center[1] + dy / d * 172;
+    k.x = center[0] + dx / d * BARRIER; k.y = center[1] + dy / d * BARRIER;
     var outward = k.vx * dx / d + k.vy * dy / d;
     if (outward > 0) { k.vx -= outward * dx / d * 1.4; k.vy -= outward * dy / d * 1.4; }
     k.vx *= 0.72; k.vy *= 0.72; shake = Math.min(shake + 5, 9);
@@ -717,7 +796,7 @@ function startRace() {
   $("menu").hidden = true; $("pause").hidden = true; $("finish").hidden = true;
   resetGrid();
   state = "countdown"; countdownT = 0; countdownStep = -1;
-  showToast("Prepare-se…");
+  showToast("🏁 " + currentDef.name + " · " + totalLaps + " voltas");
 }
 function toMenu() {
   state = "menu";
@@ -955,7 +1034,7 @@ function render() {
     var tang = Math.atan2(tn[1]-tp[1], tn[0]-tp[0]);
     var nx = -Math.sin(tang), ny = Math.cos(tang);
     for (var side = -1; side <= 1; side += 2) {
-      var tx = tp[0] + nx * side * (HALF + 72), ty = tp[1] + ny * side * (HALF + 72);
+      var tx = tp[0] + nx * side * currentDef.tireOff, ty = tp[1] + ny * side * currentDef.tireOff;
       var ddx = tx - camX, ddy = ty - camY;
       if (ddx*ddx + ddy*ddy > viewR2) continue;
       ctx.fillStyle = "rgba(0,0,0,.25)";
@@ -1001,10 +1080,27 @@ function render() {
     ctx.fillStyle = "#ffd23f";
     ctx.font = "italic 800 30px 'Barlow Condensed', sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("KART SCHOOL", 0, 1);
+    ctx.fillText(currentDef.gantry, 0, 1);
     ctx.restore();
     ctx.restore();
   })();
+
+  // placas numeradas das curvas (Granja Viana, como no esquema oficial)
+  for (var ci = 0; ci < currentDef.corners.length; ci++) {
+    var cn = currentDef.corners[ci];
+    var cdx = cn.x - camX, cdy = cn.y - camY;
+    if (cdx*cdx + cdy*cdy > viewR2) continue;
+    ctx.save(); ctx.translate(cn.x, cn.y); ctx.rotate(camAngle + Math.PI / 2);
+    ctx.fillStyle = "rgba(0,0,0,.28)";
+    ctx.beginPath(); ctx.arc(3, 5, 27, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#141a24"; ctx.strokeStyle = "#f5f7fa"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.font = "800 32px 'Barlow Condensed', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(cn.n), 0, 2);
+    ctx.restore();
+  }
 
   // partículas
   for (var pi = 0; pi < particles.length; pi++) {
@@ -1029,16 +1125,8 @@ function render() {
   ctx.restore();
 }
 
-/* Minimapa */
+/* Minimapa (bounds recalculado a cada troca de pista em buildTrack) */
 var mm = $("minimap"), mmCtx = mm.getContext("2d");
-var bounds = (function () {
-  var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-  pts.forEach(function (p) {
-    minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
-    minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
-  });
-  return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
-})();
 function drawMinimap() {
   var w = mm.width, h = mm.height, pad = 26;
   var sc = Math.min((w - pad * 2) / (bounds.maxX - bounds.minX), (h - pad * 2) / (bounds.maxY - bounds.minY));
@@ -1144,6 +1232,49 @@ demoSetup();
 requestAnimationFrame(frame);
 
 /* ============================== Menu / botões ============================== */
+/* Prévia do desenho de cada pista nos cartões do menu */
+function drawTrackPreview(cv, def) {
+  var c = cv.getContext("2d"), w = cv.width, h = cv.height, pad = 34;
+  var preview = splinePoints(def.ctrl, 10);
+  var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  preview.forEach(function (p) {
+    minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
+    minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
+  });
+  var sc = Math.min((w - pad * 2) / (maxX - minX), (h - pad * 2) / (maxY - minY));
+  var ox = (w - (maxX - minX) * sc) / 2, oy = (h - (maxY - minY) * sc) / 2;
+  c.lineJoin = "round"; c.lineCap = "round";
+  function path() {
+    c.beginPath();
+    preview.forEach(function (p, i) {
+      var x = ox + (p[0] - minX) * sc, y = oy + (p[1] - minY) * sc;
+      if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+    });
+    c.closePath();
+  }
+  path(); c.strokeStyle = "rgba(255,255,255,.92)"; c.lineWidth = 17; c.stroke();
+  path(); c.strokeStyle = "#39414e"; c.lineWidth = 12; c.stroke();
+  // ponto de largada
+  c.fillStyle = "#ffd23f"; c.strokeStyle = "#141a24"; c.lineWidth = 3;
+  c.beginPath();
+  c.arc(ox + (def.startAnchor[0] - minX) * sc, oy + (def.startAnchor[1] - minY) * sc, 9, 0, Math.PI * 2);
+  c.fill(); c.stroke();
+}
+document.querySelectorAll(".track-card").forEach(function (card) {
+  var key = card.getAttribute("data-track");
+  drawTrackPreview(card.querySelector("canvas"), TRACKS[key]);
+  card.addEventListener("click", function () {
+    if (key === currentTrack) return;
+    document.querySelectorAll(".track-card").forEach(function (el) {
+      el.setAttribute("aria-pressed", el === card ? "true" : "false");
+    });
+    buildTrack(key);
+    $("menu-kicker").textContent = currentDef.kicker;
+    $("menu-tagline").textContent = currentDef.tagline;
+    demoSetup();
+  });
+});
+
 var swWrap = $("swatches");
 COLORS.forEach(function (c, i) {
   var b = document.createElement("button");
