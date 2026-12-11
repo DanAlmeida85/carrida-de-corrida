@@ -153,13 +153,13 @@
     background: rgba(255,255,255,.07); color: #dbe6f2; border: 1px solid rgba(255,255,255,.16); }
   .seg button[aria-pressed="true"] { background: #ffd23f; color: #191204; border-color: #ffd23f; }
   .field-note { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: #93a7bd; }
-  .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .track-card { text-align: left; padding: 10px 12px 11px; border-radius: 16px;
+  .tracks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .track-card { text-align: left; padding: 10px 12px 11px; border-radius: 16px; min-width: 0;
     background: rgba(255,255,255,.06); color: #dbe6f2; border: 2px solid rgba(255,255,255,.16); }
   .track-card[aria-pressed="true"] { border-color: #ffd23f; background: rgba(255,210,63,.10); }
   .track-card canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; }
   .track-card .tname { display: block; margin-top: 5px; font-family: "Barlow Condensed", sans-serif;
-    font-style: italic; font-weight: 800; font-size: 21px; line-height: 1.02; text-transform: uppercase; color: #fff; }
+    font-style: italic; font-weight: 800; font-size: 19px; line-height: 1.02; text-transform: uppercase; color: #fff; }
   .track-card[aria-pressed="true"] .tname { color: #ffd23f; }
   .track-card .tinfo { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a9bccd; }
   .btn-start { width: 100%; margin-top: 18px; min-height: 58px; border: 0; border-radius: 16px;
@@ -212,6 +212,10 @@
     table.results { font-size: 13.5px; }
     table.results td, table.results th { padding-left: 6px; padding-right: 6px; }
     .controls { grid-template-columns: 1fr; }
+    .tracks { grid-template-columns: 1fr 1fr; }
+    .track-card:last-child { grid-column: 1 / -1; }
+    .track-card:last-child canvas { aspect-ratio: 5 / 1.7; }
+    .track-card .tname { font-size: 17px; overflow-wrap: break-word; }
   }
   @media (prefers-reduced-motion: reduce) {
     #banner.pop { animation: none; }
@@ -286,6 +290,11 @@
           <canvas width="440" height="176" aria-hidden="true"></canvas>
           <span class="tname">Granja Viana</span>
           <span class="tinfo">Kartódromo Internacional · 1.020 m · 11 curvas · sentido horário</span>
+        </button>
+        <button class="track-card" data-track="interlagos" aria-pressed="false">
+          <canvas width="440" height="176" aria-hidden="true"></canvas>
+          <span class="tname">Interlagos — Kartódromo Ayrton Senna</span>
+          <span class="tinfo">1.150 m · 12 curvas · 8 à direita e 4 à esquerda · ao lado do autódromo</span>
         </button>
         <button class="track-card" data-track="escola" aria-pressed="false">
           <canvas width="440" height="176" aria-hidden="true"></canvas>
@@ -403,6 +412,32 @@ var GRANJA_NORM = [
 var GRANJA_SCALE = 28.5;
 function normToWorld(p) { return [(p[0] - 50) * GRANJA_SCALE, (p[1] - 27.5) * GRANJA_SCALE]; }
 
+/* Kartódromo Ayrton Senna (Interlagos): pontos de controle traçados sobre
+   as vistas aéreas do circuito real de 1.150 m e 12 curvas (8 à direita e
+   4 à esquerda). Coordenadas normalizadas (x: 0–100, y: 0–44), na ordem
+   da volta a partir da reta principal dos boxes (embaixo, sentido oeste):
+   curva 1 à direita p/ o miolo oval, grampo do miolo, diagonal noroeste,
+   volta do fundo, "S" do meio, diagonal da arquibancada e o grampo final
+   de volta à reta principal. Trechos paralelos afastados só o suficiente
+   p/ o asfalto jogável não se sobrepor. */
+var INTERLAGOS_NORM = [
+  [88,39.4],[80,39.2],[72,39.2],[64,39],                    // reta principal (boxes)
+  [57,38.2],[53,35.5],[52.5,32.5],                          // curva 1 à direita
+  [56,30.8],[62,30.5],[67,30],                              // miolo oval, lado sul
+  [71,28.5],[72,25],[70,22.3],                              // grampo do miolo
+  [65,21.3],[58,21],[52,20.5],                              // miolo oval, lado norte
+  [45,18.5],[38,16],[31,13.5],[24,11.5],                    // diagonal noroeste
+  [18.5,9.5],[15.5,6.5],[17,4],                             // volta do fundo
+  [23,3.2],[32,3],[42,3.2],[50,4],                          // reta do fundo
+  [55,5.5],[56,8.5],[53,11],[49.5,12.8],                    // "S" do meio
+  [54,14.8],[60,15.3],[67,15.8],[73,17],                    // trecho p/ leste
+  [79,20],[84,24],[87.5,28],                                // diagonal da arquibancada
+  [90.5,30.5],[89,33.5],[86,35],                            // grampo final em "S"
+  [89.5,35.8],[92.5,36.8],[94.5,38.2]                       // curva final p/ a reta
+];
+var INTERLAGOS_SCALE = 30;
+function interToWorld(p) { return [(p[0] - 55) * INTERLAGOS_SCALE, (p[1] - 21.5) * INTERLAGOS_SCALE]; }
+
 var TRACKS = {
   granja: {
     name: "Granja Viana", kicker: "Escola de Kart · Etapa 2", gantry: "GRANJA VIANA",
@@ -414,6 +449,17 @@ var TRACKS = {
       [1,93,7.5],[2,86,44.5],[3,49,43.5],[4,39.5,26.5],[5,68,25.5],[6,80.2,36.5],
       [7,78,15],[8,32,18.5],[9,34.5,46],[10,8,47.5],[11,13,12.5]
     ].map(function (c) { var w = normToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+  },
+  interlagos: {
+    name: "Interlagos — Kartódromo Ayrton Senna", kicker: "Escola de Kart · Etapa 3", gantry: "INTERLAGOS",
+    tagline: "O Kartódromo Ayrton Senna, ao lado do autódromo de Interlagos: 1.150 m e 12 curvas — 8 para a direita e 4 para a esquerda — num traçado técnico cheio de sequências de \"S\", onde o Senna aprendeu a pilotar. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    ctrl: INTERLAGOS_NORM.map(interToWorld),
+    half: 78, barrier: 112, tireOff: 118, samples: 2600,
+    startAnchor: interToWorld([72, 39.2]),          // largada na reta dos boxes, sentido oeste
+    corners: [ // placas numeradas das 12 curvas, na ordem da volta
+      [1,57,35],[2,67,26],[3,45,14.5],[4,34,11],[5,22,8],[6,60,4.5],
+      [7,47,11],[8,63,11],[9,80,18],[10,90,26.5],[11,82,33],[12,90,43]
+    ].map(function (c) { var w = interToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
   },
   escola: {
     name: "Pista da Escola", kicker: "Escola de Kart · Etapa 1", gantry: "KART SCHOOL",
@@ -959,7 +1005,7 @@ function simulateLapMs(baseSpeed) {
   }
   return t * 1000;
 }
-function qualiDurationSec() { return currentTrack === "granja" ? 120 : 90; }
+function qualiDurationSec() { return currentTrack === "escola" ? 90 : 120; }
 
 function startQuali() {
   initAudio();
@@ -1454,7 +1500,7 @@ function render() {
     ctx.restore();
   })();
 
-  // placas numeradas das curvas (Granja Viana, como no esquema oficial)
+  // placas numeradas das curvas (como nos esquemas oficiais das pistas)
   for (var ci = 0; ci < currentDef.corners.length; ci++) {
     var cn = currentDef.corners[ci];
     var cdx = cn.x - camX, cdy = cn.y - camY;
