@@ -86,6 +86,14 @@
   #tire-fill { display: block; height: 100%; width: 100%; border-radius: 4px; background: #37d67a; transition: width .3s linear, background .3s; }
   #damage-fill { display: block; height: 100%; width: 0%; border-radius: 4px; background: #37d67a; transition: width .25s linear, background .3s; }
   #tire-temp { margin-top: 5px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: #8db9ff; }
+  /* barrinha da temperatura: azul frio · amarelo aquecendo · VERDE janela
+     ideal · vermelho quente demais; o marcador branco anda com o pneu */
+  #tire-temp-bar { position: relative; height: 6px; margin-top: 4px; border-radius: 3px;
+    background: linear-gradient(90deg, #4a7fb5 0 29%, #ffd23f 29% 46%, #37d67a 46% 73%, #ff4747 73% 100%);
+    opacity: .9; }
+  #tire-temp-marker { position: absolute; top: -2px; left: 15%; width: 3px; height: 10px;
+    border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.55);
+    transform: translateX(-50%); }
   #tire-warn { margin-top: 3px; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; color: #f2c14e; }
   #tire-warn[hidden] { display: none; }
 
@@ -955,6 +963,7 @@
           <div id="tire-head"><span class="lbl">Pneu</span><span id="tire-pct">100%</span></div>
           <div id="tire-bar"><i id="tire-fill"></i></div>
           <div id="tire-temp">❄ PNEU FRIO</div>
+          <div id="tire-temp-bar" aria-hidden="true"><i id="tire-temp-marker"></i></div>
           <div id="damage-head"><span class="lbl">Dano</span><span id="damage-pct">0%</span></div>
           <div id="damage-bar"><i id="damage-fill"></i></div>
           <div id="damage-worst">Sem dano</div>
@@ -1474,10 +1483,10 @@
         <button data-perf="60" aria-pressed="false">60 FPS</button>
         <button data-perf="30" aria-pressed="false">30 FPS · economia</button>
       </div>
-      <p class="field-note" id="perf-note">🔋 <b>Automático</b> (recomendado): o jogo roda a no máximo 60 FPS e, se o celular começar a sofrer, reduz sozinho os efeitos mais pesados pra não esquentar — sem mudar a pilotagem nem a competitividade. <b>30 FPS · economia</b> é o modo mais leve: gasta bem menos bateria e esquenta bem menos, com a mesma corrida.</p>
+      <p class="field-note" id="perf-note">🔋 <b>Automático</b> (recomendado): economia inteligente sem perder qualidade — na corrida roda a até 60 FPS; no menu/capa a prévia atrás dos painéis roda a 30 FPS, o HUD atualiza só quando algo muda e, se o celular começar a sofrer <b>ou a bateria ficar baixa</b>, os efeitos mais pesados reduzem sozinhos pra não esquentar nem drenar a bateria — sem mudar a pilotagem nem a competitividade. <b>30 FPS · economia</b> é o modo mais leve: gasta bem menos bateria e esquenta bem menos, com a mesma corrida.</p>
       <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
-      <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Mirim tudo é bem manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Mirim, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
+      <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas (curva, freada e aceleração aquecem; reta longa e chuva esfriam) até o marcador da barrinha no HUD entrar na <b>faixa verde, a janela ideal</b>, onde ele gruda de verdade. Derrapar demais passa do ponto: superaquece, escorrega e <b>gasta o pneu</b> mais rápido. Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Mirim tudo é bem manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Mirim, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
       <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). O dano <b>prejudica de verdade e o jogo mostra o preço</b>: aviso no topo e <b>kart fantasma</b> no canto dizendo peça a peça o custo — <i>“Eixo torto: puxa pra direita · −2 km/h de reta · freio −4%”</i>, <i>“Motor danificado: −9 km/h de reta”</i>, pneu danificado perde aderência, direção torta vira menos e fica imprecisa. Se o dano for só <b style="color:#37d67a">verde</b> (leve), o aviso diz que é <b>só visual, sem perda</b>. O velocímetro também mostra o teto perdido (<i>−4 km/h · dano</i>). Você decide continuar sabendo o preço — ultrapasse no espaço, como na pista de verdade.</p>
       <p class="field-note">📊 <b>Telemetria de engenheiro:</b> na <b>pausa</b> (treino/classificação e corrida), no <b>grid</b> e no <b>resultado</b>, o painel <b>“Onde você perde tempo”</b> compara sua última volta com a melhor da sessão — setores, curva a curva, ponto de freada, velocidade de ápice e de saída — e aponta os <b>3 pontos onde mais perdeu</b>, com a dica (<i>“freou 12 m antes”</i>, <i>“saiu lento, perdeu na reta seguinte”</i>). Tecla <kbd>T</kbd> abre direto.</p>
       <p class="field-note">🌧 <b>Chuva como na pista real:</b> a velocidade de reta quase não cai (o motor é o mesmo — só o arrasto da água tira uns 3–6 km/h); o que despenca é a <b>velocidade de curva</b>, a <b>freada fica bem mais longa</b> e a <b>tração na saída</b> some. É por isso que a volta molhada fica bem mais lenta mesmo chegando forte na reta.</p>
@@ -2134,6 +2143,8 @@ var IS_TOUCH = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").ma
      de fundo e, no limite, 30 FPS) e volta a subir quando folgar.
    Nada disso muda regras, pistas, carreira ou o ritmo dos adversários. */
 var perfMode = "auto";        // auto | 60 | 30 — escolha do jogador (autosave)
+var batterySaver = false;     // bateria baixa (≤20%, fora da tomada): economia inteligente
+var finishEl = null;          // painel de resultado (preenchido mais abaixo)
 var qualityTier = 0;          // 0 cheio · 1 reduzido · 2 mínimo (automático)
 var perfWorkEma = 0, perfIntervalEma = 0, perfGoodSince = 0, perfCooldownUntil = 0;
 var staticKey = "", kartSpriteCache = {}, needsRender = true;
@@ -2148,6 +2159,44 @@ function perfFpsCap() {
   if (perfMode === "60") return 60;
   return perfTier().fpsCap;
 }
+/* Teto de FPS por contexto: a corrida/classificação roda cheia; o menu
+   (demo circulando atrás dos painéis) e o resultado aberto rodam a
+   30 FPS — metade do desenho e da composição, mesma qualidade percebida,
+   e a simulação em passo fixo nem percebe. */
+function frameFpsCap() {
+  if (state === "menu") return 30;
+  if (state === "finished" && finishEl && !finishEl.hidden) return 30;
+  return perfFpsCap();
+}
+/* Economia inteligente de bateria: com ≤20% e fora da tomada, o modo
+   Automático segura o degrau de qualidade 1 (sem cortar o FPS da
+   corrida) e avisa uma vez; ao carregar, volta ao normal sozinho.
+   Quem escolheu 60 FPS na mão não é mexido. */
+var batterySaverToasted = false;
+function initBatterySaver() {
+  if (!navigator.getBattery) return;
+  navigator.getBattery().then(function (bat) {
+    function check() {
+      var low = !bat.charging && bat.level <= 0.20;
+      if (low && !batterySaver) {
+        batterySaver = true;
+        if (perfMode === "auto") {
+          if (qualityTier < 1) applyQualityTier(1);
+          if (!batterySaverToasted && typeof showToast === "function") {
+            batterySaverToasted = true;
+            showToast("🔋 Bateria baixa — economia inteligente ligada: mesma corrida, menos gasto", 3600);
+          }
+        }
+      } else if (!low && batterySaver) {
+        batterySaver = false; batterySaverToasted = false;
+        /* o monitor de quadros sobe o degrau de volta quando folgar */
+      }
+    }
+    bat.addEventListener("levelchange", check);
+    bat.addEventListener("chargingchange", check);
+    check();
+  }).catch(function () {});
+}
 function applyQualityTier(tier) {
   tier = Math.max(0, Math.min(2, tier));
   if (tier === qualityTier && W > 0) { resize(); return; }
@@ -2160,7 +2209,9 @@ function applyPerfMode() {
      Automático começa cheio e o monitor de quadros ajusta os degraus. */
   perfWorkEma = 0; perfIntervalEma = 0; perfGoodSince = 0;
   perfCooldownUntil = performance.now() + 2500;
-  applyQualityTier(perfMode === "30" ? 1 : 0);
+  /* bateria baixa no Automático: piso no degrau 1 (resolução/partículas
+     um pouco menores, FPS da corrida mantido) até voltar pra tomada */
+  applyQualityTier(perfMode === "30" || (batterySaver && perfMode === "auto") ? 1 : 0);
   document.body.classList.toggle("perf-low", qualityTier >= 1);
 }
 function resize() {
@@ -5271,6 +5322,24 @@ function tireGripFactor(k) {
   }
   return clamp(wear * tireTempFactor(k.tireTemp) * dirt * kerb * tireDmg, 0.38, 1);
 }
+/* Aquecimento de verdade: o trabalho do pneu (velocidade, curva,
+   freada, derrapagem) define um alvo de temperatura e o pneu anda
+   até ele — esquenta rápido pilotando forte, esfria devagar em reta
+   longa/volta lenta e a chuva segura o alvo baixo e esfria mais
+   rápido. Antes o alvo da pilotagem normal ficava abaixo da janela
+   ideal e a taxa era lenta demais: o pneu nunca aquecia. Agora a
+   pilotagem normal entra na janela (0,55–0,88) em ~1 volta e fica
+   no meio dela; abusar de derrapagem superaquece. */
+function updateTireTemp(k, heatWork, sens, dt) {
+  var amb = ambientTireFactors();   // frio/calor de verdade mexem no pneu
+  var rain = isRain();
+  var target = (rain ? 0.13 + heatWork * 0.58 : 0.16 + heatWork * 0.95) * amb.target;
+  target = clamp(target, 0.08, 1.25);
+  var rate = 0.055 * sens * amb.rate;
+  if (target > k.tireTemp) { if (rain) rate *= 0.55; }  // chuva demora a aquecer
+  else rate *= rain ? 0.75 : 0.45;                      // esfria mais devagar que esquenta
+  k.tireTemp = clamp(k.tireTemp + (target - k.tireTemp) * rate * dt, 0, 1.35);
+}
 function tireTempLabel(t) {
   if (t < 0.35) return ["❄ PNEU FRIO", "#8db9ff"];
   if (t < 0.55) return ["🌡 AQUECENDO", "#ffd23f"];
@@ -5479,13 +5548,11 @@ function updatePlayer(dt, inp, autopilot) {
 
   /* --- TEMPERATURA: esquenta pilotando, esfria parado/reta longa;
          derrapar esquenta muito (superaquece). Chuva esquenta devagar. --- */
-  var heatWork = clamp(speedRatio * 0.55 + clamp(Math.abs(lat) / 180, 0, 1) * 0.35
-    + (drifting ? 0.45 : 0) + (k.slide > 0.3 ? 0.30 : 0)
-    + (inp.brake && fwd > cat.playerMax * 0.35 ? 0.15 : 0), 0, 1.3);
+  var heatWork = clamp(speedRatio * 0.62 + clamp(Math.abs(lat) / 180, 0, 1) * 0.38
+    + (drifting ? 0.42 : 0) + (k.slide > 0.3 ? 0.30 : 0)
+    + (inp.brake && fwd > cat.playerMax * 0.35 ? 0.18 : 0), 0, 1.45);
   var amb = ambientTireFactors();   // frio/calor de verdade mexem no pneu
-  var tempTarget = (0.18 + heatWork * 0.75) * (isRain() ? 0.82 : 1) * amb.target;
-  k.tireTemp = clamp(k.tireTemp + (tempTarget - k.tireTemp) *
-    0.025 * cat.tempSens * (isRain() ? 0.6 : 1) * amb.rate * dt, 0, 1.35);
+  updateTireTemp(k, heatWork, cat.tempSens, dt);
 
   /* --- DESGASTE: rolando gasta pouco; derrapar, travar o freio e
          acelerar virando rasgam o pneu. Chuva preserva. --- */
@@ -5498,7 +5565,8 @@ function updatePlayer(dt, inp, autopilot) {
     if (k.slide > 0.3) wear += k.slide * 0.0020;
     if (k.onKerb) wear += 0.0006;
     var durationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
-    k.tire = clamp(k.tire - wear * cat.tireWear * durationScale * (isRain() ? 0.65 : 1) *
+    var heatWear = k.tireTemp > 0.88 ? 1 + (k.tireTemp - 0.88) * 2.2 : 1;  // quente demais rasga
+    k.tire = clamp(k.tire - wear * heatWear * cat.tireWear * durationScale * (isRain() ? 0.65 : 1) *
       amb.wear * (skillBonus ? skillBonus.wear : 1) * dt, 0.08, 1);
     /* abuso também machuca o pneu como peça (diagrama): derrapar e
        frear virando rasgam principalmente os traseiros (freio só atrás) */
@@ -5834,12 +5902,11 @@ function updateAI(dt, demo) {
         + (k.offTrack ? 0.0006 : 0);
       var aiDurationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
       var aiAmb = ambientTireFactors();
-      k.tire = clamp(k.tire - aiWear * cat.tireWear * aiDurationScale * (isRain() ? 0.65 : 1) *
+      var aiHeatWear = k.tireTemp > 0.88 ? 1 + (k.tireTemp - 0.88) * 2.2 : 1;
+      k.tire = clamp(k.tire - aiWear * aiHeatWear * cat.tireWear * aiDurationScale * (isRain() ? 0.65 : 1) *
         aiAmb.wear * dt, 0.08, 1);
-      var aiTarget = (0.18 + clamp(aiRatio * 0.55 + curve * 0.55 * aggression, 0, 1.3) * 0.75)
-        * (isRain() ? 0.82 : 1) * aiAmb.target;
-      k.tireTemp = clamp(k.tireTemp + (aiTarget - k.tireTemp) *
-        0.025 * cat.tempSens * (isRain() ? 0.6 : 1) * aiAmb.rate * dt, 0, 1.35);
+      var aiHeat = clamp(aiRatio * 0.62 + clamp(curve, 0, 1) * 0.50 * aggression, 0, 1.45);
+      updateTireTemp(k, aiHeat, cat.tempSens, dt);
     }
     k.vx = Math.cos(p.ang) * k.speed + p.nx * laneVel + k.knockVx;
     k.vy = Math.sin(p.ang) * k.speed + p.ny * laneVel + k.knockVy;
@@ -7371,16 +7438,24 @@ function render() {
   // marcas de pneu (embaixo da pista pré-renderizada, como antes)
   ctx.strokeStyle = "rgba(20,22,26,.5)"; ctx.lineWidth = 7; ctx.lineCap = "round";
   var skidLim = Math.min(skidCount, perfTier().skids);
-  for (var si = 0; si < skidLim; si++) {
-    var sk = skids[si];
-    if (!sk || sk.life <= 0) continue;
-    var skdx = sk.x - camX, skdy = sk.y - camY;
-    if (skdx * skdx + skdy * skdy > viewR2) continue;   // culling
-    ctx.globalAlpha = clamp(sk.life / 5, 0, 1) * 0.8;
-    ctx.beginPath();
-    ctx.moveTo(sk.x - Math.cos(sk.a) * 7, sk.y - Math.sin(sk.a) * 7);
-    ctx.lineTo(sk.x + Math.cos(sk.a) * 7, sk.y + Math.sin(sk.a) * 7);
-    ctx.stroke();
+  /* em lote por faixa de transparência: até 500 traços individuais por
+     quadro viram no máximo 8 — mesmo visual, bem menos bateria */
+  for (var sb = 0; sb < 8; sb++) {
+    var skidPath = null;
+    for (var si = 0; si < skidLim; si++) {
+      var sk = skids[si];
+      if (!sk || sk.life <= 0) continue;
+      if (Math.min(7, (clamp(sk.life / 5, 0, 1) * 8) | 0) !== sb) continue;
+      var skdx = sk.x - camX, skdy = sk.y - camY;
+      if (skdx * skdx + skdy * skdy > viewR2) continue;   // culling
+      if (!skidPath) { skidPath = true; ctx.beginPath(); }
+      ctx.moveTo(sk.x - Math.cos(sk.a) * 7, sk.y - Math.sin(sk.a) * 7);
+      ctx.lineTo(sk.x + Math.cos(sk.a) * 7, sk.y + Math.sin(sk.a) * 7);
+    }
+    if (skidPath) {
+      ctx.globalAlpha = ((sb + 0.5) / 8) * 0.8;
+      ctx.stroke();
+    }
   }
   ctx.globalAlpha = 1;
 
@@ -7554,9 +7629,9 @@ function buildMinimapStatic() {
 }
 function drawMinimap() {
   if (!player) return;
-  if (state !== "menu" && (hudHidden || panelCollapsed("minimap"))) return;
+  if (hudHidden || panelCollapsed("minimap")) return;
   if (mmStaticTrack !== currentTrack) buildMinimapStatic();
-  if ((mmFrame++ % perfTier().minimapEvery) !== 0 && state !== "menu") return;
+  if ((mmFrame++ % perfTier().minimapEvery) !== 0) return;
   function X(x) { return mmOx + (x - bounds.minX) * mmScale; }
   function Y(y) { return mmOy + (y - bounds.minY) * mmScale; }
   mmCtx.clearRect(0, 0, mm.width, mm.height);
@@ -7736,6 +7811,7 @@ function hideDamageGhost() {
    por quadro, nada salvo: é leitura da sessão, como no box real. */
 var tele = null, teleReturn = "pause";
 var telemetryEl = document.getElementById("telemetry");
+finishEl = document.getElementById("finish");
 function teleZones() {
   var corners = (currentDef.corners || []).filter(function (c) { return c.s != null; })
     .slice().sort(function (a, b) { return a.s - b.s; });
@@ -8140,8 +8216,10 @@ function updateHUD(force) {
   hudStyle(tireFill, "background", tirePct > 65 ? "#37d67a" : tirePct > 40 ? "#ffd23f" : "#ff4747");
   var tempInfo = tireTempLabel(player.tireTemp);
   var tempEl = hudRef("tire-temp");
-  hudText(tempEl, tempInfo[0]);
+  hudText(tempEl, tempInfo[0] + " · " + Math.round(18 + player.tireTemp * 92) + "°C");
   hudStyle(tempEl, "color", tempInfo[1]);
+  hudStyle(hudRef("tire-temp-marker"), "left",
+    Math.round(clamp(player.tireTemp / 1.2, 0, 1) * 100) + "%");
   /* dano por peça com custo visível — textos e perdas em cache por
      assinatura do dano: só recalcula quando alguma peça muda de
      verdade, nada de montar string a cada quadro */
@@ -8220,6 +8298,7 @@ function updateHUD(force) {
 var SIM_STEP = 1 / 60;
 var PARTICLE_DAMP = Math.exp(-2.2 * SIM_STEP);
 var simAcc = 0, lastTs = 0, rafId = 0, loopRunning = false, lastFrameState = "";
+var lastHudAt = 0;   // HUD a ~30 Hz: metade do trabalho de DOM, mesmo visual
 var prevTotals = [];
 function fillPrevTotals() {
   for (var i = 0; i < karts.length; i++) prevTotals[i] = karts[i].total;
@@ -8313,8 +8392,10 @@ function perfMonitor(workMs, intervalMs, now) {
   perfIntervalEma = perfIntervalEma
     ? perfIntervalEma + (intervalMs - perfIntervalEma) * 0.05 : intervalMs;
   if (now < perfCooldownUntil) return;
-  var cap = perfFpsCap();
-  var struggling = perfWorkEma > 11 || (cap >= 60 && perfIntervalEma > 21);
+  /* o ritmo esperado é o teto do contexto (menu/resultado a 30 FPS
+     de propósito não é sofrimento do aparelho) */
+  var cap = frameFpsCap();
+  var struggling = perfWorkEma > 11 || perfIntervalEma > (1000 / cap) * 1.28;
   if (struggling && qualityTier < 2) {
     applyQualityTier(qualityTier + 1);
     perfWorkEma = 0; perfIntervalEma = 0; perfGoodSince = 0;
@@ -8328,7 +8409,7 @@ function perfMonitor(workMs, intervalMs, now) {
      (só no menu ou com a corrida encerrada) e só depois de 20 s folgados
      seguidos. Descer pra proteger o aparelho continua imediato. */
   var inRace = state === "racing" || state === "quali" || state === "countdown";
-  if (!inRace && qualityTier > 0 && perfWorkEma > 0 && perfWorkEma < 4.5 &&
+  if (!inRace && !batterySaver && qualityTier > 0 && perfWorkEma > 0 && perfWorkEma < 4.5 &&
       perfIntervalEma < (1000 / cap) * 1.15) {
     if (!perfGoodSince) perfGoodSince = now;
     else if (now - perfGoodSince > 20000) {
@@ -8372,7 +8453,7 @@ function frameBody(ts) {
   if (document.hidden) return;   // segundo plano: nenhum trabalho
   if (!lastTs) { lastTs = ts; }
   var elapsedMs = ts - lastTs;
-  var interval = 1000 / perfFpsCap();
+  var interval = 1000 / frameFpsCap();
   /* teto de FPS: quadro cedo demais é pulado sem consumir o tempo —
      ele acumula pro próximo, e a simulação anda em passo fixo */
   if (elapsedMs < interval * 0.92 && !needsRender) return;
@@ -8406,8 +8487,13 @@ function frameBody(ts) {
   var teleOpen = telemetryEl && !telemetryEl.hidden;
   if (!(teleOpen && state === "finished")) {
     render();
-    if (state !== "menu") updateHUD();
-    else drawMinimap();
+    /* HUD a ~30 Hz (o velocímetro nem percebe) e nada de minimapa no
+       menu: lá ele fica escondido atrás dos painéis — era desenho
+       invisível 60×/s gastando bateria à toa */
+    if (state !== "menu" && (needsRender || ts - lastHudAt >= 33)) {
+      lastHudAt = ts;
+      updateHUD();
+    }
   }
   needsRender = false;
   updateAudio();
@@ -8434,6 +8520,7 @@ document.addEventListener("visibilitychange", function () {
 window.addEventListener("pagehide", stopLoop);
 window.addEventListener("pageshow", function () { if (!document.hidden) startLoop(); });
 demoSetup();
+initBatterySaver();
 startLoop();
 
 /* ============================== Menu / botões ============================== */
