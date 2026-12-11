@@ -146,7 +146,7 @@
   body.hud-hidden #btn-hud:hover, body.hud-hidden #btn-hud:focus-visible { opacity: 1; }
   body.hud-hidden #hud-left, body.hud-hidden #hud-right,
   body.hud-hidden #speedo, body.hud-hidden #quali-tower,
-  body.hud-hidden #toast,
+  body.hud-hidden #toast, body.hud-hidden #slip,
   body.hud-hidden #top-btns .icon-btn:not(#btn-hud) { display: none !important; }
 
   /* Recolhimento por painel: cada painel de informação tem uma setinha
@@ -173,22 +173,35 @@
   .panel-tab:active { filter: brightness(1.35); }
   .panel-tab:focus-visible { outline: 2px solid #ffd23f; outline-offset: 2px; }
 
-  #banner { top: 20%; left: 50%; transform: translate(-50%,-50%); text-align: center; z-index: 8;
-    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
-    font-size: clamp(64px, 16vw, 150px); line-height: 1; color: #fff;
-    text-shadow: 0 6px 0 rgba(0,0,0,.35), 0 14px 44px rgba(0,0,0,.55); opacity: 0; }
-  #banner.show { opacity: 1; }
-  #banner.small { top: 27%; font-size: clamp(30px, 8vw, 62px); white-space: nowrap; }
-  #banner.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
-  @keyframes pop { 0% { transform: translate(-50%,-50%) scale(1.7); } 100% { transform: translate(-50%,-50%) scale(1); } }
-  /* aviso curto e discreto no topo, sem cobrir o meio da tela */
-  #toast { top: 122px; left: 50%; transform: translateX(-50%); z-index: 8; padding: 7px 16px; border-radius: 14px;
+  /* Avisos sempre no topo, empilhados numa coluna só — bandeira,
+     banner (contagem, última volta, bandeirada), sentido errado e
+     toast nunca se sobrepõem nem cobrem o centro da tela/o kart. */
+  #notices { position: absolute; top: 66px; left: 50%; transform: translateX(-50%);
+    z-index: 8; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    width: max-content; max-width: 94vw; pointer-events: none; }
+  #notices > * { position: static; transform: none; flex: none; }
+  #banner { text-align: center; font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: clamp(30px, 7vw, 44px); line-height: 1.08; color: #fff;
+    padding: 2px 24px 5px; border-radius: 999px; background: rgba(13,18,26,.85);
+    border: 1px solid rgba(255,255,255,.24); box-shadow: 0 10px 26px rgba(0,0,0,.45);
+    backdrop-filter: blur(6px); white-space: nowrap; max-width: 94vw; }
+  #banner:not(.show) { display: none; }
+  #banner.small { font-size: clamp(24px, 5.6vw, 34px); }
+  #banner.pop { animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  /* aviso curto e discreto, em fila: um de cada vez, some rápido */
+  #toast { padding: 7px 16px; border-radius: 14px;
     font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .04em;
-    background: rgba(13,18,26,.85); border: 1px solid rgba(255,255,255,.2); opacity: 0; transition: opacity .25s; width: max-content; max-width: min(560px, 86vw); text-align: center; line-height: 1.15; }
-  #toast.show { opacity: 1; }
-  #wrongway { top: 16%; left: 50%; transform: translateX(-50%); z-index: 8; display: none;
-    font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: .06em;
-    color: #fff; background: #d92b2b; padding: 4px 22px; border-radius: 10px; animation: blink .5s steps(2) infinite; }
+    background: rgba(13,18,26,.85); border: 1px solid rgba(255,255,255,.2); width: max-content; max-width: min(560px, 86vw); text-align: center; line-height: 1.15; }
+  #toast:not(.show) { display: none; }
+  /* indicador discreto de vácuo, na mesma pilha do topo */
+  #slip { padding: 3px 14px; border-radius: 999px; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 16px; letter-spacing: .1em; color: #aee6ff;
+    background: rgba(13,30,44,.78); border: 1px solid rgba(125,211,252,.55); }
+  #slip[hidden] { display: none; }
+  #wrongway { display: none;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: .06em;
+    color: #fff; background: #d92b2b; padding: 3px 18px; border-radius: 10px; animation: blink .5s steps(2) infinite; }
   @keyframes blink { 50% { opacity: .45; } }
 
   /* ---------- Touch controls ---------- */
@@ -335,7 +348,7 @@
   .dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 9px; vertical-align: -1px; }
 
   /* bandeiras */
-  #flag-box { top: 74px; left: 50%; transform: translateX(-50%); z-index: 8; display: flex; gap: 10px;
+  #flag-box { display: flex; gap: 10px;
     align-items: center; padding: 8px 18px 8px 12px; border-radius: 999px; max-width: 94vw;
     background: rgba(13,18,26,.9); border: 1px solid rgba(255,255,255,.22);
     font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
@@ -397,7 +410,9 @@
     .qt-row .qn-full { display: none; }   /* no celular, nome curto na torre */
     .qt-row .qn-short { display: inline; }
     .qt-row .qt { font-size: 11.5px; }
-    #toast { top: 80px; font-size: 17px; padding: 6px 13px; max-width: 84vw; }
+    #notices { top: 74px; max-width: 76vw; }
+    #toast { font-size: 17px; padding: 6px 13px; max-width: 76vw; }
+    #flag-box { max-width: 76vw; }
     #speedo { right: 12px; --edge: 12px; }
     body.touch #speedo { top: 318px; width: 84px; height: 84px; }
     body.touch:has(#live-weather:not([hidden])) #speedo { top: 368px; }
@@ -416,9 +431,7 @@
     .cat-name { margin-top: 0; }
     .tracks { grid-template-columns: 1fr 1fr; }
     .track-card .tname { font-size: 17px; overflow-wrap: break-word; }
-    #flag-box { top: 104px; font-size: 16.5px; padding: 7px 14px 7px 10px; border-radius: 18px; }
-    body.touch #flag-box { top: auto;
-      bottom: calc(198px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #flag-box { font-size: 16.5px; padding: 7px 14px 7px 10px; border-radius: 18px; }
   }
 
   /* ---------- Identidade Kart School: capa, carreira e ranking ----------
@@ -703,15 +716,20 @@
     <button class="panel-tab" type="button" data-panel-btn="tower" aria-expanded="true" aria-label="Recolher painel da torre da tomada de tempo"><span class="arr" aria-hidden="true">←</span></button>
   </div>
   <button id="btn-quali-action" hidden>Pular classificação</button>
-  <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
-  <div class="hud" id="flag-box" hidden><span id="flag-icon"></span><span id="flag-text"></span></div>
+  <!-- pilha de avisos no topo: bandeira, banner, sentido errado e
+       toast empilhados, nunca sobre o centro da tela/o kart -->
+  <div id="notices">
+    <div class="hud" id="flag-box" hidden><span id="flag-icon"></span><span id="flag-text"></span></div>
+    <div class="hud" id="banner"></div>
+    <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
+    <div class="hud" id="toast"></div>
+    <div class="hud" id="slip" hidden>💨 VÁCUO</div>
+  </div>
   <div id="damage-ghost" hidden>
     <div id="damage-ghost-title">💥 DANO</div>
     <canvas id="kart-diagram-big" width="244" height="310" aria-hidden="true"></canvas>
     <div id="damage-ghost-parts"></div>
   </div>
-  <div class="hud" id="banner"></div>
-  <div class="hud" id="toast"></div>
 
   <!-- Touch -->
   <div id="touch" aria-hidden="false">
@@ -1165,7 +1183,7 @@
       <div class="live-badge" id="weather-live" hidden></div>
       <p class="field-note" id="weather-note">☀ Pista seca: aderência total, freada curta e tempos no limite.</p>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
-      <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Cadete tudo é manso; na Sênior, exige mão.</p>
+      <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Cadete tudo é manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Cadete, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
       <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). Dano alto entorta a direção, o kart puxa pra um lado e perde velocidade de reta. Ultrapasse no espaço, como na pista de verdade. Quando bate, o <b>kart fantasma</b> aparece no canto da tela por alguns segundos mostrando o dano por peça — e some sozinho — <b style="color:#37d67a">verde</b> leve, <b style="color:#ffd23f">amarelo</b> efeito leve, <b style="color:#ff6b6b">vermelho</b> quebrado: pneu perde grip, eixo torto puxa pra um lado, direção torta fica imprecisa e motor danificado perde reta.</p>
       <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
@@ -1848,27 +1866,27 @@ function escHtml(s) {
    A bateria inteira corre na mesma categoria, adversários incluídos. */
 var CATEGORIES = {
   cadete: {
-    name: "Cadete", playerMax: 392, aiMax: 368, accel: 0.68, brake: 0.88,
-    aiPace: 0.90, aiError: 2.3,
+    name: "Cadete", playerMax: 392, aiMax: 392, accel: 0.68, brake: 0.88,
+    aiPace: 1.01, aiError: 1.6, aiCurve: 0.09, aiFloor: 0.72, slip: 0.055,
     turn: 2.58, grip: 10.6, scaleX: 0.82, scaleY: 0.77, fairing: 0,
     tireWear: 0.55, tempSens: 0.65, rearSlide: 0.45, brakeSlide: 0.5, kerb: 0.5,
-    gridStep: 34, bodyL: 29, bodyW: 18, aiGap: 17, aiLook: 155, dmgScale: 0.7,
-    note: "Você começa na <b>Cadete</b>: kart menor, carenagem simples, até 94 km/h e aceleração suave — feita pra aprender. Os adversários também são de Cadete: mais lentos e errando mais. Faça <b>3 pódios</b> nela para desbloquear a Júnior."
+    gridStep: 34, bodyL: 29, bodyW: 18, aiGap: 13, aiLook: 155, dmgScale: 0.7,
+    note: "Você começa na <b>Cadete</b>: kart menor, carenagem simples, até 94 km/h e aceleração suave — feita pra aprender. Os adversários são do seu nível e disputam posição de verdade, errando só um pouco mais que nas categorias acima. Faça <b>3 pódios</b> nela para desbloquear a Júnior."
   },
   junior: {
-    name: "Júnior", playerMax: 485, aiMax: 456, accel: 0.88, brake: 1,
-    aiPace: 0.965, aiError: 1.15,
+    name: "Júnior", playerMax: 485, aiMax: 485, accel: 0.88, brake: 1,
+    aiPace: 1.005, aiError: 1.0, aiCurve: 0.20, aiFloor: 0.62, slip: 0.042,
     turn: 2.72, grip: 9.5, scaleX: 0.94, scaleY: 0.90, fairing: 1,
     tireWear: 1.0, tempSens: 1.0, rearSlide: 1.0, brakeSlide: 1.0, kerb: 1.0,
-    gridStep: 40, bodyL: 33, bodyW: 22, aiGap: 11, aiLook: 142, dmgScale: 1.0,
-    note: "<b>Júnior</b>: kart médio, carenagem maior e até 116 km/h, com adversários de ritmo intermediário. Vença <b>3 corridas</b> nela para desbloquear a Sênior."
+    gridStep: 40, bodyL: 33, bodyW: 22, aiGap: 9, aiLook: 142, dmgScale: 1.0,
+    note: "<b>Júnior</b>: kart médio, carenagem maior e até 116 km/h, com adversários de ritmo forte que defendem e atacam. Vença <b>3 corridas</b> nela para desbloquear a Sênior."
   },
   senior: {
-    name: "Sênior", playerMax: 568, aiMax: 532, accel: 1.06, brake: 1.08,
-    aiPace: 1.02, aiError: 0.5,
+    name: "Sênior", playerMax: 568, aiMax: 568, accel: 1.06, brake: 1.08,
+    aiPace: 1.0, aiError: 0.55, aiCurve: 0.30, aiFloor: 0.52, slip: 0.030,
     turn: 2.86, grip: 8.8, scaleX: 1.06, scaleY: 1.04, fairing: 2,
     tireWear: 1.45, tempSens: 1.35, rearSlide: 1.5, brakeSlide: 1.45, kerb: 1.35,
-    gridStep: 45, bodyL: 37, bodyW: 27, aiGap: 6, aiLook: 130, dmgScale: 1.25,
+    gridStep: 45, bodyL: 37, bodyW: 27, aiGap: 5, aiLook: 130, dmgScale: 1.25,
     note: "<b>Sênior</b>: kart grande com carenagem completa, igual aos das fotos — até 136 km/h, aceleração forte e os adversários mais rápidos e consistentes da escola."
   }
 };
@@ -1891,6 +1909,17 @@ function categoryAgeLabel(key) {
 }
 function playerMaxSpeed() { return categoryDef(currentCategory).playerMax; }
 function aiMaxSpeed() { return categoryDef(currentCategory).aiMax; }
+/* Ritmo dos adversários: mesmo kart da categoria, diferença de décimos
+   entre pilotos (o skill é comprimido — campeão na frente, mas o
+   pelotão inteiro anda junto). aiPaceFactor é o equilíbrio dinâmico:
+   nasce da tomada de tempo e se ajusta volta a volta ao ritmo do
+   jogador, pra ninguém abrir segundos nem tomar volta em corrida curta. */
+var aiPaceFactor = 1;
+function aiSkillFactor(skill) { return 1 - (1 - skill) * 0.38; }
+function aiBaseSpeed(skill) {
+  var cat = categoryDef(currentCategory);
+  return cat.aiMax * cat.aiPace * aiSkillFactor(skill) * aiPaceFactor;
+}
 
 var state = "menu";           // menu | quali | grid | countdown | racing | paused | finished
 var pausedFrom = "racing";
@@ -3323,6 +3352,7 @@ function makeKart(name, colorIdx, isPlayer, skill, number) {
     tire: 1, tireTemp: initialTireTemp(), dirt: 0, slide: 0, kerbT: 0, spinT2: 0,
     finishMs: null, lapsCompleted: 0, bestLapMs: null, lapStartMs: 0,
     bumpT: 0, spinT: 0, spinAngle: 0, blueYield: 0, wobble: Math.random() * 10,
+    slip: 0, launchT: 0, defendT: 0, defendCd: 0, errT: 0,
     /* colisão/dano por peça: zeram a cada sessão (kart novo no resetGrid) */
     damage: 0, pullSign: 0, hitT: 0, yaw: 0,
     parts: { tireFL: 0, tireFR: 0, tireRL: 0, tireRR: 0, axle: 0, steering: 0,
@@ -3366,12 +3396,14 @@ function resetGrid(orderNames) {
     kart.angle = p.ang; kart.nearIdx = p.idx; kart.tangent = p.ang;
   }
   raceTime = 0; lapStart = 0; bestLap = null; lastLapMs = null;
+  aiPaceFactor = 1;   // equilíbrio dinâmico recomeça a cada sessão
   playerFinishMs = null; playerFinalPos = null; finishTimer = -1; finishWaitT = 0;
   timeExpired = false; flagShown = false; finalLineTotal = null; warnedMinute = false;
   particles = []; skids = []; shake = 0;
   flags = { yellow: null, blueTarget: null, checker: null };
   yellowCooldown = 10; playerStoppedT = 0; resultSaved = false; pendingUnlock = null;
   hideFlagBox();
+  hideBanner(); clearToasts();   // sessão nova: nenhum aviso velho na pilha
   hideDamageGhost();
   camAngle = player.angle;
   updateHUD(true);
@@ -3541,6 +3573,40 @@ function tireTempLabel(t) {
   return ["♨ PNEU QUENTE!", "#ff6b6b"];
 }
 
+/* ============================== Vácuo (slipstream) ==============================
+   Como no kart real: colado atrás de outro kart na reta, o ar cortado
+   pelo da frente rende velocidade extra pra emparelhar e passar.
+   Mais forte nas categorias de menor potência (Cadete), menor no
+   Sênior — vale igual pro jogador e pros adversários, que usam o
+   vácuo pra atacar. Retorna a fração extra de velocidade (0 = sem). */
+function slipstreamFor(k) {
+  var cat = categoryDef(currentCategory);
+  var speed = Math.abs(k.speed || 0);
+  if (speed < cat.playerMax * 0.55 || k.spinT > 0 || k.spinT2 > 0) return 0;
+  var heading = k.isPlayer ? k.angle : k.tangent;
+  var tx = Math.cos(heading), ty = Math.sin(heading);
+  var best = 0;
+  for (var i = 0; i < karts.length; i++) {
+    var o = karts[i];
+    if (o === k || o.spinT > 0) continue;
+    var dx = o.x - k.x, dy = o.y - k.y;
+    var ahead = dx * tx + dy * ty;
+    if (ahead < 24 || ahead > 155) continue;
+    var side = -dx * ty + dy * tx;
+    if (Math.abs(side) > 27) continue;
+    if (Math.abs(o.speed || 0) < cat.playerMax * 0.5) continue;
+    var s = cat.slip *
+      Math.pow(clamp(1 - (ahead - 26) / 129, 0, 1), 0.8) *
+      clamp(1 - Math.abs(side) / 30, 0, 1) *
+      clamp((speed / cat.playerMax - 0.5) / 0.4, 0, 1);
+    if (s > best) best = s;
+  }
+  if (!best) return 0;
+  /* na curva fechada o vácuo quase some; na reta e curva rápida, vale */
+  var curve = Math.abs(angDiff(pointAt(k.total + 160).ang, pointAt(k.total + 40).ang));
+  return best * clamp(1 - curve / 0.55, 0.2, 1) * (isRain() ? 0.85 : 1);
+}
+
 function updatePlayer(dt, inp, autopilot) {
   var k = player;
   if (autopilot) {
@@ -3622,7 +3688,13 @@ function updatePlayer(dt, inp, autopilot) {
   }
   fx = Math.cos(k.angle); fy = Math.sin(k.angle);
 
-  var maxSpeed = isRain() ? cat.playerMax * 0.93 : cat.playerMax;
+  /* vácuo: colado atrás de outro kart, ganha reta pra emparelhar */
+  k.slip = slipstreamFor(k);
+  if (typeof slipEl !== "undefined" && slipEl) {
+    if (k.slip > 0.014) slipEl.hidden = false;
+    else if (k.slip < 0.007) slipEl.hidden = true;
+  }
+  var maxSpeed = (isRain() ? cat.playerMax * 0.93 : cat.playerMax) * (1 + k.slip);
   /* pneu gasto também custa velocidade de curva/reta no fim da corrida */
   maxSpeed *= 1 - (1 - k.tire) * 0.045;
   /* motor danificado perde reta; carenagem quebrada arrasta */
@@ -3632,7 +3704,7 @@ function updatePlayer(dt, inp, autopilot) {
   if (inp.gas) {
     /* acelerar virando com a traseira escapando desperdiça tração */
     var traction = 1 - k.slide * 0.35;
-    var accel = (isRain() ? 290 : 400) * cat.accel * traction *
+    var accel = (isRain() ? 290 : 400) * cat.accel * traction * (1 + k.slip * 2.4) *
       (1 - partEffect(k.parts.engine) * 0.18) *
       (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55);
     if (fwd < maxSpeed) fwd += accel * dt;
@@ -3764,6 +3836,16 @@ function updatePlayer(dt, inp, autopilot) {
 }
 
 function updateAI(dt, demo) {
+  /* referências do pelotão pro equilíbrio dinâmico leve */
+  var leaderTotal = -1e18, secondTotal = -1e18, aiLeaderTotal = -1e18;
+  if (!demo) {
+    for (var li = 0; li < karts.length; li++) {
+      var lt = karts[li].total;
+      if (lt > leaderTotal) { secondTotal = leaderTotal; leaderTotal = lt; }
+      else if (lt > secondTotal) secondTotal = lt;
+      if (!karts[li].isPlayer && lt > aiLeaderTotal) aiLeaderTotal = lt;
+    }
+  }
   for (var i = 0; i < karts.length; i++) {
     var k = karts[i];
     if (k.isPlayer && !demo) continue;
@@ -3771,19 +3853,36 @@ function updateAI(dt, demo) {
     var a1 = pointAt(k.s + 50).ang, a2 = pointAt(k.s + 210).ang;
     var curve = Math.abs(angDiff(a2, a1));
     var cat = categoryDef(currentCategory);
-    var base = (demo ? cat.aiMax * 0.72 : cat.aiMax * k.skill * cat.aiPace) * (isRain() ? 0.885 : 1);
-    if (!demo && state !== "quali") { // efeito elástico leve para manter a disputa
-      var gap = k.total - player.total;
-      if (gap > 900) base *= 0.965; else if (gap < -900) base *= 1.03;
+    var base = (demo ? cat.aiMax * 0.72 : aiBaseSpeed(k.skill)) * (isRain() ? 0.885 : 1);
+    if (!demo && state === "racing") {
+      /* equilíbrio dinâmico leve e suave: quem ficou pra trás busca o
+         pelotão, quem disparou na frente não some — diferenças de
+         décimos, sem ninguém tomar volta em corrida curta */
+      var denom = Math.max(k.speed, 140);
+      var gapP = (k.total - player.total) / denom;
+      var elastic = clamp(1 - gapP * 0.0035, 0.982, 1.028);
+      var gapLeader = (aiLeaderTotal - k.total) / denom;
+      if (gapLeader > 4) elastic *= clamp(1 + (gapLeader - 4) * 0.0025, 1, 1.02);
+      else if (k.total >= leaderTotal - 0.01 && secondTotal > -1e17) {
+        var gapSecond = (k.total - secondTotal) / denom;
+        if (gapSecond > 3) elastic *= clamp(1 - (gapSecond - 3) * 0.002, 0.99, 1);
+      }
+      base *= clamp(elastic, 0.975, 1.04);
     }
     /* pneu do adversário: frio no começo, gasto no fim — ritmo varia;
        dano de batida também custa ritmo, igual ao jogador */
     if (!demo) base *= (0.965 + tireTempFactor(k.tireTemp) * 0.035 - (1 - k.tire) * 0.055)
       * (1 - Math.max(0, k.damage - 0.2) * 0.09);
-    /* Cadete freia mais cedo nas curvas; Sênior mantém o ritmo */
-    var curveLoss = (isRain() ? 0.63 : 0.52) + (cat.aiError - 1) * 0.035
+    /* velocidade de curva no nível do jogador: Cadete quase não tira
+       o pé (kart manso), Sênior freia de verdade nas fechadas */
+    var curveLoss = (isRain() ? cat.aiCurve + 0.14 : cat.aiCurve) + (cat.aiError - 1) * 0.02
       + (demo ? 0 : (1 - k.tire) * 0.10 + (1 - tireTempFactor(k.tireTemp)) * 0.08);
-    var target = base * clamp(1 - curve * curveLoss, isRain() ? 0.33 : 0.40, 1);
+    var target = base * clamp(1 - curve * curveLoss, isRain() ? cat.aiFloor - 0.12 : cat.aiFloor, 1);
+    /* vácuo: adversário colado atrás ganha reta pra atacar */
+    k.slip = demo ? 0 : slipstreamFor(k);
+    if (k.slip > 0) target *= 1 + k.slip;
+    /* largada: tempo de reação de cada piloto (campeão reage antes) */
+    if (!demo && state === "racing" && raceTime < k.launchT) target = 0;
     /* tranco de colisão: perde ritmo proporcional à batida e se recupera */
     if (k.bumpT > 0) { target *= clamp(1 - k.bumpT * 0.45, 0.55, 1); k.bumpT -= dt; }
     /* empurrado pra fora da pista: grama segura o kart até voltar */
@@ -3791,10 +3890,10 @@ function updateAI(dt, demo) {
     var effLane = k.lane + knockLat;
     if (Math.abs(effLane) > HALF + 4)
       target = Math.min(target, cat.aiMax * (isRain() ? 0.38 : 0.45));
-    /* rodada: na chuva o risco é bem maior — gera bandeira amarela */
+    /* rodada: erro raro e realista (na chuva, risco maior) — gera amarela */
     if (!demo && state === "racing" && raceTime > 12 && yellowCooldown <= 0 && !flags.yellow &&
         k.spinT <= 0 && k.finishMs == null && curve > 0.22 && k.speed > cat.aiMax * 0.52 &&
-        Math.random() < dt * (isRain() ? 0.0026 : 0.0013) * cat.aiError) {
+        Math.random() < dt * (isRain() ? 0.0012 : 0.0005) * cat.aiError * (0.35 + (1 - k.skill) * 6)) {
       k.spinT = 2.4; k.spinAngle = 0; yellowCooldown = 24;
     }
     if (k.spinT > 0) {
@@ -3847,31 +3946,37 @@ function updateAI(dt, demo) {
         }
       }
     }
-    var avoiding = false;
+    /* faixa lateral livre? (pra atacar/defender sem espremer ninguém) */
+    var laneOccupied = function (cand, exclude) {
+      for (var oj = 0; oj < karts.length; oj++) {
+        var oo = karts[oj]; if (oo === k || oo === exclude) continue;
+        var odx = oo.x - k.x, ody = oo.y - k.y;
+        var oahead = odx * tx + ody * ty;
+        var oside = -odx * ty + ody * tx;
+        if (oahead > -cat.bodyL * 2 - 16 && oahead < cat.bodyL * 2 + 30 &&
+            Math.abs((k.lane + oside) - cand) < desiredGap - 4) return true;
+      }
+      return false;
+    };
+    var avoiding = false, attacking = false;
     if (threat) {
       var oSpeed = threat.kart.isPlayer ? Math.max(0, threat.kart.speed) : threat.kart.speed;
       if (threat.kart.spinT > 0) oSpeed = Math.min(oSpeed, 40);
+      attacking = threat.ahead > 0 && k.speed >= oSpeed - 6;
       var dir = threat.side >= 0 ? -1 : 1;
       if (Math.abs(threat.side) < 6) dir = k.lane > laneLimit * 0.4 ? -1 : k.lane < -laneLimit * 0.4 ? 1 : (k.lane >= 0 ? -1 : 1);
+      /* ataque de verdade: alinhado atrás e chegando, mergulha por
+         dentro da próxima curva (com vácuo, compromete ainda antes) */
+      var curveSigned = angDiff(a2, a1);
+      if (attacking && threat.ahead > cat.bodyL && Math.abs(threat.side) < 15 &&
+          Math.abs(curveSigned) > 0.16)
+        dir = curveSigned > 0 ? 1 : -1;
       var oLane = k.lane + threat.side;
       var desiredLane = clamp(oLane + dir * desiredGap, -laneLimit, laneLimit);
-      /* se o lado escolhido está ocupado por outro kart, tenta o outro
-         lado em vez de espremer os três na mesma faixa */
-      var laneOccupied = function (cand) {
-        for (var oj = 0; oj < karts.length; oj++) {
-          var oo = karts[oj]; if (oo === k || oo === threat.kart) continue;
-          var odx = oo.x - k.x, ody = oo.y - k.y;
-          var oahead = odx * tx + ody * ty;
-          var oside = -odx * ty + ody * tx;
-          if (oahead > -cat.bodyL * 2 - 16 && oahead < cat.bodyL * 2 + 30 &&
-              Math.abs((k.lane + oside) - cand) < desiredGap - 4) return true;
-        }
-        return false;
-      };
       var squeezed = false;
-      if (laneOccupied(desiredLane)) {
+      if (laneOccupied(desiredLane, threat.kart)) {
         var altLane = clamp(oLane - dir * desiredGap, -laneLimit, laneLimit);
-        if (!laneOccupied(altLane) && Math.abs(altLane - oLane) > cat.bodyW * 2) {
+        if (!laneOccupied(altLane, threat.kart) && Math.abs(altLane - oLane) > cat.bodyW * 2) {
           dir = -dir; desiredLane = altLane;
         } else {
           /* sem espaço livre dos dois lados: segura a linha e segue
@@ -3888,19 +3993,52 @@ function updateAI(dt, demo) {
          abre o lado pra ultrapassar, o limite de ritmo vai soltando */
       if (threat.ahead > 0 && Math.abs(threat.side) < cat.bodyW * 2 + 8) {
         var gapAhead = threat.ahead - cat.bodyL * 2;
-        var allowedClosing = clamp((gapAhead - 4) * 1.1, 0, 85);
-        var sideFactor = clamp((Math.abs(threat.side) - (cat.bodyW * 2 - 4)) / 18, 0, 1);
+        /* no vácuo, aproxima mais e emparelha; fora dele, respeita */
+        var allowedClosing = clamp((gapAhead - 4) * 1.1, 0, k.slip > 0.008 ? 118 : 92);
+        var sideFactor = clamp((Math.abs(threat.side) - (cat.bodyW * 2 - 4)) / 13, 0, 1);
         target = Math.min(target, oSpeed + allowedClosing + sideFactor * 125);
       }
-      /* Cadete espaçosa: ao lado do jogador, tira um pouco o pé */
-      if (cat.fairing === 0 && threat.kart.isPlayer && threat.ahead > 8 &&
-          threat.ahead < cat.bodyL * 2 && Math.abs(threat.side) < desiredGap)
-        target *= 0.93;
+    }
+    /* --- DEFESA: atacante colado atrás e chegando — cobre o lado
+       dele/da curva uma vez, sem zigue-zague, como no kart real.
+       Se o atacante já emparelhou, segura a linha e disputa. --- */
+    if (k.defendCd > 0) k.defendCd -= dt;
+    if (k.defendT > 0) k.defendT -= dt;
+    var defending = false;
+    if (!demo && state === "racing" && k.spinT <= 0 && !k.blueYield &&
+        !inYellowZone(k) && raceTime > 3) {
+      if (k.defendT > 0) defending = true;
+      else if (k.defendCd <= 0) {
+        for (var dj = 0; dj < karts.length; dj++) {
+          var atk = karts[dj];
+          if (atk === k || atk.spinT > 0) continue;
+          var adx = atk.x - k.x, ady = atk.y - k.y;
+          var aAhead = adx * tx + ady * ty, aSide = -adx * ty + ady * tx;
+          if (aAhead < -118 || aAhead > -cat.bodyL * 1.15) continue;
+          if (Math.abs(aSide) > desiredGap + 6) continue;
+          var atkSpeed = atk.isPlayer ? Math.max(0, atk.speed) : atk.speed;
+          if (atkSpeed < k.speed + 2 && aAhead < -72) continue; // só de quem vem chegando
+          var coverLane = clamp(k.lane + aSide * 0.85, -laneLimit, laneLimit);
+          if (Math.abs(coverLane - k.lane) > 12 && !laneOccupied(coverLane, atk)) {
+            k.laneTarget = coverLane;
+            k.defendT = 1.15; k.defendCd = 3.2; defending = true;
+          }
+          break;
+        }
+      }
+    }
+    /* --- ERRO PEQUENO: abriu a curva / escapou de frente por um
+       instante — raro, mais nos pilotos fracos e na Cadete --- */
+    if (k.errT > 0) { k.errT -= dt; target *= 0.955; }
+    else if (!demo && state === "racing" && raceTime > 15 && k.spinT <= 0 && curve > 0.25 &&
+             Math.random() < dt * 0.006 * (0.4 + (1 - k.skill) * 5) * cat.aiError) {
+      k.errT = 0.9;
+      k.laneTarget = clamp(k.lane + (k.lane >= 0 ? 1 : -1) * 30, -laneLimit, laneLimit);
     }
     k.laneTimer -= dt;
     if (k.laneTimer <= 0) {
       k.laneTimer = 2.5 + Math.random() * 4;
-      if (!threat && Math.abs(k.lane) <= laneLimit && curve < 0.38) {
+      if (!threat && !defending && k.errT <= 0 && Math.abs(k.lane) <= laneLimit && curve < 0.38) {
         var candLane = clamp((Math.random() * 2 - 1) * laneLimit, -laneLimit, laneLimit);
         var candFree = true;
         for (var cj = 0; cj < karts.length; cj++) {
@@ -3928,13 +4066,14 @@ function updateAI(dt, demo) {
     else if (Math.abs(k.lane) > laneLimit && !avoiding)
       k.laneTarget = (k.lane >= 0 ? 1 : -1) * laneLimit * 0.65;   // volta pra pista
 
-    var rate = k.speed < target ? (isRain() ? 215 : 300) * cat.accel
+    var rate = k.speed < target ? (isRain() ? 248 : 348) * cat.accel
       : (isRain() ? 450 : 620) * cat.brake;
     k.speed += clamp(target - k.speed, -rate * dt, rate * dt);
     k.s += k.speed * dt;
     k.total = k.s;
 
-    var laneRate = (avoiding ? 54 + cat.fairing * 12 : 46) * (curve > 0.38 && !avoiding ? 0.55 : 1);
+    var laneRate = (avoiding || attacking || defending ? 62 + cat.fairing * 12 : 46) *
+      (curve > 0.38 && !avoiding && !defending ? 0.55 : 1);
     var laneBefore = k.lane;
     k.lane += clamp(k.laneTarget - k.lane, -laneRate * dt, laneRate * dt);
     var laneVel = dt > 0 ? (k.lane - laneBefore) / dt : 0;
@@ -4250,8 +4389,10 @@ function playerPosition() {
 
 /* ============================== Fluxo da corrida ============================== */
 var $ = function (id) { return document.getElementById(id); };
-var bannerEl = $("banner"), toastEl = $("toast"), toastTimer = null;
+var bannerEl = $("banner"), toastEl = $("toast"), slipEl = $("slip"), toastTimer = null;
 var bannerTimer = null;
+/* Banner pequeno no topo (pilha #notices), some sozinho rápido —
+   nunca fica parado sobre o kart nem sobre outro aviso. */
 function showBanner(txt, color, small, hideAfterMs) {
   bannerEl.textContent = txt;
   bannerEl.style.color = color || "#fff";
@@ -4259,13 +4400,35 @@ function showBanner(txt, color, small, hideAfterMs) {
   bannerEl.classList.remove("pop"); void bannerEl.offsetWidth;
   bannerEl.classList.add("show", "pop");
   clearTimeout(bannerTimer);
-  if (hideAfterMs) bannerTimer = setTimeout(hideBanner, hideAfterMs);
+  bannerTimer = setTimeout(hideBanner, hideAfterMs || 2400);
 }
 function hideBanner() { bannerEl.classList.remove("show"); }
+/* Toasts em fila: um de cada vez, no máximo 3,2s cada — um aviso
+   novo nunca cobre o anterior nem fica tempo demais na tela. */
+var toastQueue = [], toastShowing = false;
 function showToast(txt, ms) {
+  ms = Math.min(ms || 1600, 3200);
+  if (toastShowing) {
+    if (toastQueue.length < 2 && toastEl.textContent !== txt &&
+        (!toastQueue.length || toastQueue[toastQueue.length - 1].txt !== txt))
+      toastQueue.push({ txt: txt, ms: ms });
+    return;
+  }
+  displayToast(txt, ms);
+}
+function displayToast(txt, ms) {
+  toastShowing = true;
   toastEl.textContent = txt; toastEl.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, ms || 1600);
+  toastTimer = setTimeout(function () {
+    var next = toastQueue.shift();
+    if (next) displayToast(next.txt, next.ms);
+    else { toastShowing = false; toastEl.classList.remove("show"); }
+  }, ms);
+}
+function clearToasts() {
+  toastQueue = []; toastShowing = false;
+  clearTimeout(toastTimer); toastEl.classList.remove("show");
 }
 
 function hideOverlays() {
@@ -4275,11 +4438,23 @@ function hideOverlays() {
 }
 function startRaceFromGrid(orderNames) {
   initAudio();
+  /* equilíbrio dinâmico nasce da tomada: se o jogador foi mais rápido
+     que o melhor adversário, o pelotão aperta o ritmo (e vice-versa),
+     pra corrida ser de décimos desde a largada */
+  var paceSeed = 1;
+  if (quali && quali.bestMs != null && quali.ai.length) {
+    var aiBestMs = Math.min.apply(null, quali.ai.map(function (a) { return a.finalMs; }));
+    paceSeed = clamp(1 + (aiBestMs / (quali.bestMs * 1.0015) - 1) * 0.85, 0.88, 1.08);
+  }
   quali = null;
   document.body.classList.remove("in-menu");
   hideOverlays();
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   resetGrid(orderNames || defaultGridOrder());
+  aiPaceFactor = paceSeed;
+  karts.forEach(function (k) {
+    if (!k.isPlayer) k.launchT = 0.06 + (1 - k.skill) * 2.2 + Math.random() * 0.08;
+  });
   state = "countdown"; countdownT = 0; countdownStep = -1;
   var climaTxt = liveClimaTxt() || (isRain() ? " · 🌧 pista molhada" : "");
   showToast("🏁 " + TRACK_SHORT[currentTrack] + " · " + categoryDef(currentCategory).name +
@@ -4360,11 +4535,13 @@ document.addEventListener("visibilitychange", function () {
 function simulateLapMs(baseSpeed, rainFactor) {
   if (isRain()) baseSpeed *= (rainFactor != null ? rainFactor : 0.885);
   var sPos = 0, speed = baseSpeed * 0.78, t = 0, dt = 0.05;
+  var cat = categoryDef(currentCategory);
   while (sPos < TRACK_LEN && t < 240) {
     var curve = Math.abs(angDiff(pointAt(sPos + 210).ang, pointAt(sPos + 50).ang));
-    var target = baseSpeed * clamp(1 - curve * (isRain() ? 0.63 : 0.52), isRain() ? 0.33 : 0.40, 1);
-    var cat = categoryDef(currentCategory);
-    var rate = speed < target ? (isRain() ? 215 : 300) * cat.accel
+    /* mesmo modelo de curva do updateAI: tempo de tomada = ritmo de corrida */
+    var target = baseSpeed * clamp(1 - curve * (isRain() ? cat.aiCurve + 0.14 : cat.aiCurve),
+      isRain() ? cat.aiFloor - 0.12 : cat.aiFloor, 1);
+    var rate = speed < target ? (isRain() ? 248 : 348) * cat.accel
       : (isRain() ? 450 : 620) * cat.brake;
     speed += clamp(target - speed, -rate * dt, rate * dt);
     sPos += speed * dt; t += dt;
@@ -4384,7 +4561,7 @@ function startQuali() {
     lapStartMs: null, bestMs: null, laps: 0, towerSig: "",
     minLapMs: simulateLapMs(playerMaxSpeed(), 0.93) * 0.62,
     ai: currentRoster.map(function (def) {
-      var finalMs = simulateLapMs(aiMaxSpeed() * def.skill * categoryDef(currentCategory).aiPace) * (0.992 + Math.random() * 0.016);
+      var finalMs = simulateLapMs(aiBaseSpeed(def.skill)) * (0.996 + Math.random() * 0.008);
       return {
         name: def.name, title: def.title || "", number: def.number,
         color: COLORS[def.color], finalMs: finalMs, bestMs: null,
@@ -4404,7 +4581,7 @@ function startQuali() {
     aiIdx++;
     k.s = k.total = aiIdx * (TRACK_LEN / 8) + 140;
     k.lane = k.laneTarget = (aiIdx % 2 === 0) ? -40 : 40;
-    k.speed = aiMaxSpeed() * k.skill * categoryDef(currentCategory).aiPace * 0.8 * (isRain() ? 0.885 : 1);
+    k.speed = aiBaseSpeed(k.skill) * 0.8 * (isRain() ? 0.885 : 1);
     var p = pointAt(k.s);
     k.x = p.x + p.nx * k.lane; k.y = p.y + p.ny * k.lane; k.angle = p.ang; k.nearIdx = p.idx;
   });
@@ -4604,7 +4781,19 @@ function processCrossings(prevTotals) {
       k.lapStartMs = raceTime * 1000;
       k.lapsCompleted = Math.max(k.lapsCompleted, newLap);
       if (k.bestLapMs == null || lapMs < k.bestLapMs) k.bestLapMs = lapMs;
-      if (k.isPlayer) { lastLapMs = lapMs; lapStart = k.lapStartMs; bestLap = k.bestLapMs; }
+      if (k.isPlayer) {
+        lastLapMs = lapMs; lapStart = k.lapStartMs; bestLap = k.bestLapMs;
+        /* equilíbrio dinâmico: a cada volta limpa do jogador, o ritmo
+           do pelotão se aproxima do dele (melhor adversário ≈ volta do
+           jogador) — décimos de diferença, nunca segundos */
+        if (state === "racing" && !timeExpired && newLap >= 2 &&
+            lapMs <= k.bestLapMs * 1.07 && currentRoster.length) {
+          var bestSkill = Math.max.apply(null, currentRoster.map(function (d) { return d.skill; }));
+          var expectedMs = simulateLapMs(aiBaseSpeed(bestSkill) * (isRain() ? 0.885 : 1), 1);
+          var desired = clamp(aiPaceFactor * expectedMs / (lapMs * 1.002), 0.85, 1.10);
+          aiPaceFactor += (desired - aiPaceFactor) * 0.4;
+        }
+      }
     }
     var willFinish = k.finishMs == null && timeExpired &&
       (k.total >= finalLineTotal || (flagShown && crossed));
