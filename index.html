@@ -147,7 +147,7 @@
   body.hud-hidden #hud-left, body.hud-hidden #hud-right,
   body.hud-hidden #speedo, body.hud-hidden #quali-tower,
   body.hud-hidden #toast, body.hud-hidden #slip,
-  body.hud-hidden #top-btns .icon-btn:not(#btn-hud) { display: none !important; }
+  body.hud-hidden #top-btns .icon-btn:not(#btn-hud):not(#btn-sound) { display: none !important; }
 
   /* Recolhimento por painel: cada painel de informação tem uma setinha
      na borda voltada pro centro da tela (⬅ nos da esquerda, ➡ nos da
@@ -289,8 +289,8 @@
     font-style: italic; font-weight: 800; font-size: 19px; line-height: 1.02; text-transform: uppercase; color: #fff; }
   .track-card[aria-pressed="true"] .tname { color: #ffd23f; }
   .track-card .tinfo { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a9bccd; }
-  /* categorias da escola: Cadete → Júnior → Sênior */
-  .categories { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  /* categorias da escola: Mirim → Cadete → Júnior → Sênior (2 × 2) */
+  .categories { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .cat-card { text-align: left; padding: 10px 12px 11px; border-radius: 16px; min-width: 0;
     background: rgba(255,255,255,.06); color: #dbe6f2; border: 2px solid rgba(255,255,255,.16);
     transition: border-color .15s, background .15s, opacity .15s; }
@@ -469,6 +469,12 @@
   .cover-tag b { color: #ffd23f; }
   .cover-pilot { flex: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px;
     background: rgba(255,210,63,.12); border: 1px solid rgba(255,210,63,.5); color: #ffe9a3; }
+  .cover-sound { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+    font-weight: 700; font-size: 14.5px; color: #e8f0f8;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.28); }
+  .cover-sound[aria-pressed="false"] { color: #93a7bd; border-style: dashed; }
+  .cover-sound:active { transform: scale(.96); }
+  .btn-ghost.btn-sound-toggle[aria-pressed="false"] { color: #93a7bd; border-style: dashed; }
   .cover-hero { margin-top: 14px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.18);
     background: linear-gradient(180deg, #2b4a73 0%, #7a4a63 34%, #e2703a 52%, #3a434f 54%, #171c23 100%);
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 18px 44px rgba(0,0,0,.5); }
@@ -748,7 +754,7 @@
   <div class="hud" id="top-btns">
     <button class="icon-btn" id="btn-hud" aria-pressed="false" aria-label="Recolher interface (HUD)" title="Recolher interface (HUD) — tecla H"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9C3.8 8.7 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg><span>HUD</span></button>
     <button class="icon-btn" id="btn-pause" aria-label="Pausar">⏸</button>
-    <button class="icon-btn" id="btn-sound" aria-label="Ligar ou desligar o som">🔊</button>
+    <button class="icon-btn btn-sound-toggle" id="btn-sound" aria-pressed="true" title="Som do motor (tecla M)" aria-label="Som ligado — tocar para desligar o som do motor">🔊</button>
     <button class="icon-btn" id="btn-restart" aria-label="Reiniciar a corrida">↻</button>
   </div>
   <div class="hud chip panel-slide side-right" id="speedo">
@@ -1008,6 +1014,7 @@
           <p class="cover-tag">Todo campeão começou no <b>kart</b>. Agora é a sua vez.</p>
         </div>
         <div class="cover-pilot" id="cover-pilot" hidden></div>
+        <button class="cover-sound btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       </div>
 
       <div class="cover-hero" aria-hidden="true">
@@ -1101,12 +1108,12 @@
           <span class="mode-status" id="cover-race-status"></span>
           <span class="mode-cta">🏁 Correr →</span>
         </button>
-        <button class="mode-card career" id="btn-cover-career" aria-label="Modo Carreira: campeonato por etapas com ranking, da Cadete à Sênior">
+        <button class="mode-card career" id="btn-cover-career" aria-label="Modo Carreira: campeonato por etapas com ranking, da Mirim à Sênior">
           <span class="mode-art" aria-hidden="true">
             <svg viewBox="0 0 520 292"><use href="#kart3d" /></svg>
           </span>
           <span class="mode-name">Carreira</span>
-          <span class="mode-desc">O campeonato da sua vida: temporada completa de 46 etapas em todos os campeonatos reais da Cadete em 2026 — Interlagos, Aldeia da Serra, Granja Viana, San Marino, Imperatriz e Speed Park Birigui — com ranking de pontos contra todo o elenco do Brasileiro, sempre no clima real do circuito. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
+          <span class="mode-desc">O campeonato da sua vida: temporada completa de 46 etapas nos campeonatos reais de 2026 — Interlagos, Aldeia da Serra, Granja Viana, San Marino, Imperatriz e Speed Park Birigui — com ranking de pontos contra os pilotos reais da sua categoria, sempre no clima real do circuito. Comece na Mirim aos 8 anos, termine no top 3 e suba pela Cadete e pela Júnior até a Sênior.</span>
           <span class="mode-status" id="cover-career-status"></span>
           <span class="mode-cta" id="cover-career-cta">🏆 Carreira →</span>
         </button>
@@ -1126,11 +1133,20 @@
 
       <div class="field-lbl">Categoria da escola</div>
       <div class="categories" id="categories">
-        <button class="cat-card" data-category="cadete" aria-pressed="true">
+        <button class="cat-card" data-category="mirim" aria-pressed="true">
           <canvas width="440" height="228" aria-hidden="true"></canvas>
           <span class="cat-main">
-            <span class="cat-name">Cadete</span>
-            <span class="cat-info">Kart menor e simples · até 94 km/h · aceleração suave pra aprender</span>
+            <span class="cat-name">Mirim</span>
+            <span class="cat-info">8–9 anos · motor Honda GX160 4 tempos · até 78 km/h · pilotagem bem dócil</span>
+            <span class="cat-status" data-cat-status></span>
+            <span class="cat-progress" aria-hidden="true"><i data-cat-progress></i></span>
+          </span>
+        </button>
+        <button class="cat-card locked" data-category="cadete" aria-pressed="false">
+          <canvas width="440" height="228" aria-hidden="true"></canvas>
+          <span class="cat-main">
+            <span class="cat-name">🔒 Cadete</span>
+            <span class="cat-info">Kart pequeno e simples · até 94 km/h · aceleração suave pra aprender</span>
             <span class="cat-status" data-cat-status></span>
             <span class="cat-progress" aria-hidden="true"><i data-cat-progress></i></span>
           </span>
@@ -1154,7 +1170,7 @@
           </span>
         </button>
       </div>
-      <p class="field-note" id="category-note">Você começa na <b>Cadete</b>, como numa escola de verdade. Todos os pilotos da bateria correm na mesma categoria.</p>
+      <p class="field-note" id="category-note">Você começa na <b>Mirim</b>, como numa escola de verdade. Todos os pilotos da bateria correm na mesma categoria.</p>
       <p class="field-note" id="roster-note"></p>
 
       <div class="save-box" id="save-box" hidden>
@@ -1236,8 +1252,9 @@
         <button data-perf="30" aria-pressed="false">30 FPS · economia</button>
       </div>
       <p class="field-note" id="perf-note">🔋 <b>Automático</b> (recomendado): o jogo roda a no máximo 60 FPS e, se o celular começar a sofrer, reduz sozinho os efeitos mais pesados pra não esquentar — sem mudar a pilotagem nem a competitividade. <b>30 FPS · economia</b> é o modo mais leve: gasta bem menos bateria e esquenta bem menos, com a mesma corrida.</p>
+      <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
-      <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Cadete tudo é manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Cadete, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
+      <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas sem abusar, porque derrapar demais superaquece e <b>gasta o pneu</b> (barra no HUD). Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. Na Mirim tudo é bem manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Mirim, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
       <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). Dano alto entorta a direção, o kart puxa pra um lado e perde velocidade de reta. Ultrapasse no espaço, como na pista de verdade. Quando bate, o <b>kart fantasma</b> aparece no canto da tela por alguns segundos mostrando o dano por peça — e some sozinho — <b style="color:#37d67a">verde</b> leve, <b style="color:#ffd23f">amarelo</b> efeito leve, <b style="color:#ff6b6b">vermelho</b> quebrado: pneu perde grip, eixo torto puxa pra um lado, direção torta fica imprecisa e motor danificado perde reta.</p>
       <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
@@ -1249,7 +1266,7 @@
         <div><kbd>↑</kbd> <kbd>W</kbd> acelerar · <kbd>↓</kbd> <kbd>S</kbd> frear</div>
         <div><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> virar</div>
         <div><kbd>Shift</kbd> drift nas curvas (gasta pneu!)</div>
-        <div><kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar · <kbd>H</kbd> recolher/mostrar HUD</div>
+        <div><kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar · <kbd>H</kbd> HUD · <kbd>M</kbd> som do motor</div>
       </div>
       <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar e frear.</p>
       <div class="roadmap">
@@ -1281,7 +1298,7 @@
       <button class="btn-new-career" id="btn-career-new" aria-expanded="false" aria-controls="career-create">🆕 Nova carreira · criar novo piloto</button>
       <div class="career-create" id="career-create" hidden>
         <div class="create-title">Novo piloto</div>
-        <p class="field-note" style="margin-top:5px">Começa do zero: <b>Temporada 1, categoria Cadete, ranking zerado e nível 1 de experiência</b>. A idade avança <b>1 ano a cada temporada concluída</b>: Cadete dos <b>9 aos 11 anos</b>, Júnior a partir dos <b>12</b> e Sênior a partir dos <b>15</b> — terminar no top 3 garante a vaga, e a idade libera a subida.</p>
+        <p class="field-note" style="margin-top:5px">Começa do zero: <b>Temporada 1, categoria Mirim, ranking zerado e nível 1 de experiência</b>. A idade avança <b>1 ano a cada temporada concluída</b>: Mirim dos <b>8 aos 9 anos</b>, Cadete dos <b>10 aos 11</b>, Júnior a partir dos <b>12</b> e Sênior a partir dos <b>15</b> — terminar no top 3 garante a vaga, e a idade libera a subida.</p>
         <div class="create-warn" id="career-create-warn" role="alert" hidden></div>
         <div class="field-lbl">Nome do piloto</div>
         <div class="pilot-row">
@@ -1291,11 +1308,9 @@
             <input id="create-pilot-number" type="number" min="1" max="99" step="1" inputmode="numeric"
                    aria-label="Número do kart do novo piloto" /></label>
         </div>
-        <div class="field-lbl">Idade inicial · Cadete (9 a 11 anos)</div>
+        <div class="field-lbl">Idade inicial · Mirim (8 anos)</div>
         <div class="seg" id="seg-create-age">
-          <button data-age="9" aria-pressed="false">9 anos</button>
-          <button data-age="10" aria-pressed="true">10 anos</button>
-          <button data-age="11" aria-pressed="false">11 anos</button>
+          <button data-age="8" aria-pressed="true">8 anos</button>
         </div>
         <div class="create-actions">
           <button class="btn-create-confirm" id="btn-career-create-confirm">🏁 Criar piloto e começar</button>
@@ -1329,6 +1344,7 @@
         <button data-perf="30" aria-pressed="false">30 FPS · economia</button>
       </div>
       <p class="field-note">🔋 <b>Automático</b>: no máximo 60 FPS, com redução automática dos efeitos se o celular sofrer. <b>30 FPS · economia</b>: o modo mais leve, pra gastar menos bateria e esquentar menos — mesma pilotagem e mesma competitividade.</p>
+      <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       <div class="field-lbl">Clima da etapa · tempo real do circuito</div>
       <div class="career-weather" id="career-weather" role="status" aria-live="polite"></div>
       <button class="btn-ghost" id="btn-career-weather-refresh">📡 Atualizar o clima agora</button>
@@ -1348,7 +1364,7 @@
         <div class="field-lbl" style="margin-top:20px">Sua trajetória</div>
         <div class="history-rows" id="career-history"></div>
       </div>
-      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada completa de <b>46 etapas</b> com TODAS as corridas reais da Cadete em 2026, em ordem de data: Copa São Paulo Light em Interlagos (10), Aldeia Kart Cup na Aldeia da Serra (10), Campeonato San Marino em Paulínia (10, Super Final com pontos dobrados), Copa São Paulo na Granja Viana (9), Circuito Paulista em Birigui (5), Copa Brasil em Imperatriz (final noturna 🌙) e o Campeonato Brasileiro em Birigui. A lista completa está no calendário acima, com a etapa atual destacada. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco completo do <b>Brasileiro de Kart 2026</b>; os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine no <b>top 3</b> para garantir a vaga na categoria seguinte (Cadete → Júnior → Sênior) — a subida libera quando a idade chega: Júnior aos 12, Sênior aos 15, com <b>+1 ano a cada temporada</b>. Na raça, como na pista de verdade.</p>
+      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada completa de <b>46 etapas</b> com as corridas reais dos campeonatos de 2026, em ordem de data: Copa São Paulo Light em Interlagos (10), Aldeia Kart Cup na Aldeia da Serra (10), Campeonato San Marino em Paulínia (10, Super Final com pontos dobrados), Copa São Paulo na Granja Viana (9), Circuito Paulista em Birigui (5), Copa Brasil em Imperatriz (final noturna 🌙) e o Campeonato Brasileiro em Birigui. A lista completa está no calendário acima, com a etapa atual destacada. A <b>Mirim corre junto</b>: mesmas etapas, datas e pistas dos campeonatos, como na programação real de 2026 — onde a data exata da Mirim não foi confirmada, vale a etapa correspondente do campeonato. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco da sua categoria (na Mirim, só pilotos reais da Mirim 2026); os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine no <b>top 3</b> para garantir a vaga na categoria seguinte (Mirim → Cadete → Júnior → Sênior) — a subida libera quando a idade chega: Cadete aos 10, Júnior aos 12, Sênior aos 15, com <b>+1 ano a cada temporada</b>. Na raça, como na pista de verdade.</p>
     </div>
   </div>
 
@@ -1369,6 +1385,7 @@
         <button data-perf="60" aria-pressed="false">60 FPS</button>
         <button data-perf="30" aria-pressed="false">30 FPS · economia</button>
       </div>
+      <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       <p class="field-note">Celular esquentando? <b>30 FPS · economia</b> alivia na hora, sem mudar a corrida. No <b>Automático</b> o jogo reduz os efeitos sozinho se o aparelho sofrer.</p>
     </div>
   </div>
@@ -1469,7 +1486,8 @@ var INTERLAGOS_NORM = [
 ];
 function interToWorld(p) { return [(p[0] - 55) * 30, (p[1] - 22.8) * 33]; }
 
-/* Circuitos reais do calendário da Cadete em 2026, recriados a partir
+/* Circuitos reais do calendário dos campeonatos de 2026 (a Mirim
+   corre junto, nas mesmas etapas), recriados a partir
    das fotos aéreas e diagramas oficiais de cada pista (mesmo espírito
    das medições de Granja/Interlagos): coordenadas normalizadas na
    ordem da volta, escaladas p/ o mundo do jogo com trechos paralelos
@@ -1865,7 +1883,9 @@ function resize() {
   if (w === W && h === H && dpr === DPR && canvas.width > 0) return;
   W = w; H = h; DPR = dpr;
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-  staticKey = "";        // escala da pista pré-renderizada pode mudar
+  /* a pista pré-renderizada NÃO é invalidada aqui: ensureStaticLayer
+     decide reaproveitar ou reconstruir (reconstruir a cada resize/degrau
+     realocava dezenas de MB e derrubava o jogo no celular) */
   kartSpriteCache = {};  // sprites na resolução nova
   needsRender = true;
 }
@@ -1886,13 +1906,14 @@ var COLORS = [
 ];
 /* ================= Adversários: Brasileiro de Kart 2026 =================
    Elenco inspirado nos pilotos jovens do Campeonato Brasileiro de Kart
-   2026 (61ª edição, Speed Park Birigui): TODOS os pilotos de TODAS as
-   categorias (Cadete/Mirim/Mini + Júnior/Novatos + Sênior/Graduado)
-   ficam disponíveis no grid de qualquer categoria do jogo. A cada
-   bateria, 7 adversários são sorteados do elenco completo, sempre com
-   campeões entre eles — e os campeões são os mais rápidos. Cor e número
-   do kart são sorteados a cada bateria, sem repetir a cor nem o número
-   escolhidos pelo jogador. */
+   2026 (61ª edição, Speed Park Birigui). Na MIRIM, grid e ranking são
+   só com os 25 pilotos reais da Mirim 2026 (MIRIM_PILOTS, abaixo).
+   Nas demais categorias, TODOS os pilotos de TODAS as categorias
+   (Cadete/Mini + Júnior/Novatos + Sênior/Graduado) ficam disponíveis
+   no grid, como sempre. A cada bateria, 7 adversários são sorteados
+   do elenco da categoria, sempre com campeões entre eles — e os
+   campeões são os mais rápidos. Cor e número do kart são sorteados a
+   cada bateria, sem repetir a cor nem o número do jogador. */
 var ROSTERS = {
   cadete: [
     { name: "Eduardo Rosário",  title: "Campeão Cadete e Mini", skill: 0.995 },
@@ -1936,12 +1957,58 @@ function shuffled(arr) {
   }
   return a;
 }
+/* Elenco REAL da Mirim 2026 (25 pilotos, só nomes, sem fotos):
+   resultados e títulos do Campeonato Brasileiro (Birigui), Circuito
+   Paulista (Birigui), Copa São Paulo Light (Interlagos), Copa São
+   Paulo Granja Viana, Aldeia Kart Cup, Campeonato San Marino
+   (Paulínia) e Copa Brasil (Imperatriz). Na categoria Mirim, grid e
+   ranking da carreira usam só este elenco — criança contra criança,
+   como na pista de verdade. Nas demais categorias, segue o elenco
+   completo de sempre. */
+var MIRIM_PILOTS = [
+  { name: "Augusto Nogueira", title: "Campeão Brasileiro Mirim", skill: 0.995 },
+  { name: "Felipe Saddi",     title: "Campeão Circuito Paulista e Sul-Americano Mirim", skill: 0.990 },
+  { name: "Lucca Amaral",     title: "Campeão Copa SP Granja e Aldeia Kart Cup Mirim", skill: 0.988 },
+  { name: "Rafael Silva",     title: "Vice-campeão Brasileiro e campeão da Copa Brasil Mirim", skill: 0.986 },
+  { name: "Max Maximino",     title: "Campeão San Marino Mirim", skill: 0.982 },
+  { name: "Lucca Morais",     title: "", skill: 0.978 },
+  { name: "Arthur Zortéa",    title: "", skill: 0.974 },
+  { name: "Bento Lopes",      title: "", skill: 0.970 },
+  { name: "Anthony Conche",   title: "Vice-campeão San Marino e vencedor da Super Final Mirim", skill: 0.968 },
+  { name: "Yuri Tagami",      title: "Pódio no Campeonato San Marino Mirim", skill: 0.966 },
+  { name: "Miguel Faccio",    title: "Vice-campeão Sul-Americano Mirim", skill: 0.962 },
+  { name: "Breno Lobato",     title: "", skill: 0.958 },
+  { name: "Alberto Novaes",   title: "", skill: 0.955 },
+  { name: "Enzo Bortoletto",  title: "", skill: 0.952 },
+  { name: "Carlos Renaux",    title: "", skill: 0.950 },
+  { name: "Ramon Corominas",  title: "", skill: 0.948 },
+  { name: "Enzo Fuzetti",     title: "", skill: 0.945 },
+  { name: "Miguel Emerick",   title: "", skill: 0.943 },
+  { name: "Oséas Filho",      title: "", skill: 0.940 },
+  { name: "Miguel Kavalco",   title: "", skill: 0.938 },
+  { name: "Thiago Pimentel",  title: "", skill: 0.935 },
+  { name: "Apollo Appel",     title: "", skill: 0.933 },
+  { name: "Lucas Menegetti",  title: "", skill: 0.930 },
+  { name: "Dom Freitas",      title: "", skill: 0.928 },
+  { name: "Gustavo Gonçalves", title: "", skill: 0.925 }
+];
 var ALL_PILOTS = ROSTERS.cadete.concat(ROSTERS.junior, ROSTERS.senior);
+/* elenco ativo por categoria: Mirim só com a Mirim real; o resto, o
+   elenco completo de sempre (carreira antiga não muda de ranking) */
+function poolForCategory(key) { return key === "mirim" ? MIRIM_PILOTS : ALL_PILOTS; }
+var EVERY_PILOT = MIRIM_PILOTS.concat(ALL_PILOTS.filter(function (d) {
+  return !MIRIM_PILOTS.some(function (m) { return m.name === d.name; });
+}));
+function pilotDef(name) {
+  return EVERY_PILOT.filter(function (x) { return x.name === name; })[0] || null;
+}
 function drawRoster() {
-  /* elenco completo, sem restringir por categoria: 3 campeões/titulados
-     + 4 dos demais, pra sempre ter campeão no grid e entre os rápidos */
-  var titled = ALL_PILOTS.filter(function (d) { return d.title; });
-  var others = ALL_PILOTS.filter(function (d) { return !d.title; });
+  /* elenco da categoria (Mirim só com pilotos reais da Mirim):
+     3 campeões/titulados + 4 dos demais, pra sempre ter campeão no
+     grid e entre os rápidos */
+  var pool = poolForCategory(currentCategory);
+  var titled = pool.filter(function (d) { return d.title; });
+  var others = pool.filter(function (d) { return !d.title; });
   var picked = shuffled(titled).slice(0, 3).concat(shuffled(others).slice(0, 4));
   picked.sort(function (a, b) { return b.skill - a.skill; });
   var colorPool = shuffled(COLORS.map(function (_, i) { return i; })
@@ -1957,7 +2024,7 @@ function drawRoster() {
   return currentRoster;
 }
 function ensureRoster() {
-  if (!currentRoster.length) drawRoster();
+  if (!currentRoster.length || rosterCategory !== currentCategory) drawRoster();
 }
 /* Jogador trocou cor/número no menu: mantém os mesmos adversários, só
    redistribui cor e número deles pra não repetir os do jogador. */
@@ -1990,18 +2057,28 @@ function escHtml(s) {
 
 /* ============================== Categorias ==============================
    Como numa escola de kart de verdade, todo mundo começa na categoria
-   baixa: CADETE (kart menor e simples, mais lento e suave). JÚNIOR e
-   SÊNIOR começam bloqueadas e abrem pelo desempenho salvo no autosave:
-   Júnior com 3 pódios na Cadete; Sênior com 3 vitórias na Júnior.
+   de entrada: MIRIM (kart menor e mais fraco, pilotagem bem dócil).
+   CADETE, JÚNIOR e SÊNIOR abrem pelo desempenho salvo no autosave:
+   Cadete com 3 pódios na Mirim; Júnior com 3 pódios na Cadete; Sênior
+   com 3 vitórias na Júnior. Quem já tinha categoria desbloqueada antes
+   da Mirim existir mantém tudo (ver migração do autosave).
    A bateria inteira corre na mesma categoria, adversários incluídos. */
 var CATEGORIES = {
+  mirim: {
+    name: "Mirim", playerMax: 325, aiMax: 325, accel: 0.54, brake: 0.84,
+    aiPace: 1.01, aiError: 2.0, aiCurve: 0.04, aiFloor: 0.78, slip: 0.065,
+    turn: 2.46, grip: 11.4, scaleX: 0.72, scaleY: 0.68, fairing: 0,
+    tireWear: 0.38, tempSens: 0.5, rearSlide: 0.30, brakeSlide: 0.34, kerb: 0.36,
+    gridStep: 30, bodyL: 26, bodyW: 16, aiGap: 16, aiLook: 165, dmgScale: 0.55,
+    note: "Você começa na <b>Mirim</b> (8–9 anos, como no regulamento real): kart menor com motor <b>Honda GX160 4 tempos</b> e peso mínimo de 102 kg, até 78 km/h, com pilotagem bem dócil — pouco desgaste de pneu, traseira comportada e frenagem fácil pra aprender sem medo. Grid só com pilotos reais da Mirim 2026. Faça <b>3 pódios</b> nela para desbloquear a Cadete."
+  },
   cadete: {
     name: "Cadete", playerMax: 392, aiMax: 392, accel: 0.68, brake: 0.88,
     aiPace: 1.01, aiError: 1.6, aiCurve: 0.09, aiFloor: 0.72, slip: 0.055,
     turn: 2.58, grip: 10.6, scaleX: 0.82, scaleY: 0.77, fairing: 0,
     tireWear: 0.55, tempSens: 0.65, rearSlide: 0.45, brakeSlide: 0.5, kerb: 0.5,
     gridStep: 34, bodyL: 29, bodyW: 18, aiGap: 13, aiLook: 155, dmgScale: 0.7,
-    note: "Você começa na <b>Cadete</b>: kart menor, carenagem simples, até 94 km/h e aceleração suave — feita pra aprender. Os adversários são do seu nível e disputam posição de verdade, errando só um pouco mais que nas categorias acima. Faça <b>3 pódios</b> nela para desbloquear a Júnior."
+    note: "<b>Cadete</b>: kart pequeno, carenagem simples, até 94 km/h e aceleração suave — feita pra aprender. Os adversários são do seu nível e disputam posição de verdade, errando só um pouco mais que nas categorias acima. Faça <b>3 pódios</b> nela para desbloquear a Júnior."
   },
   junior: {
     name: "Júnior", playerMax: 485, aiMax: 485, accel: 0.88, brake: 1,
@@ -2020,19 +2097,20 @@ var CATEGORIES = {
     note: "<b>Sênior</b>: kart grande com carenagem completa, igual aos das fotos — até 136 km/h, aceleração forte e os adversários mais rápidos e consistentes da escola."
   }
 };
-var CATEGORY_ORDER = ["cadete", "junior", "senior"];
-var currentCategory = "cadete";
+var CATEGORY_ORDER = ["mirim", "cadete", "junior", "senior"];
+var currentCategory = "mirim";
 var pendingUnlock = null;   // categoria recém-desbloqueada p/ comemorar no resultado
-function categoryDef(key) { return CATEGORIES[key] || CATEGORIES.cadete; }
-/* Idades reais das categorias (regulamento 2026): a Cadete é dos 9 aos
-   11 anos (a Mirim, 8–9, fica fora do jogo); a Júnior começa aos 12 e a
-   Sênior aos 15. O piloto faz aniversário a cada temporada concluída. */
+function categoryDef(key) { return CATEGORIES[key] || CATEGORIES.mirim; }
+/* Idades das categorias na carreira: Mirim dos 8 aos 9 anos, Cadete
+   dos 10 aos 11, Júnior a partir dos 12 e Sênior a partir dos 15.
+   O piloto faz aniversário a cada temporada concluída. */
 var CATEGORY_AGES = {
-  cadete: { min: 9, max: 11 },
+  mirim: { min: 8, max: 9 },
+  cadete: { min: 10, max: 11 },
   junior: { min: 12, max: 14 },
   senior: { min: 15, max: null }
 };
-function categoryAgeRange(key) { return CATEGORY_AGES[key] || CATEGORY_AGES.cadete; }
+function categoryAgeRange(key) { return CATEGORY_AGES[key] || CATEGORY_AGES.mirim; }
 function categoryAgeLabel(key) {
   var r = categoryAgeRange(key);
   return r.max ? r.min + " a " + r.max + " anos" : "a partir dos " + r.min + " anos";
@@ -2361,6 +2439,7 @@ function refreshLiveWeather() {
 }
 function emptyCategoryStats() {
   return {
+    mirim: { races: 0, podiums: 0, wins: 0 },
     cadete: { races: 0, podiums: 0, wins: 0 },
     junior: { races: 0, podiums: 0, wins: 0 },
     senior: { races: 0, podiums: 0, wins: 0 }
@@ -2368,8 +2447,8 @@ function emptyCategoryStats() {
 }
 function defaultSave() {
   return { v: 2, color: 0, pilotName: "", pilotNumber: 7, track: "granja", duration: 300,
-           weather: "seco", category: "cadete", hudHidden: false, panels: {}, perf: "auto",
-           unlocked: { cadete: true, junior: false, senior: false },
+           weather: "seco", category: "mirim", hudHidden: false, panels: {}, perf: "auto", muted: false,
+           unlocked: { mirim: true, cadete: false, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
            best: {}, history: [], lastQuali: null, career: null,
            liveWeather: {}, updatedAt: null, progressAt: null };
@@ -2381,15 +2460,27 @@ function categoryStats(key) {
   return save.categoryStats[key];
 }
 function isCategoryUnlocked(key) {
-  return key === "cadete" || !!(save.unlocked && save.unlocked[key]);
+  return key === "mirim" || !!(save.unlocked && save.unlocked[key]);
 }
 /* Confere os requisitos e abre o que já foi conquistado.
    Devolve a categoria recém-desbloqueada (ou null). */
 function refreshUnlocks() {
   if (!save.unlocked || typeof save.unlocked !== "object")
-    save.unlocked = { cadete: true, junior: false, senior: false };
-  save.unlocked.cadete = true;
+    save.unlocked = { mirim: true, cadete: false, junior: false, senior: false };
+  save.unlocked.mirim = true;
+  /* escada completa: categoria acima aberta implica as de baixo, e a
+     categoria da carreira em andamento também fica aberta na avulsa —
+     assim ninguém perde o que já conquistou */
+  if (save.unlocked.senior) save.unlocked.junior = true;
+  if (save.unlocked.junior) save.unlocked.cadete = true;
+  if (save.career && CATEGORIES[save.career.category]) {
+    var upto = CATEGORY_ORDER.indexOf(save.career.category);
+    for (var ui = 0; ui <= upto; ui++) save.unlocked[CATEGORY_ORDER[ui]] = true;
+  }
   var newly = null;
+  if (!save.unlocked.cadete && categoryStats("mirim").podiums >= 3) {
+    save.unlocked.cadete = true; newly = "cadete";
+  }
   if (!save.unlocked.junior && categoryStats("cadete").podiums >= 3) {
     save.unlocked.junior = true; newly = "junior";
   }
@@ -2399,6 +2490,10 @@ function refreshUnlocks() {
   return newly;
 }
 function categoryProgress(key) {
+  if (key === "cadete" && !isCategoryUnlocked("cadete")) {
+    var mp = Math.min(categoryStats("mirim").podiums, 3);
+    return { value: mp, goal: 3, label: mp + "/3 pódios na Mirim" };
+  }
   if (key === "junior") {
     var p = Math.min(categoryStats("cadete").podiums, 3);
     return { value: p, goal: 3, label: p + "/3 pódios na Cadete" };
@@ -2406,6 +2501,11 @@ function categoryProgress(key) {
   if (key === "senior") {
     var w = Math.min(categoryStats("junior").wins, 3);
     return { value: w, goal: 3, label: w + "/3 vitórias na Júnior" };
+  }
+  if (key === "mirim") {
+    var ms = categoryStats("mirim");
+    return { value: Math.min(ms.podiums, 3), goal: 3,
+             label: Math.min(ms.podiums, 3) + "/3 pódios rumo à Cadete" };
   }
   var s = categoryStats("cadete");
   return { value: Math.min(s.podiums, 3), goal: 3,
@@ -2427,15 +2527,23 @@ var save = defaultSave();
     if (d.weather !== "chuva" && d.weather !== "real") d.weather = "seco";
     if (d.perf !== "60" && d.perf !== "30") d.perf = "auto";
     d.hudHidden = d.hudHidden === true;
+    d.muted = d.muted === true;
     if (!d.panels || typeof d.panels !== "object") d.panels = {};
     if (!d.best || typeof d.best !== "object") d.best = {};
     if (!Array.isArray(d.history)) d.history = [];
     if (!d.liveWeather || typeof d.liveWeather !== "object") d.liveWeather = {};
-    /* categorias: jogador novo (ou save antigo) começa na Cadete;
-       resultados antigos contam como Cadete, a categoria de entrada */
-    if (!CATEGORIES[d.category]) d.category = "cadete";
+    /* categorias: save de antes da Mirim existir não tem a chave
+       "mirim" nos desbloqueios — esse jogador já tinha a Cadete (era a
+       categoria de entrada) e mantém tudo que conquistou. Jogador novo
+       começa na Mirim e abre a Cadete com 3 pódios nela. Resultados
+       antigos sem categoria contam como Cadete, a entrada da época. */
+    var oldSave = !data.unlocked || typeof data.unlocked !== "object" ||
+      data.unlocked.mirim === undefined;
+    if (!CATEGORIES[d.category]) d.category = oldSave ? "cadete" : "mirim";
     if (!d.unlocked || typeof d.unlocked !== "object")
-      d.unlocked = { cadete: true, junior: false, senior: false };
+      d.unlocked = { mirim: true, cadete: false, junior: false, senior: false };
+    d.unlocked.mirim = true;
+    if (oldSave) d.unlocked.cadete = true;   // quem já jogava não perde a Cadete
     if (!d.categoryStats || typeof d.categoryStats !== "object") {
       d.categoryStats = emptyCategoryStats();
       d.history.forEach(function (h) {
@@ -2459,7 +2567,7 @@ var save = defaultSave();
     save = d;
     normalizeCareer();
     refreshUnlocks();
-    if (!isCategoryUnlocked(save.category)) save.category = "cadete";
+    if (!isCategoryUnlocked(save.category)) save.category = "mirim";
   } catch (e) { /* navegador sem acesso ao armazenamento: jogo segue sem salvar */ }
 })();
 function persistSave() {
@@ -2597,7 +2705,8 @@ function renderSaveSummary() {
     "categoria <b>" + categoryDef(save.category).name + "</b> · " +
     Math.round(save.duration / 60) + " min · " +
     (save.weather === "chuva" ? "🌧 chuva" : save.weather === "real" ? "📡 tempo real" : "☀ seco") + " · kart " + COLORS[save.color].name.toLowerCase() + "</div>");
-  var nextLocked = !isCategoryUnlocked("junior") ? "junior"
+  var nextLocked = !isCategoryUnlocked("cadete") ? "cadete"
+    : !isCategoryUnlocked("junior") ? "junior"
     : !isCategoryUnlocked("senior") ? "senior" : null;
   if (save.career) {
     var cc = save.career;
@@ -2610,7 +2719,8 @@ function renderSaveSummary() {
       " · ⭐ <b>Nível " + xpLevelInfo(cc.xp || 0).level + "</b> (" +
       (cc.xp || 0) + " XP)</div>");
   }
-  rows.push("<div><span class='sv-lbl'>Categorias:</span> <b>Cadete</b>" +
+  rows.push("<div><span class='sv-lbl'>Categorias:</span> <b>Mirim</b>" +
+    (isCategoryUnlocked("cadete") ? " · <b>Cadete</b>" : " · 🔒 Cadete") +
     (isCategoryUnlocked("junior") ? " · <b>Júnior</b>" : " · 🔒 Júnior") +
     (isCategoryUnlocked("senior") ? " · <b>Sênior</b>" : " · 🔒 Sênior") +
     (nextLocked ? " · progresso: " + categoryProgress(nextLocked).label
@@ -2645,16 +2755,17 @@ function clearSaveData() {
   var keep = { color: playerColor, track: currentTrack,
                duration: raceDurationSec, weather: weatherMode, hudHidden: hudHidden,
                panels: save.panels, pilotName: save.pilotName, pilotNumber: save.pilotNumber,
-               liveWeather: save.liveWeather, perf: perfMode };
-  save = defaultSave();   // progresso zerado: volta pra Cadete, Júnior/Sênior bloqueadas
+               liveWeather: save.liveWeather, perf: perfMode, muted: save.muted === true };
+  save = defaultSave();   // progresso zerado: volta pra Mirim, Cadete/Júnior/Sênior bloqueadas
   save.color = keep.color; save.track = keep.track; save.perf = keep.perf;
+  save.muted = keep.muted;   // preferência de som não é progresso: fica
   save.pilotName = keep.pilotName || ""; save.pilotNumber = keep.pilotNumber || 7;
   save.duration = keep.duration; save.weather = keep.weather;
   save.hudHidden = keep.hudHidden;
   save.panels = keep.panels || {};
   save.liveWeather = keep.liveWeather || {};   // leituras do tempo real não são progresso
   applyPanelStates();
-  currentCategory = "cadete"; pendingUnlock = null;
+  currentCategory = "mirim"; pendingUnlock = null;
   raceContext = null; champOrderNames = null; champInfo = null;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
   persistSave(); renderSaveSummary(); renderCategoryCards(); renderCoverSummary();
@@ -2692,9 +2803,13 @@ function renderCategoryCards() {
     var statusEl = card.querySelector("[data-cat-status]");
     if (statusEl) {
       if (!unlocked) {
-        statusEl.textContent = key === "junior"
+        statusEl.textContent = key === "cadete"
+          ? "🔒 Faça 3 pódios na Mirim · " + prog.label
+          : key === "junior"
           ? "🔒 Faça 3 pódios na Cadete · " + prog.label
           : "🔒 Vença 3 corridas na Júnior · " + prog.label;
+      } else if (key === "mirim" && !isCategoryUnlocked("cadete")) {
+        statusEl.textContent = "Liberada · " + prog.label;
       } else if (key === "cadete" && !isCategoryUnlocked("junior")) {
         statusEl.textContent = "Liberada · " + prog.label;
       } else if (key === "junior" && !isCategoryUnlocked("senior")) {
@@ -2711,6 +2826,7 @@ function renderCategoryCards() {
     var barEl = card.querySelector("[data-cat-progress]");
     if (barEl) {
       var pct = !unlocked ? (prog.value / prog.goal * 100)
+        : key === "mirim" && !isCategoryUnlocked("cadete") ? prog.value / prog.goal * 100
         : key === "cadete" && !isCategoryUnlocked("junior") ? prog.value / prog.goal * 100
         : key === "junior" && !isCategoryUnlocked("senior")
           ? categoryProgress("senior").value / 3 * 100 : 100;
@@ -2727,10 +2843,12 @@ function renderCategoryCards() {
         return escHtml(d.name) + (d.title ? " (" + escHtml(d.title.toLowerCase()) + ")" : "");
       }).join(", ");
     };
-    rosterNote.innerHTML = "🏁 Adversários inspirados nos pilotos do <b>Campeonato Brasileiro de Kart 2026</b> " +
-      "(61ª edição, Speed Park Birigui) — o elenco completo, de todas as categorias, pode aparecer no grid " +
-      "de qualquer categoria do jogo, inclusive na Cadete. " +
-      group("Cadete/Mirim/Mini", ROSTERS.cadete) + ". " +
+    rosterNote.innerHTML = "🏁 Na <b>Mirim</b>, o grid é só com os <b>25 pilotos reais da Mirim 2026</b> " +
+      "(Brasileiro, Copa SP Light, Copa SP Granja, Aldeia Kart Cup, San Marino e Circuito Paulista), " +
+      "com campeões como Augusto Nogueira, Felipe Saddi, Lucca Amaral e Max Maximino. " +
+      "Nas demais categorias, adversários inspirados nos pilotos do <b>Campeonato Brasileiro de Kart 2026</b> " +
+      "(61ª edição, Speed Park Birigui), com o elenco completo no grid. " +
+      group("Cadete/Mini", ROSTERS.cadete) + ". " +
       group("Júnior/Novatos", ROSTERS.junior) + ". " +
       group("Sênior/Graduado", ROSTERS.senior) +
       ". A cada bateria, 7 deles são sorteados pra correr com você, sempre com campeões entre os mais rápidos.";
@@ -2794,7 +2912,7 @@ function syncMenuFromState() {
   perfMode = save.perf === "60" || save.perf === "30" ? save.perf : "auto";
   applyPerfMode();
   raceDurationSec = save.duration; weatherMode = save.weather;
-  currentCategory = isCategoryUnlocked(save.category) ? save.category : "cadete";
+  currentCategory = isCategoryUnlocked(save.category) ? save.category : "mirim";
   save.category = currentCategory;
   weather = weatherMode === "chuva" ? "chuva" : "seco";
   hudHidden = save.hudHidden === true;
@@ -2808,7 +2926,8 @@ function syncMenuFromState() {
 
 /* ================= Carreira e Campeonato =================
    A jornada do piloto: temporada COMPLETA de 46 etapas com todas as
-   corridas reais da Cadete em 2026, em ordem de data — Copa São
+   corridas reais dos campeonatos de 2026 (Mirim junto, nas mesmas
+   etapas, datas e pistas), em ordem de data — Copa São
    Paulo Light (Interlagos, 10), Aldeia Kart Cup (Aldeia da Serra,
    10), Campeonato San Marino (Paulínia, 10, Super Final com pontos
    dobrados), Copa São Paulo (Granja Viana, 9), Circuito Paulista
@@ -2819,14 +2938,15 @@ function syncMenuFromState() {
    jogador corre a bateria principal contra 7 adversários sorteados;
    os outros 18 disputam a bateria B simulada e pontuam pela mesma
    tabela, então o ranking fica vivo o campeonato inteiro. Top 3 no
-   fim da temporada sobe de categoria (Cadete → Júnior → Sênior);
+   fim da temporada sobe de categoria (Mirim → Cadete → Júnior → Sênior);
    quem não sobe repete a temporada na mesma categoria. Tudo no
    autosave, continuando de onde parou — e o botão SALVAR grava o ponto
    exato na hora, com confirmação. O clima das etapas é SOMENTE o tempo
    real do circuito (temperatura, frio, chuva, vento), sem simulação.
    A corrida avulsa segue existindo fora da carreira, com as opções de
    clima e os desbloqueios de sempre. */
-/* Calendário completo da Cadete em 2026 (46 etapas, ordem de data).
+/* Calendário completo dos campeonatos de 2026 (46 etapas, ordem de
+   data; a Mirim disputa as mesmas etapas, junto das outras categorias).
    Datas confirmadas dos campeonatos; na Copa São Paulo (Granja) a
    2ª (28/03), a 8ª (03/10) e a 9ª (07/11) são as confirmadas e as
    demais foram distribuídas nos meses restantes mantendo a ordem. */
@@ -2878,9 +2998,9 @@ function champPointsFor(pos, roundIdx) {
 }
 function emptyStanding() { return { pts: 0, wins: 0, podiums: 0, races: 0 }; }
 function defaultCareer() {
-  return { category: "cadete", season: 1, round: 0, standings: {},
+  return { category: "mirim", season: 1, round: 0, standings: {},
            titles: 0, wins: 0, podiums: 0, races: 0,
-           age: 10, startAge: 10, promotionEarned: false, seasonNote: "",
+           age: 8, startAge: 8, promotionEarned: false, seasonNote: "",
            opponents: [], roundResults: [], history: [],
            seasonDone: false, championKey: "", promotedTo: null, lastRound: null,
            xp: 0, level: 1, xpRetro: 0,
@@ -2896,9 +3016,10 @@ function standingOf(key) {
   if (!c.standings[key]) c.standings[key] = emptyStanding();
   return c.standings[key];
 }
-function drawOpponentNames() {
-  var titled = ALL_PILOTS.filter(function (d) { return d.title; });
-  var others = ALL_PILOTS.filter(function (d) { return !d.title; });
+function drawOpponentNames(categoryKey) {
+  var pool = poolForCategory(categoryKey || (save.career && save.career.category));
+  var titled = pool.filter(function (d) { return d.title; });
+  var others = pool.filter(function (d) { return !d.title; });
   return shuffled(titled).slice(0, 3).concat(shuffled(others).slice(0, 4))
     .map(function (d) { return d.name; });
 }
@@ -2906,8 +3027,11 @@ function normalizeCareer() {
   if (!save.career || typeof save.career !== "object") { save.career = null; return; }
   var d = defaultCareer(), c = save.career;
   var hadXp = typeof c.xp === "number" && isFinite(c.xp);
+  var hadCategory = !!CATEGORIES[c.category];
   for (var k in d) if (c[k] === undefined) c[k] = d[k];
-  if (!CATEGORIES[c.category]) c.category = "cadete";
+  if (!hadCategory)
+    c.category = ((parseInt(c.races, 10) || 0) > 0 || (parseInt(c.season, 10) || 1) > 1 ||
+                  (parseInt(c.round, 10) || 0) > 0) ? "cadete" : "mirim";
   var totalRounds = (typeof CHAMP_ROUNDS !== "undefined" && CHAMP_ROUNDS) ? CHAMP_ROUNDS.length : 6;
   c.season = Math.max(1, parseInt(c.season, 10) || 1);
   c.round = Math.min(totalRounds, Math.max(0, parseInt(c.round, 10) || 0));
@@ -2925,7 +3049,7 @@ function normalizeCareer() {
   c.xpRetro = Math.max(0, parseInt(c.xpRetro, 10) || 0);
   c.level = xpLevelInfo(c.xp).level;
   if (!c.standings || typeof c.standings !== "object") c.standings = {};
-  [PLAYER_TOKEN].concat(ALL_PILOTS.map(function (x) { return x.name; })).forEach(function (key) {
+  [PLAYER_TOKEN].concat(EVERY_PILOT.map(function (x) { return x.name; })).forEach(function (key) {
     var st = c.standings[key];
     if (!st || typeof st !== "object") c.standings[key] = emptyStanding();
     else ["pts", "wins", "podiums", "races"].forEach(function (f) {
@@ -2935,14 +3059,14 @@ function normalizeCareer() {
   if (!Array.isArray(c.history)) c.history = [];
   if (!Array.isArray(c.roundResults)) c.roundResults = [];
   var validNames = {};
-  ALL_PILOTS.forEach(function (x) { validNames[x.name] = true; });
+  poolForCategory(c.category).forEach(function (x) { validNames[x.name] = true; });
   if (!Array.isArray(c.opponents)) c.opponents = [];
   c.opponents = c.opponents.filter(function (n) { return validNames[n]; });
-  if (c.opponents.length !== 7) c.opponents = drawOpponentNames();
+  if (c.opponents.length !== 7) c.opponents = drawOpponentNames(c.category);
   var ageRange = categoryAgeRange(c.category);
   if (!(parseInt(c.age, 10) > 0))
-    c.age = Math.min(ageRange.max || 99, ageRange.min + 1 + Math.max(0, c.season - 1));
-  c.age = Math.min(70, Math.max(9, parseInt(c.age, 10)));
+    c.age = ageRange.min + Math.max(0, c.season - 1);
+  c.age = Math.min(70, Math.max(8, parseInt(c.age, 10)));
   if (!(parseInt(c.startAge, 10) > 0)) c.startAge = c.age;
   c.promotionEarned = c.promotionEarned === true;
   if (typeof c.seasonNote !== "string") c.seasonNote = "";
@@ -2962,11 +3086,11 @@ function careerTrack() {
   return CHAMP_ROUNDS[Math.min(c.round, CHAMP_ROUNDS.length - 1)];
 }
 function pilotTitle(name) {
-  var d = ALL_PILOTS.filter(function (x) { return x.name === name; })[0];
+  var d = pilotDef(name);
   return d ? d.title : "";
 }
 function careerRanking() {
-  var rows = [PLAYER_TOKEN].concat(ALL_PILOTS.map(function (d) { return d.name; }))
+  var rows = [PLAYER_TOKEN].concat(poolForCategory(career().category).map(function (d) { return d.name; }))
     .map(function (key) {
       var st = standingOf(key);
       return { key: key, name: key === PLAYER_TOKEN ? playerName() : key,
@@ -2993,7 +3117,7 @@ function setRosterFromNames(names) {
     47, 52, 55, 60, 63, 66, 71, 74, 77, 80, 83, 88, 90, 95, 99]
     .filter(function (n) { return n !== playerNumber(); }));
   currentRoster = names.map(function (name, i) {
-    var d = ALL_PILOTS.filter(function (x) { return x.name === name; })[0] || ALL_PILOTS[0];
+    var d = pilotDef(name) || ALL_PILOTS[0];
     return { name: d.name, title: d.title, skill: d.skill,
              color: colorPool[i % colorPool.length], number: numberPool[i] };
   });
@@ -3081,7 +3205,7 @@ function applyChampionshipResult(orderNames) {
   /* bateria B: os 18 que não correram com você, simulados pelo ritmo */
   var inHeat = {};
   orderNames.forEach(function (key) { inHeat[key] = true; });
-  var bHeat = ALL_PILOTS.filter(function (d) { return !inHeat[d.name]; })
+  var bHeat = poolForCategory(c.category).filter(function (d) { return !inHeat[d.name]; })
     .map(function (d) { return { name: d.name, score: d.skill + (Math.random() - 0.5) * 0.032 }; })
     .sort(function (a, b) { return b.score - a.score; });
   bHeat.forEach(function (d, i) { awardStanding(d.name, i + 1, roundIdx); });
@@ -3121,7 +3245,7 @@ function applyChampionshipResult(orderNames) {
     if (champ.isPlayer) c.titles++;
     /* aniversário: +1 ano a cada temporada concluída. Top 3 garante a
        vaga na categoria seguinte, mas a subida libera na idade real
-       dela (Júnior aos 12, Sênior aos 15); se a idade estourar a
+       dela (Cadete aos 10, Júnior aos 12, Sênior aos 15); se a idade estourar a
        categoria atual, sobe de qualquer jeito, como no kart de verdade. */
     c.age = (parseInt(c.age, 10) || categoryAgeRange(c.category).min) + 1;
     info.age = c.age;
@@ -3130,7 +3254,7 @@ function applyChampionshipResult(orderNames) {
     if (info.rankingPos <= 3 && nextCat) c.promotionEarned = true;
     var unlockNext = function () {
       if (!save.unlocked || typeof save.unlocked !== "object")
-        save.unlocked = { cadete: true, junior: false, senior: false };
+        save.unlocked = { mirim: true, cadete: false, junior: false, senior: false };
       save.unlocked[c.promotedTo] = true;   // promoção também abre a categoria na corrida avulsa
     };
     if (nextCat && c.promotionEarned && c.age >= categoryAgeRange(nextCat).min) {
@@ -3163,7 +3287,7 @@ function applyChampionshipResult(orderNames) {
                         promotedTo: c.promotedTo, date: Date.now() });
     c.history = c.history.slice(0, 12);
   } else {
-    c.opponents = drawOpponentNames();   // sorteia os 7 da próxima etapa
+    c.opponents = drawOpponentNames(c.category);   // sorteia os 7 da próxima etapa
   }
   save.progressAt = Date.now();
   persistSave();
@@ -3181,7 +3305,7 @@ function startNewSeason() {
   c.championKey = "";
   c.promotedTo = null;
   c.seasonNote = "";
-  c.opponents = drawOpponentNames();
+  c.opponents = drawOpponentNames(c.category);
   normalizeCareer();
   persistSave();
 }
@@ -3194,7 +3318,7 @@ function applyCareerSettings() {
   setRosterFromNames(c.opponents);
 }
 function applyFreeSettings() {
-  currentCategory = isCategoryUnlocked(save.category) ? save.category : "cadete";
+  currentCategory = isCategoryUnlocked(save.category) ? save.category : "mirim";
   if (save.track !== currentTrack) buildTrack(save.track);
 }
 function showScreen(name) {
@@ -3247,12 +3371,12 @@ function renderCoverSummary() {
   }
   var race = $("cover-race-status");
   if (race) race.textContent = "Última escolha: " + TRACK_SHORT[save.track] + " · " +
-    categoryDef(isCategoryUnlocked(save.category) ? save.category : "cadete").name + " · " +
+    categoryDef(isCategoryUnlocked(save.category) ? save.category : "mirim").name + " · " +
     Math.round(save.duration / 60) + " min";
   var car = $("cover-career-status"), carCta = $("cover-career-cta");
   if (car) {
     if (!save.career) {
-      car.textContent = "Nova carreira: comece na Cadete e suba até a Sênior.";
+      car.textContent = "Nova carreira: comece na Mirim aos 8 anos e suba até a Sênior.";
       if (carCta) carCta.textContent = "🏆 Carreira →";
     } else {
       var c = ensureCareer();
@@ -3314,7 +3438,9 @@ function renderCareer() {
   $("career-sub").textContent = (hasCustomName() ? playerName() : "Você") +
     ", " + c.age + " anos, na categoria " + cat.name + " (" + categoryAgeLabel(c.category) +
     ") — temporada de " + CHAMP_ROUNDS.length +
-    " etapas em todos os campeonatos reais da Cadete em 2026, contra o elenco do Brasileiro de Kart. " +
+    (c.category === "mirim"
+      ? " etapas nos campeonatos reais de 2026, nas mesmas datas e pistas das outras categorias, contra os 25 pilotos reais da Mirim. "
+      : " etapas em todos os campeonatos reais da Cadete em 2026, contra o elenco do Brasileiro de Kart. ") +
     (c.promotionEarned && !c.seasonDone && CATEGORY_ORDER.indexOf(c.category) < CATEGORY_ORDER.length - 1
       ? "Vaga na " + categoryDef(CATEGORY_ORDER[CATEGORY_ORDER.indexOf(c.category) + 1]).name +
         " já garantida pelo top 3 — libera aos " +
@@ -3392,7 +3518,9 @@ function renderCareer() {
   $("career-calendar").innerHTML =
     "<div class='cal-head'>📅 Temporada completa 2026 · <b>" +
     Math.min(c.round, CHAMP_CALENDAR.length) + "/" + CHAMP_CALENDAR.length +
-    " etapas</b> · todas as corridas reais da Cadete, em ordem de data</div>" +
+    " etapas</b> · " + (c.category === "mirim"
+      ? "a Mirim corre junto: mesmas etapas, datas e pistas dos campeonatos de 2026, em ordem de data"
+      : "todas as corridas reais da Cadete, em ordem de data") + "</div>" +
     CHAMP_CALENDAR.map(function (r, i) {
       var res = c.roundResults[i];
       var cls = res ? "done" : (!c.seasonDone && i === c.round ? "now" : "");
@@ -3416,7 +3544,9 @@ function renderCareer() {
     (c.seasonDone ? "ranking final" : "após " + c.round + (c.round === 1 ? " etapa" : " etapas")) +
     " · pontos 25-18-15-12-10-8-6-4-3-2-1 por bateria. " +
     (hasCustomName() ? "<b>" + escHtml(playerName()) + "</b>" : "Você") +
-    " aparece destacado; os demais são os pilotos do Brasileiro de Kart 2026 (só nomes, sem fotos).";
+    (c.category === "mirim"
+      ? " aparece destacado; os demais são os 25 pilotos reais da Mirim 2026 — Brasileiro, Copa SP Light, Copa SP Granja, Aldeia Kart Cup, San Marino e Circuito Paulista (só nomes, sem fotos)."
+      : " aparece destacado; os demais são os pilotos do Brasileiro de Kart 2026 (só nomes, sem fotos).");
   $("ranking-body").innerHTML = rows.map(function (r, i) {
     var medal = r.pts > 0 && i === 0 ? "🥇 " : r.pts > 0 && i === 1 ? "🥈 " : r.pts > 0 && i === 2 ? "🥉 " : "";
     return "<tr class='" + (r.isPlayer ? "me " : "") + (r.pts > 0 && i < 3 ? "top" + (i + 1) : "") + "'>" +
@@ -3713,7 +3843,7 @@ function resetGrid(orderNames) {
     } else {
       var def = currentRoster.filter(function (d) { return d.name === name; })[0];
       if (!def) {   // nome fora do elenco atual: busca no elenco completo
-        def = ALL_PILOTS.filter(function (d) { return d.name === name; })[0] || currentRoster[0];
+        def = pilotDef(name) || currentRoster[0];
         def = { name: def.name, title: def.title, skill: def.skill, color: 1, number: 99 };
       }
       var kart = makeKart(def.name, def.color, false, def.skill, def.number);
@@ -3750,7 +3880,7 @@ function resetGrid(orderNames) {
 
 /* Modo demonstração atrás do menu: todos circulam pela pista */
 function demoSetup() {
-  ensureRoster();   // adversários do elenco completo circulando atrás do menu
+  ensureRoster();   // adversários do elenco da categoria circulando atrás do menu
   resetGrid();
   for (var i = 0; i < karts.length; i++) {
     karts[i].s = i * (TRACK_LEN / karts.length) + 200;
@@ -3760,55 +3890,305 @@ function demoSetup() {
 }
 /* demoSetup() é chamado no fim do script, depois que HUD e minimapa existem */
 
-/* ============================== Áudio ============================== */
-var AC = null, engineOsc = null, engineGain = null, skidGain = null, muted = false;
+/* ============================== Áudio ==============================
+   Som do motor sintetizado com WebAudio, sem nenhum arquivo externo:
+   um punhado de nós criados UMA vez e reaproveitados a corrida inteira
+   (nada de criar oscilador por quadro — bateria e calor agradecem).
+   O giro sobe com velocidade + acelerador, cai ao tirar o pé e cai
+   mais no freio (freio-motor); parado, acelerar faz o motor roncar.
+   Timbre por categoria: Mirim mais aguda e fraca, Cadete um degrau
+   abaixo, Júnior no meio, Sênior mais grave e forte. Os adversários
+   próximos entram numa
+   segunda voz, bem mais baixa, com volume pela distância e lado
+   (pan) pela posição relativa. O áudio só nasce após interação do
+   jogador (botão de largar, desmutar, retomar) e o contexto é
+   suspenso no menu, na pausa, no mudo e com o app em segundo plano. */
+var ENGINE_SOUND = {
+  mirim: { idle: 94, top: 392, vol: 0.040, sub: 0.08, harm: 0.30,
+            filterLo: 880, filterHi: 3100 },
+  cadete: { idle: 84, top: 348, vol: 0.050, sub: 0.15, harm: 0.24,
+            filterLo: 760, filterHi: 2700 },
+  junior: { idle: 74, top: 306, vol: 0.066, sub: 0.28, harm: 0.17,
+            filterLo: 640, filterHi: 2250 },
+  senior: { idle: 63, top: 264, vol: 0.084, sub: 0.44, harm: 0.12,
+            filterLo: 500, filterHi: 1850 }
+};
+function engineSoundDef() {
+  return ENGINE_SOUND[currentCategory] || ENGINE_SOUND.mirim;
+}
+var AC = null, masterGain = null;
+var engineOsc = null, engineSub = null, engineHarm = null;
+var engineSubGain = null, engineHarmGain = null;
+var engineFilter = null, engineGain = null;
+var exhaustFilter = null, exhaustGain = null;
+var oppOsc = null, oppSub = null, oppFilter = null, oppGain = null, oppPan = null;
+var skidGain = null;
+/* preferência de som vem do autosave (save já foi lido acima) */
+var muted = !!(typeof save !== "undefined" && save && save.muted === true);
+var engineRpm = 0.12, oppRpm = 0.12;   // giro suavizado 0..1 (marcha lenta ~0,12)
+var audioLastUpdate = 0, audioInactiveSince = 0;
+
+function syncSoundButtons() {
+  document.querySelectorAll(".btn-sound-toggle").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", muted ? "false" : "true");
+    btn.setAttribute("aria-label", muted
+      ? "Som desligado — tocar para ligar o som do motor"
+      : "Som ligado — tocar para desligar o som do motor");
+    btn.textContent = btn.id === "btn-sound"
+      ? (muted ? "🔇" : "🔊")
+      : (muted ? "🔇 Som do motor: desligado" : "🔊 Som do motor: ligado");
+  });
+}
+function resumeAudio() {
+  /* "interrupted" é o estado do iOS quando uma ligação/notificação rouba
+     o áudio: sem tratar, o motor nunca mais voltava (ou o contexto
+     ficava zumbi gastando bateria) */
+  if (!AC || (AC.state !== "suspended" && AC.state !== "interrupted")) return;
+  try {
+    var p = AC.resume();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+}
+function dropAudioContext() {
+  /* contexto fechado pelo sistema: esquece tudo pra initAudio() recriar
+     limpo no próximo toque, em vez de reusar nós mortos pra sempre */
+  AC = null; masterGain = null;
+  engineOsc = engineSub = engineHarm = null;
+  engineSubGain = engineHarmGain = null;
+  engineFilter = engineGain = null;
+  exhaustFilter = exhaustGain = null;
+  oppOsc = oppSub = oppFilter = oppGain = oppPan = null;
+  skidGain = null; audioInactiveSince = 0;
+}
+function suspendAudio() {
+  if (!AC || AC.state !== "running") return;
+  try {
+    var p = AC.suspend();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+}
 function initAudio() {
-  if (AC) { if (AC.state === "suspended") AC.resume(); return; }
+  if (muted) return;   // mudo: nem cria o contexto, zero gasto
+  if (AC) { resumeAudio(); return; }
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
-    var filter = AC.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 900;
+    /* saída moderada e protegida: master -> compressor -> alto-falante */
+    var comp = AC.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 24;
+    comp.ratio.value = 8; comp.attack.value = 0.004; comp.release.value = 0.18;
+    comp.connect(AC.destination);
+    masterGain = AC.createGain(); masterGain.gain.value = 0.9;
+    masterGain.connect(comp);
+
+    /* --- voz do jogador: fundamental + sub grave + harmônico + escape --- */
+    engineFilter = AC.createBiquadFilter();
+    engineFilter.type = "lowpass"; engineFilter.frequency.value = 800;
+    engineFilter.Q.value = 0.7;
     engineGain = AC.createGain(); engineGain.gain.value = 0;
-    engineOsc = AC.createOscillator(); engineOsc.type = "sawtooth"; engineOsc.frequency.value = 70;
-    var sub = AC.createOscillator(); sub.type = "square"; sub.frequency.value = 35;
-    var subGain = AC.createGain(); subGain.gain.value = 0.5;
-    engineOsc.connect(filter); sub.connect(subGain); subGain.connect(filter);
-    filter.connect(engineGain); engineGain.connect(AC.destination);
-    engineOsc.start(); sub.start();
-    engineOsc._sub = sub;
-    // ruído de derrapagem
-    var len = AC.sampleRate, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    engineFilter.connect(engineGain); engineGain.connect(masterGain);
+
+    engineOsc = AC.createOscillator(); engineOsc.type = "sawtooth";
+    engineOsc.frequency.value = 80;
+    var oscGain = AC.createGain(); oscGain.gain.value = 0.55;
+    engineOsc.connect(oscGain); oscGain.connect(engineFilter);
+
+    engineSub = AC.createOscillator(); engineSub.type = "square";
+    engineSub.frequency.value = 40;
+    engineSubGain = AC.createGain(); engineSubGain.gain.value = 0.2;
+    engineSub.connect(engineSubGain); engineSubGain.connect(engineFilter);
+
+    engineHarm = AC.createOscillator(); engineHarm.type = "sawtooth";
+    engineHarm.frequency.value = 160; engineHarm.detune.value = 5;
+    engineHarmGain = AC.createGain(); engineHarmGain.gain.value = 0.18;
+    engineHarm.connect(engineHarmGain); engineHarmGain.connect(engineFilter);
+
+    /* ruído de escape/derrapagem: um buffer só, reaproveitado em loop */
+    var len = AC.sampleRate, buf = AC.createBuffer(1, len, AC.sampleRate),
+        d = buf.getChannelData(0);
     for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var exhaust = AC.createBufferSource(); exhaust.buffer = buf; exhaust.loop = true;
+    exhaustFilter = AC.createBiquadFilter();
+    exhaustFilter.type = "bandpass"; exhaustFilter.frequency.value = 700;
+    exhaustFilter.Q.value = 0.6;
+    exhaustGain = AC.createGain(); exhaustGain.gain.value = 0.04;
+    exhaust.connect(exhaustFilter); exhaustFilter.connect(exhaustGain);
+    exhaustGain.connect(engineFilter);
+
+    /* --- voz dos adversários: uma só, pro kart mais próximo --- */
+    oppFilter = AC.createBiquadFilter();
+    oppFilter.type = "lowpass"; oppFilter.frequency.value = 620;
+    oppGain = AC.createGain(); oppGain.gain.value = 0;
+    oppFilter.connect(oppGain);
+    if (AC.createStereoPanner) {
+      oppPan = AC.createStereoPanner();
+      oppGain.connect(oppPan); oppPan.connect(masterGain);
+    } else {
+      oppGain.connect(masterGain);
+    }
+    oppOsc = AC.createOscillator(); oppOsc.type = "sawtooth";
+    oppOsc.frequency.value = 76; oppOsc.detune.value = -7;
+    var oppOscGain = AC.createGain(); oppOscGain.gain.value = 0.5;
+    oppOsc.connect(oppOscGain); oppOscGain.connect(oppFilter);
+    oppSub = AC.createOscillator(); oppSub.type = "square";
+    oppSub.frequency.value = 38;
+    var oppSubGain = AC.createGain(); oppSubGain.gain.value = 0.25;
+    oppSub.connect(oppSubGain); oppSubGain.connect(oppFilter);
+
+    /* --- derrapagem e chuva --- */
     var noise = AC.createBufferSource(); noise.buffer = buf; noise.loop = true;
-    var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1100; bp.Q.value = 0.8;
+    var bp = AC.createBiquadFilter(); bp.type = "bandpass";
+    bp.frequency.value = 1100; bp.Q.value = 0.8;
     skidGain = AC.createGain(); skidGain.gain.value = 0;
-    noise.connect(bp); bp.connect(skidGain); skidGain.connect(AC.destination);
-    noise.start();
-  } catch (e) { AC = null; }
+    noise.connect(bp); bp.connect(skidGain); skidGain.connect(masterGain);
+
+    engineOsc.start(); engineSub.start(); engineHarm.start();
+    oppOsc.start(); oppSub.start();
+    exhaust.start(); noise.start();
+    /* recuperação graciosa: se o sistema fechar/interromper o contexto
+       (ligação, outro app, memória), o jogo não quebra — recria ou retoma */
+    AC.onstatechange = function () {
+      if (!AC) return;
+      if (AC.state === "closed") dropAudioContext();
+      else if (AC.state === "interrupted" && !document.hidden &&
+               (state === "racing" || state === "countdown" || state === "quali"))
+        resumeAudio();
+    };
+    resumeAudio();
+  } catch (e) { dropAudioContext(); }
+}
+function setMuted(v) {
+  muted = !!v;
+  save.muted = muted; persistSave();   // preferência guardada no autosave
+  syncSoundButtons();
+  if (muted) {
+    if (AC && masterGain)
+      masterGain.gain.setTargetAtTime(0, AC.currentTime, 0.03);
+    audioInactiveSince = performance.now();  // o update suspende o contexto em seguida
+    updateAudio(true);
+  } else {
+    initAudio();   // clique/tecla do jogador: pode nascer/retomar o áudio
+    audioInactiveSince = performance.now();  // folga pro bipe antes de dormir no menu
+    if (AC && masterGain)
+      masterGain.gain.setTargetAtTime(0.9, AC.currentTime, 0.03);
+    setTimeout(function () { beep(660, 0.12, 0.08, "triangle"); }, 70);
+    updateAudio(true);
+  }
 }
 function beep(freq, dur, vol, type) {
-  if (!AC || muted) return;
+  if (!AC || muted || AC.state !== "running") return;
   var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
   o.type = type || "sine"; o.frequency.value = freq;
   g.gain.setValueAtTime(vol || 0.18, t);
   g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur);
+  o.connect(g); g.connect(masterGain || AC.destination);
+  o.onended = function () {   // desconecta: nenhum nó vazando por bipe
+    try { o.disconnect(); g.disconnect(); } catch (e) {}
+  };
+  o.start(t); o.stop(t + dur);
 }
 function jingle(notes) {
   notes.forEach(function (n, i) { setTimeout(function () { beep(n, 0.22, 0.16, "triangle"); }, i * 130); });
 }
-function updateAudio() {
+function updateAudio(force) {
   if (!AC) return;
-  var active = (state === "racing" || state === "countdown" || state === "finished" || state === "quali") && !muted;
-  var fwd = player ? Math.abs(player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) : 0;
-  var rev = (keys.ArrowUp || keys.KeyW || touch.gas) && state === "countdown" ? 160 : 0;
+  var now = performance.now();
+  /* parâmetros a ~30 Hz bastam pro ouvido e aliviam o processador */
+  if (!force && now - audioLastUpdate < 33) return;
+  var dt = clamp((now - audioLastUpdate) / 1000, 0.001, 0.25);
+  audioLastUpdate = now;
+  var active = !muted && (state === "racing" || state === "countdown" ||
+                          state === "finished" || state === "quali");
+  if (!active) {
+    if (engineGain) engineGain.gain.setTargetAtTime(0, AC.currentTime, 0.06);
+    if (oppGain) oppGain.gain.setTargetAtTime(0, AC.currentTime, 0.06);
+    if (skidGain) skidGain.gain.setTargetAtTime(0, AC.currentTime, 0.06);
+    if (!audioInactiveSince) audioInactiveSince = now;
+    /* fora da pista o contexto dorme: nenhum oscilador gastando bateria */
+    if (now - audioInactiveSince > 900) suspendAudio();   // folga pros jingles terminarem
+    return;
+  }
+  audioInactiveSince = 0;
+  if (AC.state === "closed") { dropAudioContext(); return; }
+  if (AC.state === "suspended" || AC.state === "interrupted") resumeAudio();
+  if (!player || !engineOsc) return;
+
+  var def = engineSoundDef();
   var cat = categoryDef(currentCategory);
-  var freq = 58 + clamp(fwd / cat.playerMax, 0, 1.15) * (150 + cat.fairing * 28) + rev;
-  engineOsc.frequency.setTargetAtTime(freq, AC.currentTime, 0.05);
-  engineOsc._sub.frequency.setTargetAtTime(freq / 2, AC.currentTime, 0.05);
-  engineGain.gain.setTargetAtTime(active ? 0.045 : 0, AC.currentTime, 0.08);
-  skidGain.gain.setTargetAtTime(active
-    ? Math.max(player && (player.drifting || player.slide > 0.4) ? 0.05 : 0, isRain() ? 0.014 : 0) : 0, AC.currentTime, 0.05);
+  var inp = input();
+  var fwd = player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle);
+  var speedRatio = clamp(Math.abs(fwd) / cat.playerMax, 0, 1.08);
+  var gas = inp.gas || state === "finished";   // volta de desaceleração: motor cheio
+  /* giro-alvo: velocidade manda, acelerador empurra pra cima,
+     tirar o pé derruba e o freio derruba mais (freio-motor) */
+  var target = 0.12 + speedRatio * 0.76;
+  if (gas) target += 0.13 * (1 - speedRatio * 0.55);
+  else target -= 0.07;
+  if (inp.brake && fwd > 12) target -= 0.17;
+  if (gas && speedRatio < 0.06) target = Math.max(target, 0.66);  // parado, acelerar ronca
+  if (player.spinT2 > 0) target = Math.min(target, 0.22);   // rodou: motor murcha
+  target = clamp(target, 0.10, 1);
+  /* sobe rápido ao acelerar, desce um pouco mais devagar ao aliviar */
+  var tau = target > engineRpm ? 0.16 : 0.30;
+  engineRpm += (target - engineRpm) * (1 - Math.exp(-dt / tau));
+
+  var freq = def.idle + (def.top - def.idle) * Math.pow(engineRpm, 1.12);
+  var t = AC.currentTime;
+  engineOsc.frequency.setTargetAtTime(freq, t, 0.03);
+  engineSub.frequency.setTargetAtTime(freq / 2, t, 0.03);
+  engineHarm.frequency.setTargetAtTime(freq * 2, t, 0.03);
+  engineSubGain.gain.setTargetAtTime(def.sub, t, 0.1);
+  engineHarmGain.gain.setTargetAtTime(def.harm, t, 0.1);
+  engineFilter.frequency.setTargetAtTime(
+    def.filterLo + (def.filterHi - def.filterLo) * engineRpm + (gas ? 260 : 0), t, 0.05);
+  exhaustFilter.frequency.setTargetAtTime(420 + 1900 * engineRpm, t, 0.05);
+  exhaustGain.gain.setTargetAtTime(0.03 + (gas ? 0.20 : 0.07) * engineRpm, t, 0.05);
+  engineGain.gain.setTargetAtTime(
+    def.vol * (0.55 + 0.45 * engineRpm) * (gas ? 1 : 0.82), t, 0.06);
+
+  /* adversário mais próximo: ronco bem mais baixo, some com a distância */
+  var near = null, nearD2 = Infinity;
+  for (var i = 0; i < karts.length; i++) {
+    var k = karts[i];
+    if (k.isPlayer) continue;
+    var dx = k.x - player.x, dy = k.y - player.y, d2 = dx * dx + dy * dy;
+    if (d2 < nearD2) { nearD2 = d2; near = k; }
+  }
+  if (near && state !== "quali") {   // tomada é pista livre: sem adversário no ouvido
+    var dist = Math.sqrt(nearD2);
+    var prox = clamp(1 - dist / 430, 0, 1);
+    prox *= prox;
+    var oppRatio = clamp(Math.abs(near.speed || 0) / cat.aiMax, 0, 1.05);
+    var oppTarget = clamp(0.12 + oppRatio * 0.80, 0.10, 1);
+    oppRpm += (oppTarget - oppRpm) * (1 - Math.exp(-dt / 0.22));
+    var oppFreq = (def.idle + (def.top - def.idle) * Math.pow(oppRpm, 1.12)) * 0.96;
+    oppOsc.frequency.setTargetAtTime(oppFreq, t, 0.05);
+    oppSub.frequency.setTargetAtTime(oppFreq / 2, t, 0.05);
+    oppFilter.frequency.setTargetAtTime(420 + 900 * oppRpm, t, 0.08);
+    oppGain.gain.setTargetAtTime(
+      0.017 * prox * (0.35 + 0.65 * oppRpm) * (def.vol / 0.066), t, 0.08);
+    if (oppPan) {
+      var rx = -Math.sin(player.angle), ry = Math.cos(player.angle);
+      var side = dist > 1 ? ((near.x - player.x) * rx + (near.y - player.y) * ry) / dist : 0;
+      oppPan.pan.setTargetAtTime(clamp(side, -1, 1) * 0.65, t, 0.08);
+    }
+  } else {
+    oppGain.gain.setTargetAtTime(0, t, 0.08);
+  }
+
+  skidGain.gain.setTargetAtTime(
+    Math.max(player.drifting || player.slide > 0.4 ? 0.045 : 0,
+             isRain() ? 0.010 : 0), t, 0.05);
 }
+/* app em segundo plano: silêncio imediato, sem ronco vazando */
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) suspendAudio();
+});
+window.addEventListener("pagehide", suspendAudio);
+/* primeiro toque/tecla do jogador destrava o áudio (regra dos
+   navegadores); depois disso o contexto dorme fora da corrida */
+window.addEventListener("pointerdown", function () { initAudio(); });
+window.addEventListener("keydown", function () { initAudio(); });
+syncSoundButtons();
 
 /* ============================== Entrada ============================== */
 window.addEventListener("keydown", function (e) {
@@ -3818,6 +4198,7 @@ window.addEventListener("keydown", function (e) {
   if ((e.code === "KeyP" || e.code === "Escape")) togglePause();
   if (e.code === "KeyR" && (state === "racing" || state === "finished" || state === "quali")) restartCurrent();
   if (e.code === "KeyH" && !e.repeat && state !== "menu" && state !== "grid") toggleHud();
+  if (e.code === "KeyM" && !e.repeat) setMuted(!muted);
   if ((e.code === "Enter" || e.code === "Space") && state === "grid") {
     e.preventDefault(); startRaceFromGrid(gridOrderNames);
   }
@@ -3839,19 +4220,21 @@ function bindTouch(id, prop) {
 bindTouch("t-left", "left"); bindTouch("t-right", "right");
 bindTouch("t-gas", "gas"); bindTouch("t-brake", "brake");
 
+var inputState = { gas: false, brake: false, left: false, right: false, drift: false };
 function input() {
-  return {
-    gas: !!(keys.ArrowUp || keys.KeyW || touch.gas),
-    brake: !!(keys.ArrowDown || keys.KeyS || touch.brake),
-    left: !!(keys.ArrowLeft || keys.KeyA || touch.left),
-    right: !!(keys.ArrowRight || keys.KeyD || touch.right),
-    drift: !!(keys.ShiftLeft || keys.ShiftRight)
-  };
+  /* objeto único reaproveitado: nada de alocar por quadro (GC no celular
+     no meio da corrida vira engasgo e calor) */
+  inputState.gas = !!(keys.ArrowUp || keys.KeyW || touch.gas);
+  inputState.brake = !!(keys.ArrowDown || keys.KeyS || touch.brake);
+  inputState.left = !!(keys.ArrowLeft || keys.KeyA || touch.left);
+  inputState.right = !!(keys.ArrowRight || keys.KeyD || touch.right);
+  inputState.drift = !!(keys.ShiftLeft || keys.ShiftRight);
+  return inputState;
 }
 
 /* ============================== Física ==============================
    Velocidade máxima, aceleração, freada e aderência vêm da categoria:
-   Cadete lenta e suave pra aprender, Sênior rápida e exigente. */
+   Mirim lenta e dócil pra aprender, Sênior rápida e exigente. */
 
 function nearestOnTrack(kart) {
   var best = kart.nearIdx, bd = 1e18;
@@ -3897,7 +4280,7 @@ function spawnSkid(x, y, a) {
    Como no kart real: sem diferencial e sem suspensão, freio só no eixo
    traseiro. O pneu começa frio (pouco grip), esquenta até a janela ideal
    e superaquece se abusar de derrapagem; desgaste e sujeira tiram
-   aderência. Tudo escala pela categoria: Cadete manso, Sênior exigente. */
+   aderência. Tudo escala pela categoria: Mirim manso, Sênior exigente. */
 function tireTempFactor(t) {
   if (t < 0.35) return 0.78 + (t / 0.35) * 0.12;          // frio: 0.78 → 0.90
   if (t < 0.55) return 0.90 + ((t - 0.35) / 0.20) * 0.10; // aquecendo → 1.00
@@ -3929,7 +4312,7 @@ function tireTempLabel(t) {
 /* ============================== Vácuo (slipstream) ==============================
    Como no kart real: colado atrás de outro kart na reta, o ar cortado
    pelo da frente rende velocidade extra pra emparelhar e passar.
-   Mais forte nas categorias de menor potência (Cadete), menor no
+   Mais forte nas categorias de menor potência (Mirim), menor no
    Sênior — vale igual pro jogador e pros adversários, que usam o
    vácuo pra atacar. Retorna a fração extra de velocidade (0 = sem). */
 function slipstreamFor(k) {
@@ -4085,7 +4468,7 @@ function updatePlayer(dt, inp, autopilot) {
   if (fwd > maxSpeed) fwd -= (fwd - maxSpeed) * 2.4 * dt;
 
   var grip = drifting ? (isRain() ? 1.28 : 2.1)
-    : (isRain() ? cat.grip * 0.52 : cat.grip);  // Cadete mais dócil; chuva tira aderência
+    : (isRain() ? cat.grip * 0.52 : cat.grip);  // Mirim mais dócil; chuva tira aderência
   grip *= 0.40 + gripF * 0.60;                  // pneu frio/gasto/sujo/zebra
   grip *= 1 - k.slide * 0.42;                   // traseira escapando perde o resto
   if (skillBonus) grip *= skillBonus.grip;      // experiência: mais aderência
@@ -4236,7 +4619,7 @@ function updateAI(dt, demo) {
        dano de batida também custa ritmo, igual ao jogador */
     if (!demo) base *= (0.965 + tireTempFactor(k.tireTemp) * 0.035 - (1 - k.tire) * 0.055)
       * (1 - Math.max(0, k.damage - 0.2) * 0.09);
-    /* velocidade de curva no nível do jogador: Cadete quase não tira
+    /* velocidade de curva no nível do jogador: Mirim quase não tira
        o pé (kart manso), Sênior freia de verdade nas fechadas */
     var curveLoss = (isRain() ? cat.aiCurve + 0.14 : cat.aiCurve) + (cat.aiError - 1) * 0.02
       + (demo ? 0 : (1 - k.tire) * 0.10 + (1 - tireTempFactor(k.tireTemp)) * 0.08);
@@ -4284,7 +4667,7 @@ function updateAI(dt, demo) {
 
     /* --- DESVIO: kart é sólido, então a IA procura espaço em vez de
        atravessar quem está na frente/ao lado (jogador incluído).
-       Cadete deixa margem maior e tira o pé ao lado do jogador;
+       Mirim/Cadete deixam margem maior e tiram o pé ao lado do jogador;
        Sênior disputa roda a roda com margem mínima. Atrás de alguém
        sem espaço lateral, segue no ritmo dele até abrir a ultrapassagem
        — nada de bater de propósito nem virar alvo parado. --- */
@@ -4391,7 +4774,7 @@ function updateAI(dt, demo) {
       }
     }
     /* --- ERRO PEQUENO: abriu a curva / escapou de frente por um
-       instante — raro, mais nos pilotos fracos e na Cadete --- */
+       instante — raro, mais nos pilotos fracos e na Mirim --- */
     if (k.errT > 0) { k.errT -= dt; target *= 0.955; }
     else if (!demo && state === "racing" && raceTime > 15 && k.spinT <= 0 && curve > 0.25 &&
              Math.random() < dt * 0.006 * (0.4 + (1 - k.skill) * 5) * cat.aiError) {
@@ -4611,7 +4994,7 @@ function destabilize(k, closing, lx, ly) {
   k.bumpT = Math.max(k.bumpT, clamp(0.10 + closing / 380, 0.10, 0.85));
   k.yaw += dir * clamp(closing / 1100, 0, 0.22) * (sideHit ? 1 : 0.4);
   /* toque forte na traseira de lado (o clássico "pit maneuver"): roda.
-     Cadete perdoa mais; Sênior, mais rápido, roda mais fácil. */
+     Mirim/Cadete perdoam mais; Sênior, mais rápido, roda mais fácil. */
   var cat = categoryDef(currentCategory);
   var spinAt = cat.fairing === 0 ? 238 : cat.fairing === 1 ? 208 : 188;
   if (lx < -0.25 && Math.abs(ly) > 0.45 && closing > spinAt &&
@@ -4837,7 +5220,7 @@ function startEvent(skipQuali) {
     if (raceContext && raceContext.type === "championship") {
       applyCareerSettings();   // etapa: adversários já sorteados p/ o ranking
     } else {
-      drawRoster();   // bateria nova: sorteia 7 adversários do elenco completo
+      drawRoster();   // bateria nova: sorteia 7 adversários do elenco da categoria
     }
     if (skipQuali) startRaceFromGrid(defaultGridOrder());
     else startQuali();
@@ -4889,6 +5272,7 @@ function togglePause() {
     $("pause").hidden = false;
   } else if (state === "paused") {
     state = pausedFrom; $("pause").hidden = true;
+    initAudio();   // retomar é interação do jogador: o motor volta a roncar
   }
 }
 document.addEventListener("visibilitychange", function () {
@@ -5136,12 +5520,24 @@ function finishKart(k) {
   }
   if (k.isPlayer) finishRace();
 }
+var crossingOrder = [];
 function processCrossings(prevTotals) {
-  var order = karts.map(function (_, i) { return i; })
-    .sort(function (a, b) { return karts[b].total - karts[a].total; });
-  order.forEach(function (idx) {
+  /* ordem reaproveitada (insertion sort no lugar): nada de map/sort/
+     closure alocando a cada passo da simulação */
+  var order = crossingOrder, oi, oj, ov;
+  order.length = karts.length;
+  for (oi = 0; oi < karts.length; oi++) order[oi] = oi;
+  for (oi = 1; oi < order.length; oi++) {
+    ov = order[oi]; oj = oi - 1;
+    while (oj >= 0 && karts[order[oj]].total < karts[ov].total) {
+      order[oj + 1] = order[oj]; oj--;
+    }
+    order[oj + 1] = ov;
+  }
+  for (var oIdx = 0; oIdx < order.length; oIdx++) {
+    var idx = order[oIdx];
     var k = karts[idx], prev = prevTotals[idx];
-    if (k.finishMs != null) return;
+    if (k.finishMs != null) continue;
     var prevLap = Math.floor(prev / TRACK_LEN), newLap = Math.floor(k.total / TRACK_LEN);
     var crossed = newLap > prevLap && newLap >= 1;
     if (crossed) {
@@ -5165,12 +5561,12 @@ function processCrossings(prevTotals) {
     }
     var willFinish = k.finishMs == null && timeExpired &&
       (k.total >= finalLineTotal || (flagShown && crossed));
-    if (willFinish) { finishKart(k); return; }
+    if (willFinish) { finishKart(k); continue; }
     if (crossed && k.isPlayer && state === "racing" && !timeExpired) {
       showToast("Volta " + (newLap + 1) + " · " + fmtTime(lastLapMs));
       beep(760, 0.18, 0.13, "triangle");
     }
-  });
+  }
 }
 function finishRace() {
   playerFinishMs = player.finishMs != null ? player.finishMs : raceTime * 1000;
@@ -5328,12 +5724,12 @@ function showResults() {
    e vistas laterais): carenagem frontal, carenagens laterais com placa de
    número, banco, tanque entre as pernas do piloto, volante, motor atrás
    do banco com escapamento e pneus traseiros bem mais largos que os
-   dianteiros. Cadete: menor, bico simples e laterais estreitas, com o
+   dianteiros. Mirim/Cadete: menor, bico simples e laterais estreitas, com o
    chassi aparecendo. Júnior: carenagem média. Sênior: carenagem completa
    larga, igual à das fotos. */
 function drawKartShape(c, k) {
   var cat = categoryDef(k.category || currentCategory);
-  var fair = cat.fairing;               // 0 Cadete · 1 Júnior · 2 Sênior
+  var fair = cat.fairing;               // 0 Mirim/Cadete · 1 Júnior · 2 Sênior
   var body = k.color.body, dark = k.color.dark;
   c.save();
   c.translate(k.x, k.y);
@@ -5409,7 +5805,7 @@ function drawKartShape(c, k) {
     var inner = (13.5 + fair * 0.5) * side;
     var frontX = 12 + fair * 5, rearX = -13 - fair * 4;
     if (fair === 0) {
-      /* Cadete: lateral estreita e simples, chassi à mostra */
+      /* Mirim/Cadete: lateral estreita e simples, chassi à mostra */
       poly([[rearX, inner], [frontX - 4, inner], [frontX, outer - side * 2],
             [rearX + 3, outer]], body, "rgba(0,0,0,.35)");
     } else {
@@ -5431,7 +5827,7 @@ function drawKartShape(c, k) {
     c.fillText(String(k.number || 7), -1, plateY + 0.4);
   });
 
-  /* carenagem frontal (bico): simples na Cadete, completa na Sênior */
+  /* carenagem frontal (bico): simples na Mirim/Cadete, completa na Sênior */
   var noseTip = 37 + fair * 1.5;
   var noseBaseX = 20 - fair * 5;
   var noseHalf = 13 + fair * 5.5;
@@ -5574,15 +5970,21 @@ var staticX0 = 0, staticY0 = 0, staticWorldW = 0, staticWorldH = 0, staticScale 
 var staticFontsWatched = false;
 function buildStaticLayer(desiredScale) {
   var night = !!currentDef.night, rain = isRain();
-  var margin = 1150;
+  /* margem menor no celular: cada unidade de margem vira memória de
+     vídeo no canvas pré-renderizado (a grama base da tela cobre o resto) */
+  var margin = IS_TOUCH ? 800 : 1150;
   staticX0 = bounds.minX - margin; staticY0 = bounds.minY - margin;
   staticWorldW = (bounds.maxX - bounds.minX) + margin * 2;
   staticWorldH = (bounds.maxY - bounds.minY) + margin * 2;
-  /* teto de tamanho do canvas fora de tela (memória e limite do
-     navegador): no celular, pistas grandes pré-renderizam um pouco
-     abaixo da resolução da tela; no computador o teto é maior */
-  var maxDim = IS_TOUCH ? 4096 : 8192;
-  var maxArea = IS_TOUCH ? 12500000 : 28000000;
+  /* Teto de tamanho do canvas fora de tela — ESTABILIDADE no celular:
+     antes o teto permitia 25–42 MB de textura por pista (4096px /
+     12,5 Mpx), e somado ao HUD com desfoque e ao áudio o navegador do
+     aparelho matava/recarregava a aba no meio da corrida ("fechando
+     toda hora"). Agora o teto no celular é ~22 MB no pior caso e bem
+     menos nas pistas comuns; a pista pré-renderiza um tiquinho abaixo
+     da resolução da tela, sem mudar o visual percebido. */
+  var maxDim = IS_TOUCH ? 3072 : 8192;
+  var maxArea = IS_TOUCH ? 5500000 : 28000000;
   var scale = desiredScale;
   scale = Math.min(scale, maxDim / staticWorldW, maxDim / staticWorldH,
                    Math.sqrt(maxArea / (staticWorldW * staticWorldH)));
@@ -5763,19 +6165,31 @@ function buildStaticLayer(desiredScale) {
   }
   c.setTransform(1, 0, 0, 1, 0, 0);
 }
+var staticBaseKey = "";
 function ensureStaticLayer(baseZoom) {
   /* escala casada com a tela (zoom × DPR), quantizada pra não
      pré-renderizar de novo por variaçãozinha de zoom */
   var desired = Math.round(clamp(baseZoom * DPR, 0.45, 1.15) / 0.05) * 0.05;
-  var key = currentTrack + "|" + (isRain() ? "chuva" : "seco") + "|" + desired.toFixed(2);
-  if (key === staticKey) return;
-  staticKey = key;
+  var baseKey = currentTrack + "|" + (isRain() ? "chuva" : "seco");
+  /* ESTABILIDADE: se já existe pré-renderização desta pista/clima numa
+     escala próxima da desejada, REAPROVEITA — nada de realocar o canvas
+     gigante porque o degrau de qualidade ou a barra de endereço mudou
+     o DPR um pouco. Realocar dezenas de MB repetidamente era o que
+     derrubava o jogo no celular. Só reconstrói em troca de pista/clima
+     ou quando a escala atual ficou muito abaixo da tela (ex.: girou o
+     aparelho e a resolução útil subiu de verdade). */
+  if (baseKey === staticBaseKey && staticCanvas.width > 2 &&
+      staticScale >= desired * 0.82) return;
+  staticBaseKey = baseKey;
+  staticKey = baseKey + "|" + desired.toFixed(2);
   buildStaticLayer(desired);
   /* o texto pintado na pista (MILENIUM) usa a fonte do jogo: se ela
      ainda não tinha carregado, pré-renderiza de novo quando chegar */
   if (!staticFontsWatched && document.fonts && document.fonts.ready) {
     staticFontsWatched = true;
-    document.fonts.ready.then(function () { staticKey = ""; needsRender = true; });
+    document.fonts.ready.then(function () {
+      staticBaseKey = ""; staticKey = ""; needsRender = true;
+    });
   }
 }
 
@@ -6406,23 +6820,57 @@ function perfMonitor(workMs, intervalMs, now) {
   if (struggling && qualityTier < 2) {
     applyQualityTier(qualityTier + 1);
     perfWorkEma = 0; perfIntervalEma = 0; perfGoodSince = 0;
-    perfCooldownUntil = now + 4000;
+    perfCooldownUntil = now + 8000;
     return;
   }
-  if (qualityTier > 0 && perfWorkEma > 0 && perfWorkEma < 4.5 &&
+  /* ESTABILIDADE (anti-oscilação): subir de degrau realoca canvas e
+     sprites; antes isso acontecia a cada ~10 s no celular (descia por
+     sofrer, subia por folgar, descia de novo…), e a realocação repetida
+     derrubava o jogo. Agora: nunca sobe no meio da corrida/classificação
+     (só no menu ou com a corrida encerrada) e só depois de 20 s folgados
+     seguidos. Descer pra proteger o aparelho continua imediato. */
+  var inRace = state === "racing" || state === "quali" || state === "countdown";
+  if (!inRace && qualityTier > 0 && perfWorkEma > 0 && perfWorkEma < 4.5 &&
       perfIntervalEma < (1000 / cap) * 1.15) {
     if (!perfGoodSince) perfGoodSince = now;
-    else if (now - perfGoodSince > 6000) {
+    else if (now - perfGoodSince > 20000) {
       applyQualityTier(qualityTier - 1);
       perfWorkEma = 0; perfIntervalEma = 0; perfGoodSince = 0;
-      perfCooldownUntil = now + 4000;
+      perfCooldownUntil = now + 8000;
     }
   } else {
     perfGoodSince = 0;
   }
 }
+/* Rede de segurança: nenhum erro de quadro mata o jogo. Se algo der
+   errado num quadro, o loop segue, a qualidade desce um degrau pra
+   aliviar o aparelho e o jogador é avisado uma vez — em vez de a tela
+   congelar ou o jogo "fechar" sem explicação. */
+var frameErrorCount = 0, frameErrorToastAt = 0;
+function recoverFromFrameError() {
+  frameErrorCount++;
+  simAcc = 0; needsRender = true;
+  if (qualityTier < 2) applyQualityTier(qualityTier + 1);
+  if (frameErrorCount >= 5) suspendAudio();   // erro repetido: alivia tudo
+  var now = performance.now();
+  if (now - frameErrorToastAt > 15000 && typeof showToast === "function") {
+    frameErrorToastAt = now;
+    showToast("⚠ Tive um soluço aqui, mas a corrida continua — qualidade ajustada pra estabilizar", 3200);
+  }
+  try { persistSave(); } catch (e) {}
+}
+window.addEventListener("error", function () {
+  try { persistSave(); } catch (e) {}
+});
+window.addEventListener("unhandledrejection", function (e) {
+  if (e && e.preventDefault) e.preventDefault();   // promessa solta não derruba nada
+  try { persistSave(); } catch (err) {}
+});
 function frame(ts) {
   rafId = requestAnimationFrame(frame);
+  try { frameBody(ts); } catch (e) { recoverFromFrameError(); }
+}
+function frameBody(ts) {
   if (document.hidden) return;   // segundo plano: nenhum trabalho
   if (!lastTs) { lastTs = ts; }
   var elapsedMs = ts - lastTs;
@@ -6493,7 +6941,9 @@ document.querySelectorAll(".cat-card").forEach(function (card) {
     if (!isCategoryUnlocked(key)) {
       var prog = categoryProgress(key);
       $("category-note").innerHTML = "🔒 <b>" + categoryDef(key).name + "</b> ainda está bloqueada: " +
-        (key === "junior"
+        (key === "cadete"
+          ? "faça <b>3 pódios na Mirim</b> para desbloquear. Progresso: <b>" + prog.label + "</b>."
+          : key === "junior"
           ? "faça <b>3 pódios na Cadete</b> para desbloquear. Progresso: <b>" + prog.label + "</b>."
           : "vença <b>3 corridas na Júnior</b> para desbloquear. Progresso: <b>" + prog.label + "</b>.");
       return;
@@ -6692,11 +7142,12 @@ $("btn-career-weather-refresh").addEventListener("click", function () {
 $("btn-career-start").addEventListener("click", function () { startCareerRound(false); });
 $("btn-career-skip").addEventListener("click", function () { startCareerRound(true); });
 /* ================= Nova carreira: criar novo piloto =================
-   Nome, número do kart e IDADE inicial dentro da faixa real da Cadete
-   (9 a 11 anos). Com carreira em andamento, avisa e pede confirmação
-   em dois toques antes de apagar; o novo piloto começa do zero:
-   Temporada 1, Cadete, ranking zerado e categorias bloqueadas de novo. */
-var createAge = 10, createArmed = false, createArmTimer = null;
+   Nome, número do kart e IDADE inicial da Mirim real: 8 anos (faixa
+   8–9 do regulamento). Com carreira em andamento, avisa e pede
+   confirmação em dois toques antes de apagar; o novo piloto começa
+   do zero: Temporada 1, Mirim, ranking zerado e categorias
+   bloqueadas de novo. */
+var createAge = 8, createArmed = false, createArmTimer = null;
 function careerHasProgress() {
   if (!save.career) return false;
   var c = ensureCareer();
@@ -6743,7 +7194,7 @@ $("btn-career-new").addEventListener("click", function () {
 });
 $("btn-career-create-cancel").addEventListener("click", closeCareerCreate);
 seg("seg-create-age", "data-age", function (v) {
-  createAge = Math.min(11, Math.max(9, parseInt(v, 10) || 10));
+  createAge = 8;   // novo piloto sempre estreia na Mirim aos 8 anos
 });
 $("btn-career-create-confirm").addEventListener("click", function () {
   var name = ($("create-pilot-name").value || "").trim().slice(0, 18);
@@ -6768,19 +7219,19 @@ $("btn-career-create-confirm").addEventListener("click", function () {
   save.career = defaultCareer();
   save.career.age = createAge;
   save.career.startAge = createAge;
-  save.unlocked = { cadete: true, junior: false, senior: false };
+  save.unlocked = { mirim: true, cadete: false, junior: false, senior: false };
   save.categoryStats = emptyCategoryStats();
-  save.category = "cadete";
-  currentCategory = "cadete";
+  save.category = "mirim";
+  currentCategory = "mirim";
   pendingUnlock = null;
   ensureCareer();          // sorteia os 7 adversários da primeira etapa
   save.progressAt = Date.now();
   persistSave();
   closeCareerCreate();
-  showCareer();            // Temporada 1, Cadete, ranking zerado
+  showCareer();            // Temporada 1, Mirim, ranking zerado
   renderCoverSummary();
   showToast("🏁 Novo piloto: " + name + ", " + createAge +
-    " anos — Temporada 1 na Cadete, nível 1. Boa sorte!", 4200);
+    " anos — Temporada 1 na Mirim, nível 1. Boa sorte!", 4200);
 });
 $("btn-start").addEventListener("click", function () { raceContext = null; startEvent(false); });
 $("btn-start-skip").addEventListener("click", function () { raceContext = null; startEvent(true); });
@@ -6803,11 +7254,10 @@ $("btn-pause").addEventListener("click", function () {
 $("btn-restart").addEventListener("click", function () {
   if (state !== "menu" && state !== "grid") restartCurrent();
 });
-$("btn-sound").addEventListener("click", function () {
-  muted = !muted;
-  this.textContent = muted ? "🔇" : "🔊";
-  if (!muted) initAudio();
+document.querySelectorAll(".btn-sound-toggle").forEach(function (btn) {
+  btn.addEventListener("click", function () { setMuted(!muted); });
 });
+syncSoundButtons();   // capa, menus, pausa e HUD já nascem com a preferência salva
 </script>
 </body>
 </html>
