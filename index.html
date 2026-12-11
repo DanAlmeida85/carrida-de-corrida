@@ -117,6 +117,7 @@
     pointer-events: none; }
   body.touch #touch { display: flex; }
   body.touch #speedo { bottom: auto; top: 228px; width: 96px; height: 96px; }
+  body.touch:has(#live-weather:not([hidden])) #speedo { top: 282px; }
   body.touch #speedo .kmh { font-size: 34px; }
   .tgroup { display: flex; gap: 12px; align-items: flex-end; pointer-events: auto; }
   .tbtn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
@@ -153,6 +154,20 @@
     background: rgba(255,255,255,.07); color: #dbe6f2; border: 1px solid rgba(255,255,255,.16); }
   .seg button[aria-pressed="true"] { background: #ffd23f; color: #191204; border-color: #ffd23f; }
   .field-note { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: #93a7bd; }
+  #seg-weather button { flex: 1 1 0; padding: 8px 4px; font-size: 14.5px; }
+  .btn-start:disabled { opacity: .75; }
+  /* clima em tempo real */
+  .live-badge { margin-top: 10px; display: flex; align-items: center; gap: 9px; padding: 9px 13px;
+    border-radius: 12px; background: rgba(96,165,250,.13); border: 1px solid rgba(96,165,250,.5);
+    color: #dbeafe; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .live-badge[hidden] { display: none; }
+  .live-badge::before, #live-weather::before { content: ""; flex: none; width: 9px; height: 9px;
+    border-radius: 50%; background: #ff4747; animation: livepulse 1.6s ease-out infinite; }
+  @keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(255,71,71,.55); }
+    70% { box-shadow: 0 0 0 7px rgba(255,71,71,0); } 100% { box-shadow: 0 0 0 0 rgba(255,71,71,0); } }
+  #live-weather { display: flex; align-items: center; gap: 8px; max-width: 238px; padding: 7px 11px;
+    font-size: 13px; font-weight: 600; color: #dbeafe; line-height: 1.3; }
+  #live-weather[hidden] { display: none; }
   .tracks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
   .track-card { text-align: left; padding: 10px 12px 11px; border-radius: 16px; min-width: 0;
     background: rgba(255,255,255,.06); color: #dbe6f2; border: 2px solid rgba(255,255,255,.16); }
@@ -232,6 +247,7 @@
     #minimap { width: 104px; height: 84px; }
     #times { min-width: 132px; padding: 6px 11px; }
     #times .t { font-size: 21px; }
+    #live-weather { max-width: 196px; font-size: 12px; }
     #pos-box .pos { font-size: 34px; }
     #quali-tower { top: 100px; left: 10px; width: 182px; padding: 8px 9px 6px; }
     .qt-row { font-size: 12.5px; padding: 2px 4px; gap: 5px; }
@@ -257,6 +273,7 @@
     #banner.pop { animation: none; }
     #wrongway { animation: none; }
     #flag-box.yellow { animation: none; }
+    .live-badge::before, #live-weather::before { animation: none; }
   }
 </style>
 </head>
@@ -279,6 +296,7 @@
       <div class="sub">Volta atual <span id="hud-laptime">0:00.000</span></div>
       <div class="sub">Melhor volta <b id="hud-best">—</b></div>
     </div>
+    <div class="chip" id="live-weather" hidden></div>
   </div>
   <div class="hud" id="top-btns">
     <button class="icon-btn" id="btn-pause" aria-label="Pausar">⏸</button>
@@ -367,7 +385,9 @@
       <div class="seg" id="seg-weather">
         <button data-weather="seco" aria-pressed="true">☀ Seco</button>
         <button data-weather="chuva" aria-pressed="false">🌧 Chuva</button>
+        <button data-weather="real" aria-pressed="false">📡 Tempo real</button>
       </div>
+      <div class="live-badge" id="weather-live" hidden></div>
       <p class="field-note" id="weather-note">☀ Pista seca: aderência total, freada curta e tempos no limite.</p>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
@@ -676,14 +696,121 @@ var $ = function (id) { return document.getElementById(id); };
 
 /* ============================== Autosave ==============================
    Progresso salvo automaticamente no navegador (localStorage): cor do
-   kart, pista, dificuldade, duração, clima, melhor volta de cada pista
-   (seco e chuva), última classificação e histórico de resultados.
+   kart, pista, dificuldade, duração, clima (seco, chuva ou tempo real),
+   melhor volta de cada pista (seco e chuva), última classificação e
+   histórico de resultados.
    Salva sozinho ao mudar qualquer opção, ao fim da classificação e ao
    fim de cada corrida — sem o jogador precisar clicar em nada. */
-var weather = "seco";               // seco | chuva
+var weatherMode = "seco";           // escolha do jogador: seco | chuva | real
+var weather = "seco";               // clima efetivo na pista: seco | chuva
 function isRain() { return weather === "chuva"; }
 var SAVE_KEY = "kart-school-autosave-v1";
 var TRACK_SHORT = { granja: "Granja Viana", interlagos: "Interlagos", escola: "Pista da Escola" };
+
+/* ========================= Clima em tempo real =========================
+   No modo "Tempo real", o jogo consulta o clima de agora no local real
+   da pista (Open-Meteo, API pública sem chave). Chovendo lá, chove aqui:
+   o clima efetivo vira "chuva" e todos os efeitos do molhado valem.
+   Sem conexão, cai para pista seca e avisa no selinho. A consulta é
+   refeita ao trocar de pista, ao voltar ao menu e ao largar. */
+var TRACK_GEO = {
+  granja:     { lat: -23.595, lon: -46.825 },   // Kartódromo Granja Viana, Cotia/SP
+  interlagos: { lat: -23.703, lon: -46.697 },   // Kartódromo Ayrton Senna, São Paulo/SP
+  escola:     { lat: -23.595, lon: -46.825 }    // Pista da Escola: mesma região da Granja
+};
+var liveWeather = { status: "idle", track: null, temp: null, label: "", icon: "",
+                    raining: false, checkedAt: null };
+var liveSeq = 0;
+function wmoInfo(code) {
+  var map = {
+    0: ["céu limpo", "☀️", 0], 1: ["quase limpo", "🌤️", 0],
+    2: ["parcialmente nublado", "⛅", 0], 3: ["nublado", "☁️", 0],
+    45: ["neblina", "🌫️", 0], 48: ["neblina", "🌫️", 0],
+    51: ["garoa leve", "🌦️", 1], 53: ["garoa", "🌦️", 1], 55: ["garoa forte", "🌧️", 1],
+    56: ["garoa", "🌦️", 1], 57: ["garoa forte", "🌧️", 1],
+    61: ["chuva leve", "🌧️", 1], 63: ["chuva", "🌧️", 1], 65: ["chuva forte", "🌧️", 1],
+    66: ["chuva", "🌧️", 1], 67: ["chuva forte", "🌧️", 1],
+    71: ["neve leve", "❄️", 1], 73: ["neve", "❄️", 1], 75: ["neve forte", "❄️", 1], 77: ["neve", "❄️", 1],
+    80: ["pancadas leves de chuva", "🌦️", 1], 81: ["pancadas de chuva", "🌧️", 1],
+    82: ["pancadas fortes de chuva", "⛈️", 1],
+    85: ["pancadas de neve", "❄️", 1], 86: ["pancadas de neve", "❄️", 1],
+    95: ["tempestade", "⛈️", 1], 96: ["tempestade com granizo", "⛈️", 1],
+    99: ["tempestade com granizo", "⛈️", 1]
+  };
+  var m = map[code];
+  return m ? { label: m[0], icon: m[1], wet: !!m[2] }
+           : { label: "tempo instável", icon: "🌡️", wet: false };
+}
+function fmtCheckedAt(d) {
+  if (!d) return "";
+  var hh = d.getHours(), mm = d.getMinutes();
+  return (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+}
+function liveBadgeText() {
+  var short = TRACK_SHORT[liveWeather.track || currentTrack];
+  if (liveWeather.status === "loading") return "Consultando o tempo agora em " + short + "…";
+  if (liveWeather.status === "error") return "Tempo real indisponível agora — pista seca nesta corrida";
+  if (liveWeather.status === "ok") {
+    return short + " agora: " + Math.round(liveWeather.temp) + "°C, " + liveWeather.label + " " +
+      liveWeather.icon + " · consultado às " + fmtCheckedAt(liveWeather.checkedAt);
+  }
+  return "Tempo real: o clima da corrida é o de agora no local da pista";
+}
+function renderLiveWeather() {
+  var show = weatherMode === "real";
+  var menuBadge = $("weather-live"), hudBadge = $("live-weather");
+  if (menuBadge) { menuBadge.hidden = !show; if (show) menuBadge.textContent = liveBadgeText(); }
+  if (hudBadge) { hudBadge.hidden = !show; if (show) hudBadge.textContent = liveBadgeText(); }
+}
+function refreshLiveWeather() {
+  if (weatherMode !== "real") { renderLiveWeather(); return Promise.resolve(false); }
+  var track = currentTrack, geo = TRACK_GEO[track] || TRACK_GEO.granja;
+  var seq = ++liveSeq;
+  liveWeather.status = "loading"; liveWeather.track = track;
+  renderLiveWeather(); syncMenuFromState();
+  function settleError() {
+    if (seq !== liveSeq) return false;
+    liveWeather.status = "error"; liveWeather.raining = false;
+    liveWeather.checkedAt = new Date();
+    weather = "seco";   // sem consulta, pista seca
+    renderLiveWeather(); syncMenuFromState();
+    if (state === "menu") demoSetup();
+    return false;
+  }
+  if (typeof fetch !== "function") return Promise.resolve(settleError());
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + geo.lat + "&longitude=" + geo.lon +
+    "&current=temperature_2m,precipitation,rain,weather_code&timezone=America%2FSao_Paulo";
+  var opts = {}, timer = null;
+  if (typeof AbortController === "function") {
+    var ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    timer = setTimeout(function () { ctrl.abort(); }, 6000);
+  }
+  return fetch(url, opts).then(function (res) {
+    if (timer) clearTimeout(timer);
+    if (!res.ok) throw new Error("http " + res.status);
+    return res.json();
+  }).then(function (data) {
+    if (seq !== liveSeq) return false;
+    var cur = data && data.current;
+    if (!cur || cur.temperature_2m == null) return settleError();
+    var info = wmoInfo(cur.weather_code);
+    var precip = parseFloat(cur.precipitation) || 0;
+    var rainMm = parseFloat(cur.rain) || 0;
+    liveWeather.status = "ok"; liveWeather.track = track;
+    liveWeather.temp = parseFloat(cur.temperature_2m);
+    liveWeather.label = info.label; liveWeather.icon = info.icon;
+    liveWeather.raining = precip > 0 || rainMm > 0 || info.wet;
+    liveWeather.checkedAt = new Date();
+    weather = liveWeather.raining ? "chuva" : "seco";
+    renderLiveWeather(); syncMenuFromState();
+    if (state === "menu") demoSetup();   // prévia atrás do menu no clima real
+    return true;
+  }).catch(function () {
+    if (timer) clearTimeout(timer);
+    return settleError();
+  });
+}
 function defaultSave() {
   return { v: 1, color: 0, track: "granja", difficulty: 0.95, duration: 300,
            weather: "seco", best: {}, history: [], lastQuali: null,
@@ -700,7 +827,7 @@ var save = defaultSave();
     for (var k in d) if (data[k] !== undefined) d[k] = data[k];
     if (!TRACKS[d.track]) d.track = "granja";
     if (!(d.color >= 0 && d.color < COLORS.length)) d.color = 0;
-    if (d.weather !== "chuva") d.weather = "seco";
+    if (d.weather !== "chuva" && d.weather !== "real") d.weather = "seco";
     if (!d.best || typeof d.best !== "object") d.best = {};
     if (!Array.isArray(d.history)) d.history = [];
     save = d;
@@ -758,7 +885,7 @@ function renderSaveSummary() {
   var rows = [];
   rows.push("<div><span class='sv-lbl'>Suas escolhas:</span> <b>" + TRACK_SHORT[save.track] + "</b> · " +
     diffLabel(save.difficulty) + " · " + Math.round(save.duration / 60) + " min · " +
-    (save.weather === "chuva" ? "🌧 chuva" : "☀ seco") + " · kart " + COLORS[save.color].name.toLowerCase() + "</div>");
+    (save.weather === "chuva" ? "🌧 chuva" : save.weather === "real" ? "📡 tempo real" : "☀ seco") + " · kart " + COLORS[save.color].name.toLowerCase() + "</div>");
   if (save.history.length) {
     var last = save.history[0];
     rows.push("<div><span class='sv-lbl'>Última corrida:</span> <b>" + last.pos + "º</b> em " +
@@ -786,7 +913,7 @@ function renderSaveSummary() {
 }
 function clearSaveData() {
   var keep = { color: playerColor, track: currentTrack, difficulty: difficulty,
-               duration: raceDurationSec, weather: weather };
+               duration: raceDurationSec, weather: weatherMode };
   save = defaultSave();
   save.color = keep.color; save.track = keep.track; save.difficulty = keep.difficulty;
   save.duration = keep.duration; save.weather = keep.weather;
@@ -803,7 +930,7 @@ function syncMenuFromState() {
     el.setAttribute("aria-pressed", j === playerColor ? "true" : "false");
   });
   [["seg-diff", "data-diff", difficulty], ["seg-duration", "data-duration", raceDurationSec],
-   ["seg-weather", "data-weather", weather]].forEach(function (cfg) {
+   ["seg-weather", "data-weather", weatherMode]].forEach(function (cfg) {
     var wrap = $(cfg[0]); if (!wrap) return;
     wrap.querySelectorAll("button").forEach(function (b) {
       var v = b.getAttribute(cfg[1]);
@@ -812,16 +939,34 @@ function syncMenuFromState() {
     });
   });
   var note = $("weather-note");
-  if (note) note.textContent = isRain()
-    ? "🌧 Pista molhada: menos aderência, freada mais longa, spray atrás dos karts e tempos mais lentos — pra você e pra IA. Cuidado com as rodadas!"
-    : "☀ Pista seca: aderência total, freada curta e tempos no limite.";
+  if (note) {
+    if (weatherMode === "real") {
+      if (liveWeather.status === "loading")
+        note.textContent = "📡 Tempo real: consultando o céu de " + TRACK_SHORT[currentTrack] + " agora…";
+      else if (liveWeather.status === "error")
+        note.textContent = "📡 Não deu pra consultar o tempo real agora — a corrida vai de pista seca. A consulta tenta de novo ao largar.";
+      else if (liveWeather.status === "ok" && liveWeather.raining)
+        note.textContent = "🌧 Tá chovendo de verdade em " + TRACK_SHORT[currentTrack] + " — pista molhada igual lá fora: menos aderência, freada mais longa, spray e tempos mais lentos. Cuidado com as rodadas!";
+      else if (liveWeather.status === "ok")
+        note.textContent = "☀ Seco de verdade em " + TRACK_SHORT[currentTrack] + " agora — aderência total, freada curta e tempos no limite.";
+      else
+        note.textContent = "📡 Tempo real: a corrida usa o clima de agora no local da pista — se estiver chovendo lá, chove aqui.";
+    } else {
+      note.textContent = isRain()
+        ? "🌧 Pista molhada: menos aderência, freada mais longa, spray atrás dos karts e tempos mais lentos — pra você e pra IA. Cuidado com as rodadas!"
+        : "☀ Pista seca: aderência total, freada curta e tempos no limite.";
+    }
+  }
+  renderLiveWeather();
 }
 (function applySavedSettings() {
   playerColor = save.color; difficulty = save.difficulty;
-  raceDurationSec = save.duration; weather = save.weather;
+  raceDurationSec = save.duration; weatherMode = save.weather;
+  weather = weatherMode === "chuva" ? "chuva" : "seco";
   if (save.track !== currentTrack) buildTrack(save.track);
   syncMenuFromState();
   renderSaveSummary();
+  if (weatherMode === "real") refreshLiveWeather();
 })();
 
 /* ============================== Bandeiras ==============================
@@ -1336,12 +1481,34 @@ function startRaceFromGrid(orderNames) {
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   resetGrid(orderNames || defaultGridOrder());
   state = "countdown"; countdownT = 0; countdownStep = -1;
+  var climaTxt = (weatherMode === "real" && liveWeather.status === "ok")
+    ? " · 📡 " + Math.round(liveWeather.temp) + "°C, " + liveWeather.label + " " + liveWeather.icon
+    : (isRain() ? " · 🌧 pista molhada" : "");
   showToast("🏁 " + currentDef.name + " · corrida de " + Math.round(raceDurationSec / 60) +
-    " min" + (isRain() ? " · 🌧 pista molhada" : "") + " · você larga em " + playerGridPos + "º", 2600);
+    " min" + climaTxt + " · você larga em " + playerGridPos + "º", 3000);
 }
+var startPending = false;
 function startEvent(skipQuali) {
-  if (skipQuali) startRaceFromGrid(defaultGridOrder());
-  else startQuali();
+  if (startPending) return;
+  var go = function () {
+    if (skipQuali) startRaceFromGrid(defaultGridOrder());
+    else startQuali();
+  };
+  if (weatherMode !== "real") { go(); return; }
+  /* tempo real: consulta fresca do céu da pista antes de largar */
+  startPending = true;
+  var btn = $("btn-start"), btnTxt = btn.textContent;
+  btn.disabled = true; btn.textContent = "📡 Consultando o tempo…";
+  if (state !== "menu") showToast("📡 Consultando o tempo real na pista…", 2600);
+  var done = false;
+  var proceed = function () {
+    if (done) return;
+    done = true; startPending = false;
+    btn.disabled = false; btn.textContent = btnTxt;
+    go();
+  };
+  refreshLiveWeather().then(proceed, proceed);
+  setTimeout(proceed, 6500);   // nunca trava a largada esperando a rede
 }
 function restartCurrent() {
   if (state === "quali" || (state === "paused" && pausedFrom === "quali")) startQuali();
@@ -1355,6 +1522,7 @@ function toMenu() {
   hideOverlays(); $("menu").hidden = false;
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   hideBanner(); demoSetup();
+  if (weatherMode === "real") refreshLiveWeather();
 }
 function togglePause() {
   if (state === "racing" || state === "countdown" || state === "quali") {
@@ -1429,8 +1597,11 @@ function startQuali() {
   var actionBtn = $("btn-quali-action");
   actionBtn.hidden = false; actionBtn.textContent = "Pular classificação";
   showBanner("CLASSIFICAÇÃO", "#ffd23f", true, 1500);
-  showToast(isRain() ? "⏱🌧 Tomada de tempo na chuva — vale a melhor volta, cuidado nas curvas!"
-                     : "⏱ Tomada de tempo — vale a melhor volta!", 3400);
+  showToast((weatherMode === "real" && liveWeather.status === "ok")
+    ? "⏱📡 Tomada de tempo — " + TRACK_SHORT[currentTrack] + " agora: " + Math.round(liveWeather.temp) +
+      "°C, " + liveWeather.label + " " + liveWeather.icon + ". Vale a melhor volta!"
+    : isRain() ? "⏱🌧 Tomada de tempo na chuva — vale a melhor volta, cuidado nas curvas!"
+               : "⏱ Tomada de tempo — vale a melhor volta!", 3600);
   beep(660, 0.2, 0.15, "triangle");
   updateHUD(true);
 }
@@ -2196,6 +2367,7 @@ document.querySelectorAll(".track-card").forEach(function (card) {
     $("menu-tagline").textContent = currentDef.tagline;
     save.track = key; persistSave(); renderSaveSummary();
     demoSetup();
+    if (weatherMode === "real") refreshLiveWeather();
   });
 });
 
@@ -2232,8 +2404,11 @@ seg("seg-duration", "data-duration", function (v) {
   raceDurationSec = parseFloat(v); save.duration = raceDurationSec; persistSave(); renderSaveSummary();
 });
 seg("seg-weather", "data-weather", function (v) {
-  weather = v; save.weather = v; persistSave(); renderSaveSummary();
-  syncMenuFromState(); demoSetup();   // prévia da chuva atrás do menu
+  weatherMode = v; save.weather = v; persistSave(); renderSaveSummary();
+  if (v === "real") { refreshLiveWeather(); return; }
+  liveSeq++;   // cancela qualquer consulta pendente do tempo real
+  weather = v;
+  syncMenuFromState(); demoSetup();   // prévia do clima atrás do menu
 });
 var clearSaveArmed = false, clearSaveTimer = null;
 $("btn-clear-save").addEventListener("click", function () {
