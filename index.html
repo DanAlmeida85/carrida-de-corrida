@@ -261,10 +261,9 @@
     background: repeating-conic-gradient(#f5f7fa 0% 25%, #14181f 0% 50%);
     background-size: 32px 16px; }
   .kicker { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #ffd23f; }
-  h1.title { margin: 2px 0 0; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
-    font-size: clamp(34px, 10.5vw, 64px); line-height: .95; white-space: nowrap; text-transform: uppercase; }
-  h1.title .gp { color: #ff4747; }
-  .tagline { margin: 7px 0 0; color: #c3d0df; font-size: 15px; line-height: 1.45; }
+  h1.title { margin: 2px 0 .07em; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: clamp(34px, 10.5vw, 64px); line-height: .98; white-space: nowrap; text-transform: uppercase; }
+  .tagline { margin: 10px 0 0; color: #c3d0df; font-size: 15px; line-height: 1.45; }
   .field-lbl { margin: 15px 0 7px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #9fb0c3; }
   .swatches { display: flex; gap: 8px; }
   .swatch { flex: 1 1 0; min-width: 0; height: 44px; border-radius: 14px; border: 3px solid transparent; padding: 0; position: relative; }
@@ -602,11 +601,52 @@
     box-shadow: 0 34px 80px rgba(0,0,0,.65); backdrop-filter: blur(10px); }
   .cover-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
   .cover-kicker { font-size: 12px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; color: #ffd23f; }
-  h1.cover-title { margin: 0; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
-    font-size: clamp(46px, 8.5vw, 84px); line-height: .88; text-transform: uppercase; letter-spacing: .01em;
-    text-shadow: 0 4px 0 rgba(0,0,0,.45), 0 16px 42px rgba(0,0,0,.6); }
-  h1.cover-title .gp { color: #ff4747; }
-  .cover-tag { margin: 6px 0 0; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 700;
+  h1.cover-title { margin: 0 0 .07em; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: clamp(46px, 8.5vw, 84px); line-height: .92; text-transform: uppercase; letter-spacing: .01em; }
+  /* Letreiro 3D realista "Kart School" — só CSS estático (sem imagem e sem
+     animação contínua, pra não pesar na bateria): como era antes, KART em
+     branco e SCHOOL em vermelho, agora com volume — a face da letra é um
+     gradiente recortado no glifo só com tons da própria cor (branco em
+     KART, vermelho em SCHOOL, com o sombreado do bevel no meio), o
+     ::before empilha sombras em passos curtos pra baixo-direita formando a
+     parede lateral da extrusão (cinza neutro no branco, vermelho escuro no
+     vermelho, escurecendo até a sombra projetada no fundo) e o ::after põe
+     o brilho do bevel no topo + um reflexo diagonal de luz. Tudo em em: a
+     profundidade acompanha o tamanho da fonte, do celular ao desktop. */
+  .word3d { position: relative; display: inline-block; isolation: isolate; color: #ffffff; }
+  .word3d.school { color: #e5322d; }
+  .word3d::before, .word3d::after { content: attr(data-text); position: absolute; inset: 0;
+    pointer-events: none; }
+  .word3d::before { z-index: -1; color: #9c9c9c;
+    text-shadow:
+      .011em .011em 0 #8f8f8f, .022em .022em 0 #828282, .033em .033em 0 #757575,
+      .044em .044em 0 #686868, .055em .055em 0 #5b5b5b, .066em .066em 0 #4e4e4e,
+      .077em .077em 0 #424242, .088em .088em 0 #363636, .099em .099em 0 #2b2b2b,
+      .11em .11em 0 #212121, .121em .121em 0 #171717,
+      .05em .14em .16em rgba(0,0,0,.55), .02em .05em .03em rgba(0,0,0,.45); }
+  .word3d.school::before { color: #a11c22;
+    text-shadow:
+      .011em .011em 0 #96181f, .022em .022em 0 #8a141c, .033em .033em 0 #7d1119,
+      .044em .044em 0 #701016, .055em .055em 0 #630d13, .066em .066em 0 #560a10,
+      .077em .077em 0 #49080d, .088em .088em 0 #3d060b, .099em .099em 0 #320509,
+      .11em .11em 0 #270407, .121em .121em 0 #1d0305,
+      .05em .14em .16em rgba(0,0,0,.55), .02em .05em .03em rgba(0,0,0,.45); }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .word3d { -webkit-text-fill-color: transparent; color: transparent;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-stroke: .014em rgba(0,0,0,.45);
+      background-image: linear-gradient(180deg,
+        #ffffff 0%, #ffffff 38%, #f0f0f0 52%, #ffffff 64%, #e4e4e4 100%); }
+    .word3d.school { -webkit-text-stroke-color: rgba(43,4,6,.55);
+      background-image: linear-gradient(180deg,
+        #ff5a4e 0%, #f5332b 34%, #e5322d 52%, #d9241f 72%, #b81515 100%); }
+    .word3d::after { -webkit-text-fill-color: transparent; color: transparent;
+      -webkit-background-clip: text; background-clip: text;
+      background-image:
+        linear-gradient(112deg, transparent 36%, rgba(255,255,255,.34) 47%, rgba(255,255,255,.04) 56%, transparent 65%),
+        linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 44%); }
+  }
+  .cover-tag { margin: 10px 0 0; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 700;
     font-size: clamp(19px, 3.4vw, 27px); color: #dbe6f2; letter-spacing: .03em; }
   .cover-tag b { color: #ffd23f; }
   .cover-pilot { flex: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px;
@@ -1252,7 +1292,7 @@
       <div class="cover-top">
         <div>
           <div class="cover-kicker">Escola de Kart · Escola de Campeões</div>
-          <h1 class="cover-title">Kart <span class="gp">School</span></h1>
+          <h1 class="cover-title" aria-label="Kart School"><span class="word3d" data-text="Kart" aria-hidden="true">Kart</span> <span class="word3d school" data-text="School" aria-hidden="true">School</span></h1>
           <p class="cover-tag">Todo campeão começou no <b>kart</b>. Agora é a sua vez.</p>
         </div>
         <div class="cover-pilot" id="cover-pilot" hidden></div>
@@ -1374,7 +1414,7 @@
       <div class="checker"></div>
       <button class="btn-back" id="btn-menu-cover" aria-label="Voltar para a capa inicial"><span class="back-arrow" aria-hidden="true">⬅</span> Voltar <span class="back-dest">· capa inicial</span></button>
       <div class="kicker" id="menu-kicker">Escola de Kart · Etapa 2</div>
-      <h1 class="title">Kart <span class="gp">School</span></h1>
+      <h1 class="title" aria-label="Kart School"><span class="word3d" data-text="Kart" aria-hidden="true">Kart</span> <span class="word3d school" data-text="School" aria-hidden="true">School</span></h1>
       <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.</p>
       <div class="pending-card" id="pending-menu" hidden></div>
 
