@@ -427,9 +427,19 @@
      Paleta da casa: asfalto escuro, vermelho de corrida, amarelo de
      bandeira e azul de pista — a mesma do menu, dos botões e do ranking. */
   .panel { border-top: 4px solid #e5322d; }
-  .btn-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px;
-    min-height: 40px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px;
-    background: rgba(255,255,255,.08); color: #e8f0f8; border: 1px solid rgba(255,255,255,.2); }
+  /* VOLTAR: grande, amarelo e grudado no topo do painel enquanto rola —
+     no modo Corrida e no modo Carreira, sempre à mão pra voltar à capa. */
+  .btn-back { position: sticky; top: 10px; z-index: 30;
+    display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px;
+    min-height: 56px; padding: 10px 22px; border-radius: 999px;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 25px; letter-spacing: .05em; text-transform: uppercase;
+    background: linear-gradient(180deg, #ffd23f, #e0a800); color: #241a00;
+    border: 2px solid #ffe9a3;
+    box-shadow: 0 12px 28px rgba(0,0,0,.55), 0 0 0 6px rgba(15,21,30,.92), inset 0 1px 0 rgba(255,255,255,.6); }
+  .btn-back .back-arrow { font-size: 27px; line-height: 1; font-style: normal; }
+  .btn-back .back-dest { font-size: 17px; font-weight: 700; letter-spacing: .03em; opacity: .75; text-transform: none; }
+  .btn-back:hover, .btn-back:focus-visible { filter: brightness(1.07); outline: 3px solid #fff; outline-offset: 2px; }
   .btn-back:active { transform: scale(.96); }
 
   #cover { background: linear-gradient(180deg, rgba(5,8,13,.18), rgba(5,8,13,.78) 78%); padding: 14px; }
@@ -449,15 +459,16 @@
   .cover-pilot { flex: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14.5px;
     background: rgba(255,210,63,.12); border: 1px solid rgba(255,210,63,.5); color: #ffe9a3; }
   .cover-hero { margin-top: 14px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.18);
+    background: linear-gradient(180deg, #2b4a73 0%, #7a4a63 34%, #e2703a 52%, #3a434f 54%, #171c23 100%);
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 18px 44px rgba(0,0,0,.5); }
-  .cover-hero svg { display: block; width: 100%; height: clamp(168px, 29vh, 252px); }
+  .cover-hero svg { display: block; width: 100%; height: clamp(238px, 42vh, 368px); }
   .legends { margin-top: 12px; text-align: center; }
   .legends .names { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
     font-size: clamp(15px, 2.9vw, 22px); letter-spacing: .14em; text-transform: uppercase; color: rgba(219,230,242,.72); }
   .legends .names i { color: #ff4747; font-style: italic; }
   .legends .sub { margin-top: 2px; font-size: 13.5px; color: #93a7bd; }
   .modes { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .mode-card { --kb:#e5322d; --kd:#9e1b17; --suit:#1d2a3a; --helmet:#f5c518;
+  .mode-card { --kb:#e5322d; --kd:#9e1b17; --suit:#2456a6; --helmet:#f5c518;
     text-align: left; padding: 0 0 16px; border-radius: 22px; overflow: hidden; color: #fff;
     background: linear-gradient(170deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
     border: 2px solid rgba(255,255,255,.18); box-shadow: 0 18px 40px rgba(0,0,0,.45);
@@ -471,7 +482,7 @@
       linear-gradient(180deg, #22344d 0%, #16222f 62%, #10151c 62.2%, #232a34 100%); }
   .mode-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5%; height: 7px;
     background: repeating-linear-gradient(90deg, #e5322d 0 34px, #f5f7fa 34px 68px); opacity: .85; }
-  .mode-art svg { display: block; width: 100%; height: clamp(118px, 19vh, 164px); position: relative; z-index: 1;
+  .mode-art svg { display: block; width: 100%; height: clamp(128px, 21vh, 178px); position: relative; z-index: 1;
     filter: drop-shadow(0 14px 14px rgba(0,0,0,.45)); }
   .mode-name { display: block; padding: 12px 18px 0; font-family: "Barlow Condensed", sans-serif;
     font-style: italic; font-weight: 800; font-size: clamp(38px, 6.5vw, 54px); line-height: .95;
@@ -541,9 +552,9 @@
     #cover { padding: 10px; }
     .cover-panel { padding: 16px 16px 18px; border-radius: 22px; }
     .modes { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .cover-hero svg { height: 148px; }
+    .cover-hero svg { height: 204px; }
     .mode-art { padding: 6px 6px 0; }
-    .mode-art svg { height: 88px; }
+    .mode-art svg { height: 96px; }
     .mode-name { padding: 9px 10px 0; font-size: 25px; white-space: nowrap; }
     .mode-desc { display: none; }
     .mode-status { padding: 5px 12px 0; font-size: 12px; }
@@ -660,89 +671,186 @@
       <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#3a434f" /><stop offset="1" stop-color="#171c23" />
       </linearGradient>
+      <radialGradient id="tireGrad" cx=".35" cy=".3" r=".85">
+        <stop offset="0" stop-color="#4d545f" /><stop offset=".55" stop-color="#22262d" />
+        <stop offset="1" stop-color="#0b0d10" />
+      </radialGradient>
+      <radialGradient id="rimGrad" cx=".35" cy=".3" r=".9">
+        <stop offset="0" stop-color="#f4f7fa" /><stop offset=".55" stop-color="#aeb9c6" />
+        <stop offset="1" stop-color="#5f6b7a" />
+      </radialGradient>
+      <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eef2f6" /><stop offset=".5" stop-color="#8b96a5" />
+        <stop offset="1" stop-color="#c9d2dc" />
+      </linearGradient>
+      <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#cfeaff" /><stop offset=".45" stop-color="#2c5f8a" />
+        <stop offset="1" stop-color="#08121e" />
+      </linearGradient>
+      <linearGradient id="seatGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#454f5e" /><stop offset=".5" stop-color="#232b36" />
+        <stop offset="1" stop-color="#12171f" />
+      </linearGradient>
       <g id="kart3d">
         <!-- linhas de velocidade -->
-        <g stroke="rgba(255,255,255,.55)" stroke-linecap="round">
-          <line x1="6" y1="118" x2="86" y2="118" stroke-width="7" />
-          <line x1="22" y1="152" x2="104" y2="152" stroke-width="6" />
-          <line x1="4" y1="188" x2="70" y2="188" stroke-width="5" />
+        <g stroke-linecap="round">
+          <line x1="2" y1="96" x2="96" y2="96" stroke="rgba(255,255,255,.65)" stroke-width="7" />
+          <line x1="18" y1="128" x2="128" y2="128" stroke="rgba(255,255,255,.45)" stroke-width="6" />
+          <line x1="0" y1="162" x2="84" y2="162" stroke="rgba(255,210,63,.55)" stroke-width="6" />
+          <line x1="26" y1="196" x2="104" y2="196" stroke="rgba(255,255,255,.35)" stroke-width="5" />
+          <line x1="6" y1="228" x2="70" y2="228" stroke="rgba(255,255,255,.28)" stroke-width="5" />
         </g>
-        <!-- sombra no asfalto -->
-        <ellipse cx="268" cy="262" rx="218" ry="20" fill="#000" opacity=".42" filter="url(#softblur)" />
-        <!-- escapamento e motor -->
-        <path d="M118 168 C84 176 66 196 70 220" fill="none" stroke="#8b96a5" stroke-width="13" stroke-linecap="round" />
-        <rect x="52" y="206" width="46" height="24" rx="12" fill="#c7d0db" transform="rotate(24 75 218)" />
-        <rect x="104" y="138" width="58" height="52" rx="10" fill="#2b2f36" />
-        <rect x="112" y="146" width="42" height="9" rx="4" fill="#4a5260" />
-        <rect x="112" y="161" width="42" height="9" rx="4" fill="#4a5260" />
-        <!-- chassi -->
-        <path d="M150 222 L300 214 L408 226" fill="none" stroke="#39414e" stroke-width="11" stroke-linecap="round" />
-        <path d="M196 226 L330 196" fill="none" stroke="#39414e" stroke-width="8" stroke-linecap="round" />
-        <!-- banco -->
-        <path d="M176 214 C168 160 178 118 206 100 L238 112 C220 140 218 178 228 212 Z" fill="#1c222b" />
-        <path d="M188 206 C184 162 192 128 210 112 L226 120 C212 146 210 178 216 204 Z" fill="#2c3542" />
-        <!-- pernas do piloto -->
-        <path d="M238 196 L332 206 L392 216" fill="none" stroke="var(--suit,#1d2a3a)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M238 196 L332 206 L392 216" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9" stroke-linecap="round" />
-        <ellipse cx="402" cy="218" rx="17" ry="10" fill="#14181f" transform="rotate(14 402 218)" />
-        <!-- carenagem lateral com volume -->
-        <path d="M196 238 C250 214 356 206 448 220 C470 224 478 236 462 246 C400 264 262 264 210 252 C192 248 186 244 196 238 Z" fill="var(--kb,#e5322d)" />
-        <path d="M210 240 C272 222 372 216 446 226 C392 238 282 242 226 248 C212 248 204 244 210 240 Z" fill="rgba(255,255,255,.34)" />
-        <path d="M214 254 C300 262 404 260 456 246 C430 262 260 268 214 254 Z" fill="var(--kd,#9e1b17)" />
-        <!-- placa lateral quadriculada -->
-        <g transform="rotate(-3 322 238)">
-          <rect x="292" y="224" width="62" height="27" rx="7" fill="#f5f7fa" />
-          <path d="M292 231 h62 M292 238 h62 M292 245 h62 M302 224 v27 M313 224 v27 M324 224 v27 M335 224 v27 M346 224 v27" stroke="#14181f" stroke-width="4" />
+        <!-- sombra e reflexo de contato no asfalto -->
+        <ellipse cx="262" cy="271" rx="242" ry="16" fill="#000" opacity=".46" filter="url(#softblur)" />
+        <ellipse cx="262" cy="268" rx="196" ry="7" fill="#000" opacity=".35" />
+        <!-- rodas do lado de lá (dão largura/volume ao kart) -->
+        <ellipse cx="102" cy="219" rx="49" ry="53" fill="#0a0c0f" opacity=".55" />
+        <ellipse cx="414" cy="231" rx="36" ry="39" fill="#0a0c0f" opacity=".5" />
+        <!-- para-choque traseiro tubular -->
+        <path d="M66 252 C40 232 38 196 62 172 C76 158 98 154 112 164" fill="none" stroke="#39414e" stroke-width="11" stroke-linecap="round" />
+        <path d="M66 252 C40 232 38 196 62 172" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" />
+        <path d="M58 224 L118 220" stroke="#39414e" stroke-width="8" stroke-linecap="round" />
+        <!-- escapamento: curva + ponteira (silencioso) atrás do banco -->
+        <path d="M132 156 C96 146 66 158 52 186" fill="none" stroke="url(#metalGrad)" stroke-width="16" stroke-linecap="round" />
+        <path d="M132 152 C98 143 70 154 56 180" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round" />
+        <g transform="rotate(24 46 204)">
+          <rect x="6" y="188" width="82" height="32" rx="16" fill="url(#metalGrad)" stroke="#5b6675" stroke-width="2" />
+          <rect x="18" y="194" width="58" height="7" rx="3.5" fill="rgba(255,255,255,.6)" />
+          <ellipse cx="10" cy="204" rx="7" ry="13" fill="#39414e" />
+          <ellipse cx="10" cy="204" rx="3.5" ry="7" fill="#0c0f13" />
         </g>
-        <!-- bico frontal -->
-        <path d="M392 214 C436 196 478 200 496 220 C500 234 488 244 462 246 C430 244 402 232 392 214 Z" fill="var(--kb,#e5322d)" />
-        <path d="M404 212 C440 200 472 204 488 218 C452 216 424 218 404 212 Z" fill="rgba(255,255,255,.4)" />
-        <path d="M452 244 C476 242 494 234 496 222 C502 240 486 252 458 252 Z" fill="var(--kd,#9e1b17)" />
-        <!-- tanque e coluna de direção -->
-        <path d="M286 196 L316 178 L338 196 L322 216 L296 214 Z" fill="#39414e" />
-        <line x1="322" y1="190" x2="352" y2="146" stroke="#22272f" stroke-width="10" stroke-linecap="round" />
-        <!-- torso e braços -->
-        <path d="M214 196 C208 150 224 118 252 106 L282 124 C268 150 262 176 264 200 Z" fill="var(--suit,#1d2a3a)" />
-        <path d="M228 188 C226 152 236 128 254 116 L268 126 C254 148 248 172 250 194 Z" fill="rgba(255,255,255,.14)" />
-        <path d="M262 132 L322 152 L350 146" fill="none" stroke="var(--suit,#1d2a3a)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M262 132 L322 152" fill="none" stroke="var(--kb,#e5322d)" stroke-width="21" stroke-linecap="round" opacity=".55" />
-        <!-- volante -->
-        <ellipse cx="358" cy="144" rx="17" ry="25" fill="none" stroke="#14181f" stroke-width="9" transform="rotate(24 358 144)" />
-        <circle cx="352" cy="147" r="11" fill="#f2c14e" stroke="#14181f" stroke-width="3" />
-        <!-- capacete -->
-        <circle cx="250" cy="82" r="37" fill="var(--helmet,#f5c518)" />
-        <path d="M216 66 C228 50 254 44 272 56 C254 56 234 60 222 74 Z" fill="rgba(255,255,255,.55)" />
-        <path d="M250 45 C262 58 268 74 268 92 L282 92 C282 66 270 50 250 45 Z" fill="var(--kb,#e5322d)" />
-        <path d="M252 74 L288 80 C290 92 284 100 272 101 L250 98 Z" fill="#10151c" />
-        <path d="M258 79 L282 83" stroke="rgba(140,200,255,.85)" stroke-width="5" stroke-linecap="round" />
-        <path d="M222 108 C238 118 262 118 276 108 L272 122 C256 130 236 128 226 120 Z" fill="var(--kd,#9e1b17)" />
-        <!-- pneus com volume -->
+        <path d="M78 176 l8 10 M90 168 l8 10" stroke="#5b6675" stroke-width="3" stroke-linecap="round" />
+        <!-- motor atrás do banco: caixa de ar, bloco e aletas -->
+        <path d="M96 128 C96 112 110 102 128 104 L150 108 C158 122 156 140 146 148 L108 146 C100 142 96 136 96 128 Z" fill="#171c23" />
+        <path d="M104 118 C114 110 132 108 144 114" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round" />
+        <rect x="104" y="140" width="64" height="62" rx="11" fill="#262d37" stroke="#12171f" stroke-width="2" />
+        <g stroke="#4a5462" stroke-width="6" stroke-linecap="round">
+          <line x1="114" y1="154" x2="158" y2="154" /><line x1="114" y1="167" x2="158" y2="167" />
+          <line x1="114" y1="180" x2="158" y2="180" /><line x1="114" y1="193" x2="150" y2="193" />
+        </g>
+        <rect x="118" y="128" width="38" height="16" rx="6" fill="#39414e" />
+        <circle cx="160" cy="150" r="9" fill="#14181f" stroke="#5b6675" stroke-width="3" />
+        <!-- chassi tubular visível -->
+        <path d="M112 240 C210 230 340 230 456 242" fill="none" stroke="var(--kd,#9e1b17)" stroke-width="11" stroke-linecap="round" />
+        <path d="M112 236 C210 227 340 227 456 238" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round" />
+        <path d="M150 238 L238 214 M238 232 L330 208 M330 230 L420 214" stroke="#39414e" stroke-width="7" stroke-linecap="round" />
+        <path d="M196 236 L214 196 M300 232 L316 200" stroke="#39414e" stroke-width="7" stroke-linecap="round" />
+        <!-- eixo traseiro, mancais, disco de freio e coroa/corrente -->
+        <line x1="64" y1="214" x2="176" y2="214" stroke="#8b96a5" stroke-width="9" stroke-linecap="round" />
+        <rect x="156" y="196" width="18" height="36" rx="6" fill="#39414e" />
+        <circle cx="84" cy="198" r="27" fill="url(#metalGrad)" stroke="#5b6675" stroke-width="2" />
+        <g fill="#39414e">
+          <circle cx="84" cy="182" r="3.4" /><circle cx="98" cy="190" r="3.4" /><circle cx="98" cy="206" r="3.4" />
+          <circle cx="84" cy="214" r="3.4" /><circle cx="70" cy="206" r="3.4" /><circle cx="70" cy="190" r="3.4" />
+        </g>
+        <rect x="92" y="168" width="20" height="17" rx="5" fill="#d92b2b" transform="rotate(18 102 176)" />
+        <circle cx="162" cy="214" r="31" fill="none" stroke="#c7d0db" stroke-width="7" stroke-dasharray="6 5" />
+        <path d="M146 188 L132 162 M172 190 L156 164" stroke="#8b96a5" stroke-width="4" stroke-linecap="round" />
+        <!-- banco envolvente -->
+        <path d="M166 238 C152 172 164 112 202 86 L248 100 C228 140 224 192 236 238 Z" fill="url(#seatGrad)" />
+        <path d="M182 230 C174 174 184 124 210 100 L232 108 C216 144 212 190 220 230 Z" fill="rgba(255,255,255,.13)" />
+        <path d="M196 120 C186 156 184 196 190 230 M214 112 C204 150 202 192 208 230" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="5" stroke-linecap="round" />
+        <path d="M166 238 C190 228 218 228 236 238 L232 248 C208 254 182 252 168 246 Z" fill="#12171f" />
+        <path d="M198 92 L244 104 L238 122 L196 112 Z" fill="#12171f" opacity=".85" />
+        <!-- perna de lá, mais escura -->
+        <path d="M238 202 L316 210 L388 220" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- tanque entre as pernas + tampa e mangueira -->
+        <path d="M284 188 C284 174 298 166 316 168 L338 172 C348 186 348 206 338 218 L296 218 C288 208 284 198 284 188 Z" fill="#2c3542" stroke="#141a22" stroke-width="2" />
+        <path d="M292 182 C302 174 322 172 334 178" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="5" stroke-linecap="round" />
+        <circle cx="316" cy="168" r="10" fill="#14181f" stroke="#8b96a5" stroke-width="3" />
+        <path d="M306 176 C292 190 288 204 292 216" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round" opacity=".8" />
+        <!-- perna do piloto esticada até o pedal -->
+        <path d="M244 194 L326 202 L396 212" fill="none" stroke="var(--suit,#1d2a3a)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M252 186 L326 194 L388 204" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8" stroke-linecap="round" />
+        <path d="M258 202 L326 210" fill="none" stroke="var(--kb,#e5322d)" stroke-width="7" stroke-linecap="round" opacity=".85" />
+        <ellipse cx="406" cy="214" rx="19" ry="10" fill="#101318" transform="rotate(12 406 214)" />
+        <path d="M392 206 L416 210" stroke="#f5f7fa" stroke-width="4" stroke-linecap="round" />
+        <!-- pedais e hastes -->
+        <rect x="414" y="196" width="9" height="26" rx="4" fill="#39414e" transform="rotate(24 418 209)" />
+        <rect x="432" y="202" width="9" height="24" rx="4" fill="#39414e" transform="rotate(24 436 214)" />
+        <path d="M418 222 L372 232 M436 226 L396 234" stroke="#8b96a5" stroke-width="4" stroke-linecap="round" />
+        <!-- torso do piloto, baixo e inclinado -->
+        <path d="M212 204 C204 152 220 114 254 100 L292 120 C276 148 268 178 272 206 Z" fill="var(--suit,#1d2a3a)" />
+        <path d="M228 196 C224 154 236 124 258 110 L274 122 C258 148 252 176 254 200 Z" fill="rgba(255,255,255,.15)" />
+        <path d="M244 108 L282 126 L272 146 L238 128 Z" fill="var(--kb,#e5322d)" opacity=".9" />
+        <path d="M258 124 C250 150 246 178 248 202" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="4" />
+        <ellipse cx="262" cy="124" rx="24" ry="17" fill="var(--suit,#1d2a3a)" transform="rotate(24 262 124)" />
+        <!-- coluna de direção e barras de direção -->
+        <line x1="356" y1="140" x2="398" y2="200" stroke="#22272f" stroke-width="11" stroke-linecap="round" />
+        <line x1="352" y1="136" x2="392" y2="194" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" />
+        <path d="M398 200 L432 222 M386 188 L420 208" stroke="#8b96a5" stroke-width="5" stroke-linecap="round" />
+        <!-- braço de lá + braço da frente até o volante -->
+        <path d="M268 136 L314 158 L344 148" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M262 126 L318 150 L350 140" fill="none" stroke="var(--suit,#1d2a3a)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M268 120 L318 143" fill="none" stroke="var(--kb,#e5322d)" stroke-width="8" stroke-linecap="round" opacity=".8" />
+        <!-- volante inclinado, com cubo e mostrador -->
+        <ellipse cx="358" cy="136" rx="20" ry="31" fill="none" stroke="#101318" stroke-width="10" transform="rotate(26 358 136)" />
+        <ellipse cx="358" cy="136" rx="20" ry="31" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3" transform="rotate(26 358 136)" />
+        <path d="M358 136 L344 116 M358 136 L372 156 M358 136 L338 142" stroke="#39414e" stroke-width="6" stroke-linecap="round" />
+        <rect x="346" y="124" width="24" height="17" rx="4" fill="#10151c" stroke="#5b6675" stroke-width="2" transform="rotate(26 358 132)" />
+        <rect x="350" y="128" width="16" height="5" rx="2.5" fill="#37d67a" transform="rotate(26 358 130)" />
+        <circle cx="352" cy="141" r="12" fill="#14181f" />
+        <circle cx="352" cy="141" r="12" fill="none" stroke="var(--kb,#e5322d)" stroke-width="4" />
+        <circle cx="338" cy="118" r="11" fill="#14181f" />
+        <!-- capacete integral -->
+        <path d="M206 104 C226 116 254 116 272 104 L266 124 C248 134 224 132 212 120 Z" fill="#101318" />
+        <circle cx="234" cy="70" r="45" fill="var(--helmet,#f5c518)" />
+        <path d="M194 52 C208 34 238 27 260 38 C236 38 214 44 202 60 Z" fill="rgba(255,255,255,.6)" />
+        <path d="M234 25 C250 40 258 58 258 78 L276 78 C274 48 260 30 234 25 Z" fill="var(--kb,#e5322d)" />
+        <path d="M192 84 C214 96 248 98 274 88 L272 104 C244 114 212 110 196 98 Z" fill="var(--kd,#9e1b17)" />
+        <path d="M196 66 C210 58 228 56 242 60 L240 72 C224 70 208 72 198 78 Z" fill="rgba(0,0,0,.22)" />
+        <path d="M238 58 L282 66 C286 80 280 92 264 94 L236 90 Z" fill="url(#visorGrad)" stroke="#0a0f16" stroke-width="3" />
+        <path d="M246 64 L276 70" stroke="rgba(220,242,255,.95)" stroke-width="6" stroke-linecap="round" />
+        <path d="M252 96 L278 92 L276 106 L254 108 Z" fill="rgba(0,0,0,.3)" />
+        <circle cx="214" cy="82" r="6" fill="rgba(0,0,0,.35)" />
+        <!-- carenagem lateral com número -->
+        <path d="M186 248 C206 218 284 205 368 213 C400 217 412 232 394 245 C342 260 238 260 202 255 C188 253 182 254 186 248 Z" fill="var(--kb,#e5322d)" stroke="rgba(0,0,0,.4)" stroke-width="2.5" />
+        <path d="M202 240 C252 220 340 214 392 224 C336 234 258 238 218 246 C206 247 198 244 202 240 Z" fill="rgba(255,255,255,.38)" />
+        <path d="M200 255 C272 261 356 258 392 245 C372 260 238 266 200 255 Z" fill="var(--kd,#9e1b17)" />
+        <path d="M356 220 C374 222 388 228 392 236 C378 240 362 238 352 232 Z" fill="rgba(0,0,0,.35)" />
+        <g transform="rotate(-2 296 226)">
+          <rect x="254" y="207" width="84" height="39" rx="9" fill="#f5f7fa" stroke="rgba(0,0,0,.3)" stroke-width="2" />
+          <text x="296" y="239" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-style="italic" font-weight="800" font-size="37" fill="#14181f">7</text>
+          <path d="M254 240 h84" stroke="#14181f" stroke-width="5" stroke-dasharray="10.5 10.5" />
+        </g>
+        <!-- bico frontal baixo e alongado + placa dianteira -->
+        <path d="M374 232 C406 198 462 186 502 202 C518 210 516 230 496 241 C452 254 402 252 382 245 C370 241 368 239 374 232 Z" fill="var(--kb,#e5322d)" stroke="rgba(0,0,0,.4)" stroke-width="2.5" />
+        <path d="M372 214 C366 226 366 238 372 248" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="6" stroke-linecap="round" />
+        <path d="M384 224 C420 202 466 196 500 206 C462 212 418 218 392 230 C384 231 380 228 384 224 Z" fill="rgba(255,255,255,.42)" />
+        <path d="M386 246 C432 252 478 250 496 241 C484 254 420 258 386 246 Z" fill="var(--kd,#9e1b17)" />
+        <g transform="rotate(8 486 214)">
+          <rect x="466" y="198" width="40" height="32" rx="8" fill="#f5f7fa" stroke="rgba(0,0,0,.3)" stroke-width="2" />
+          <text x="486" y="224" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-style="italic" font-weight="800" font-size="26" fill="#14181f">7</text>
+        </g>
+        <path d="M470 244 C492 242 508 232 512 218" fill="none" stroke="#39414e" stroke-width="9" stroke-linecap="round" />
+        <!-- pneu slick traseiro, largo -->
         <g>
-          <circle cx="150" cy="216" r="57" fill="#14171c" />
-          <circle cx="150" cy="216" r="57" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5" />
-          <path d="M104 186 A57 57 0 0 1 150 159" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round" />
-          <circle cx="150" cy="216" r="31" fill="#9aa6b5" />
-          <circle cx="150" cy="216" r="31" fill="none" stroke="#5b6675" stroke-width="4" />
-          <g stroke="#5b6675" stroke-width="7" stroke-linecap="round">
-            <line x1="150" y1="216" x2="150" y2="190" /><line x1="150" y1="216" x2="174" y2="230" />
-            <line x1="150" y1="216" x2="126" y2="230" />
+          <circle cx="122" cy="214" r="56" fill="url(#tireGrad)" />
+          <circle cx="122" cy="214" r="56" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="5" />
+          <circle cx="122" cy="214" r="45" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="7" />
+          <path d="M76 182 A56 56 0 0 1 122 158" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="9" stroke-linecap="round" />
+          <path d="M84 248 A56 56 0 0 0 150 262" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7" stroke-linecap="round" />
+          <circle cx="122" cy="214" r="33" fill="url(#rimGrad)" stroke="#4c5766" stroke-width="4" />
+          <g fill="#39414e">
+            <circle cx="122" cy="193" r="8" /><circle cx="140" cy="225" r="8" /><circle cx="104" cy="225" r="8" />
           </g>
-          <circle cx="150" cy="216" r="9" fill="#39414e" />
+          <circle cx="122" cy="214" r="12" fill="#39414e" />
+          <polygon points="122,203 132,209 132,220 122,226 112,220 112,209" fill="#f2c14e" stroke="#8a6a10" stroke-width="2" />
+          <line x1="146" y1="196" x2="154" y2="188" stroke="#14181f" stroke-width="5" stroke-linecap="round" />
         </g>
+        <!-- pneu dianteiro, menor -->
         <g>
-          <circle cx="424" cy="230" r="41" fill="#14171c" />
-          <circle cx="424" cy="230" r="41" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4" />
-          <path d="M392 208 A41 41 0 0 1 424 189" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round" />
-          <circle cx="424" cy="230" r="22" fill="#9aa6b5" />
-          <circle cx="424" cy="230" r="22" fill="none" stroke="#5b6675" stroke-width="3" />
-          <g stroke="#5b6675" stroke-width="5" stroke-linecap="round">
-            <line x1="424" y1="230" x2="424" y2="211" /><line x1="424" y1="230" x2="441" y2="240" />
-            <line x1="424" y1="230" x2="407" y2="240" />
+          <circle cx="432" cy="228" r="42" fill="url(#tireGrad)" />
+          <circle cx="432" cy="228" r="42" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="4" />
+          <circle cx="432" cy="228" r="33" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6" />
+          <path d="M398 204 A42 42 0 0 1 432 186" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="7" stroke-linecap="round" />
+          <circle cx="432" cy="228" r="24" fill="url(#rimGrad)" stroke="#4c5766" stroke-width="3" />
+          <g fill="#39414e">
+            <circle cx="432" cy="213" r="6" /><circle cx="445" cy="236" r="6" /><circle cx="419" cy="236" r="6" />
           </g>
-          <circle cx="424" cy="230" r="7" fill="#39414e" />
+          <circle cx="432" cy="228" r="9" fill="#39414e" />
+          <polygon points="432,220 439,224 439,232 432,236 425,232 425,224" fill="#f2c14e" stroke="#8a6a10" stroke-width="2" />
         </g>
-        <!-- para-choque traseiro -->
-        <path d="M84 236 C70 214 76 194 96 184" fill="none" stroke="#39414e" stroke-width="10" stroke-linecap="round" />
       </g>
       <!-- silhueta de piloto de capacete (homenagem, sem rosto) -->
       <g id="pilot-sil">
@@ -767,8 +875,8 @@
       </div>
 
       <div class="cover-hero" aria-hidden="true">
-        <svg viewBox="0 0 880 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Desenho de kart em estilo 3D ao pôr do sol, com silhuetas de pilotos de capacete ao fundo">
-          <rect width="880" height="360" fill="url(#skygrad)" />
+        <svg viewBox="0 0 880 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Desenho de kart de corrida visto de lado, em velocidade ao pôr do sol, com silhuetas de pilotos de capacete ao fundo">
+          <rect width="880" height="400" fill="url(#skygrad)" />
           <circle cx="690" cy="118" r="58" fill="#ffd98a" opacity=".9" />
           <circle cx="690" cy="118" r="86" fill="#ffd98a" opacity=".25" />
           <!-- arquibancada e bandeira quadriculada -->
@@ -796,17 +904,48 @@
             <use href="#pilot-sil" transform="translate(300 210) scale(.95)" opacity=".7" />
             <use href="#pilot-sil" transform="translate(368 216) scale(.82)" opacity=".55" />
           </g>
+          <!-- barreiras de pneus ao fundo -->
+          <g>
+            <g fill="#1b212b" stroke="rgba(255,255,255,.22)" stroke-width="2">
+              <rect x="726" y="232" width="52" height="17" rx="8" /><rect x="780" y="232" width="52" height="17" rx="8" />
+              <rect x="834" y="232" width="52" height="17" rx="8" />
+              <rect x="738" y="216" width="52" height="17" rx="8" /><rect x="792" y="216" width="52" height="17" rx="8" />
+              <rect x="764" y="200" width="52" height="17" rx="8" />
+            </g>
+            <rect x="764" y="200" width="52" height="8" rx="4" fill="#e5322d" opacity=".9" />
+            <rect x="738" y="216" width="52" height="8" rx="4" fill="#f5f7fa" opacity=".85" />
+            <g fill="#1b212b" stroke="rgba(255,255,255,.2)" stroke-width="2">
+              <rect x="-14" y="244" width="54" height="18" rx="9" /><rect x="42" y="242" width="54" height="18" rx="9" />
+              <rect x="14" y="226" width="54" height="18" rx="9" />
+            </g>
+            <rect x="14" y="226" width="54" height="8" rx="4" fill="#f5c518" opacity=".9" />
+          </g>
           <!-- pista em perspectiva -->
-          <polygon points="0,360 880,360 880,252 0,286" fill="url(#asphalt)" />
+          <polygon points="0,400 880,400 880,252 0,286" fill="url(#asphalt)" />
           <polygon points="0,292 880,258 880,268 0,304" fill="#e5322d" opacity=".9" />
           <polygon points="0,304 880,268 880,274 0,312" fill="#f5f7fa" opacity=".9" />
           <g stroke="rgba(255,255,255,.5)" stroke-width="5" stroke-dasharray="42 30">
-            <line x1="0" y1="338" x2="880" y2="308" />
+            <line x1="0" y1="376" x2="880" y2="344" />
           </g>
-          <!-- kart herói + reflexo no asfalto -->
-          <g style="--kb:#e5322d;--kd:#9e1b17;--suit:#1d2a3a;--helmet:#f5c518">
-            <use href="#kart3d" transform="translate(300 96) scale(1.02)" />
-            <use href="#kart3d" transform="translate(300 692) scale(1.02 -1.02)" opacity=".14" />
+          <!-- zebra no primeiro plano -->
+          <g opacity=".92">
+            <polygon points="0,400 120,400 96,382 0,386" fill="#e5322d" />
+            <polygon points="120,400 240,400 216,380 96,382" fill="#f5f7fa" />
+            <polygon points="240,400 360,400 336,378 216,380" fill="#e5322d" />
+            <polygon points="640,400 760,400 736,374 616,376" fill="#f5f7fa" />
+            <polygon points="760,400 880,400 880,372 736,374" fill="#e5322d" />
+          </g>
+          <!-- borrão de movimento do fundo -->
+          <g stroke-linecap="round">
+            <line x1="30" y1="150" x2="300" y2="150" stroke="rgba(255,255,255,.35)" stroke-width="6" />
+            <line x1="560" y1="96" x2="850" y2="96" stroke="rgba(255,255,255,.3)" stroke-width="5" />
+            <line x1="40" y1="330" x2="330" y2="318" stroke="rgba(255,255,255,.22)" stroke-width="6" />
+            <line x1="540" y1="352" x2="860" y2="338" stroke="rgba(255,210,63,.28)" stroke-width="6" />
+          </g>
+          <!-- kart herói LATERAL, protagonista + reflexo no asfalto -->
+          <g style="--kb:#e5322d;--kd:#9e1b17;--suit:#2456a6;--helmet:#f5c518">
+            <use href="#kart3d" transform="translate(126 22) scale(1.34)" />
+            <use href="#kart3d" transform="translate(126 748) scale(1.34 -1.34)" opacity=".13" />
           </g>
         </svg>
       </div>
@@ -844,7 +983,7 @@
   <div class="overlay" id="menu" hidden>
     <div class="panel">
       <div class="checker"></div>
-      <button class="btn-back" id="btn-menu-cover">← Capa inicial</button>
+      <button class="btn-back" id="btn-menu-cover" aria-label="Voltar para a capa inicial"><span class="back-arrow" aria-hidden="true">⬅</span> Voltar <span class="back-dest">· capa inicial</span></button>
       <div class="kicker" id="menu-kicker">Escola de Kart · Etapa 2</div>
       <h1 class="title">Kart <span class="gp">School</span></h1>
       <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.</p>
@@ -963,7 +1102,7 @@
   <div class="overlay" id="career" hidden>
     <div class="panel career-panel">
       <div class="checker"></div>
-      <button class="btn-back" id="btn-career-cover">← Capa inicial</button>
+      <button class="btn-back" id="btn-career-cover" aria-label="Voltar para a capa inicial"><span class="back-arrow" aria-hidden="true">⬅</span> Voltar <span class="back-dest">· capa inicial</span></button>
       <div class="kicker" id="career-kicker">Modo Carreira · Campeonato</div>
       <h2 class="panel-title" id="career-title">Carreira</h2>
       <p class="tagline" id="career-sub"></p>
