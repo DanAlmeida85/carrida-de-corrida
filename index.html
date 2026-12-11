@@ -58,6 +58,37 @@
     background: linear-gradient(90deg, #37d67a, #ffd23f 65%, #ff4747); transition: width .08s linear; }
 
 
+  #quali-tower { top: 112px; left: 14px; width: 238px; padding: 10px 12px 8px; }
+  #quali-tower[hidden] { display: none; }
+  #quali-tower .qt-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  #quali-tower .qt-title { font-size: 11px; letter-spacing: .14em; font-weight: 700; color: #ffd23f; text-transform: uppercase; }
+  #quali-tower .qt-clock { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .qt-row { display: flex; align-items: center; gap: 7px; padding: 3px 6px; border-radius: 8px;
+    font-size: 14px; font-variant-numeric: tabular-nums; color: #dbe6f2; }
+  .qt-row .qp { width: 20px; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 16px; color: #9fb0c3; }
+  .qt-row .qn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qt-row .qt { font-weight: 600; white-space: nowrap; }
+  .qt-row .qg { width: 58px; text-align: right; color: #93a7bd; font-size: 12.5px; }
+  .qt-row.me { background: rgba(255,210,63,.16); color: #fff; font-weight: 700; }
+  .qt-row.me .qp { color: #ffd23f; }
+  .qt-row.pole .qp { color: #ffd23f; }
+  .qt-row .dot { margin-right: 0; flex: none; }
+  #btn-quali-action { position: absolute; z-index: 7; left: 50%; transform: translateX(-50%);
+    bottom: calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    min-height: 50px; padding: 10px 26px; border-radius: 999px; border: 1px solid rgba(255,210,63,.65);
+    background: rgba(13,18,26,.88); color: #ffd23f; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 21px; letter-spacing: .04em; backdrop-filter: blur(6px);
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); white-space: nowrap; }
+  #btn-quali-action[hidden] { display: none; }
+  #btn-quali-action:active { transform: translateX(-50%) scale(.96); }
+  body.touch #btn-quali-action { bottom: calc(202px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  body.in-menu #quali-tower, body.in-menu #btn-quali-action { display: none !important; }
+  table.results tr.pole td { background: rgba(255,210,63,.20); }
+  table.results tr.me.pole td { background: rgba(255,210,63,.30); }
+  .pole-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px;
+    background: #ffd23f; color: #191204; font-size: 11px; font-weight: 800; letter-spacing: .08em; vertical-align: 2px; }
+  .grid-sub { color: #c3d0df; font-size: 15px; margin-top: 4px; }
+
   #top-btns { top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: auto; }
   .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16);
     background: rgba(13,18,26,.78); color: #eef4fb; font-size: 19px; display: grid; place-items: center; backdrop-filter: blur(6px); }
@@ -169,6 +200,12 @@
     #times { min-width: 132px; padding: 6px 11px; }
     #times .t { font-size: 21px; }
     #pos-box .pos { font-size: 34px; }
+    #quali-tower { top: 100px; left: 10px; width: 182px; padding: 8px 9px 6px; }
+    .qt-row { font-size: 12.5px; padding: 2px 4px; gap: 5px; }
+    .qt-row .qp { width: 16px; font-size: 15px; }
+    .qt-row .qg { width: 46px; font-size: 11px; }
+    #btn-quali-action { bottom: calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size: 19px; }
+    body.touch #btn-quali-action { bottom: calc(202px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #lap-box .lap { font-size: 23px; }
     #top-btns { top: auto; bottom: calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     .panel { padding: 20px 20px 18px; }
@@ -189,15 +226,15 @@
 
   <!-- HUD -->
   <div class="hud" id="hud-left">
-    <div class="chip" id="pos-box"><div class="pos" id="hud-pos">8<small>/8</small></div><div class="lbl">Posição</div></div>
-    <div class="chip" id="lap-box"><div class="lbl">Volta</div><div class="lap" id="hud-lap">1</div></div>
+    <div class="chip" id="pos-box"><div class="pos" id="hud-pos">8<small>/8</small></div><div class="lbl" id="hud-pos-lbl">Posição</div></div>
+    <div class="chip" id="lap-box"><div class="lbl" id="hud-lap-lbl">Volta</div><div class="lap" id="hud-lap">1</div></div>
   </div>
   <div class="hud" id="hud-right">
     <canvas class="chip" id="minimap" width="296" height="236" aria-hidden="true"></canvas>
     <div class="chip" id="times">
       <div class="lbl" id="hud-time-lbl">Tempo restante</div>
       <div class="t" id="hud-time">5:00</div>
-      <div class="sub">Tempo de corrida <span id="hud-elapsed">0:00</span></div>
+      <div class="sub"><span id="hud-elapsed-lbl">Tempo de corrida</span> <span id="hud-elapsed">0:00</span></div>
       <div class="sub">Volta atual <span id="hud-laptime">0:00.000</span></div>
       <div class="sub">Melhor volta <b id="hud-best">—</b></div>
     </div>
@@ -212,6 +249,11 @@
     <div class="unit">KM/H</div>
     <div class="bar"><i id="speed-fill"></i></div>
   </div>
+  <div class="hud chip" id="quali-tower" hidden>
+    <div class="qt-head"><span class="qt-title">Tomada de tempo</span><span class="qt-clock" id="qt-clock">2:00</span></div>
+    <div id="qt-rows"></div>
+  </div>
+  <button id="btn-quali-action" hidden>Pular classificação</button>
   <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
   <div class="hud" id="banner"></div>
   <div class="hud" id="toast"></div>
@@ -236,7 +278,7 @@
       <div class="checker"></div>
       <div class="kicker" id="menu-kicker">Escola de Kart · Etapa 2</div>
       <h1 class="title">Kart <span class="gp">School</span></h1>
-      <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Você larga em último contra 7 adversários — na raça, sem impulso.</p>
+      <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.</p>
 
       <div class="field-lbl">Pista</div>
       <div class="tracks" id="tracks">
@@ -269,8 +311,10 @@
         <button data-duration="600" aria-pressed="false">10 min</button>
       </div>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
+      <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação.</p>
 
       <button class="btn-start" id="btn-start">🏁 LARGAR!</button>
+      <button class="btn-ghost" id="btn-start-skip">Pular classificação — largar em último</button>
 
       <div class="controls">
         <div><kbd>↑</kbd> <kbd>W</kbd> acelerar · <kbd>↓</kbd> <kbd>S</kbd> frear</div>
@@ -295,6 +339,23 @@
       <button class="btn-start" id="btn-resume">Continuar</button>
       <button class="btn-ghost" id="btn-pause-restart">Reiniciar corrida</button>
       <button class="btn-ghost" id="btn-pause-menu">Voltar ao menu</button>
+    </div>
+  </div>
+
+  <!-- Grid de largada -->
+  <div class="overlay" id="grid" hidden>
+    <div class="panel">
+      <div class="checker"></div>
+      <div class="kicker">Tomada de tempo · resultado</div>
+      <h2 class="panel-title">Grid de largada</h2>
+      <p class="grid-sub" id="grid-sub"></p>
+      <table class="results">
+        <thead><tr><th>Pos</th><th>Piloto</th><th class="r">Melhor volta</th><th class="r">Diferença</th></tr></thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+      <button class="btn-start" id="btn-grid-start">🏁 Ir para a largada</button>
+      <button class="btn-ghost" id="btn-grid-retry">Refazer classificação</button>
+      <button class="btn-ghost" id="btn-grid-menu">Voltar ao menu</button>
     </div>
   </div>
 
@@ -345,7 +406,7 @@ function normToWorld(p) { return [(p[0] - 50) * GRANJA_SCALE, (p[1] - 27.5) * GR
 var TRACKS = {
   granja: {
     name: "Granja Viana", kicker: "Escola de Kart · Etapa 2", gantry: "GRANJA VIANA",
-    tagline: "O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Você larga em último contra 7 adversários — na raça, sem impulso.",
+    tagline: "O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
     ctrl: GRANJA_NORM.map(normToWorld),
     half: 82, barrier: 118, tireOff: 124, samples: 2600,
     startAnchor: normToWorld([32.6, 1.1]),          // largada na reta principal, sentido leste
@@ -356,7 +417,7 @@ var TRACKS = {
   },
   escola: {
     name: "Pista da Escola", kicker: "Escola de Kart · Etapa 1", gantry: "KART SCHOOL",
-    tagline: "Sua primeira aula na pista: você larga em último contra 7 adversários. Faça as curvas no drift, ultrapasse os adversários e chegue em primeiro.",
+    tagline: "Sua primeira aula na pista: classificação primeiro, depois a corrida contra 7 adversários. Faça as curvas no drift, ultrapasse e chegue em primeiro.",
     ctrl: [
       [-900,500],[-400,560],[200,560],[700,480],[950,250],[900,-50],
       [650,-180],[700,-500],[400,-720],[-50,-650],[-350,-800],[-750,-650],
@@ -494,7 +555,7 @@ var AI_DEFS = [
   { name: "Valen", color: 7, skill: 0.924 }
 ];
 
-var state = "menu";           // menu | countdown | racing | paused | finished
+var state = "menu";           // menu | quali | grid | countdown | racing | paused | finished
 var pausedFrom = "racing";
 var playerColor = 0, difficulty = 0.95, raceDurationSec = 300;
 var timeExpired = false, flagShown = false, finalLineTotal = null, warnedMinute = false, finishWaitT = 0;
@@ -502,6 +563,9 @@ var karts = [], player = null;
 var raceTime = 0, countdownT = 0, countdownStep = -1, finishTimer = -1;
 var lapStart = 0, bestLap = null, lastLapMs = null, playerFinishMs = null, playerFinalPos = null;
 var particles = [], skids = [], shake = 0, zoomSmooth = 1, camAngle = 0;
+var quali = null;             // sessão de tomada de tempo em andamento
+var gridOrderNames = null;    // ordem do grid (nomes), definida pela classificação
+var playerGridPos = 8;
 var keys = {}, touch = { left: false, right: false, gas: false, brake: false };
 
 function makeKart(name, colorIdx, isPlayer, skill) {
@@ -516,15 +580,24 @@ function makeKart(name, colorIdx, isPlayer, skill) {
   };
 }
 
-function resetGrid() {
+function defaultGridOrder() {
+  return AI_DEFS.map(function (d) { return d.name; }).concat(["Você"]);
+}
+function resetGrid(orderNames) {
+  var names = orderNames || defaultGridOrder();
+  gridOrderNames = names.slice();
+  playerGridPos = names.indexOf("Você") + 1;
   karts = [];
-  var order = AI_DEFS.slice();
-  for (var i = 0; i < order.length; i++) karts.push(makeKart(order[i].name, order[i].color, false, order[i].skill));
-  player = makeKart("Você", playerColor, true, 1);
-  karts.push(player);
+  names.forEach(function (name) {
+    if (name === "Você") { player = makeKart("Você", playerColor, true, 1); karts.push(player); }
+    else {
+      var def = AI_DEFS.filter(function (d) { return d.name === name; })[0];
+      karts.push(makeKart(def.name, def.color, false, def.skill));
+    }
+  });
   for (var k = 0; k < karts.length; k++) {
-    var kart = karts[k], row = Math.floor(k / 2), lane = (k % 2 === 0) ? -42 : 42;
-    kart.s = -70 - row * 58 - (kart.isPlayer ? 20 : 0);
+    var kart = karts[k], lane = (k % 2 === 0) ? -42 : 42;
+    kart.s = -70 - k * 38;   // grid escalonado: cada posição um pouco atrás da anterior
     kart.lane = kart.laneTarget = lane;
     kart.total = kart.s;
     var p = pointAt(kart.s);
@@ -588,7 +661,7 @@ function jingle(notes) {
 }
 function updateAudio() {
   if (!AC) return;
-  var active = (state === "racing" || state === "countdown" || state === "finished") && !muted;
+  var active = (state === "racing" || state === "countdown" || state === "finished" || state === "quali") && !muted;
   var fwd = player ? Math.abs(player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) : 0;
   var rev = (keys.ArrowUp || keys.KeyW || touch.gas) && state === "countdown" ? 160 : 0;
   var freq = 65 + fwd * 0.34 + rev;
@@ -603,7 +676,10 @@ window.addEventListener("keydown", function (e) {
   if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0) e.preventDefault();
   keys[e.code] = true;
   if ((e.code === "KeyP" || e.code === "Escape")) togglePause();
-  if (e.code === "KeyR" && (state === "racing" || state === "finished")) startRace();
+  if (e.code === "KeyR" && (state === "racing" || state === "finished" || state === "quali")) restartCurrent();
+  if ((e.code === "Enter" || e.code === "Space") && state === "grid") {
+    e.preventDefault(); startRaceFromGrid(gridOrderNames);
+  }
   if ((e.code === "Enter" || e.code === "Space") && state === "finished" && $("finish").hidden) {
     e.preventDefault(); showResults();
   }
@@ -652,6 +728,7 @@ function nearestOnTrack(kart) {
   var a = pts[best], b = pts[(best + 1) % N];
   kart.tangent = Math.atan2(b[1]-a[1], b[0]-a[0]);
   kart.offTrack = kart.distCenter > HALF + 6;
+  kart.laneApprox = (kart.x - a[0]) * -Math.sin(kart.tangent) + (kart.y - a[1]) * Math.cos(kart.tangent);
   return a;
 }
 
@@ -738,7 +815,7 @@ function updateAI(dt, demo) {
     var a1 = pointAt(k.s + 50).ang, a2 = pointAt(k.s + 210).ang;
     var curve = Math.abs(angDiff(a2, a1));
     var base = demo ? 350 : AI_MAX * k.skill * difficulty;
-    if (!demo) { // efeito elástico leve para manter a disputa
+    if (!demo && state !== "quali") { // efeito elástico leve para manter a disputa
       var gap = k.total - player.total;
       if (gap > 900) base *= 0.965; else if (gap < -900) base *= 1.03;
     }
@@ -758,8 +835,9 @@ function updateAI(dt, demo) {
     for (var j = 0; j < karts.length; j++) {
       var o = karts[j]; if (o === k) continue;
       var ds = o.total - k.total;
-      if (ds > 8 && ds < 95 && Math.abs(o.lane - k.lane) < 34 && !o.isPlayer)
-        k.laneTarget = clamp(k.lane + (k.lane <= o.lane ? -46 : 46), -60, 60);
+      var oLane = o.isPlayer ? (o.laneApprox || 0) : o.lane;
+      if (ds > 8 && ds < 95 && Math.abs(oLane - k.lane) < 34 && (!o.isPlayer || state === "quali"))
+        k.laneTarget = clamp(k.lane + (k.lane <= oLane ? -46 : 46), -60, 60);
     }
     k.lane += clamp(k.laneTarget - k.lane, -46 * dt, 46 * dt);
     var p = pointAt(k.s);
@@ -822,30 +900,245 @@ function showToast(txt, ms) {
   toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, ms || 1600);
 }
 
-function startRace() {
+function hideOverlays() {
+  $("menu").hidden = true; $("pause").hidden = true;
+  $("finish").hidden = true; $("grid").hidden = true;
+}
+function startRaceFromGrid(orderNames) {
   initAudio();
+  quali = null;
   document.body.classList.remove("in-menu");
-  $("menu").hidden = true; $("pause").hidden = true; $("finish").hidden = true;
-  resetGrid();
+  hideOverlays();
+  $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
+  resetGrid(orderNames || defaultGridOrder());
   state = "countdown"; countdownT = 0; countdownStep = -1;
-  showToast("🏁 " + currentDef.name + " · corrida de " + Math.round(raceDurationSec / 60) + " min");
+  showToast("🏁 " + currentDef.name + " · corrida de " + Math.round(raceDurationSec / 60) +
+    " min · você larga em " + playerGridPos + "º", 2600);
+}
+function startEvent(skipQuali) {
+  if (skipQuali) startRaceFromGrid(defaultGridOrder());
+  else startQuali();
+}
+function restartCurrent() {
+  if (state === "quali" || (state === "paused" && pausedFrom === "quali")) startQuali();
+  else if (state !== "menu") startRaceFromGrid(gridOrderNames);
 }
 function toMenu() {
-  state = "menu";
+  state = "menu"; quali = null;
   document.body.classList.add("in-menu");
-  $("pause").hidden = true; $("finish").hidden = true; $("menu").hidden = false;
+  hideOverlays(); $("menu").hidden = false;
+  $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   hideBanner(); demoSetup();
 }
 function togglePause() {
-  if (state === "racing" || state === "countdown") {
-    pausedFrom = state; state = "paused"; $("pause").hidden = false;
+  if (state === "racing" || state === "countdown" || state === "quali") {
+    pausedFrom = state; state = "paused";
+    $("btn-pause-restart").textContent = pausedFrom === "quali" ? "Reiniciar classificação" : "Reiniciar corrida";
+    $("pause").hidden = false;
   } else if (state === "paused") {
     state = pausedFrom; $("pause").hidden = true;
   }
 }
 document.addEventListener("visibilitychange", function () {
-  if (document.hidden && (state === "racing" || state === "countdown")) togglePause();
+  if (document.hidden && (state === "racing" || state === "countdown" || state === "quali")) togglePause();
 });
+
+/* ================= Tomada de tempo (classificação) =================
+   Sessão curta de pista livre antes da corrida: vale a melhor volta.
+   Os tempos dos adversários são simulados a partir do ritmo real da IA
+   na pista/dificuldade escolhidas e vão aparecendo na torre conforme a
+   sessão avança, melhorando volta a volta. */
+function simulateLapMs(baseSpeed) {
+  var sPos = 0, speed = baseSpeed * 0.78, t = 0, dt = 0.05;
+  while (sPos < TRACK_LEN && t < 240) {
+    var curve = Math.abs(angDiff(pointAt(sPos + 210).ang, pointAt(sPos + 50).ang));
+    var target = baseSpeed * clamp(1 - curve * 0.52, 0.40, 1);
+    var rate = speed < target ? 300 : 620;
+    speed += clamp(target - speed, -rate * dt, rate * dt);
+    sPos += speed * dt; t += dt;
+  }
+  return t * 1000;
+}
+function qualiDurationSec() { return currentTrack === "granja" ? 120 : 90; }
+
+function startQuali() {
+  initAudio();
+  document.body.classList.remove("in-menu");
+  hideOverlays();
+  resetGrid(defaultGridOrder());
+  var duration = qualiDurationSec();
+  quali = {
+    time: 0, duration: duration, expired: false,
+    lapStartMs: null, bestMs: null, laps: 0, towerSig: "",
+    minLapMs: simulateLapMs(PLAYER_MAX) * 0.62,
+    ai: AI_DEFS.map(function (def) {
+      var finalMs = simulateLapMs(AI_MAX * def.skill * difficulty) * (0.992 + Math.random() * 0.016);
+      return {
+        name: def.name, color: COLORS[def.color], finalMs: finalMs, bestMs: null,
+        stage: 0, nextAt: (finalMs / 1000) * (0.45 + Math.random() * 0.45)
+      };
+    })
+  };
+  // jogador entra na pista antes da linha; adversários já circulando, espaçados
+  player.s = player.total = -320; player.lane = player.laneTarget = 0;
+  player.vx = player.vy = 0; player.speed = 0;
+  var pp = pointAt(player.s);
+  player.x = pp.x; player.y = pp.y; player.angle = pp.ang; player.nearIdx = pp.idx;
+  player.tangent = pp.ang; player.laneApprox = 0;
+  var aiIdx = 0;
+  karts.forEach(function (k) {
+    if (k.isPlayer) return;
+    aiIdx++;
+    k.s = k.total = aiIdx * (TRACK_LEN / 8) + 140;
+    k.lane = k.laneTarget = (aiIdx % 2 === 0) ? -40 : 40;
+    k.speed = AI_MAX * k.skill * difficulty * 0.8;
+    var p = pointAt(k.s);
+    k.x = p.x + p.nx * k.lane; k.y = p.y + p.ny * k.lane; k.angle = p.ang; k.nearIdx = p.idx;
+  });
+  camAngle = player.angle;
+  raceTime = 0; lapStart = 0; bestLap = null; lastLapMs = null;
+  state = "quali";
+  $("quali-tower").hidden = false;
+  var actionBtn = $("btn-quali-action");
+  actionBtn.hidden = false; actionBtn.textContent = "Pular classificação";
+  showBanner("CLASSIFICAÇÃO", "#ffd23f", true, 1500);
+  showToast("⏱ Tomada de tempo — vale a melhor volta!", 3400);
+  beep(660, 0.2, 0.15, "triangle");
+  updateHUD(true);
+}
+function qualiEntries() {
+  var entries = quali.ai.map(function (a) {
+    return { name: a.name, color: a.color, bestMs: a.bestMs, isPlayer: false };
+  });
+  entries.push({ name: "Você", color: player.color, bestMs: quali.bestMs, isPlayer: true });
+  entries.sort(function (a, b) {
+    if (a.bestMs != null && b.bestMs != null) return a.bestMs - b.bestMs;
+    if (a.bestMs != null) return -1;
+    if (b.bestMs != null) return 1;
+    return (a.isPlayer ? 1 : 0) - (b.isPlayer ? 1 : 0);
+  });
+  return entries;
+}
+function qualiPlayerPos() {
+  var pos = 1;
+  quali.ai.forEach(function (a) {
+    if (a.bestMs != null && (quali.bestMs == null || a.bestMs < quali.bestMs)) pos++;
+  });
+  return pos;
+}
+function updateQualiTower() {
+  var entries = qualiEntries();
+  var sig = entries.map(function (e) { return e.name + ":" + (e.bestMs == null ? "-" : Math.round(e.bestMs)); }).join("|") +
+    "@" + Math.ceil(Math.max(0, quali.duration - quali.time));
+  if (sig === quali.towerSig) return;
+  quali.towerSig = sig;
+  $("qt-clock").textContent = quali.expired ? "ÚLTIMA VOLTA" : fmtClock(Math.ceil(Math.max(0, quali.duration - quali.time)));
+  var leaderMs = entries[0].bestMs;
+  $("qt-rows").innerHTML = entries.map(function (e, i) {
+    var gap = e.bestMs == null ? "" :
+      (i === 0 ? "POLE" : "+" + ((e.bestMs - leaderMs) / 1000).toFixed(3));
+    return "<div class='qt-row" + (e.isPlayer ? " me" : "") + (i === 0 && e.bestMs != null ? " pole" : "") + "'>" +
+      "<span class='qp'>" + (e.bestMs != null ? (i + 1) : "–") + "</span>" +
+      "<span class='dot' style='background:" + e.color.body + "'></span>" +
+      "<span class='qn'>" + e.name + "</span>" +
+      "<span class='qt'>" + (e.bestMs != null ? fmtTime(e.bestMs) : "—") + "</span>" +
+      "<span class='qg'>" + gap + "</span></div>";
+  }).join("");
+}
+function updateQuali(dt) {
+  quali.time += dt;
+  var prevTotal = player.total;
+  updateAI(dt, false);
+  updatePlayer(dt, input(), false);
+  var nowMs = quali.time * 1000;
+
+  // tempos dos adversários aparecendo e melhorando durante a sessão
+  quali.ai.forEach(function (a) {
+    while (quali.time >= a.nextAt) {
+      var extra = [0.018, 0.007, 0.002, 0][Math.min(a.stage, 3)] + Math.random() * 0.004;
+      var candidate = a.finalMs * (1 + extra);
+      if (a.bestMs == null || candidate < a.bestMs) a.bestMs = candidate;
+      a.stage++;
+      a.nextAt += (a.finalMs / 1000) * (0.97 + Math.random() * 0.06);
+    }
+  });
+
+  // cruzamento da linha de largada/chegada
+  if (Math.floor(player.total / TRACK_LEN) > Math.floor(prevTotal / TRACK_LEN) &&
+      player.total >= (quali.lapStartMs == null ? 0 : (quali.laps + 1) * TRACK_LEN) - 5) {
+    if (quali.lapStartMs == null) {
+      quali.lapStartMs = nowMs;
+      showToast("⏱ Volta valendo — pé embaixo!", 1800);
+    } else {
+      var lapMs = nowMs - quali.lapStartMs;
+      if (lapMs < quali.minLapMs) return;   // cruzamento inválido, volta continua
+      quali.lapStartMs = nowMs;
+      quali.laps++;
+      lastLapMs = lapMs;
+      if (quali.bestMs == null || lapMs < quali.bestMs) {
+        quali.bestMs = lapMs;
+        $("btn-quali-action").textContent = "Encerrar e ver o grid";
+        showToast("⚡ Melhor volta " + fmtTime(lapMs) + " · P" + qualiPlayerPos() + " provisório", 2600);
+        beep(990, 0.2, 0.15, "triangle");
+      } else {
+        showToast("Volta " + fmtTime(lapMs) + " · melhor " + fmtTime(quali.bestMs), 2200);
+        beep(760, 0.15, 0.11, "triangle");
+      }
+      if (quali.expired || quali.time >= quali.duration) { endQuali(); return; }
+    }
+  }
+
+  if (!quali.expired && quali.time >= quali.duration) {
+    if (quali.lapStartMs == null) { endQuali(); return; }
+    quali.expired = true;
+    showBanner("ÚLTIMA VOLTA", "#ffd23f", true, 1800);
+    showToast("⏱ Tempo da sessão esgotado — complete a volta!", 2800);
+    beep(990, 0.22, 0.16, "triangle");
+  } else if (quali.expired && quali.time > quali.duration + 75) {
+    endQuali();
+  }
+}
+function endQuali() {
+  // quem ainda estava em volta fecha a sessão com o tempo que vinha fazendo
+  quali.ai.forEach(function (a) {
+    var closing = a.finalMs * (1.002 + Math.random() * 0.006);
+    if (a.bestMs == null || closing < a.bestMs) a.bestMs = closing;
+  });
+  var entries = qualiEntries();
+  var order = entries.map(function (e) { return e.name; });
+  var pole = entries[0];
+  var myPos = order.indexOf("Você") + 1;
+  state = "grid";
+  document.body.classList.add("in-menu");   // esconde HUD/controles atrás do painel
+  $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
+  hideOverlays();
+  resetGrid(order);                          // karts já posicionados no grid atrás do painel
+  $("grid-sub").textContent = currentDef.name + " · pole de " +
+    (pole.isPlayer ? "você" : pole.name) + " com " + fmtTime(pole.bestMs) +
+    " · você larga em " + myPos + "º";
+  $("grid-body").innerHTML = entries.map(function (e, i) {
+    var gap = e.bestMs == null ? "sem tempo" :
+      (i === 0 ? "—" : "+" + ((e.bestMs - pole.bestMs) / 1000).toFixed(3));
+    return "<tr class='" + (e.isPlayer ? "me " : "") + (i === 0 ? "pole" : "") + "'>" +
+      "<td class='p'>" + (i + 1) + "º</td>" +
+      "<td><span class='dot' style='background:" + e.color.body + "'></span>" + e.name +
+      (i === 0 ? "<span class='pole-badge'>POLE</span>" : "") + "</td>" +
+      "<td class='t b'>" + fmtTime(e.bestMs) + "</td>" +
+      "<td class='t'>" + gap + "</td></tr>";
+  }).join("");
+  $("grid").hidden = false;
+  hideBanner();
+  jingle(myPos === 1 ? [523, 659, 784, 1047] : [440, 554, 659]);
+}
+function qualiAction() {
+  if (state !== "quali" || !quali) return;
+  if (quali.bestMs == null) {
+    startRaceFromGrid(defaultGridOrder());
+    showToast("Classificação pulada — você larga em último", 2400);
+  } else {
+    endQuali();
+  }
+}
 
 /* Corrida por tempo, como no regulamento: quando o relógio zera, o líder
    completa a volta em andamento; a primeira passagem pela linha depois
@@ -924,7 +1217,7 @@ function showResults() {
   $("finish-pos").textContent = playerFinalPos + "º";
   $("finish-kicker").textContent = playerFinalPos === 1 ? "🏆 Você venceu!" :
     playerFinalPos <= 3 ? "🏅 Pódio!" : "Fim de corrida";
-  $("finish-sub").textContent = "Corrida de " + Math.round(raceDurationSec / 60) + " min · " +
+  $("finish-sub").textContent = "Largou em " + playerGridPos + "º · Corrida de " + Math.round(raceDurationSec / 60) + " min · " +
     player.lapsCompleted + (player.lapsCompleted === 1 ? " volta" : " voltas") + " · Tempo total " + fmtTime(playerFinishMs) +
     " · Melhor volta " + fmtTime(bestLap);
   var html = "";
@@ -1187,7 +1480,11 @@ function render() {
 
   // karts (adversários primeiro, jogador por cima)
   var sorted = karts.slice().sort(function (a, b) { return (a.isPlayer ? 1 : 0) - (b.isPlayer ? 1 : 0); });
-  sorted.forEach(drawKart);
+  sorted.forEach(function (k) {
+    ctx.globalAlpha = (state === "quali" && !k.isPlayer) ? 0.55 : 1;
+    drawKart(k);
+    ctx.globalAlpha = 1;
+  });
   // seta sobre o jogador
   if (state !== "menu") {
     ctx.save(); ctx.translate(player.x, player.y); ctx.rotate(player.angle);
@@ -1229,35 +1526,62 @@ function drawMinimap() {
 /* ============================== HUD ============================== */
 function updateHUD(force) {
   if (!player) return;
-  var pos = playerFinalPos != null && state === "finished" ? playerFinalPos : playerPosition();
-  $("hud-pos").innerHTML = pos + "<small>/8</small>";
-  var lap = playerFinishMs != null ? Math.max(1, player.lapsCompleted)
-    : Math.max(1, Math.floor(player.total / TRACK_LEN) + 1);
-  $("hud-lap").textContent = lap;
-  var remaining = raceDurationSec - raceTime;
   var timeEl = $("hud-time"), timeLbl = $("hud-time-lbl");
-  if (playerFinishMs != null) {
-    timeLbl.textContent = "Seu tempo";
-    timeEl.textContent = fmtTime(playerFinishMs);
-    timeEl.style.fontSize = ""; timeEl.style.color = "";
-  } else if (timeExpired) {
-    timeLbl.textContent = "Bandeirada";
-    timeEl.textContent = "ÚLTIMA VOLTA";
-    timeEl.style.fontSize = "23px"; timeEl.style.color = "#ffd23f";
+  if ((state === "quali" || (state === "paused" && pausedFrom === "quali")) && quali) {
+    $("hud-pos").innerHTML = (quali.bestMs != null ? qualiPlayerPos() : "–") + "<small>/8</small>";
+    $("hud-pos-lbl").textContent = "Pos. provisória";
+    $("hud-lap-lbl").textContent = "Volta";
+    $("hud-lap").textContent = quali.lapStartMs == null ? "—" : (quali.laps + 1);
+    var qRemaining = quali.duration - quali.time;
+    if (quali.expired) {
+      timeLbl.textContent = "Classificação";
+      timeEl.textContent = "ÚLTIMA VOLTA";
+      timeEl.style.fontSize = "23px"; timeEl.style.color = "#ffd23f";
+    } else {
+      timeLbl.textContent = "Classificação";
+      timeEl.textContent = fmtClock(Math.ceil(Math.max(0, qRemaining)));
+      timeEl.style.fontSize = "";
+      timeEl.style.color = qRemaining <= 15 ? "#ff6b6b" : "";
+    }
+    $("hud-elapsed-lbl").textContent = "Sessão";
+    $("hud-elapsed").textContent = fmtClock(Math.floor(quali.time));
+    $("hud-laptime").textContent = quali.lapStartMs == null ? "saída"
+      : fmtTime(Math.max(0, quali.time * 1000 - quali.lapStartMs));
+    $("hud-best").textContent = quali.bestMs != null ? fmtTime(quali.bestMs) : "—";
+    updateQualiTower();
   } else {
-    timeLbl.textContent = "Tempo restante";
-    timeEl.textContent = fmtClock(Math.ceil(remaining));
-    timeEl.style.fontSize = "";
-    timeEl.style.color = remaining <= 30 ? "#ff6b6b" : "";
+    var pos = playerFinalPos != null && state === "finished" ? playerFinalPos : playerPosition();
+    $("hud-pos").innerHTML = pos + "<small>/8</small>";
+    $("hud-pos-lbl").textContent = "Posição";
+    $("hud-lap-lbl").textContent = "Volta";
+    var lap = playerFinishMs != null ? Math.max(1, player.lapsCompleted)
+      : Math.max(1, Math.floor(player.total / TRACK_LEN) + 1);
+    $("hud-lap").textContent = lap;
+    var remaining = raceDurationSec - raceTime;
+    if (playerFinishMs != null) {
+      timeLbl.textContent = "Seu tempo";
+      timeEl.textContent = fmtTime(playerFinishMs);
+      timeEl.style.fontSize = ""; timeEl.style.color = "";
+    } else if (timeExpired) {
+      timeLbl.textContent = "Bandeirada";
+      timeEl.textContent = "ÚLTIMA VOLTA";
+      timeEl.style.fontSize = "23px"; timeEl.style.color = "#ffd23f";
+    } else {
+      timeLbl.textContent = "Tempo restante";
+      timeEl.textContent = fmtClock(Math.ceil(remaining));
+      timeEl.style.fontSize = "";
+      timeEl.style.color = remaining <= 30 ? "#ff6b6b" : "";
+    }
+    $("hud-elapsed-lbl").textContent = "Tempo de corrida";
+    $("hud-elapsed").textContent = fmtClock(Math.floor(raceTime));
+    $("hud-laptime").textContent = playerFinishMs != null && lastLapMs != null
+      ? fmtTime(lastLapMs) : fmtTime(Math.max(0, raceTime * 1000 - lapStart));
+    $("hud-best").textContent = bestLap != null ? fmtTime(bestLap) : "—";
   }
-  $("hud-elapsed").textContent = fmtClock(Math.floor(raceTime));
-  $("hud-laptime").textContent = playerFinishMs != null && lastLapMs != null
-    ? fmtTime(lastLapMs) : fmtTime(Math.max(0, raceTime * 1000 - lapStart));
-  $("hud-best").textContent = bestLap != null ? fmtTime(bestLap) : "—";
   var kmh = Math.round(Math.abs(player.speed) * 0.24);
   $("hud-speed").textContent = kmh;
   $("speed-fill").style.width = clamp(kmh / 140 * 100, 0, 100) + "%";
-  var wrong = state === "racing" &&
+  var wrong = (state === "racing" || state === "quali") &&
     (player.vx * Math.cos(player.tangent) + player.vy * Math.sin(player.tangent)) < -130;
   $("wrongway").style.display = wrong ? "block" : "none";
   drawMinimap();
@@ -1284,6 +1608,8 @@ function frame(ts) {
       state = "racing"; raceTime = 0; lapStart = 0;
       showBanner("VAI!", "#37d67a", false, 750); beep(880, 0.45, 0.2, "square");
     }
+  } else if (state === "quali") {
+    updateQuali(dt);
   } else if (state === "racing") {
     raceTime += dt;
     var prevTotals = karts.map(function (k) { return k.total; });
@@ -1412,17 +1738,22 @@ seg("seg-duration", "data-duration", function (v) { raceDurationSec = v; });
 canvas.addEventListener("pointerdown", function () {
   if (state === "finished" && $("finish").hidden) showResults();
 });
-$("btn-start").addEventListener("click", startRace);
-$("btn-again").addEventListener("click", startRace);
+$("btn-start").addEventListener("click", function () { startEvent(false); });
+$("btn-start-skip").addEventListener("click", function () { startEvent(true); });
+$("btn-quali-action").addEventListener("click", qualiAction);
+$("btn-grid-start").addEventListener("click", function () { startRaceFromGrid(gridOrderNames); });
+$("btn-grid-retry").addEventListener("click", startQuali);
+$("btn-grid-menu").addEventListener("click", toMenu);
+$("btn-again").addEventListener("click", function () { startEvent(false); });
 $("btn-finish-menu").addEventListener("click", toMenu);
 $("btn-pause-menu").addEventListener("click", toMenu);
 $("btn-resume").addEventListener("click", togglePause);
-$("btn-pause-restart").addEventListener("click", startRace);
+$("btn-pause-restart").addEventListener("click", restartCurrent);
 $("btn-pause").addEventListener("click", function () {
-  if (state === "racing" || state === "countdown" || state === "paused") togglePause();
+  if (state === "racing" || state === "countdown" || state === "quali" || state === "paused") togglePause();
 });
 $("btn-restart").addEventListener("click", function () {
-  if (state !== "menu") startRace();
+  if (state !== "menu" && state !== "grid") restartCurrent();
 });
 $("btn-sound").addEventListener("click", function () {
   muted = !muted;
