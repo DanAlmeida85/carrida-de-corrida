@@ -1,4 +1,4 @@
-# Kart School — Escola de Kart — Kart School 🏎️
+# Kart School — Escola de Kart 🏎️
 
 Site de jogos de corrida para jogar direto no navegador, em código aberto.
 Começamos pelo kart e vamos evoluindo por etapas, do inicial ao avançado.
