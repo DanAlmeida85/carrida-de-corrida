@@ -56,12 +56,6 @@
   #speedo .bar i { display: block; height: 100%; width: 0%; border-radius: 3px;
     background: linear-gradient(90deg, #37d67a, #ffd23f 65%, #ff4747); transition: width .08s linear; }
 
-  #turbo-box { left: 16px; bottom: 16px; padding: 10px 14px; width: 190px; }
-  #turbo-box .lbl { font-size: 11px; letter-spacing: .16em; font-weight: 700; color: #9fb0c3; display: flex; justify-content: space-between; }
-  #turbo-box .lbl span:last-child { color: #67e8f9; letter-spacing: 0; }
-  #turbo-track { height: 10px; border-radius: 5px; background: rgba(255,255,255,.14); margin-top: 6px; overflow: hidden; }
-  #turbo-fill { height: 100%; width: 0%; border-radius: 5px; background: linear-gradient(90deg, #0ea5e9, #67e8f9); }
-  #turbo-box.ready { border-color: rgba(103,232,249,.75); box-shadow: 0 0 18px rgba(56,189,248,.45); }
 
   #top-btns { top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: auto; }
   .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16);
@@ -91,7 +85,6 @@
   body.touch #touch { display: flex; }
   body.touch #speedo { bottom: auto; top: 196px; width: 96px; height: 96px; }
   body.touch #speedo .kmh { font-size: 34px; }
-  body.touch #turbo-box { display: none; }
   .tgroup { display: flex; gap: 12px; align-items: flex-end; pointer-events: auto; }
   .tbtn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
     background: rgba(13,18,26,.55); color: #fff; font-size: 30px; display: grid; place-items: center;
@@ -101,8 +94,6 @@
   .tbtn.gas.on { background: rgba(34,200,100,.9); color: #fff; }
   .tbtn.brake { background: rgba(200,50,50,.5); font-size: 14px; font-weight: 800; }
   .tbtn.brake.on { background: rgba(230,60,60,.9); color: #fff; }
-  .tbtn.turbo { width: 60px; height: 60px; font-size: 12px; font-weight: 800; background: rgba(14,116,180,.55); }
-  .tbtn.turbo.on { background: rgba(56,189,248,.95); color: #fff; }
   .tcol { display: flex; flex-direction: column; gap: 12px; align-items: center; }
 
   /* ---------- Overlays / menu ---------- */
@@ -200,10 +191,6 @@
     <div class="unit">KM/H</div>
     <div class="bar"><i id="speed-fill"></i></div>
   </div>
-  <div class="hud chip" id="turbo-box">
-    <div class="lbl"><span>TURBO</span><span>Espaço</span></div>
-    <div id="turbo-track"><div id="turbo-fill"></div></div>
-  </div>
   <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
   <div class="hud" id="banner"></div>
   <div class="hud" id="toast"></div>
@@ -216,7 +203,6 @@
     </div>
     <div class="tgroup">
       <div class="tcol">
-        <button class="tbtn turbo" id="t-turbo" aria-label="Usar turbo">TURBO</button>
         <button class="tbtn brake" id="t-brake" aria-label="Frear">FREIO</button>
       </div>
       <button class="tbtn gas" id="t-gas" aria-label="Acelerar">ACELERA</button>
@@ -229,7 +215,7 @@
       <div class="checker"></div>
       <div class="kicker">Escola de Kart · Etapa 1</div>
       <h1 class="title">Kart <span class="gp">School</span></h1>
-      <p class="tagline">Sua primeira aula na pista: você larga em último contra 7 adversários. Faça as curvas no drift para carregar o turbo, pise nas faixas de impulso e chegue em primeiro.</p>
+      <p class="tagline">Sua primeira aula na pista: você larga em último contra 7 adversários. Faça as curvas no drift, ultrapasse os adversários e chegue em primeiro.</p>
 
       <div class="field-lbl">Cor do seu kart</div>
       <div class="swatches" id="swatches"></div>
@@ -252,10 +238,10 @@
       <div class="controls">
         <div><kbd>↑</kbd> <kbd>W</kbd> acelerar · <kbd>↓</kbd> <kbd>S</kbd> frear</div>
         <div><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> virar</div>
-        <div><kbd>Shift</kbd> drift (carrega o turbo)</div>
-        <div><kbd>Espaço</kbd> turbo · <kbd>P</kbd> pausa</div>
+        <div><kbd>Shift</kbd> drift nas curvas</div>
+        <div><kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar</div>
       </div>
-      <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar, frear e soltar o turbo.</p>
+      <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar e frear.</p>
       <div class="roadmap">
         <span>Próximas etapas:</span>
         <span class="soon">Novas pistas</span>
@@ -375,7 +361,6 @@ var trees = [];
   }
 })();
 
-var BOOST_PADS = [ { f: 0.16, lane: -28 }, { f: 0.44, lane: 26 }, { f: 0.70, lane: 0 }, { f: 0.90, lane: -20 } ];
 
 /* ============================== Estado ============================== */
 var canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
@@ -415,7 +400,7 @@ var karts = [], player = null;
 var raceTime = 0, countdownT = 0, countdownStep = -1, finishTimer = -1;
 var lapStart = 0, bestLap = null, lastLapMs = null, playerFinishMs = null, playerFinalPos = null;
 var particles = [], skids = [], shake = 0, zoomSmooth = 1, camAngle = 0;
-var keys = {}, touch = { left: false, right: false, gas: false, brake: false, turbo: false };
+var keys = {}, touch = { left: false, right: false, gas: false, brake: false };
 
 function makeKart(name, colorIdx, isPlayer, skill) {
   return {
@@ -423,7 +408,7 @@ function makeKart(name, colorIdx, isPlayer, skill) {
     x: 0, y: 0, angle: 0, vx: 0, vy: 0, steerVis: 0,
     s: 0, lane: 0, laneTarget: 0, laneTimer: 0, speed: 0,
     total: 0, nearIdx: 0, distCenter: 0, tangent: 0,
-    boostT: 0, turbo: 35, drifting: false, offTrack: false,
+    drifting: false, offTrack: false,
     finishMs: null, bumpT: 0, wobble: Math.random() * 10
   };
 }
@@ -502,7 +487,7 @@ function updateAudio() {
   var active = (state === "racing" || state === "countdown" || state === "finished") && !muted;
   var fwd = player ? Math.abs(player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) : 0;
   var rev = (keys.ArrowUp || keys.KeyW || touch.gas) && state === "countdown" ? 160 : 0;
-  var freq = 65 + fwd * 0.34 + rev + (player && player.boostT > 0 ? 40 : 0);
+  var freq = 65 + fwd * 0.34 + rev;
   engineOsc.frequency.setTargetAtTime(freq, AC.currentTime, 0.05);
   engineOsc._sub.frequency.setTargetAtTime(freq / 2, AC.currentTime, 0.05);
   engineGain.gain.setTargetAtTime(active ? 0.045 : 0, AC.currentTime, 0.08);
@@ -511,7 +496,7 @@ function updateAudio() {
 
 /* ============================== Entrada ============================== */
 window.addEventListener("keydown", function (e) {
-  if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code) >= 0) e.preventDefault();
+  if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0) e.preventDefault();
   keys[e.code] = true;
   if ((e.code === "KeyP" || e.code === "Escape")) togglePause();
   if (e.code === "KeyR" && (state === "racing" || state === "finished")) startRace();
@@ -528,7 +513,7 @@ function bindTouch(id, prop) {
   el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 }
 bindTouch("t-left", "left"); bindTouch("t-right", "right");
-bindTouch("t-gas", "gas"); bindTouch("t-brake", "brake"); bindTouch("t-turbo", "turbo");
+bindTouch("t-gas", "gas"); bindTouch("t-brake", "brake");
 
 function input() {
   return {
@@ -536,8 +521,7 @@ function input() {
     brake: !!(keys.ArrowDown || keys.KeyS || touch.brake),
     left: !!(keys.ArrowLeft || keys.KeyA || touch.left),
     right: !!(keys.ArrowRight || keys.KeyD || touch.right),
-    drift: !!(keys.ShiftLeft || keys.ShiftRight),
-    turbo: !!(keys.Space || touch.turbo)
+    drift: !!(keys.ShiftLeft || keys.ShiftRight)
   };
 }
 
@@ -575,7 +559,7 @@ function updatePlayer(dt, inp, autopilot) {
     var tp = pointAt(k.total + 190);
     var want = Math.atan2(tp.y - k.y, tp.x - k.x);
     var diff = angDiff(want, k.angle);
-    inp = { gas: true, brake: Math.abs(diff) > 0.9, left: diff < -0.06, right: diff > 0.06, drift: false, turbo: false };
+    inp = { gas: true, brake: Math.abs(diff) > 0.9, left: diff < -0.06, right: diff > 0.06, drift: false };
   }
   var fx = Math.cos(k.angle), fy = Math.sin(k.angle);
   var fwd = k.vx * fx + k.vy * fy;
@@ -590,18 +574,11 @@ function updatePlayer(dt, inp, autopilot) {
   k.angle += steer * turn * dt;
   fx = Math.cos(k.angle); fy = Math.sin(k.angle);
 
-  // turbo manual (carregado no drift) e faixas de impulso
-  if (inp.turbo && k.turbo > 25 && k.boostT <= 0 && state === "racing") {
-    k.boostT = 0.9 + k.turbo / 90; k.turbo = 0; beep(880, 0.18, 0.1, "sawtooth");
-    showToast("🔥 TURBO!");
-  }
-  if (drifting) k.turbo = clamp(k.turbo + dt * 26, 0, 100);
-  if (k.boostT > 0) k.boostT -= dt;
 
-  var maxSpeed = PLAYER_MAX + (k.boostT > 0 ? 185 : 0);
+  var maxSpeed = PLAYER_MAX;
   if (k.offTrack) maxSpeed = Math.min(maxSpeed, 250);
   if (inp.gas) {
-    var accel = 400 * (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55) + (k.boostT > 0 ? 320 : 0);
+    var accel = 400 * (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55);
     if (fwd < maxSpeed) fwd += accel * dt;
   } else if (inp.brake) {
     if (fwd > 12) fwd -= 640 * dt;
@@ -633,16 +610,6 @@ function updatePlayer(dt, inp, autopilot) {
   }
   if (k.offTrack && Math.abs(fwd) > 120) shake = Math.max(shake, 1.6);
 
-  // faixas de impulso
-  if (state === "racing" && !k.offTrack) {
-    for (var i = 0; i < BOOST_PADS.length; i++) {
-      var padS = BOOST_PADS[i].f * TRACK_LEN;
-      var ds = Math.abs(wrapS(k.total) - padS); ds = Math.min(ds, TRACK_LEN - ds);
-      if (ds < 46 && Math.abs(k.distCenter * Math.sign((k.x-center[0]) * -Math.sin(k.tangent) + (k.y-center[1]) * Math.cos(k.tangent)) - BOOST_PADS[i].lane) < 52 && k.boostT < 0.4) {
-        k.boostT = 1.15; beep(660, 0.15, 0.1, "sawtooth"); showToast("⚡ IMPULSO!");
-      }
-    }
-  }
 
   // partículas e marcas de pneu
   var rx = k.x - fx * 20, ry = k.y - fy * 20;
@@ -652,10 +619,6 @@ function updatePlayer(dt, inp, autopilot) {
     skids.push({ x: rx, y: ry, a: k.angle, life: 5 });
   } else if (k.offTrack && Math.abs(fwd) > 140) {
     spawnParticle(rx, ry, (Math.random()-0.5)*70, (Math.random()-0.5)*70, 0.6, 8 + Math.random()*7, "rgba(150,120,80,");
-  }
-  if (k.boostT > 0) {
-    spawnParticle(rx, ry, -fx * 260 + (Math.random()-0.5)*60, -fy * 260 + (Math.random()-0.5)*60,
-      0.28, 11 + Math.random()*8, Math.random() < 0.5 ? "rgba(56,189,248," : "rgba(251,146,60,");
   }
   k.speed = fwd;
 }
@@ -673,7 +636,6 @@ function updateAI(dt, demo) {
       if (gap > 900) base *= 0.965; else if (gap < -900) base *= 1.03;
     }
     var target = base * clamp(1 - curve * 0.52, 0.40, 1);
-    if (k.boostT > 0) { target += 150; k.boostT -= dt; }
     if (k.bumpT > 0) { target *= 0.55; k.bumpT -= dt; }
     var rate = k.speed < target ? 300 : 620;
     k.speed += clamp(target - k.speed, -rate * dt, rate * dt);
@@ -703,12 +665,6 @@ function updateAI(dt, demo) {
 
     if (!demo && k.finishMs == null && k.total >= totalLaps * TRACK_LEN) {
       k.finishMs = raceTime * 1000;
-    }
-    // impulso nas faixas
-    if (!demo) for (var b = 0; b < BOOST_PADS.length; b++) {
-      var ds2 = Math.abs(wrapS(k.s) - BOOST_PADS[b].f * TRACK_LEN);
-      ds2 = Math.min(ds2, TRACK_LEN - ds2);
-      if (ds2 < 30 && Math.abs(k.lane - BOOST_PADS[b].lane) < 40) k.boostT = Math.max(k.boostT, 0.9);
     }
   }
 }
@@ -929,7 +885,7 @@ function render() {
   var focus = (state === "menu") ? karts[0] : player;
   camX = focus.x; camY = focus.y;
   var baseZoom = clamp(Math.min(W, H) / 780, 0.5, 1.08);
-  var targetZoom = baseZoom * (player && player.boostT > 0 && state !== "menu" ? 0.9 : 1);
+  var targetZoom = baseZoom;
   zoomSmooth += (targetZoom - zoomSmooth) * 0.06;
   var zoom = zoomSmooth;
   var viewR = Math.hypot(W, H) / 2 / zoom + 260;
@@ -980,24 +936,6 @@ function render() {
   offsetLine(-(HALF - 5), 4, "rgba(255,255,255,.75)", null);
   offsetLine(0, 5, "rgba(255,255,255,.4)", [30, 34]);
 
-  // faixas de impulso
-  var pulse = 0.65 + Math.sin(performance.now() / 160) * 0.35;
-  BOOST_PADS.forEach(function (pad) {
-    var p = pointAt(pad.f * TRACK_LEN);
-    var cx = p.x + p.nx * pad.lane, cy = p.y + p.ny * pad.lane;
-    var dx = cx - camX, dy = cy - camY;
-    if (dx*dx + dy*dy > viewR2) return;
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(p.ang);
-    ctx.fillStyle = "rgba(14,80,120,.85)";
-    ctx.beginPath(); ctx.roundRect(-42, -30, 84, 60, 10); ctx.fill();
-    ctx.fillStyle = "rgba(103,232,249," + pulse + ")";
-    for (var c = -1; c <= 1; c++) {
-      ctx.beginPath();
-      ctx.moveTo(c * 26 - 9, -17); ctx.lineTo(c * 26 + 8, 0); ctx.lineTo(c * 26 - 9, 17);
-      ctx.lineTo(c * 26 - 2, 0); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-  });
 
   // linha de largada quadriculada
   (function () {
@@ -1136,9 +1074,7 @@ function updateHUD(force) {
   $("hud-best").textContent = bestLap != null ? fmtTime(bestLap) : "—";
   var kmh = Math.round(Math.abs(player.speed) * 0.24);
   $("hud-speed").textContent = kmh;
-  $("speed-fill").style.width = clamp(kmh / 175 * 100, 0, 100) + "%";
-  $("turbo-fill").style.width = player.turbo + "%";
-  $("turbo-box").classList.toggle("ready", player.turbo > 25);
+  $("speed-fill").style.width = clamp(kmh / 140 * 100, 0, 100) + "%";
   var wrong = state === "racing" &&
     (player.vx * Math.cos(player.tangent) + player.vy * Math.sin(player.tangent)) < -130;
   $("wrongway").style.display = wrong ? "block" : "none";
