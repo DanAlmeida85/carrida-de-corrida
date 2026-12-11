@@ -415,8 +415,6 @@
     .cat-card { display: grid; grid-template-columns: 118px 1fr; gap: 12px; align-items: center; }
     .cat-name { margin-top: 0; }
     .tracks { grid-template-columns: 1fr 1fr; }
-    .track-card:last-child { grid-column: 1 / -1; }
-    .track-card:last-child canvas { aspect-ratio: 5 / 1.7; }
     .track-card .tname { font-size: 17px; overflow-wrap: break-word; }
     #flag-box { top: 104px; font-size: 16.5px; padding: 7px 14px 7px 10px; border-radius: 18px; }
     body.touch #flag-box { top: auto;
@@ -537,7 +535,7 @@
     .career-save-info { flex: none; text-align: center; }
     .career-weather .cw-temp { font-size: 44px; }
   }
-  .career-stats { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .career-stats { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
   .cstat { padding: 10px 8px 8px; border-radius: 14px; text-align: center;
     background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); }
   .cstat .v { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
@@ -572,6 +570,37 @@
   .cal-round.done b { color: #7ee2a0; }
   .cal-round.now { border-color: #ffd23f; background: rgba(255,210,63,.10); color: #ffe9a3; }
   .cal-round.now b { color: #ffd23f; }
+  .cal-round .cal-event { display: block; font-weight: 700; color: #c3d0df; }
+  .cal-round.now .cal-event { color: #ffe9a3; }
+  .next-round .nr-event { margin-top: 5px; font-size: 15.5px; font-weight: 700; color: #ffd23f; }
+  /* nova carreira: criação do piloto */
+  .btn-new-career { width: 100%; margin-top: 12px; min-height: 54px; padding: 10px 18px; border-radius: 999px;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 23px; letter-spacing: .04em; text-transform: uppercase;
+    background: rgba(255,210,63,.10); color: #ffd23f; border: 2px dashed rgba(255,210,63,.65); }
+  .btn-new-career:hover, .btn-new-career:focus-visible { background: rgba(255,210,63,.18); outline: 3px solid #fff; outline-offset: 2px; }
+  .btn-new-career:active { transform: scale(.98); }
+  .career-create { margin-top: 12px; padding: 16px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255,210,63,.14), rgba(255,255,255,.04) 60%);
+    border: 2px solid rgba(255,210,63,.65); }
+  .career-create[hidden] { display: none; }
+  .career-create .create-title { font-family: "Barlow Condensed", sans-serif; font-style: italic;
+    font-weight: 800; font-size: 32px; line-height: 1; text-transform: uppercase; color: #ffd23f; }
+  .create-warn { margin-top: 10px; padding: 11px 14px; border-radius: 12px; font-size: 15px;
+    font-weight: 700; line-height: 1.45; color: #ffd9d4;
+    background: rgba(217,43,43,.18); border: 1px solid rgba(255,120,110,.65); }
+  .create-warn[hidden] { display: none; }
+  .create-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn-create-confirm { flex: 1 1 260px; min-height: 56px; padding: 10px 20px; border: 0; border-radius: 999px;
+    background: linear-gradient(180deg, #ff5a4e, #d92b2b); color: #fff;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 24px; letter-spacing: .04em; text-transform: uppercase;
+    box-shadow: 0 12px 28px rgba(217,43,43,.45), inset 0 1px 0 rgba(255,255,255,.4); }
+  .btn-create-confirm.armed { background: linear-gradient(180deg, #d92b2b, #8f1414); outline: 3px solid #ffd23f; }
+  .btn-create-confirm:active { transform: scale(.97); }
+  .btn-create-cancel { flex: none; min-height: 56px; padding: 10px 22px; border-radius: 999px;
+    background: rgba(255,255,255,.08); color: #e8f0f8; border: 1px solid rgba(255,255,255,.25);
+    font-weight: 700; font-size: 16px; }
   table.ranking { margin-top: 10px; }
   table.ranking td.pts { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; color: #ffd23f; }
   table.ranking tr.top1 td.p { color: #ffd23f; }
@@ -599,7 +628,8 @@
     #cover-career-cta { white-space: normal; text-align: center; line-height: 1.15; }
     .mode-card { padding-bottom: 12px; }
     .legends .sub { display: none; }
-    .career-stats { grid-template-columns: repeat(2, 1fr); }
+    .career-stats { grid-template-columns: repeat(3, 1fr); }
+    .cstat .v { font-size: 22px; }
     .calendar { grid-template-columns: repeat(2, 1fr); }
     .nr-art { grid-template-columns: 1fr; }
     table.ranking { font-size: 13px; }
@@ -1008,12 +1038,12 @@
             <svg viewBox="0 0 520 292"><use href="#kart3d" /></svg>
           </span>
           <span class="mode-name">Carreira</span>
-          <span class="mode-desc">O campeonato da sua vida: temporada de 6 etapas com ranking de pontos contra todo o elenco do Brasileiro, sempre no clima real do circuito. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
+          <span class="mode-desc">O campeonato da sua vida: temporada de 6 etapas nos 5 circuitos reais onde a Cadete correu em 2026 — Interlagos, Granja Viana, San Marino, Imperatriz e Speed Park Birigui — com ranking de pontos contra todo o elenco do Brasileiro, sempre no clima real do circuito. Comece na Cadete, termine no top 3 e suba até a Sênior.</span>
           <span class="mode-status" id="cover-career-status"></span>
           <span class="mode-cta" id="cover-career-cta">🏆 Carreira →</span>
         </button>
       </div>
-      <p class="cover-foot">Granja Viana · Interlagos · Pista da Escola — tomada de tempo, corrida por tempo e pilotagem de kart de verdade, sem impulso.</p>
+      <p class="cover-foot">Interlagos · Granja Viana · San Marino (Paulínia) · Imperatriz · Speed Park Birigui — e a Pista da Escola pra treinar. Tomada de tempo, corrida por tempo e pilotagem de kart de verdade, sem impulso.</p>
     </div>
   </div>
 
@@ -1077,6 +1107,21 @@
           <span class="tname">Interlagos — Kartódromo Ayrton Senna</span>
           <span class="tinfo">1.150 m · 12 curvas · 8 à direita e 4 à esquerda · ao lado do autódromo</span>
         </button>
+        <button class="track-card" data-track="birigui" aria-pressed="false">
+          <canvas width="440" height="176" aria-hidden="true"></canvas>
+          <span class="tname">Speed Park — Birigui</span>
+          <span class="tinfo">Kartódromo Internacional de Birigui (SP) · traçado Ímola · 1.214 m · 12 curvas · sentido anti-horário · curvas inclinadas</span>
+        </button>
+        <button class="track-card" data-track="imperatriz" aria-pressed="false">
+          <canvas width="440" height="176" aria-hidden="true"></canvas>
+          <span class="tname">Imperatriz 🌙</span>
+          <span class="tinfo">Kartódromo Internacional de Imperatriz (MA) · 1.208 m · sentido horário · 8 m de largura · final noturna sob refletores</span>
+        </button>
+        <button class="track-card" data-track="sanmarino" aria-pressed="false">
+          <canvas width="440" height="176" aria-hidden="true"></canvas>
+          <span class="tname">San Marino — Paulínia</span>
+          <span class="tinfo">Kartódromo Internacional San Marino (SP) · traçado 01 · 1.086 m · técnico, cheio de variações</span>
+        </button>
         <button class="track-card" data-track="escola" aria-pressed="false">
           <canvas width="440" height="176" aria-hidden="true"></canvas>
           <span class="tname">Pista da Escola</span>
@@ -1130,7 +1175,8 @@
       <div class="roadmap">
         <span>Na capa inicial:</span>
         <span class="soon">🏆 Carreira e campeonato</span>
-        <span class="soon">Novas pistas</span>
+        <span class="soon">🏁 6 pistas</span>
+        <span class="soon">🌙 Final noturna em Imperatriz</span>
       </div>
     </div>
   </div>
@@ -1150,6 +1196,30 @@
         <button class="btn-save-career" id="btn-career-save" data-label="💾 Salvar carreira"
           aria-label="Salvar a carreira agora, para continuar de onde parou">💾 Salvar carreira</button>
         <div class="career-save-info" id="career-save-info" role="status" aria-live="polite"></div>
+      </div>
+      <button class="btn-new-career" id="btn-career-new" aria-expanded="false" aria-controls="career-create">🆕 Nova carreira · criar novo piloto</button>
+      <div class="career-create" id="career-create" hidden>
+        <div class="create-title">Novo piloto</div>
+        <p class="field-note" style="margin-top:5px">Começa do zero: <b>Temporada 1, categoria Cadete, ranking zerado</b>. A idade avança <b>1 ano a cada temporada concluída</b>: Cadete dos <b>9 aos 11 anos</b>, Júnior a partir dos <b>12</b> e Sênior a partir dos <b>15</b> — terminar no top 3 garante a vaga, e a idade libera a subida.</p>
+        <div class="create-warn" id="career-create-warn" role="alert" hidden></div>
+        <div class="field-lbl">Nome do piloto</div>
+        <div class="pilot-row">
+          <input class="pilot-input" id="create-pilot-name" type="text" maxlength="18" autocomplete="off"
+                 placeholder="Nome do novo piloto (ex.: Daniel)" aria-label="Nome do novo piloto" />
+          <label class="num-wrap"><span class="num-lbl">Nº</span>
+            <input id="create-pilot-number" type="number" min="1" max="99" step="1" inputmode="numeric"
+                   aria-label="Número do kart do novo piloto" /></label>
+        </div>
+        <div class="field-lbl">Idade inicial · Cadete (9 a 11 anos)</div>
+        <div class="seg" id="seg-create-age">
+          <button data-age="9" aria-pressed="false">9 anos</button>
+          <button data-age="10" aria-pressed="true">10 anos</button>
+          <button data-age="11" aria-pressed="false">11 anos</button>
+        </div>
+        <div class="create-actions">
+          <button class="btn-create-confirm" id="btn-career-create-confirm">🏁 Criar piloto e começar</button>
+          <button class="btn-create-cancel" id="btn-career-create-cancel">Cancelar</button>
+        </div>
       </div>
 
       <div class="next-round" id="career-next"></div>
@@ -1190,8 +1260,7 @@
         <div class="field-lbl" style="margin-top:20px">Sua trajetória</div>
         <div class="history-rows" id="career-history"></div>
       </div>
-      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada de <b>6 etapas</b> nas três pistas em rodízio. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco completo do <b>Brasileiro de Kart 2026</b>; os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine a temporada no <b>top 3</b> para subir de categoria: Cadete → Júnior → Sênior. Se não subir, você repete a temporada na mesma categoria — na raça, como na pista de verdade.</p>
-      <button class="btn-clear-save" id="btn-career-reset" style="margin-top:14px">Recomeçar a carreira do zero</button>
+      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada de <b>6 etapas</b> no calendário real da Cadete em 2026 — Interlagos (Copa São Paulo Light), Granja Viana (Copa São Paulo), San Marino em Paulínia, Imperatriz (Copa Brasil, final noturna 🌙), Speed Park Birigui (Campeonato Brasileiro) e a Super Final em Interlagos. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco completo do <b>Brasileiro de Kart 2026</b>; os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine no <b>top 3</b> para garantir a vaga na categoria seguinte (Cadete → Júnior → Sênior) — a subida libera quando a idade chega: Júnior aos 12, Sênior aos 15, com <b>+1 ano a cada temporada</b>. Na raça, como na pista de verdade.</p>
     </div>
   </div>
 
@@ -1305,6 +1374,51 @@ var INTERLAGOS_NORM = [
 ];
 function interToWorld(p) { return [(p[0] - 55) * 30, (p[1] - 22.8) * 33]; }
 
+/* Circuitos reais que completam o calendário da Cadete em 2026,
+   recriados com fidelidade de forma (traçado plausível e jogável, no
+   mesmo espírito das medições de Granja/Interlagos): coordenadas
+   normalizadas x: 0–100, y: 0–50, na ordem da volta. */
+function realToWorld(p) { return [(p[0] - 50) * 29, (p[1] - 25) * 31]; }
+
+/* Speed Park — Kartódromo Internacional de Birigui (SP): traçado "Ímola"
+   do Brasileiro de Kart 2026, 1.214 m, 12 curvas, sentido ANTI-HORÁRIO
+   (reta principal embaixo, sentido leste) e curvas inclinadas. */
+var BIRIGUI_NORM = [
+  [18,46],[38,46],[58,46],[72,45],                    // reta principal (largada)
+  [82,44],[90,38],[92,30],                            // curvas 1–2 subindo a direita
+  [90,22],[82,17],[70,14],                            // curva 3 p/ noroeste
+  [62,14],[55,17],[52,24],[55,31],[50,35],[42,35],[34,34],  // curvas 4–5: mergulho no miolo
+  [28,33],[21,29],[20,21],[25,16],                    // curvas 6–7: grampo
+  [33,14],[41,12],[43,6],[34,3],[22,4],[14,7],        // curvas 8–9: subida + reta do fundo
+  [8,12],[5,20],[7,32],[12,42]                        // curvas 10–12: descida esquerda
+];
+
+/* Kartódromo Internacional de Imperatriz (MA): traçado da Copa Brasil
+   2026, 1.208 m, sentido HORÁRIO (reta principal no topo, sentido
+   leste), 8 m de largura — e as finais são NOTURNAS, sob refletores. */
+var IMPERATRIZ_NORM = [
+  [25,6],[45,5],[62,5],[72,7],                        // reta principal (largada)
+  [82,8],[90,15],[91,24],                             // curvas 1–2: descida direita
+  [88,33],[80,38],[66,42],[52,44],                    // curva 3 + diagonal dos fundos
+  [44,44],[35,40],[34,32],[40,26],[48,25],[56,27],    // curvas 4–5: grampo e miolo
+  [58,21],[53,15],[44,14],                            // curva 6 p/ oeste
+  [32,14],[24,17],[20,24],[21,32],[20,39],            // curva 7: descida interna
+  [15,43],[9,41],[7,33],[8,24],[11,15],[16,9]         // curva 8 + lateral esquerda
+];
+
+/* Kartódromo Internacional San Marino — Paulínia (SP): traçado 01, o
+   longo principal de 1.086 m, técnico e cheio de variações (o circuito
+   tem dezenas de desenhos). Sentido horário, reta principal embaixo
+   rumo oeste, "S" no topo e miolo em dois andares. */
+var SANMARINO_NORM = [
+  [76,47],[58,46],[40,46],[30,46],                    // reta principal (largada)
+  [18,43],[11,36],[10,27],                            // curva 1: subida esquerda
+  [13,18],[21,13],[30,9],[40,11],[50,8],[64,7],       // curva 2 + "S" do topo
+  [74,10],[77,17],[71,24],[61,26],                    // curvas 3–4: mergulho
+  [46,25],[36,24],[27,26],[24,32],[29,37],[38,38],    // trecho do meio + curva 5 (grampo)
+  [50,38],[60,37],[72,37],[80,40],[82,44]             // curvas 6–8: andar de baixo + final
+];
+
 var TRACKS = {
   granja: {
     name: "Granja Viana", kicker: "Escola de Kart · Etapa 2", gantry: "GRANJA VIANA",
@@ -1328,6 +1442,39 @@ var TRACKS = {
       [7,49.5,10],[8,64,10.5],[9,80,15],[10,91,24],[11,78,33],[12,94,47]
     ].map(function (c) { var w = interToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
   },
+  birigui: {
+    name: "Speed Park — Birigui", kicker: "Escola de Kart · Speed Park Birigui", gantry: "SPEED PARK",
+    tagline: "O Speed Park de Birigui, palco do Campeonato Brasileiro de Kart 2026: traçado Ímola de 1.214 m, 12 curvas, sentido anti-horário e curvas inclinadas que seguram o kart na tangência. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    ctrl: BIRIGUI_NORM.map(realToWorld),
+    half: 82, barrier: 118, tireOff: 124, samples: 2600, banked: true,
+    startAnchor: realToWorld([38, 46]),             // largada na reta principal, sentido leste
+    corners: [ // placas numeradas das 12 curvas, na grama fora do asfalto
+      [1,84,49],[2,97,30],[3,84,12],[4,47,20],[5,58,38],[6,15,35],
+      [7,14,15],[8,47,16],[9,47,2],[10,3,7],[11,2,33],[12,8,48]
+    ].map(function (c) { var w = realToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+  },
+  imperatriz: {
+    name: "Imperatriz — Kartódromo Internacional", kicker: "Escola de Kart · Imperatriz (MA)", gantry: "IMPERATRIZ",
+    tagline: "O Kartódromo Internacional de Imperatriz, palco da Copa Brasil de Kart 2026: 1.208 m em sentido horário, só 8 m de largura e a final noturna sob os refletores — como na Copa Brasil, você corre de noite, com a pista iluminada e a grama escura ao redor. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    ctrl: IMPERATRIZ_NORM.map(realToWorld),
+    half: 78, barrier: 114, tireOff: 120, samples: 2600, night: true,
+    startAnchor: realToWorld([45, 5]),              // largada na reta principal, sentido leste
+    corners: [ // placas numeradas das 8 curvas, na grama fora do asfalto
+      [1,84,3],[2,97,24],[3,84,43],[4,29,45],
+      [5,49,20],[6,63,12],[7,14,21],[8,14,48]
+    ].map(function (c) { var w = realToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+  },
+  sanmarino: {
+    name: "San Marino — Paulínia", kicker: "Escola de Kart · Paulínia (SP)", gantry: "SAN MARINO",
+    tagline: "O Kartódromo Internacional San Marino, em Paulínia: traçado 01 de 1.086 m, técnico e cheio de variações — \"S\" no topo, mergulho pro miolo e grampo apertado. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.",
+    ctrl: SANMARINO_NORM.map(realToWorld),
+    half: 80, barrier: 118, tireOff: 124, samples: 2600,
+    startAnchor: realToWorld([58, 46]),             // largada na reta principal, sentido oeste
+    corners: [ // placas numeradas das 8 curvas, na grama fora do asfalto
+      [1,12,48],[2,6,14],[3,81,6],[4,65,19],
+      [5,18,31],[6,42,32],[7,64,32],[8,88,48]
+    ].map(function (c) { var w = realToWorld([c[1], c[2]]); return { n: c[0], x: w[0], y: w[1] }; })
+  },
   escola: {
     name: "Pista da Escola", kicker: "Escola de Kart · Etapa 1", gantry: "KART SCHOOL",
     tagline: "Sua primeira aula na pista: classificação primeiro, depois a corrida contra 7 adversários. Faça as curvas no drift, ultrapasse e chegue em primeiro.",
@@ -1343,7 +1490,7 @@ var TRACKS = {
 };
 var currentTrack = "granja", currentDef = TRACKS.granja;
 var N = 900, HALF = 96, BARRIER = 172;  // amostras da linha central / meia-largura / barreira
-var pts = [], cum = [], TRACK_LEN = 0, bounds = null, trees = [], tireStacks = [];
+var pts = [], cum = [], TRACK_LEN = 0, bounds = null, trees = [], tireStacks = [], floodlights = [];
 
 function splinePoints(ctrl, per) {
   var raw = [], i, j;
@@ -1395,6 +1542,7 @@ function buildTrack(key) {
   });
   buildTireStacks();
   buildTrees();
+  buildFloodlights();
 }
 
 /* Pilhas de pneus das bordas: só entram onde ficam inteiramente fora do
@@ -1439,6 +1587,37 @@ function buildTrees() {
       if (dx*dx + dy*dy < 240*240) { ok = false; break; }
     }
     if (ok) trees.push({ x: x, y: y, r: 19 + rnd() * 20, tone: rnd() });
+  }
+}
+/* Refletores da final noturna (Imperatriz): postes fora do asfalto e da
+   zebra de qualquer trecho, alternando os lados, com o foco de luz
+   apontado pra linha central da pista. */
+function buildFloodlights() {
+  floodlights = [];
+  if (!currentDef.night) return;
+  var clear = HALF + 42, clear2 = clear * clear;
+  var count = 14;
+  for (var fi = 0; fi < count; fi++) {
+    var idx = Math.floor(fi * N / count);
+    var p = pts[idx], q = pts[(idx + 1) % N];
+    var tang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    var nx = -Math.sin(tang), ny = Math.cos(tang);
+    var firstSide = fi % 2 === 0 ? 1 : -1;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var side = attempt === 0 ? firstSide : -firstSide;
+      var fx = p[0] + nx * side * (HALF + 92);
+      var fy = p[1] + ny * side * (HALF + 92);
+      var ok = true;
+      for (var i = 0; i < N; i += 2) {
+        var dx = pts[i][0] - fx, dy = pts[i][1] - fy;
+        if (dx * dx + dy * dy < clear2) { ok = false; break; }
+      }
+      if (ok) {
+        floodlights.push({ x: fx, y: fy, gx: p[0], gy: p[1],
+                           ang: Math.atan2(p[1] - fy, p[0] - fx) });
+        break;
+      }
+    }
   }
 }
 buildTrack(currentTrack);
@@ -1633,6 +1812,19 @@ var CATEGORY_ORDER = ["cadete", "junior", "senior"];
 var currentCategory = "cadete";
 var pendingUnlock = null;   // categoria recém-desbloqueada p/ comemorar no resultado
 function categoryDef(key) { return CATEGORIES[key] || CATEGORIES.cadete; }
+/* Idades reais das categorias (regulamento 2026): a Cadete é dos 9 aos
+   11 anos (a Mirim, 8–9, fica fora do jogo); a Júnior começa aos 12 e a
+   Sênior aos 15. O piloto faz aniversário a cada temporada concluída. */
+var CATEGORY_AGES = {
+  cadete: { min: 9, max: 11 },
+  junior: { min: 12, max: 14 },
+  senior: { min: 15, max: null }
+};
+function categoryAgeRange(key) { return CATEGORY_AGES[key] || CATEGORY_AGES.cadete; }
+function categoryAgeLabel(key) {
+  var r = categoryAgeRange(key);
+  return r.max ? r.min + " a " + r.max + " anos" : "a partir dos " + r.min + " anos";
+}
 function playerMaxSpeed() { return categoryDef(currentCategory).playerMax; }
 function aiMaxSpeed() { return categoryDef(currentCategory).aiMax; }
 
@@ -1690,7 +1882,9 @@ function restoreFreeWeather() {
   weather = weatherMode; ambientTempC = null;
 }
 var SAVE_KEY = "kart-school-autosave-v1";
-var TRACK_SHORT = { granja: "Granja Viana", interlagos: "Interlagos", escola: "Pista da Escola" };
+var TRACK_SHORT = { granja: "Granja Viana", interlagos: "Interlagos",
+                    birigui: "Speed Park Birigui", imperatriz: "Imperatriz",
+                    sanmarino: "San Marino · Paulínia", escola: "Pista da Escola" };
 
 /* ========================= Clima em tempo real =========================
    O jogo consulta o clima de agora no local real da pista (Open-Meteo,
@@ -1705,6 +1899,9 @@ var TRACK_SHORT = { granja: "Granja Viana", interlagos: "Interlagos", escola: "P
 var TRACK_GEO = {
   granja:     { lat: -23.595, lon: -46.825 },   // Kartódromo Granja Viana, Cotia/SP
   interlagos: { lat: -23.703, lon: -46.697 },   // Kartódromo Ayrton Senna, São Paulo/SP
+  birigui:    { lat: -21.29, lon: -50.34 },     // Speed Park, Birigui/SP
+  imperatriz: { lat: -5.53, lon: -47.47 },      // Kartódromo Internacional de Imperatriz/MA
+  sanmarino:  { lat: -22.76, lon: -47.15 },     // Kartódromo San Marino, Paulínia/SP
   escola:     { lat: -23.595, lon: -46.825 }    // Pista da Escola: mesma região da Granja
 };
 var liveWeather = { status: "idle", track: null, temp: null, label: "", icon: "",
@@ -2125,7 +2322,7 @@ function renderSaveSummary() {
     rows.push("<div><span class='sv-lbl'>Última classificação:</span> <b>P" + save.lastQuali.pos + "</b> em " +
       TRACK_SHORT[save.lastQuali.track] + (save.lastQuali.bestMs != null ? " · " + fmtTime(save.lastQuali.bestMs) : "") + "</div>");
   }
-  ["granja", "interlagos", "escola"].forEach(function (t) {
+  ["interlagos", "granja", "sanmarino", "imperatriz", "birigui", "escola"].forEach(function (t) {
     var b = save.best[t]; if (!b || (b.seco == null && b.chuva == null)) return;
     var parts = [];
     if (b.seco != null) parts.push("☀ " + fmtTime(b.seco));
@@ -2297,8 +2494,12 @@ function syncMenuFromState() {
 
 
 /* ================= Carreira e Campeonato =================
-   A jornada do piloto: temporada de 6 etapas (Granja Viana, Interlagos
-   e Pista da Escola em rodízio) disputada contra todo o elenco do
+   A jornada do piloto: temporada de 6 etapas no calendário real da
+   Cadete em 2026 — Interlagos (Copa São Paulo Light), Granja Viana
+   (Copa São Paulo), San Marino/Paulínia, Imperatriz (Copa Brasil,
+   final noturna), Speed Park Birigui (Campeonato Brasileiro) e a
+   Super Final em Interlagos; a Pista da Escola é só treino, fora do
+   calendário. Disputada contra todo o elenco do
    Brasileiro de Kart 2026 — só nomes, sem fotos. Em cada etapa o
    jogador corre a bateria principal contra 7 adversários sorteados;
    os outros 18 disputam a bateria B simulada e pontuam pela mesma
@@ -2310,7 +2511,11 @@ function syncMenuFromState() {
    real do circuito (temperatura, frio, chuva, vento), sem simulação.
    A corrida avulsa segue existindo fora da carreira, com as opções de
    clima e os desbloqueios de sempre. */
-var CHAMP_ROUNDS = ["granja", "interlagos", "escola", "granja", "interlagos", "escola"];
+var CHAMP_ROUNDS = ["interlagos", "granja", "sanmarino", "imperatriz", "birigui", "interlagos"];
+var CHAMP_EVENTS = ["Copa São Paulo Light", "Copa São Paulo de Kart",
+                    "Campeonato San Marino", "Copa Brasil de Kart",
+                    "Campeonato Brasileiro de Kart", "Copa São Paulo Light — Super Final"];
+function champEventName(i) { return CHAMP_EVENTS[i] || ""; }
 var CHAMP_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 3, 2, 1];
 var appScreen = "cover";        // cover | menu | career
 var raceContext = null;         // null = corrida avulsa · {type:"championship"} = etapa da carreira
@@ -2322,6 +2527,7 @@ function emptyStanding() { return { pts: 0, wins: 0, podiums: 0, races: 0 }; }
 function defaultCareer() {
   return { category: "cadete", season: 1, round: 0, standings: {},
            titles: 0, wins: 0, podiums: 0, races: 0,
+           age: 10, startAge: 10, promotionEarned: false, seasonNote: "",
            opponents: [], roundResults: [], history: [],
            seasonDone: false, championKey: "", promotedTo: null, lastRound: null,
            savedAt: null };
@@ -2368,6 +2574,13 @@ function normalizeCareer() {
   if (!Array.isArray(c.opponents)) c.opponents = [];
   c.opponents = c.opponents.filter(function (n) { return validNames[n]; });
   if (c.opponents.length !== 7) c.opponents = drawOpponentNames();
+  var ageRange = categoryAgeRange(c.category);
+  if (!(parseInt(c.age, 10) > 0))
+    c.age = Math.min(ageRange.max || 99, ageRange.min + 1 + Math.max(0, c.season - 1));
+  c.age = Math.min(70, Math.max(9, parseInt(c.age, 10)));
+  if (!(parseInt(c.startAge, 10) > 0)) c.startAge = c.age;
+  c.promotionEarned = c.promotionEarned === true;
+  if (typeof c.seasonNote !== "string") c.seasonNote = "";
   c.seasonDone = c.seasonDone === true && c.round >= totalRounds;
   if (c.promotedTo && !CATEGORIES[c.promotedTo]) c.promotedTo = null;
   c.savedAt = (typeof c.savedAt === "number" && c.savedAt > 0) ? c.savedAt : null;
@@ -2451,11 +2664,14 @@ function applyChampionshipResult(orderNames) {
   c.races++;
   if (playerPos === 1) c.wins++;
   if (playerPos <= 3) c.podiums++;
-  c.roundResults[roundIdx] = { track: track, pos: playerPos, pts: playerPts };
-  c.lastRound = { round: roundIdx + 1, track: track, pos: playerPos, pts: playerPts,
+  c.roundResults[roundIdx] = { track: track, event: champEventName(roundIdx),
+                               pos: playerPos, pts: playerPts };
+  c.lastRound = { round: roundIdx + 1, track: track, event: champEventName(roundIdx),
+                  pos: playerPos, pts: playerPts,
                   bWinner: bHeat.length ? bHeat[0].name : "" };
   c.round = roundIdx + 1;
-  var info = { round: roundIdx + 1, track: track, pos: playerPos, pts: playerPts,
+  var info = { round: roundIdx + 1, track: track, event: champEventName(roundIdx),
+               pos: playerPos, pts: playerPts, age: c.age, seasonNote: "",
                bWinner: c.lastRound.bWinner, seasonDone: false,
                rankingPos: playerRankingPos(),
                rankingPts: standingOf(PLAYER_TOKEN).pts,
@@ -2470,18 +2686,47 @@ function applyChampionshipResult(orderNames) {
     info.championName = champ.name;
     info.rankingPos = playerRankingPos();
     if (champ.isPlayer) c.titles++;
+    /* aniversário: +1 ano a cada temporada concluída. Top 3 garante a
+       vaga na categoria seguinte, mas a subida libera na idade real
+       dela (Júnior aos 12, Sênior aos 15); se a idade estourar a
+       categoria atual, sobe de qualquer jeito, como no kart de verdade. */
+    c.age = (parseInt(c.age, 10) || categoryAgeRange(c.category).min) + 1;
+    info.age = c.age;
     var idx = CATEGORY_ORDER.indexOf(c.category);
-    if (info.rankingPos <= 3 && idx < CATEGORY_ORDER.length - 1) {
-      c.promotedTo = CATEGORY_ORDER[idx + 1];
-      info.promotedTo = c.promotedTo;
+    var nextCat = idx < CATEGORY_ORDER.length - 1 ? CATEGORY_ORDER[idx + 1] : null;
+    if (info.rankingPos <= 3 && nextCat) c.promotionEarned = true;
+    var unlockNext = function () {
       if (!save.unlocked || typeof save.unlocked !== "object")
         save.unlocked = { cadete: true, junior: false, senior: false };
       save.unlocked[c.promotedTo] = true;   // promoção também abre a categoria na corrida avulsa
+    };
+    if (nextCat && c.promotionEarned && c.age >= categoryAgeRange(nextCat).min) {
+      c.promotedTo = nextCat; c.promotionEarned = false; unlockNext();
+      c.seasonNote = "🎉 Promoção garantida: aos " + c.age + " anos, próxima temporada na " +
+        categoryDef(nextCat).name + "!";
+    } else if (nextCat && categoryAgeRange(c.category).max != null &&
+               c.age > categoryAgeRange(c.category).max) {
+      c.promotedTo = nextCat; c.promotionEarned = false; unlockNext();
+      c.seasonNote = "⬆ A idade estourou a " + categoryDef(c.category).name + " (" + c.age +
+        " anos): próxima temporada na " + categoryDef(nextCat).name +
+        " — hora de se firmar na raça!";
+    } else if (nextCat && c.promotionEarned) {
+      c.promotedTo = null;
+      c.seasonNote = "🏁 Top 3 garantido e vaga na " + categoryDef(nextCat).name +
+        " assegurada — ela libera aos " + categoryAgeRange(nextCat).min +
+        " anos. Mais uma temporada na " + categoryDef(c.category).name +
+        " pra chegar voando!";
     } else {
       c.promotedTo = null;
+      c.seasonNote = c.category === "senior"
+        ? "Nova temporada na Sênior te espera, aos " + c.age + " anos."
+        : "Sem promoção desta vez — nova temporada na " + categoryDef(c.category).name +
+          ", aos " + c.age + " anos, para buscar o top 3.";
     }
+    info.promotedTo = c.promotedTo;
+    info.seasonNote = c.seasonNote;
     c.history.unshift({ season: c.season, category: c.category, pos: info.rankingPos,
-                        pts: info.rankingPts, champion: champ.name,
+                        pts: info.rankingPts, champion: champ.name, age: c.age,
                         promotedTo: c.promotedTo, date: Date.now() });
     c.history = c.history.slice(0, 12);
   } else {
@@ -2502,6 +2747,7 @@ function startNewSeason() {
   c.seasonDone = false;
   c.championKey = "";
   c.promotedTo = null;
+  c.seasonNote = "";
   c.opponents = drawOpponentNames();
   normalizeCareer();
   persistSave();
@@ -2551,6 +2797,7 @@ function showMenu() {
   showScreen("menu");
 }
 function showCareer() {
+  closeCareerCreate();
   raceContext = { type: "championship" };
   champOrderNames = null; champInfo = null;
   applyCareerSettings();
@@ -2580,7 +2827,7 @@ function renderCoverSummary() {
         ? "Temporada " + c.season + " encerrada · " + categoryDef(c.category).name +
           " · você terminou em " + playerRankingPos() + "º — nova temporada te espera!"
         : "Continuar: Temporada " + c.season + " · " + categoryDef(c.category).name +
-          " · Etapa " + (c.round + 1) + "/6" +
+          " · " + c.age + " anos · Etapa " + (c.round + 1) + "/" + CHAMP_ROUNDS.length +
           (c.round === 0 ? " · ranking zerado, tudo por disputar"
             : " · " + playerRankingPos() + "º no ranking (" + standingOf(PLAYER_TOKEN).pts + " pts)")) +
         (c.savedAt ? " · 💾 salvo em " + fmtSaveDate(c.savedAt) : "");
@@ -2597,7 +2844,14 @@ function renderCareer() {
   $("career-kicker").textContent = "Modo Carreira · Campeonato · Temporada " + c.season;
   $("career-title").textContent = "Carreira " + cat.name;
   $("career-sub").textContent = (hasCustomName() ? playerName() : "Você") +
-    " na categoria " + cat.name + " — temporada de 6 etapas contra o elenco do Brasileiro de Kart 2026. " +
+    ", " + c.age + " anos, na categoria " + cat.name + " (" + categoryAgeLabel(c.category) +
+    ") — temporada de " + CHAMP_ROUNDS.length +
+    " etapas nos 5 circuitos reais da Cadete em 2026, contra o elenco do Brasileiro de Kart. " +
+    (c.promotionEarned && !c.seasonDone && CATEGORY_ORDER.indexOf(c.category) < CATEGORY_ORDER.length - 1
+      ? "Vaga na " + categoryDef(CATEGORY_ORDER[CATEGORY_ORDER.indexOf(c.category) + 1]).name +
+        " já garantida pelo top 3 — libera aos " +
+        categoryAgeRange(CATEGORY_ORDER[CATEGORY_ORDER.indexOf(c.category) + 1]).min + " anos. "
+      : "") +
     (c.category === "senior"
       ? "Categoria máxima: defenda o título temporada após temporada."
       : "Termine no top 3 para subir para a " +
@@ -2607,8 +2861,10 @@ function renderCareer() {
     var champName = c.championKey === PLAYER_TOKEN ? playerName() : c.championKey;
     banner.innerHTML = "🏆 Campeão da temporada " + c.season + " (" + cat.name + "): " +
       escHtml(champName) + "<br>" +
-      (c.championKey === PLAYER_TOKEN ? "É você, campeão! " : "Você terminou em " + myPos + "º. ") +
-      (c.promotedTo ? "Promoção garantida: próxima temporada na " + categoryDef(c.promotedTo).name + "! 🎉"
+      (c.championKey === PLAYER_TOKEN ? "É você, campeão! "
+        : "Você terminou em " + myPos + "º, aos " + c.age + " anos. ") +
+      (c.seasonNote ? escHtml(c.seasonNote)
+        : c.promotedTo ? "Promoção garantida: próxima temporada na " + categoryDef(c.promotedTo).name + "! 🎉"
         : c.category === "senior" ? "Nova temporada na Sênior te espera."
         : "Sem promoção desta vez — nova temporada na " + cat.name + " para buscar o top 3.");
     banner.hidden = false;
@@ -2617,7 +2873,9 @@ function renderCareer() {
   }
   var stats = [
     [cat.name, "Categoria", "red"],
-    [c.seasonDone ? "Fim" : (c.round + 1) + "/6", c.seasonDone ? "Temporada " + c.season : "Etapa", "yellow"],
+    [c.age + " anos", "Idade", "yellow"],
+    [c.seasonDone ? "Fim" : (c.round + 1) + "/" + CHAMP_ROUNDS.length,
+     c.seasonDone ? "Temporada " + c.season : "Etapa", "yellow"],
     [c.round === 0 && !c.seasonDone ? "—" : myPos + "º", "No ranking", "yellow"],
     [myPts, "Pontos", ""],
     [c.titles, c.titles === 1 ? "Título" : "Títulos", "yellow"],
@@ -2636,11 +2894,14 @@ function renderCareer() {
       "<span class='nr-cat'>" + cat.name + "</span></div>" +
       "<p class='nr-opponents'>Confira o ranking final abaixo e comece a <b>temporada " + (c.season + 1) +
       "</b>" + (c.promotedTo ? " já na categoria <b>" + categoryDef(c.promotedTo).name + "</b>" : "") +
-      ": 6 novas etapas, ranking zerado e o elenco inteiro de novo na disputa.</p>";
+      ": " + CHAMP_ROUNDS.length + " novas etapas nos 5 circuitos reais, ranking zerado e o elenco inteiro de novo na disputa.</p>";
   } else {
     var track = careerTrack();
     next.innerHTML = "<div class='nr-head'><span class='nr-title'>Etapa " + (c.round + 1) +
-      "/6 · <b>" + TRACK_SHORT[track] + "</b></span><span class='nr-cat'>Categoria " + cat.name + "</span></div>" +
+      "/" + CHAMP_ROUNDS.length + " · <b>" + TRACK_SHORT[track] + "</b></span>" +
+      "<span class='nr-cat'>Categoria " + cat.name + " · " + c.age + " anos</span></div>" +
+      "<div class='nr-event'>🏆 " + champEventName(c.round) +
+      (track === "imperatriz" ? " · final noturna 🌙" : "") + "</div>" +
       "<div class='nr-art'><canvas id='career-track-preview' width='440' height='176' aria-hidden='true'></canvas>" +
       "<canvas id='career-kart-preview' width='440' height='228' aria-hidden='true'></canvas></div>" +
       "<p class='nr-opponents'>Seus 7 adversários nesta etapa: <b>" +
@@ -2661,10 +2922,11 @@ function renderCareer() {
   $("career-calendar").innerHTML = CHAMP_ROUNDS.map(function (t, i) {
     var res = c.roundResults[i];
     var cls = res ? "done" : (!c.seasonDone && i === c.round ? "now" : "");
-    var detail = res ? "Você: " + res.pos + "º · +" + res.pts + " pts"
+    var detail = res ? "Você: " + res.pos + "º · +" + res.pts + " pts" +
+        (res.track && res.track !== t ? " · em " + TRACK_SHORT[res.track] : "")
       : (!c.seasonDone && i === c.round ? "Próxima etapa" : "A disputar");
     return "<div class='cal-round " + cls + "'><b>Etapa " + (i + 1) + " · " + TRACK_SHORT[t] +
-      "</b>" + detail + "</div>";
+      "</b><span class='cal-event'>" + champEventName(i) + "</span>" + detail + "</div>";
   }).join("");
   var startBtn = $("btn-career-start"), skipBtn = $("btn-career-skip");
   if (c.seasonDone) {
@@ -2698,7 +2960,8 @@ function renderCareer() {
     histWrap.hidden = false;
     $("career-history").innerHTML = c.history.map(function (h) {
       return "<div>Temporada " + h.season + " · <b>" + categoryDef(h.category).name + "</b> · você em <b>" +
-        h.pos + "º</b> (" + h.pts + " pts) · campeão: " + escHtml(h.champion) +
+        h.pos + "º</b> (" + h.pts + " pts)" + (h.age ? " · " + h.age + " anos" : "") +
+        " · campeão: " + escHtml(h.champion) +
         (h.promotedTo ? " · ⬆ subiu para a " + categoryDef(h.promotedTo).name : "") + "</div>";
     }).join("");
   } else {
@@ -2712,8 +2975,10 @@ function renderCareer() {
    mostra a confirmação com data e hora. Ao voltar, continua daí. */
 function careerSaveSummary(c) {
   return "Temporada " + c.season + " · " + categoryDef(c.category).name + " · " +
-    (c.seasonDone ? "temporada encerrada" : "Etapa " + (c.round + 1) + "/6 · " +
-      TRACK_SHORT[careerTrack()]) +
+    c.age + " anos · " +
+    (c.seasonDone ? "temporada encerrada" : "Etapa " + (c.round + 1) + "/" +
+      CHAMP_ROUNDS.length + " · " + TRACK_SHORT[careerTrack()] +
+      " (" + champEventName(c.round) + ")") +
     (c.round === 0 && !c.seasonDone ? " · ranking zerado, tudo por disputar"
       : " · " + playerRankingPos() + "º no ranking (" + standingOf(PLAYER_TOKEN).pts + " pts)");
 }
@@ -4300,18 +4565,20 @@ function showResults() {
   }
   var champBox = $("champ-box");
   if (champInfo) {
-    var lines = "<span class='big'>🏆 Etapa " + champInfo.round + "/6 · " +
+    var lines = "<span class='big'>🏆 Etapa " + champInfo.round + "/" + CHAMP_ROUNDS.length + " · " +
       TRACK_SHORT[champInfo.track] + " — +" + champInfo.pts + " pontos</span>" +
+      (champInfo.event ? "<b>" + escHtml(champInfo.event) + "</b><br>" : "") +
       "Você está em <b>" + champInfo.rankingPos + "º no ranking</b> da temporada " + champInfo.season +
       " (" + categoryDef(champInfo.category).name + ") com <b>" + champInfo.rankingPts + " pontos</b>." +
       (champInfo.bWinner ? "<br>Bateria B simulada: vitória de <b>" + escHtml(champInfo.bWinner) + "</b>." : "");
     if (champInfo.seasonDone) {
       lines += "<br><b>Fim da temporada!</b> Campeão: <b>" + escHtml(champInfo.championName) + "</b>." +
-        (champInfo.promotedTo
-          ? "<br>🎉 Top 3 garantido — promoção para a <b>" + categoryDef(champInfo.promotedTo).name + "</b> na próxima temporada!"
-          : champInfo.category === "senior"
-            ? "<br>Nova temporada na Sênior te espera."
-            : "<br>Sem promoção desta vez: nova temporada na " + categoryDef(champInfo.category).name + " para buscar o top 3.");
+        (champInfo.seasonNote ? "<br>" + escHtml(champInfo.seasonNote)
+          : champInfo.promotedTo
+            ? "<br>🎉 Top 3 garantido — promoção para a <b>" + categoryDef(champInfo.promotedTo).name + "</b> na próxima temporada!"
+            : champInfo.category === "senior"
+              ? "<br>Nova temporada na Sênior te espera."
+              : "<br>Sem promoção desta vez: nova temporada na " + categoryDef(champInfo.category).name + " para buscar o top 3.");
     }
     champBox.innerHTML = lines;
     champBox.hidden = false;
@@ -4601,8 +4868,11 @@ function offsetLine(off, width, style, dash) {
 var camX = 0, camY = 0, viewR2 = 1e12;
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  // grama base
-  ctx.fillStyle = isRain() ? "#2b7440" : "#37934a"; ctx.fillRect(0, 0, W, H);
+  // grama base (de noite em Imperatriz, a grama escurece sob os refletores)
+  var night = !!currentDef.night;
+  ctx.fillStyle = night ? (isRain() ? "#122f1e" : "#173d26")
+                        : (isRain() ? "#2b7440" : "#37934a");
+  ctx.fillRect(0, 0, W, H);
 
   var focus = (state === "menu") ? karts[0] : player;
   camX = focus.x; camY = focus.y;
@@ -4630,7 +4900,8 @@ function render() {
   var y0 = Math.floor((camY - viewR) / cell), y1 = Math.ceil((camY + viewR) / cell);
   for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) {
     if ((gx + gy) % 2 === 0) continue;
-    ctx.fillStyle = isRain() ? "rgba(255,255,255,.028)" : "rgba(255,255,255,.055)";
+    ctx.fillStyle = night ? "rgba(255,255,255,.018)"
+                          : (isRain() ? "rgba(255,255,255,.028)" : "rgba(255,255,255,.055)");
     ctx.fillRect(gx * cell, gy * cell, cell, cell);
   }
 
@@ -4646,13 +4917,20 @@ function render() {
   }
   ctx.globalAlpha = 1;
 
-  // pista: borda, zebras, asfalto
-  ribbon(HALF + 20, function () { return isRain() ? "#235c31" : "#2c6e3a"; }, 4);
+  // pista: borda, zebras, asfalto (Birigui tem a borda de concreto das
+  // curvas inclinadas; Imperatriz corre de noite, sob refletores)
+  ribbon(HALF + 20, function () {
+    if (currentDef.banked) return isRain() ? "#5d5138" : "#7a6a4a";
+    if (night) return isRain() ? "#173a24" : "#1d4a2c";
+    return isRain() ? "#235c31" : "#2c6e3a";
+  }, 4);
   ribbon(HALF + 13, function (i) {
     return Math.floor(cum[i] / 62) % 2 === 0
       ? (isRain() ? "#b32424" : "#d92b2b") : (isRain() ? "#cfd8e2" : "#f2f4f7");
   }, 3);
   ribbon(HALF, function (i) {
+    if (night) return Math.floor(cum[i] / 130) % 2 === 0
+      ? (isRain() ? "#1d2129" : "#2e343d") : (isRain() ? "#21262f" : "#333a44");
     return Math.floor(cum[i] / 130) % 2 === 0
       ? (isRain() ? "#23282f" : "#3d434d") : (isRain() ? "#272d36" : "#414854");
   }, 4);
@@ -4674,6 +4952,21 @@ function render() {
   offsetLine(HALF - 5, 4, "rgba(255,255,255,.75)", null);
   offsetLine(-(HALF - 5), 4, "rgba(255,255,255,.75)", null);
   offsetLine(0, 5, "rgba(255,255,255,.4)", [30, 34]);
+
+  // poças de luz dos refletores sobre o asfalto (final noturna)
+  if (night) {
+    for (var fli = 0; fli < floodlights.length; fli++) {
+      var fl = floodlights[fli];
+      var fdx = fl.gx - camX, fdy = fl.gy - camY;
+      if (fdx * fdx + fdy * fdy > viewR2) continue;
+      var grad = ctx.createRadialGradient(fl.gx, fl.gy, 30, fl.gx, fl.gy, 330);
+      grad.addColorStop(0, "rgba(255,244,200,.22)");
+      grad.addColorStop(0.55, "rgba(255,244,200,.10)");
+      grad.addColorStop(1, "rgba(255,244,200,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(fl.gx, fl.gy, 330, 0, Math.PI * 2); ctx.fill();
+    }
+  }
 
 
   // linha de largada quadriculada
@@ -4709,10 +5002,40 @@ function render() {
     if (tdx*tdx + tdy*tdy > viewR2) continue;
     ctx.fillStyle = "rgba(0,0,0,.22)";
     ctx.beginPath(); ctx.ellipse(tr.x + 8, tr.y + 12, tr.r, tr.r * 0.72, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = tr.tone < 0.5 ? "#256f38" : "#2e8a46";
+    ctx.fillStyle = night ? (tr.tone < 0.5 ? "#14351f" : "#1a4529")
+                          : (tr.tone < 0.5 ? "#256f38" : "#2e8a46");
     ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,.10)";
     ctx.beginPath(); ctx.arc(tr.x - tr.r * 0.3, tr.y - tr.r * 0.3, tr.r * 0.55, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // postes dos refletores (final noturna de Imperatriz)
+  if (night) {
+    for (var fpi = 0; fpi < floodlights.length; fpi++) {
+      var fp = floodlights[fpi];
+      var pdx = fp.x - camX, pdy = fp.y - camY;
+      if (pdx * pdx + pdy * pdy > viewR2) continue;
+      var halo = ctx.createRadialGradient(fp.x, fp.y, 2, fp.x, fp.y, 74);
+      halo.addColorStop(0, "rgba(255,250,220,.85)");
+      halo.addColorStop(0.35, "rgba(255,244,200,.35)");
+      halo.addColorStop(1, "rgba(255,244,200,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(fp.x, fp.y, 74, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(fp.x, fp.y); ctx.rotate(fp.ang);
+      ctx.fillStyle = "rgba(0,0,0,.35)";
+      ctx.beginPath(); ctx.ellipse(4, 6, 13, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#232a34";
+      ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-4, -3, 20, 6);              // braço do poste rumo à pista
+      ctx.fillStyle = "#141a24";
+      ctx.fillRect(14, -13, 9, 26);             // cabeça com os refletores
+      ctx.fillStyle = "#fffbe8";
+      for (var lamp = 0; lamp < 4; lamp++) {
+        ctx.beginPath();
+        ctx.arc(19, -9 + lamp * 6, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
   }
 
   // pórtico de largada
@@ -4784,6 +5107,12 @@ function render() {
     ctx.restore();
   }
   ctx.restore();
+
+  /* véu da noite (espaço da tela): o HUD continua legível por cima */
+  if (night) {
+    ctx.fillStyle = "rgba(5,10,32,.15)";
+    ctx.fillRect(0, 0, W, H);
+  }
 
   /* chuva caindo (espaço da tela) */
   if (isRain()) {
@@ -5182,6 +5511,18 @@ function drawTrackPreview(cv, def) {
   });
   var sc = Math.min((w - pad * 2) / (maxX - minX), (h - pad * 2) / (maxY - minY));
   var ox = (w - (maxX - minX) * sc) / 2, oy = (h - (maxY - minY) * sc) / 2;
+  if (def.night) {   // cartão da final noturna: céu escuro, estrelas e lua
+    c.fillStyle = "#0b1526"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "rgba(255,255,255,.75)";
+    for (var si = 0; si < 26; si++) {
+      c.beginPath();
+      c.arc((si * 173) % w, (si * 97) % h, si % 3 === 0 ? 1.8 : 1.1, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = "#f5eeda";
+    c.beginPath(); c.arc(w - 34, 30, 13, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#0b1526";
+    c.beginPath(); c.arc(w - 27, 25, 11, 0, Math.PI * 2); c.fill();
+  }
   c.lineJoin = "round"; c.lineCap = "round";
   function path() {
     c.beginPath();
@@ -5331,25 +5672,96 @@ $("btn-career-weather-refresh").addEventListener("click", function () {
 });
 $("btn-career-start").addEventListener("click", function () { startCareerRound(false); });
 $("btn-career-skip").addEventListener("click", function () { startCareerRound(true); });
-var careerResetArmed = false, careerResetTimer = null;
-$("btn-career-reset").addEventListener("click", function () {
-  if (!careerResetArmed) {
-    careerResetArmed = true;
-    this.textContent = "Tem certeza? Toque de novo para apagar a carreira";
-    this.classList.add("armed");
-    var btn = this;
-    clearTimeout(careerResetTimer);
-    careerResetTimer = setTimeout(function () {
-      careerResetArmed = false; btn.textContent = "Recomeçar a carreira do zero";
-      btn.classList.remove("armed");
-    }, 4000);
+/* ================= Nova carreira: criar novo piloto =================
+   Nome, número do kart e IDADE inicial dentro da faixa real da Cadete
+   (9 a 11 anos). Com carreira em andamento, avisa e pede confirmação
+   em dois toques antes de apagar; o novo piloto começa do zero:
+   Temporada 1, Cadete, ranking zerado e categorias bloqueadas de novo. */
+var createAge = 10, createArmed = false, createArmTimer = null;
+function careerHasProgress() {
+  if (!save.career) return false;
+  var c = ensureCareer();
+  return c.races > 0 || c.round > 0 || c.season > 1 || c.titles > 0;
+}
+function disarmCreate() {
+  createArmed = false;
+  clearTimeout(createArmTimer);
+  var btn = $("btn-career-create-confirm");
+  if (btn) {
+    btn.classList.remove("armed");
+    btn.textContent = "🏁 Criar piloto e começar";
+  }
+}
+function closeCareerCreate() {
+  var box = $("career-create");
+  if (box) box.hidden = true;
+  var btn = $("btn-career-new");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+  disarmCreate();
+}
+function openCareerCreate() {
+  var box = $("career-create");
+  $("create-pilot-name").value = save.pilotName || "";
+  $("create-pilot-number").value = playerNumber();
+  var warn = $("career-create-warn");
+  if (careerHasProgress()) {
+    var c = ensureCareer();
+    warn.innerHTML = "⚠ <b>Isso apaga a carreira atual. Continuar?</b><br>" +
+      "A carreira de agora (" + careerSaveSummary(c) +
+      ") e as categorias desbloqueadas serão apagadas para o novo piloto começar do zero.";
+    warn.hidden = false;
+  } else {
+    warn.hidden = true; warn.innerHTML = "";
+  }
+  disarmCreate();
+  box.hidden = false;
+  $("btn-career-new").setAttribute("aria-expanded", "true");
+  try { box.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+}
+$("btn-career-new").addEventListener("click", function () {
+  if ($("career-create").hidden) openCareerCreate();
+  else closeCareerCreate();
+});
+$("btn-career-create-cancel").addEventListener("click", closeCareerCreate);
+seg("seg-create-age", "data-age", function (v) {
+  createAge = Math.min(11, Math.max(9, parseInt(v, 10) || 10));
+});
+$("btn-career-create-confirm").addEventListener("click", function () {
+  var name = ($("create-pilot-name").value || "").trim().slice(0, 18);
+  if (!name) {
+    showToast("✏️ Dê um nome ao seu novo piloto pra começar!", 3000);
+    $("create-pilot-name").focus();
     return;
   }
-  clearTimeout(careerResetTimer); careerResetArmed = false;
-  this.textContent = "Recomeçar a carreira do zero"; this.classList.remove("armed");
-  save.career = null; persistSave();
-  showCareer();   // carreira nova, da Cadete
-  showToast("🏁 Carreira recomeçada — boa sorte na Cadete!", 3200);
+  if (careerHasProgress() && !createArmed) {
+    createArmed = true;
+    this.classList.add("armed");
+    this.textContent = "⚠ Apagar a carreira atual e começar do zero";
+    var btn = this;
+    clearTimeout(createArmTimer);
+    createArmTimer = setTimeout(function () { disarmCreate(); }, 5000);
+    showToast("⚠ Isso apaga a carreira atual. Toque de novo pra confirmar.", 3600);
+    return;
+  }
+  var num = parseInt($("create-pilot-number").value, 10);
+  save.pilotName = name;
+  save.pilotNumber = Math.min(99, Math.max(1, num || 7));
+  save.career = defaultCareer();
+  save.career.age = createAge;
+  save.career.startAge = createAge;
+  save.unlocked = { cadete: true, junior: false, senior: false };
+  save.categoryStats = emptyCategoryStats();
+  save.category = "cadete";
+  currentCategory = "cadete";
+  pendingUnlock = null;
+  ensureCareer();          // sorteia os 7 adversários da primeira etapa
+  save.progressAt = Date.now();
+  persistSave();
+  closeCareerCreate();
+  showCareer();            // Temporada 1, Cadete, ranking zerado
+  renderCoverSummary();
+  showToast("🏁 Novo piloto: " + name + ", " + createAge +
+    " anos — Temporada 1 na Cadete. Boa sorte!", 4200);
 });
 $("btn-start").addEventListener("click", function () { raceContext = null; startEvent(false); });
 $("btn-start-skip").addEventListener("click", function () { raceContext = null; startEvent(true); });
