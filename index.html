@@ -234,6 +234,25 @@
     background: rgba(255,255,255,.07); color: #dbe6f2; border: 1px solid rgba(255,255,255,.16); }
   .seg button[aria-pressed="true"] { background: #ffd23f; color: #191204; border-color: #ffd23f; }
   .field-note { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: #93a7bd; }
+  /* nome e número do piloto do jogador */
+  .pilot-row { display: flex; gap: 8px; }
+  .pilot-input { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 8px 14px; border-radius: 12px;
+    background: rgba(255,255,255,.07); color: #fff; border: 1px solid rgba(255,255,255,.18);
+    font-family: inherit; font-size: 16px; font-weight: 600; }
+  .pilot-input::placeholder { color: #7e90a6; font-weight: 500; }
+  .pilot-input:focus { outline: 2px solid #ffd23f; outline-offset: 1px; border-color: #ffd23f; }
+  .num-wrap { flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 12px;
+    border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); }
+  .num-wrap .num-lbl { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 17px; color: #ffd23f; }
+  .num-wrap input { width: 52px; min-height: 44px; padding: 6px 2px; border: 0; background: transparent;
+    color: #fff; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 22px; text-align: center; }
+  .num-wrap input:focus { outline: none; }
+  .num-wrap:focus-within { outline: 2px solid #ffd23f; outline-offset: 1px; border-color: #ffd23f; }
+  .kart-num { margin-left: 7px; font-size: 12px; font-weight: 700; color: #8fa2b8; white-space: nowrap; }
+  .pilot-title { display: block; font-size: 11.5px; font-weight: 600; color: #f2c14e; line-height: 1.25; }
+  .qt-row .qn-short { display: none; }
   #seg-weather button { flex: 1 1 0; padding: 8px 4px; font-size: 14.5px; }
   .btn-start:disabled { opacity: .75; }
   /* clima em tempo real */
@@ -375,6 +394,8 @@
     .qt-row { font-size: 12px; padding: 2px 4px; gap: 5px; }
     .qt-row .qp { width: 16px; font-size: 14px; }
     .qt-row .qg { display: none; }   /* sem a coluna de diferença, nome e tempo cabem */
+    .qt-row .qn-full { display: none; }   /* no celular, nome curto na torre */
+    .qt-row .qn-short { display: inline; }
     .qt-row .qt { font-size: 11.5px; }
     #toast { top: 80px; font-size: 17px; padding: 6px 13px; max-width: 84vw; }
     #speedo { right: 12px; --edge: 12px; }
@@ -528,6 +549,7 @@
         </button>
       </div>
       <p class="field-note" id="category-note">Você começa na <b>Cadete</b>, como numa escola de verdade. Todos os pilotos da bateria correm na mesma categoria.</p>
+      <p class="field-note" id="roster-note"></p>
 
       <div class="save-box" id="save-box" hidden>
         <div class="save-title">💾 Continuar de onde parou</div>
@@ -556,6 +578,16 @@
 
       <div class="field-lbl">Cor do seu kart</div>
       <div class="swatches" id="swatches"></div>
+
+      <div class="field-lbl">Nome do piloto</div>
+      <div class="pilot-row">
+        <input class="pilot-input" id="pilot-name" type="text" maxlength="18" autocomplete="off"
+               placeholder="Seu nome na pista (ex.: Daniel)" aria-label="Nome do seu piloto" />
+        <label class="num-wrap"><span class="num-lbl">Nº</span>
+          <input id="pilot-number" type="number" min="1" max="99" step="1" inputmode="numeric"
+                 aria-label="Número do seu kart" /></label>
+      </div>
+      <p class="field-note">É assim que você aparece na torre da tomada de tempo, no grid e nos resultados — e o número vai pintado na carenagem lateral do kart. Fica salvo neste navegador.</p>
 
       <div class="field-lbl">Duração da corrida</div>
       <div class="seg" id="seg-duration">
@@ -889,15 +921,109 @@ var COLORS = [
   { name: "Rosa",     body: "#ec4899", dark: "#a82a66" },
   { name: "Preto",    body: "#2b2f36", dark: "#14171c" }
 ];
-var AI_DEFS = [
-  { name: "Nina",  color: 1, skill: 0.995, number: 12 },
-  { name: "Rafa",  color: 3, skill: 0.982, number: 23 },
-  { name: "Bia",   color: 6, skill: 0.972, number: 31 },
-  { name: "Léo",   color: 2, skill: 0.960, number: 44 },
-  { name: "Gabi",  color: 4, skill: 0.948, number: 55 },
-  { name: "Enzo",  color: 5, skill: 0.936, number: 66 },
-  { name: "Valen", color: 7, skill: 0.924, number: 77 }
-];
+/* ================= Adversários: Brasileiro de Kart 2026 =================
+   Elenco inspirado nos pilotos jovens do Campeonato Brasileiro de Kart
+   2026 (61ª edição, Speed Park Birigui): TODOS os pilotos de TODAS as
+   categorias (Cadete/Mirim/Mini + Júnior/Novatos + Sênior/Graduado)
+   ficam disponíveis no grid de qualquer categoria do jogo. A cada
+   bateria, 7 adversários são sorteados do elenco completo, sempre com
+   campeões entre eles — e os campeões são os mais rápidos. Cor e número
+   do kart são sorteados a cada bateria, sem repetir a cor nem o número
+   escolhidos pelo jogador. */
+var ROSTERS = {
+  cadete: [
+    { name: "Eduardo Rosário",  title: "Campeão Cadete e Mini", skill: 0.995 },
+    { name: "Nicolas Souza",    title: "Vice-campeão Cadete",   skill: 0.986 },
+    { name: "Rodrigo Ginato",   title: "", skill: 0.977 },
+    { name: "Bento Lopes",      title: "", skill: 0.968 },
+    { name: "Lorenzo Kuhn",     title: "", skill: 0.959 },
+    { name: "Augusto Nogueira", title: "Campeão Mirim",         skill: 0.951 },
+    { name: "Rafael Silva",     title: "", skill: 0.942 },
+    { name: "Nicolas Weiss",    title: "", skill: 0.933 }
+  ],
+  junior: [
+    { name: "Henrique Weissheimer", title: "Campeão OKN Júnior",  skill: 0.995 },
+    { name: "Raphael Gebara",       title: "Campeão F4 Júnior",   skill: 0.988 },
+    { name: "Arthur Rocha",         title: "", skill: 0.980 },
+    { name: "Gael Rampazzo",        title: "", skill: 0.972 },
+    { name: "Felipe Mariano",       title: "Campeão Novatos",     skill: 0.965 },
+    { name: "Davi Alkmin",          title: "Campeão F4 Novatos",  skill: 0.958 },
+    { name: "Lorenzo Castro",       title: "", skill: 0.950 },
+    { name: "Pedro Diniz",          title: "", skill: 0.942 },
+    { name: "Luiz Migliorini",      title: "", skill: 0.934 }
+  ],
+  senior: [
+    { name: "Matheus Morgatto", title: "Campeão mundial 2022 · Shifter Graduado", skill: 0.996 },
+    { name: "Olin Galli",       title: "16 títulos brasileiros · OKN",            skill: 0.990 },
+    { name: "Gabriel Fernandes", title: "Campeão F4 Graduado",                    skill: 0.984 },
+    { name: "Lucca Croce",      title: "Shifter Sênior",                          skill: 0.977 },
+    { name: "Murilo Fiore",     title: "Sênior Pro",                              skill: 0.970 },
+    { name: "Alain Sisdeli",    title: "F4 Sênior",                               skill: 0.962 },
+    { name: "Marcus Borges",    title: "Sênior AM",                               skill: 0.954 },
+    { name: "André Nicastro",   title: "Shifter Super Sênior",                    skill: 0.946 }
+  ]
+};
+var PLAYER_TOKEN = "__piloto__";   // marca o jogador nas ordens de grid (o nome é livre)
+var currentRoster = [];            // os 7 adversários da bateria atual
+var rosterCategory = null;
+function shuffled(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+var ALL_PILOTS = ROSTERS.cadete.concat(ROSTERS.junior, ROSTERS.senior);
+function drawRoster() {
+  /* elenco completo, sem restringir por categoria: 3 campeões/titulados
+     + 4 dos demais, pra sempre ter campeão no grid e entre os rápidos */
+  var titled = ALL_PILOTS.filter(function (d) { return d.title; });
+  var others = ALL_PILOTS.filter(function (d) { return !d.title; });
+  var picked = shuffled(titled).slice(0, 3).concat(shuffled(others).slice(0, 4));
+  picked.sort(function (a, b) { return b.skill - a.skill; });
+  var colorPool = shuffled(COLORS.map(function (_, i) { return i; })
+    .filter(function (i) { return i !== playerColor; }));
+  var numberPool = shuffled([3, 5, 9, 11, 14, 17, 21, 24, 27, 30, 33, 38, 42, 44,
+    47, 52, 55, 60, 63, 66, 71, 74, 77, 80, 83, 88, 90, 95, 99]
+    .filter(function (n) { return n !== playerNumber(); }));
+  currentRoster = picked.map(function (d, i) {
+    return { name: d.name, title: d.title, skill: d.skill,
+             color: colorPool[i % colorPool.length], number: numberPool[i] };
+  });
+  rosterCategory = currentCategory;
+  return currentRoster;
+}
+function ensureRoster() {
+  if (!currentRoster.length) drawRoster();
+}
+/* Jogador trocou cor/número no menu: mantém os mesmos adversários, só
+   redistribui cor e número deles pra não repetir os do jogador. */
+function refreshRosterIdentity() {
+  if (!currentRoster.length) return;
+  var colorPool = shuffled(COLORS.map(function (_, i) { return i; })
+    .filter(function (i) { return i !== playerColor; }));
+  var numberPool = shuffled([3, 5, 9, 11, 14, 17, 21, 24, 27, 30, 33, 38, 42, 44,
+    47, 52, 55, 60, 63, 66, 71, 74, 77, 80, 83, 88, 90, 95, 99]
+    .filter(function (n) { return n !== playerNumber(); }));
+  currentRoster.forEach(function (d, i) {
+    d.color = colorPool[i % colorPool.length];
+    d.number = numberPool[i];
+  });
+  karts.forEach(function (k) {
+    if (k.isPlayer) return;
+    var def = currentRoster.filter(function (d) { return d.name === k.name; })[0];
+    if (def) { k.color = COLORS[def.color]; k.number = def.number; }
+  });
+}
+function shortName(name) {
+  var parts = String(name).trim().split(/\s+/);
+  if (parts.length < 2) return name;
+  return parts[0] + " " + parts[parts.length - 1].charAt(0) + ".";
+}
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
 
 /* ============================== Categorias ==============================
    Como numa escola de kart de verdade, todo mundo começa na categoria
@@ -1079,7 +1205,7 @@ function emptyCategoryStats() {
   };
 }
 function defaultSave() {
-  return { v: 2, color: 0, track: "granja", duration: 300,
+  return { v: 2, color: 0, pilotName: "", pilotNumber: 7, track: "granja", duration: 300,
            weather: "seco", category: "cadete", hudHidden: false, panels: {},
            unlocked: { cadete: true, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
@@ -1134,6 +1260,8 @@ var save = defaultSave();
     for (var k in d) if (data[k] !== undefined) d[k] = data[k];
     if (!TRACKS[d.track]) d.track = "granja";
     if (!(d.color >= 0 && d.color < COLORS.length)) d.color = 0;
+    d.pilotName = typeof d.pilotName === "string" ? d.pilotName.slice(0, 18) : "";
+    d.pilotNumber = Math.min(99, Math.max(1, parseInt(d.pilotNumber, 10) || 7));
     if (d.weather !== "chuva" && d.weather !== "real") d.weather = "seco";
     d.hudHidden = d.hudHidden === true;
     if (!d.panels || typeof d.panels !== "object") d.panels = {};
@@ -1172,6 +1300,17 @@ var save = defaultSave();
 function persistSave() {
   save.updatedAt = Date.now();
   try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+}
+/* Identidade do piloto do jogador: nome livre (padrão "Você") e número
+   do kart pintado na carenagem lateral, guardados no autosave. */
+function playerName() {
+  var n = save && typeof save.pilotName === "string" ? save.pilotName.trim() : "";
+  return n || "Você";
+}
+function hasCustomName() { return playerName() !== "Você"; }
+function playerNumber() {
+  var n = save ? parseInt(save.pilotNumber, 10) : 7;
+  return Math.min(99, Math.max(1, n || 7));
 }
 /* Interface recolhível: o botão HUD esconde/mostra todos os painéis da
    tela de jogo (posição, tempos, minimapa, velocímetro, pneu/dano, torre
@@ -1287,6 +1426,8 @@ function renderSaveSummary() {
   });
   if (!save.history.length && !hasBest && !save.lastQuali && !save.progressAt) { box.hidden = true; return; }
   var rows = [];
+  rows.push("<div><span class='sv-lbl'>Piloto:</span> <b>" + escHtml(playerName()) + "</b> · kart nº " +
+    playerNumber() + " " + COLORS[save.color].name.toLowerCase() + "</div>");
   rows.push("<div><span class='sv-lbl'>Suas escolhas:</span> <b>" + TRACK_SHORT[save.track] + "</b> · " +
     "categoria <b>" + categoryDef(save.category).name + "</b> · " +
     Math.round(save.duration / 60) + " min · " +
@@ -1327,9 +1468,10 @@ function renderSaveSummary() {
 function clearSaveData() {
   var keep = { color: playerColor, track: currentTrack,
                duration: raceDurationSec, weather: weatherMode, hudHidden: hudHidden,
-               panels: save.panels };
+               panels: save.panels, pilotName: save.pilotName, pilotNumber: save.pilotNumber };
   save = defaultSave();   // progresso zerado: volta pra Cadete, Júnior/Sênior bloqueadas
   save.color = keep.color; save.track = keep.track;
+  save.pilotName = keep.pilotName || ""; save.pilotNumber = keep.pilotNumber || 7;
   save.duration = keep.duration; save.weather = keep.weather;
   save.hudHidden = keep.hudHidden;
   save.panels = keep.panels || {};
@@ -1350,7 +1492,7 @@ function drawCategoryPreviews() {
     c.translate(cv.width / 2, cv.height / 2);
     c.scale(4.0, 4.0);
     drawKartShape(c, { x: 0, y: 0, angle: 0, color: COLORS[playerColor],
-                       isPlayer: true, steerVis: 0.18, category: key, number: 7, preview: true });
+                       isPlayer: true, steerVis: 0.18, category: key, number: playerNumber(), preview: true });
     c.restore();
   });
 }
@@ -1398,6 +1540,21 @@ function renderCategoryCards() {
   var note = $("category-note");
   if (note) note.innerHTML = categoryDef(currentCategory).note +
     " Todos os pilotos da bateria correm na mesma categoria.";
+  var rosterNote = $("roster-note");
+  if (rosterNote) {
+    var group = function (label, pool) {
+      return "<b>" + label + ":</b> " + pool.map(function (d) {
+        return escHtml(d.name) + (d.title ? " (" + escHtml(d.title.toLowerCase()) + ")" : "");
+      }).join(", ");
+    };
+    rosterNote.innerHTML = "🏁 Adversários inspirados nos pilotos do <b>Campeonato Brasileiro de Kart 2026</b> " +
+      "(61ª edição, Speed Park Birigui) — o elenco completo, de todas as categorias, pode aparecer no grid " +
+      "de qualquer categoria do jogo, inclusive na Cadete. " +
+      group("Cadete/Mirim/Mini", ROSTERS.cadete) + ". " +
+      group("Júnior/Novatos", ROSTERS.junior) + ". " +
+      group("Sênior/Graduado", ROSTERS.senior) +
+      ". A cada bateria, 7 deles são sorteados pra correr com você, sempre com campeões entre os mais rápidos.";
+  }
   drawCategoryPreviews();
 }
 function syncMenuFromState() {
@@ -1410,6 +1567,9 @@ function syncMenuFromState() {
   document.querySelectorAll("#swatches .swatch").forEach(function (el, j) {
     el.setAttribute("aria-pressed", j === playerColor ? "true" : "false");
   });
+  var nameInput = $("pilot-name"), numInput = $("pilot-number");
+  if (nameInput && document.activeElement !== nameInput) nameInput.value = save.pilotName || "";
+  if (numInput && document.activeElement !== numInput) numInput.value = playerNumber();
   [["seg-duration", "data-duration", raceDurationSec],
    ["seg-weather", "data-weather", weatherMode]].forEach(function (cfg) {
     var wrap = $(cfg[0]); if (!wrap) return;
@@ -1482,7 +1642,9 @@ function refreshFlagBox() {
   if (flags.checker) {
     box.className = "hud checker"; box.hidden = false;
     txt.textContent = "BANDEIRA QUADRICULADA" +
-      (flags.checker.isPlayer ? " — você cruzou a linha!" : " para " + flags.checker.name);
+      (flags.checker.isPlayer
+        ? (hasCustomName() ? " — " + playerName() + " cruzou a linha!" : " — você cruzou a linha!")
+        : " para " + flags.checker.name);
   } else if (flags.yellow) {
     box.className = "hud yellow"; box.hidden = false;
     txt.textContent = "BANDEIRA AMARELA · " + flags.yellow.label + " — reduza, sem ultrapassar";
@@ -1592,18 +1754,28 @@ function makeKart(name, colorIdx, isPlayer, skill, number) {
 }
 
 function defaultGridOrder() {
-  return AI_DEFS.map(function (d) { return d.name; }).concat(["Você"]);
+  ensureRoster();
+  return currentRoster.map(function (d) { return d.name; }).concat([PLAYER_TOKEN]);
 }
 function resetGrid(orderNames) {
+  ensureRoster();
   var names = orderNames || defaultGridOrder();
   gridOrderNames = names.slice();
-  playerGridPos = names.indexOf("Você") + 1;
+  playerGridPos = names.indexOf(PLAYER_TOKEN) + 1;
   karts = [];
   names.forEach(function (name) {
-    if (name === "Você") { player = makeKart("Você", playerColor, true, 1, 7); karts.push(player); }
-    else {
-      var def = AI_DEFS.filter(function (d) { return d.name === name; })[0];
-      karts.push(makeKart(def.name, def.color, false, def.skill, def.number));
+    if (name === PLAYER_TOKEN) {
+      player = makeKart(playerName(), playerColor, true, 1, playerNumber());
+      karts.push(player);
+    } else {
+      var def = currentRoster.filter(function (d) { return d.name === name; })[0];
+      if (!def) {   // nome fora do elenco atual: busca no elenco completo
+        def = ALL_PILOTS.filter(function (d) { return d.name === name; })[0] || currentRoster[0];
+        def = { name: def.name, title: def.title, skill: def.skill, color: 1, number: 99 };
+      }
+      var kart = makeKart(def.name, def.color, false, def.skill, def.number);
+      kart.title = def.title || "";
+      karts.push(kart);
     }
   });
   for (var k = 0; k < karts.length; k++) {
@@ -1629,6 +1801,7 @@ function resetGrid(orderNames) {
 
 /* Modo demonstração atrás do menu: todos circulam pela pista */
 function demoSetup() {
+  ensureRoster();   // adversários do elenco completo circulando atrás do menu
   resetGrid();
   for (var i = 0; i < karts.length; i++) {
     karts[i].s = i * (TRACK_LEN / karts.length) + 200;
@@ -1690,6 +1863,7 @@ function updateAudio() {
 
 /* ============================== Entrada ============================== */
 window.addEventListener("keydown", function (e) {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0) e.preventDefault();
   keys[e.code] = true;
   if ((e.code === "KeyP" || e.code === "Escape")) togglePause();
@@ -2529,12 +2703,14 @@ function startRaceFromGrid(orderNames) {
     : (isRain() ? " · 🌧 pista molhada" : "");
   showToast("🏁 " + TRACK_SHORT[currentTrack] + " · " + categoryDef(currentCategory).name +
     " · " + Math.round(raceDurationSec / 60) + " min" + climaTxt +
-    " · você larga em " + playerGridPos + "º · 🛞 pneu frio!", 2400);
+    " · " + (hasCustomName() ? playerName() + " larga" : "você larga") +
+    " em " + playerGridPos + "º · 🛞 pneu frio!", 2400);
 }
 var startPending = false;
 function startEvent(skipQuali) {
   if (startPending) return;
   var go = function () {
+    drawRoster();   // bateria nova: sorteia 7 adversários do elenco completo
     if (skipQuali) startRaceFromGrid(defaultGridOrder());
     else startQuali();
   };
@@ -2612,10 +2788,11 @@ function startQuali() {
     time: 0, duration: duration, expired: false,
     lapStartMs: null, bestMs: null, laps: 0, towerSig: "",
     minLapMs: simulateLapMs(playerMaxSpeed(), 0.93) * 0.62,
-    ai: AI_DEFS.map(function (def) {
+    ai: currentRoster.map(function (def) {
       var finalMs = simulateLapMs(aiMaxSpeed() * def.skill * categoryDef(currentCategory).aiPace) * (0.992 + Math.random() * 0.016);
       return {
-        name: def.name, color: COLORS[def.color], finalMs: finalMs, bestMs: null,
+        name: def.name, title: def.title || "", number: def.number,
+        color: COLORS[def.color], finalMs: finalMs, bestMs: null,
         stage: 0, nextAt: (finalMs / 1000) * (0.45 + Math.random() * 0.45)
       };
     })
@@ -2653,9 +2830,11 @@ function startQuali() {
 }
 function qualiEntries() {
   var entries = quali.ai.map(function (a) {
-    return { name: a.name, color: a.color, bestMs: a.bestMs, isPlayer: false };
+    return { name: a.name, title: a.title || "", number: a.number,
+             color: a.color, bestMs: a.bestMs, isPlayer: false };
   });
-  entries.push({ name: "Você", color: player.color, bestMs: quali.bestMs, isPlayer: true });
+  entries.push({ name: playerName(), title: "", number: playerNumber(),
+                 color: player.color, bestMs: quali.bestMs, isPlayer: true });
   entries.sort(function (a, b) {
     if (a.bestMs != null && b.bestMs != null) return a.bestMs - b.bestMs;
     if (a.bestMs != null) return -1;
@@ -2685,7 +2864,8 @@ function updateQualiTower() {
     return "<div class='qt-row" + (e.isPlayer ? " me" : "") + (i === 0 && e.bestMs != null ? " pole" : "") + "'>" +
       "<span class='qp'>" + (e.bestMs != null ? (i + 1) : "–") + "</span>" +
       "<span class='dot' style='background:" + e.color.body + "'></span>" +
-      "<span class='qn'>" + e.name + "</span>" +
+      "<span class='qn'><span class='qn-full'>" + escHtml(e.name) + "</span>" +
+      "<span class='qn-short'>" + escHtml(e.isPlayer ? e.name : shortName(e.name)) + "</span></span>" +
       "<span class='qt'>" + (e.bestMs != null ? fmtTime(e.bestMs) : "—") + "</span>" +
       "<span class='qg'>" + gap + "</span></div>";
   }).join("");
@@ -2751,9 +2931,9 @@ function endQuali() {
     if (a.bestMs == null || closing < a.bestMs) a.bestMs = closing;
   });
   var entries = qualiEntries();
-  var order = entries.map(function (e) { return e.name; });
+  var order = entries.map(function (e) { return e.isPlayer ? PLAYER_TOKEN : e.name; });
   var pole = entries[0];
-  var myPos = order.indexOf("Você") + 1;
+  var myPos = order.indexOf(PLAYER_TOKEN) + 1;
   recordQualiResult(myPos, quali.bestMs);   // autosave da classificação
   state = "grid";
   document.body.classList.add("in-menu");   // esconde HUD/controles atrás do painel
@@ -2761,15 +2941,17 @@ function endQuali() {
   hideOverlays();
   resetGrid(order);                          // karts já posicionados no grid atrás do painel
   $("grid-sub").textContent = currentDef.name + " · categoria " + categoryDef(currentCategory).name + " · pole de " +
-    (pole.isPlayer ? "você" : pole.name) + " com " + fmtTime(pole.bestMs) +
-    " · você larga em " + myPos + "º";
+    (pole.isPlayer ? (hasCustomName() ? playerName() : "você") : pole.name) + " com " + fmtTime(pole.bestMs) +
+    " · " + (hasCustomName() ? playerName() + " larga" : "você larga") + " em " + myPos + "º";
   $("grid-body").innerHTML = entries.map(function (e, i) {
     var gap = e.bestMs == null ? "sem tempo" :
       (i === 0 ? "—" : "+" + ((e.bestMs - pole.bestMs) / 1000).toFixed(3));
     return "<tr class='" + (e.isPlayer ? "me " : "") + (i === 0 ? "pole" : "") + "'>" +
       "<td class='p'>" + (i + 1) + "º</td>" +
-      "<td><span class='dot' style='background:" + e.color.body + "'></span>" + e.name +
-      (i === 0 ? "<span class='pole-badge'>POLE</span>" : "") + "</td>" +
+      "<td><span class='dot' style='background:" + e.color.body + "'></span>" + escHtml(e.name) +
+      "<span class='kart-num'>nº " + e.number + "</span>" +
+      (i === 0 ? "<span class='pole-badge'>POLE</span>" : "") +
+      (e.title ? "<span class='pilot-title'>" + escHtml(e.title) + "</span>" : "") + "</td>" +
       "<td class='t b'>" + fmtTime(e.bestMs) + "</td>" +
       "<td class='t'>" + gap + "</td></tr>";
   }).join("");
@@ -2781,7 +2963,8 @@ function qualiAction() {
   if (state !== "quali" || !quali) return;
   if (quali.bestMs == null) {
     startRaceFromGrid(defaultGridOrder());
-    showToast("Classificação pulada — você larga em último", 2400);
+    showToast("Classificação pulada — " +
+      (hasCustomName() ? playerName() + " larga" : "você larga") + " em último", 2400);
   } else {
     endQuali();
   }
@@ -2845,7 +3028,7 @@ function finishRace() {
   if (!resultSaved) { resultSaved = true; recordRaceResult(playerFinalPos); }  // autosave
   showCheckerFlag(player);
   $("finish-flag").textContent = playerFinalPos === 1
-    ? "🏁 Bandeira quadriculada — vitória sua!"
+    ? "🏁 Bandeira quadriculada — " + (hasCustomName() ? "vitória de " + playerName() + "!" : "vitória sua!")
     : "🏁 Bandeira quadriculada — " + playerFinalPos + "º lugar";
   var unlockBox = $("unlock-celebration");
   if (pendingUnlock) {
@@ -2879,8 +3062,9 @@ function showResults() {
     return b.total - a.total;
   });
   $("finish-pos").textContent = playerFinalPos + "º";
-  $("finish-kicker").textContent = playerFinalPos === 1 ? "🏆 Você venceu!" :
-    playerFinalPos <= 3 ? "🏅 Pódio!" : "Fim de corrida";
+  $("finish-kicker").textContent = playerFinalPos === 1
+    ? (hasCustomName() ? "🏆 " + playerName() + " venceu!" : "🏆 Você venceu!")
+    : playerFinalPos <= 3 ? "🏅 Pódio!" : "Fim de corrida";
   $("finish-sub").textContent = "Categoria " + categoryDef(currentCategory).name +
     " · Largou em " + playerGridPos + "º · Corrida de " + Math.round(raceDurationSec / 60) + " min · " +
     player.lapsCompleted + (player.lapsCompleted === 1 ? " volta" : " voltas") + " · Tempo total " + fmtTime(playerFinishMs) +
@@ -2899,7 +3083,9 @@ function showResults() {
       label = target != null ? "+" + Math.max(0, Math.round((target - k.total) / 8)) + " m" : "—";
     }
     html += "<tr" + (k.isPlayer ? ' class="me"' : "") + "><td class='p'>" + (i + 1) + "º</td>" +
-      "<td><span class='dot' style='background:" + k.color.body + "'></span>" + k.name + "</td>" +
+      "<td><span class='dot' style='background:" + k.color.body + "'></span>" + escHtml(k.name) +
+      "<span class='kart-num'>nº " + k.number + "</span>" +
+      (k.title ? "<span class='pilot-title'>" + escHtml(k.title) + "</span>" : "") + "</td>" +
       "<td class='c'>" + laps + "</td>" +
       "<td class='t'>" + label + "</td>" +
       "<td class='t b'>" + fmtTime(k.bestLapMs) + "</td></tr>";
@@ -3778,8 +3964,31 @@ COLORS.forEach(function (c, i) {
     });
     if (player) player.color = COLORS[i];
     save.color = i; persistSave(); renderSaveSummary(); drawCategoryPreviews();
+    refreshRosterIdentity();   // adversários não repetem a cor do jogador
   });
   swWrap.appendChild(b);
+});
+/* Nome e número do piloto: salva ao digitar e já reflete no kart do menu */
+$("pilot-name").addEventListener("input", function () {
+  save.pilotName = this.value.slice(0, 18);
+  persistSave(); renderSaveSummary();
+  if (player) player.name = playerName();
+});
+$("pilot-name").addEventListener("change", function () {
+  this.value = (save.pilotName || "").trim();
+  save.pilotName = this.value; persistSave(); renderSaveSummary();
+  if (player) player.name = playerName();
+});
+$("pilot-number").addEventListener("input", function () {
+  var n = parseInt(this.value, 10);
+  if (!n) return;
+  save.pilotNumber = Math.min(99, Math.max(1, n));
+  persistSave(); renderSaveSummary(); drawCategoryPreviews();
+  if (player) player.number = playerNumber();
+  refreshRosterIdentity();   // adversários não repetem o número do jogador
+});
+$("pilot-number").addEventListener("change", function () {
+  this.value = playerNumber();
 });
 function seg(id, attr, cb) {
   var wrap = $(id);
