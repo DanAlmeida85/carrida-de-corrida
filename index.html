@@ -73,15 +73,20 @@
   .qt-row.me .qp { color: #ffd23f; }
   .qt-row.pole .qp { color: #ffd23f; }
   .qt-row .dot { margin-right: 0; flex: none; }
-  #btn-quali-action { position: absolute; z-index: 7; left: 50%; transform: translateX(-50%);
-    bottom: calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    min-height: 50px; padding: 10px 26px; border-radius: 999px; border: 1px solid rgba(255,210,63,.65);
-    background: rgba(13,18,26,.88); color: #ffd23f; font-family: "Barlow Condensed", sans-serif;
-    font-style: italic; font-weight: 800; font-size: 21px; letter-spacing: .04em; backdrop-filter: blur(6px);
-    box-shadow: 0 10px 26px rgba(0,0,0,.45); white-space: nowrap; }
+  /* Botão de encerrar/pular a tomada: comando discreto no canto lateral
+     inferior esquerdo, fora do campo de visão central da pista. */
+  #btn-quali-action { position: absolute; z-index: 7; left: 14px;
+    bottom: calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,210,63,.55);
+    background: rgba(13,18,26,.68); color: #ffd23f; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 18px; letter-spacing: .04em; backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(0,0,0,.35); white-space: nowrap; opacity: .88; }
   #btn-quali-action[hidden] { display: none; }
-  #btn-quali-action:active { transform: translateX(-50%) scale(.96); }
-  body.touch #btn-quali-action { bottom: calc(202px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  #btn-quali-action:hover, #btn-quali-action:focus-visible { opacity: 1; background: rgba(13,18,26,.9); }
+  #btn-quali-action:active { transform: scale(.96); }
+  /* No celular, fica logo acima dos botões de direção, ainda na lateral. */
+  body.touch #btn-quali-action { left: 12px;
+    bottom: calc(170px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
   body.in-menu #quali-tower, body.in-menu #btn-quali-action { display: none !important; }
   table.results tr.pole td { background: rgba(255,210,63,.20); }
   table.results tr.me.pole td { background: rgba(255,210,63,.30); }
@@ -177,6 +182,31 @@
     font-style: italic; font-weight: 800; font-size: 19px; line-height: 1.02; text-transform: uppercase; color: #fff; }
   .track-card[aria-pressed="true"] .tname { color: #ffd23f; }
   .track-card .tinfo { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a9bccd; }
+  /* categorias da escola: Cadete → Júnior → Sênior */
+  .categories { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .cat-card { text-align: left; padding: 10px 12px 11px; border-radius: 16px; min-width: 0;
+    background: rgba(255,255,255,.06); color: #dbe6f2; border: 2px solid rgba(255,255,255,.16);
+    transition: border-color .15s, background .15s, opacity .15s; }
+  .cat-card[aria-pressed="true"] { border-color: #ffd23f; background: rgba(255,210,63,.10); }
+  .cat-card.locked { opacity: .82; border-style: dashed; }
+  .cat-card.locked canvas { filter: grayscale(.45); }
+  .cat-card canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2.6;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,.10), rgba(255,255,255,.02) 72%);
+    border-radius: 10px; }
+  .cat-name { display: block; margin-top: 6px; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 22px; line-height: 1; text-transform: uppercase; color: #fff; }
+  .cat-card[aria-pressed="true"] .cat-name { color: #ffd23f; }
+  .cat-info { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a9bccd; }
+  .cat-status { display: block; margin-top: 7px; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #7ee2a0; }
+  .cat-card.locked .cat-status { color: #f2c14e; }
+  .cat-progress { display: block; height: 6px; margin-top: 6px; border-radius: 3px;
+    background: rgba(255,255,255,.14); overflow: hidden; }
+  .cat-progress i { display: block; height: 100%; width: 0%; border-radius: 3px; background: #ffd23f; }
+  .unlock-celebration { margin: 14px auto 2px; max-width: 460px; padding: 12px 16px; border-radius: 16px;
+    background: rgba(255,210,63,.14); border: 1px solid rgba(255,210,63,.65); color: #fff3c4;
+    font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+    font-size: 25px; line-height: 1.15; text-transform: uppercase; }
+  .unlock-celebration[hidden] { display: none; }
   .btn-start { width: 100%; margin-top: 18px; min-height: 58px; border: 0; border-radius: 16px;
     background: linear-gradient(180deg, #ff5a4e, #d92b2b); color: #fff;
     font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800; font-size: 30px; letter-spacing: .05em;
@@ -253,14 +283,17 @@
     .qt-row { font-size: 12.5px; padding: 2px 4px; gap: 5px; }
     .qt-row .qp { width: 16px; font-size: 15px; }
     .qt-row .qg { width: 46px; font-size: 11px; }
-    #btn-quali-action { bottom: calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size: 19px; }
-    body.touch #btn-quali-action { bottom: calc(202px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #btn-quali-action { left: 10px; bottom: calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size: 17px; padding: 8px 14px; }
+    body.touch #btn-quali-action { left: 12px; bottom: calc(170px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #lap-box .lap { font-size: 23px; }
     #top-btns { top: auto; bottom: calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     .panel { padding: 20px 20px 18px; }
     table.results { font-size: 13.5px; }
     table.results td, table.results th { padding-left: 6px; padding-right: 6px; }
     .controls { grid-template-columns: 1fr; }
+    .categories { grid-template-columns: 1fr; }
+    .cat-card { display: grid; grid-template-columns: 118px 1fr; gap: 12px; align-items: center; }
+    .cat-name { margin-top: 0; }
     .tracks { grid-template-columns: 1fr 1fr; }
     .track-card:last-child { grid-column: 1 / -1; }
     .track-card:last-child canvas { aspect-ratio: 5 / 1.7; }
@@ -340,6 +373,38 @@
       <h1 class="title">Kart <span class="gp">School</span></h1>
       <p class="tagline" id="menu-tagline">O traçado de 1.020 m do Kartódromo Internacional Granja Viana, curva a curva: reta principal, curva 1 rápida e a seção técnica das curvas 4 a 10. Contra 7 adversários: faça a pole na tomada de tempo e defenda a posição — na raça, sem impulso.</p>
 
+      <div class="field-lbl">Categoria da escola</div>
+      <div class="categories" id="categories">
+        <button class="cat-card" data-category="cadete" aria-pressed="true">
+          <canvas width="440" height="228" aria-hidden="true"></canvas>
+          <span class="cat-main">
+            <span class="cat-name">Cadete</span>
+            <span class="cat-info">Kart menor e simples · até 94 km/h · aceleração suave pra aprender</span>
+            <span class="cat-status" data-cat-status></span>
+            <span class="cat-progress" aria-hidden="true"><i data-cat-progress></i></span>
+          </span>
+        </button>
+        <button class="cat-card locked" data-category="junior" aria-pressed="false">
+          <canvas width="440" height="228" aria-hidden="true"></canvas>
+          <span class="cat-main">
+            <span class="cat-name">🔒 Júnior</span>
+            <span class="cat-info">Kart médio e mais rápido · até 116 km/h · carenagem maior</span>
+            <span class="cat-status" data-cat-status></span>
+            <span class="cat-progress" aria-hidden="true"><i data-cat-progress></i></span>
+          </span>
+        </button>
+        <button class="cat-card locked" data-category="senior" aria-pressed="false">
+          <canvas width="440" height="228" aria-hidden="true"></canvas>
+          <span class="cat-main">
+            <span class="cat-name">🔒 Sênior</span>
+            <span class="cat-info">Kart grande, carenagem completa · até 136 km/h · o mais rápido</span>
+            <span class="cat-status" data-cat-status></span>
+            <span class="cat-progress" aria-hidden="true"><i data-cat-progress></i></span>
+          </span>
+        </button>
+      </div>
+      <p class="field-note" id="category-note">Você começa na <b>Cadete</b>, como numa escola de verdade. Todos os pilotos da bateria correm na mesma categoria.</p>
+
       <div class="save-box" id="save-box" hidden>
         <div class="save-title">💾 Continuar de onde parou</div>
         <div class="save-rows" id="save-summary"></div>
@@ -367,13 +432,6 @@
 
       <div class="field-lbl">Cor do seu kart</div>
       <div class="swatches" id="swatches"></div>
-
-      <div class="field-lbl">Dificuldade</div>
-      <div class="seg" id="seg-diff">
-        <button data-diff="0.86" aria-pressed="false">Fácil</button>
-        <button data-diff="0.95" aria-pressed="true">Normal</button>
-        <button data-diff="1.03" aria-pressed="false">Pro</button>
-      </div>
 
       <div class="field-lbl">Duração da corrida</div>
       <div class="seg" id="seg-duration">
@@ -404,8 +462,8 @@
       <p class="touch-hint">📱 No celular: use os botões na tela para virar, acelerar e frear.</p>
       <div class="roadmap">
         <span>Próximas etapas:</span>
-        <span class="soon">Novos veículos</span>
         <span class="soon">Campeonatos</span>
+        <span class="soon">Novas pistas</span>
       </div>
     </div>
   </div>
@@ -447,6 +505,7 @@
         <div class="result-pos" id="finish-pos">1º</div>
         <div class="result-sub" id="finish-sub"></div>
         <div class="finish-flag" id="finish-flag">🏁 Bandeira quadriculada</div>
+        <div class="unlock-celebration" id="unlock-celebration" hidden></div>
       </div>
       <table class="results">
         <thead><tr><th>Pos</th><th>Piloto</th><th class="c">Voltas</th><th class="r">Tempo total</th><th class="r">Melhor volta</th></tr></thead>
@@ -671,18 +730,54 @@ var COLORS = [
   { name: "Preto",    body: "#2b2f36", dark: "#14171c" }
 ];
 var AI_DEFS = [
-  { name: "Nina",  color: 1, skill: 0.995 },
-  { name: "Rafa",  color: 3, skill: 0.982 },
-  { name: "Bia",   color: 6, skill: 0.972 },
-  { name: "Léo",   color: 2, skill: 0.960 },
-  { name: "Gabi",  color: 4, skill: 0.948 },
-  { name: "Enzo",  color: 5, skill: 0.936 },
-  { name: "Valen", color: 7, skill: 0.924 }
+  { name: "Nina",  color: 1, skill: 0.995, number: 12 },
+  { name: "Rafa",  color: 3, skill: 0.982, number: 23 },
+  { name: "Bia",   color: 6, skill: 0.972, number: 31 },
+  { name: "Léo",   color: 2, skill: 0.960, number: 44 },
+  { name: "Gabi",  color: 4, skill: 0.948, number: 55 },
+  { name: "Enzo",  color: 5, skill: 0.936, number: 66 },
+  { name: "Valen", color: 7, skill: 0.924, number: 77 }
 ];
+
+/* ============================== Categorias ==============================
+   Como numa escola de kart de verdade, todo mundo começa na categoria
+   baixa: CADETE (kart menor e simples, mais lento e suave). JÚNIOR e
+   SÊNIOR começam bloqueadas e abrem pelo desempenho salvo no autosave:
+   Júnior com 3 pódios na Cadete; Sênior com 3 vitórias na Júnior.
+   A bateria inteira corre na mesma categoria, adversários incluídos. */
+var CATEGORIES = {
+  cadete: {
+    name: "Cadete", playerMax: 392, aiMax: 368, accel: 0.68, brake: 0.88,
+    aiPace: 0.90, aiError: 2.3,
+    turn: 2.58, grip: 10.6, scaleX: 0.82, scaleY: 0.77, fairing: 0,
+    gridStep: 34, collision: 37,
+    note: "Você começa na <b>Cadete</b>: kart menor, carenagem simples, até 94 km/h e aceleração suave — feita pra aprender. Os adversários também são de Cadete: mais lentos e errando mais. Faça <b>3 pódios</b> nela para desbloquear a Júnior."
+  },
+  junior: {
+    name: "Júnior", playerMax: 485, aiMax: 456, accel: 0.88, brake: 1,
+    aiPace: 0.965, aiError: 1.15,
+    turn: 2.72, grip: 9.5, scaleX: 0.94, scaleY: 0.90, fairing: 1,
+    gridStep: 40, collision: 43,
+    note: "<b>Júnior</b>: kart médio, carenagem maior e até 116 km/h, com adversários de ritmo intermediário. Vença <b>3 corridas</b> nela para desbloquear a Sênior."
+  },
+  senior: {
+    name: "Sênior", playerMax: 568, aiMax: 532, accel: 1.06, brake: 1.08,
+    aiPace: 1.02, aiError: 0.5,
+    turn: 2.86, grip: 8.8, scaleX: 1.06, scaleY: 1.04, fairing: 2,
+    gridStep: 45, collision: 48,
+    note: "<b>Sênior</b>: kart grande com carenagem completa, igual aos das fotos — até 136 km/h, aceleração forte e os adversários mais rápidos e consistentes da escola."
+  }
+};
+var CATEGORY_ORDER = ["cadete", "junior", "senior"];
+var currentCategory = "cadete";
+var pendingUnlock = null;   // categoria recém-desbloqueada p/ comemorar no resultado
+function categoryDef(key) { return CATEGORIES[key] || CATEGORIES.cadete; }
+function playerMaxSpeed() { return categoryDef(currentCategory).playerMax; }
+function aiMaxSpeed() { return categoryDef(currentCategory).aiMax; }
 
 var state = "menu";           // menu | quali | grid | countdown | racing | paused | finished
 var pausedFrom = "racing";
-var playerColor = 0, difficulty = 0.95, raceDurationSec = 300;
+var playerColor = 0, raceDurationSec = 300;
 var timeExpired = false, flagShown = false, finalLineTotal = null, warnedMinute = false, finishWaitT = 0;
 var karts = [], player = null;
 var raceTime = 0, countdownT = 0, countdownStep = -1, finishTimer = -1;
@@ -696,7 +791,7 @@ var $ = function (id) { return document.getElementById(id); };
 
 /* ============================== Autosave ==============================
    Progresso salvo automaticamente no navegador (localStorage): cor do
-   kart, pista, dificuldade, duração, clima (seco, chuva ou tempo real),
+   kart, pista, categoria, duração, clima (seco, chuva ou tempo real),
    melhor volta de cada pista (seco e chuva), última classificação e
    histórico de resultados.
    Salva sozinho ao mudar qualquer opção, ao fim da classificação e ao
@@ -811,10 +906,57 @@ function refreshLiveWeather() {
     return settleError();
   });
 }
+function emptyCategoryStats() {
+  return {
+    cadete: { races: 0, podiums: 0, wins: 0 },
+    junior: { races: 0, podiums: 0, wins: 0 },
+    senior: { races: 0, podiums: 0, wins: 0 }
+  };
+}
 function defaultSave() {
-  return { v: 1, color: 0, track: "granja", difficulty: 0.95, duration: 300,
-           weather: "seco", best: {}, history: [], lastQuali: null,
+  return { v: 2, color: 0, track: "granja", duration: 300,
+           weather: "seco", category: "cadete",
+           unlocked: { cadete: true, junior: false, senior: false },
+           categoryStats: emptyCategoryStats(),
+           best: {}, history: [], lastQuali: null,
            updatedAt: null, progressAt: null };
+}
+function categoryStats(key) {
+  if (!save.categoryStats || typeof save.categoryStats !== "object")
+    save.categoryStats = emptyCategoryStats();
+  if (!save.categoryStats[key]) save.categoryStats[key] = { races: 0, podiums: 0, wins: 0 };
+  return save.categoryStats[key];
+}
+function isCategoryUnlocked(key) {
+  return key === "cadete" || !!(save.unlocked && save.unlocked[key]);
+}
+/* Confere os requisitos e abre o que já foi conquistado.
+   Devolve a categoria recém-desbloqueada (ou null). */
+function refreshUnlocks() {
+  if (!save.unlocked || typeof save.unlocked !== "object")
+    save.unlocked = { cadete: true, junior: false, senior: false };
+  save.unlocked.cadete = true;
+  var newly = null;
+  if (!save.unlocked.junior && categoryStats("cadete").podiums >= 3) {
+    save.unlocked.junior = true; newly = "junior";
+  }
+  if (!save.unlocked.senior && categoryStats("junior").wins >= 3) {
+    save.unlocked.senior = true; newly = "senior";
+  }
+  return newly;
+}
+function categoryProgress(key) {
+  if (key === "junior") {
+    var p = Math.min(categoryStats("cadete").podiums, 3);
+    return { value: p, goal: 3, label: p + "/3 pódios na Cadete" };
+  }
+  if (key === "senior") {
+    var w = Math.min(categoryStats("junior").wins, 3);
+    return { value: w, goal: 3, label: w + "/3 vitórias na Júnior" };
+  }
+  var s = categoryStats("cadete");
+  return { value: Math.min(s.podiums, 3), goal: 3,
+           label: Math.min(s.podiums, 3) + "/3 pódios rumo à Júnior" };
 }
 var save = defaultSave();
 (function loadSave() {
@@ -830,7 +972,34 @@ var save = defaultSave();
     if (d.weather !== "chuva" && d.weather !== "real") d.weather = "seco";
     if (!d.best || typeof d.best !== "object") d.best = {};
     if (!Array.isArray(d.history)) d.history = [];
+    /* categorias: jogador novo (ou save antigo) começa na Cadete;
+       resultados antigos contam como Cadete, a categoria de entrada */
+    if (!CATEGORIES[d.category]) d.category = "cadete";
+    if (!d.unlocked || typeof d.unlocked !== "object")
+      d.unlocked = { cadete: true, junior: false, senior: false };
+    if (!d.categoryStats || typeof d.categoryStats !== "object") {
+      d.categoryStats = emptyCategoryStats();
+      d.history.forEach(function (h) {
+        var key = CATEGORIES[h.category] ? h.category : "cadete";
+        var st = d.categoryStats[key];
+        st.races++;
+        if (h.pos <= 3) st.podiums++;
+        if (h.pos === 1) st.wins++;
+      });
+    }
+    CATEGORY_ORDER.forEach(function (key) {
+      var st = d.categoryStats[key];
+      if (!st || typeof st !== "object")
+        d.categoryStats[key] = { races: 0, podiums: 0, wins: 0 };
+      else {
+        st.races = Math.max(0, parseInt(st.races, 10) || 0);
+        st.podiums = Math.max(0, parseInt(st.podiums, 10) || 0);
+        st.wins = Math.max(0, parseInt(st.wins, 10) || 0);
+      }
+    });
     save = d;
+    refreshUnlocks();
+    if (!isCategoryUnlocked(save.category)) save.category = "cadete";
   } catch (e) { /* navegador sem acesso ao armazenamento: jogo segue sem salvar */ }
 })();
 function persistSave() {
@@ -853,7 +1022,7 @@ function recordBestLap(ms) {
 }
 function recordQualiResult(pos, bestMs) {
   save.progressAt = Date.now();
-  save.lastQuali = { track: currentTrack, weather: weather, pos: pos,
+  save.lastQuali = { track: currentTrack, weather: weather, pos: pos, category: currentCategory,
                      bestMs: bestMs != null ? Math.round(bestMs) : null, date: Date.now() };
   if (!recordBestLap(bestMs)) persistSave();
   renderSaveSummary();
@@ -861,12 +1030,19 @@ function recordQualiResult(pos, bestMs) {
 var resultSaved = false;
 function recordRaceResult(pos) {
   save.progressAt = Date.now();
+  var st = categoryStats(currentCategory);
+  st.races++;
+  if (pos <= 3) st.podiums++;
+  if (pos === 1) st.wins++;
+  pendingUnlock = refreshUnlocks();   // comemora na tela de resultado
   save.history.unshift({ pos: pos, track: currentTrack, weather: weather,
+    category: currentCategory,
     duration: raceDurationSec, grid: playerGridPos,
     bestMs: bestLap != null ? Math.round(bestLap) : null, date: Date.now() });
   save.history = save.history.slice(0, 12);
   if (!recordBestLap(bestLap)) persistSave();
   renderSaveSummary();
+  renderCategoryCards();
 }
 function fmtSaveDate(ts) {
   if (!ts) return "";
@@ -875,7 +1051,6 @@ function fmtSaveDate(ts) {
   return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) +
     " às " + hh + ":" + (mm < 10 ? "0" : "") + mm;
 }
-function diffLabel(v) { return v < 0.9 ? "Fácil" : v > 1 ? "Pro" : "Normal"; }
 function renderSaveSummary() {
   var box = $("save-box"); if (!box) return;
   var hasBest = Object.keys(save.best).some(function (t) {
@@ -884,12 +1059,21 @@ function renderSaveSummary() {
   if (!save.history.length && !hasBest && !save.lastQuali && !save.progressAt) { box.hidden = true; return; }
   var rows = [];
   rows.push("<div><span class='sv-lbl'>Suas escolhas:</span> <b>" + TRACK_SHORT[save.track] + "</b> · " +
-    diffLabel(save.difficulty) + " · " + Math.round(save.duration / 60) + " min · " +
+    "categoria <b>" + categoryDef(save.category).name + "</b> · " +
+    Math.round(save.duration / 60) + " min · " +
     (save.weather === "chuva" ? "🌧 chuva" : save.weather === "real" ? "📡 tempo real" : "☀ seco") + " · kart " + COLORS[save.color].name.toLowerCase() + "</div>");
+  var nextLocked = !isCategoryUnlocked("junior") ? "junior"
+    : !isCategoryUnlocked("senior") ? "senior" : null;
+  rows.push("<div><span class='sv-lbl'>Categorias:</span> <b>Cadete</b>" +
+    (isCategoryUnlocked("junior") ? " · <b>Júnior</b>" : " · 🔒 Júnior") +
+    (isCategoryUnlocked("senior") ? " · <b>Sênior</b>" : " · 🔒 Sênior") +
+    (nextLocked ? " · progresso: " + categoryProgress(nextLocked).label
+                : " · todas desbloqueadas 🏆") + "</div>");
   if (save.history.length) {
     var last = save.history[0];
     rows.push("<div><span class='sv-lbl'>Última corrida:</span> <b>" + last.pos + "º</b> em " +
-      TRACK_SHORT[last.track] + (last.weather === "chuva" ? " 🌧" : "") + " · " + fmtSaveDate(last.date) + "</div>");
+      TRACK_SHORT[last.track] + " · " + categoryDef(last.category).name +
+      (last.weather === "chuva" ? " 🌧" : "") + " · " + fmtSaveDate(last.date) + "</div>");
     var wins = save.history.filter(function (h) { return h.pos === 1; }).length;
     var podiums = save.history.filter(function (h) { return h.pos <= 3; }).length;
     rows.push("<div><span class='sv-lbl'>Histórico:</span> <b>" + save.history.length +
@@ -912,15 +1096,79 @@ function renderSaveSummary() {
   box.hidden = false;
 }
 function clearSaveData() {
-  var keep = { color: playerColor, track: currentTrack, difficulty: difficulty,
+  var keep = { color: playerColor, track: currentTrack,
                duration: raceDurationSec, weather: weatherMode };
-  save = defaultSave();
-  save.color = keep.color; save.track = keep.track; save.difficulty = keep.difficulty;
+  save = defaultSave();   // progresso zerado: volta pra Cadete, Júnior/Sênior bloqueadas
+  save.color = keep.color; save.track = keep.track;
   save.duration = keep.duration; save.weather = keep.weather;
+  currentCategory = "cadete"; pendingUnlock = null;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
-  persistSave(); renderSaveSummary();
+  persistSave(); renderSaveSummary(); renderCategoryCards();
+  if (state === "menu") demoSetup();
+}
+function drawCategoryPreviews() {
+  document.querySelectorAll(".cat-card").forEach(function (card) {
+    var key = card.getAttribute("data-category");
+    var cv = card.querySelector("canvas");
+    if (!cv) return;
+    var c = cv.getContext("2d");
+    c.clearRect(0, 0, cv.width, cv.height);
+    c.save();
+    c.translate(cv.width / 2, cv.height / 2);
+    c.scale(4.0, 4.0);
+    drawKartShape(c, { x: 0, y: 0, angle: 0, color: COLORS[playerColor],
+                       isPlayer: true, steerVis: 0.18, category: key, number: 7, preview: true });
+    c.restore();
+  });
+}
+function renderCategoryCards() {
+  document.querySelectorAll(".cat-card").forEach(function (card) {
+    var key = card.getAttribute("data-category");
+    var def = categoryDef(key);
+    var unlocked = isCategoryUnlocked(key);
+    var prog = categoryProgress(key);
+    card.classList.toggle("locked", !unlocked);
+    card.setAttribute("aria-pressed", key === currentCategory ? "true" : "false");
+    card.removeAttribute("aria-disabled");   // bloqueada continua clicável p/ mostrar o requisito
+    card.setAttribute("aria-label", "Categoria " + def.name +
+      (unlocked ? "" : " bloqueada — " + prog.label));
+    var nameEl = card.querySelector(".cat-name");
+    if (nameEl) nameEl.textContent = (unlocked ? "" : "🔒 ") + def.name;
+    var statusEl = card.querySelector("[data-cat-status]");
+    if (statusEl) {
+      if (!unlocked) {
+        statusEl.textContent = key === "junior"
+          ? "🔒 Faça 3 pódios na Cadete · " + prog.label
+          : "🔒 Vença 3 corridas na Júnior · " + prog.label;
+      } else if (key === "cadete" && !isCategoryUnlocked("junior")) {
+        statusEl.textContent = "Liberada · " + prog.label;
+      } else if (key === "junior" && !isCategoryUnlocked("senior")) {
+        statusEl.textContent = "Liberada · " + categoryProgress("senior").label + " rumo à Sênior";
+      } else if (key === "senior") {
+        statusEl.textContent = "Liberada · categoria máxima 🏆";
+      } else {
+        var st = categoryStats(key);
+        statusEl.textContent = "Liberada · " + st.podiums +
+          (st.podiums === 1 ? " pódio" : " pódios") + " · " + st.wins +
+          (st.wins === 1 ? " vitória" : " vitórias");
+      }
+    }
+    var barEl = card.querySelector("[data-cat-progress]");
+    if (barEl) {
+      var pct = !unlocked ? (prog.value / prog.goal * 100)
+        : key === "cadete" && !isCategoryUnlocked("junior") ? prog.value / prog.goal * 100
+        : key === "junior" && !isCategoryUnlocked("senior")
+          ? categoryProgress("senior").value / 3 * 100 : 100;
+      barEl.style.width = pct + "%";
+    }
+  });
+  var note = $("category-note");
+  if (note) note.innerHTML = categoryDef(currentCategory).note +
+    " Todos os pilotos da bateria correm na mesma categoria.";
+  drawCategoryPreviews();
 }
 function syncMenuFromState() {
+  renderCategoryCards();
   document.querySelectorAll(".track-card").forEach(function (el) {
     el.setAttribute("aria-pressed", el.getAttribute("data-track") === currentTrack ? "true" : "false");
   });
@@ -929,7 +1177,7 @@ function syncMenuFromState() {
   document.querySelectorAll("#swatches .swatch").forEach(function (el, j) {
     el.setAttribute("aria-pressed", j === playerColor ? "true" : "false");
   });
-  [["seg-diff", "data-diff", difficulty], ["seg-duration", "data-duration", raceDurationSec],
+  [["seg-duration", "data-duration", raceDurationSec],
    ["seg-weather", "data-weather", weatherMode]].forEach(function (cfg) {
     var wrap = $(cfg[0]); if (!wrap) return;
     wrap.querySelectorAll("button").forEach(function (b) {
@@ -960,8 +1208,10 @@ function syncMenuFromState() {
   renderLiveWeather();
 }
 (function applySavedSettings() {
-  playerColor = save.color; difficulty = save.difficulty;
+  playerColor = save.color;
   raceDurationSec = save.duration; weatherMode = save.weather;
+  currentCategory = isCategoryUnlocked(save.category) ? save.category : "cadete";
+  save.category = currentCategory;
   weather = weatherMode === "chuva" ? "chuva" : "seco";
   if (save.track !== currentTrack) buildTrack(save.track);
   syncMenuFromState();
@@ -1087,9 +1337,10 @@ function updateFlags(dt) {
   refreshFlagBox();
 }
 
-function makeKart(name, colorIdx, isPlayer, skill) {
+function makeKart(name, colorIdx, isPlayer, skill, number) {
   return {
     name: name, color: COLORS[colorIdx], isPlayer: !!isPlayer, skill: skill || 1,
+    category: currentCategory, number: number || 7,
     x: 0, y: 0, angle: 0, vx: 0, vy: 0, steerVis: 0,
     s: 0, lane: 0, laneTarget: 0, laneTimer: 0, speed: 0,
     total: 0, nearIdx: 0, distCenter: 0, tangent: 0,
@@ -1108,15 +1359,15 @@ function resetGrid(orderNames) {
   playerGridPos = names.indexOf("Você") + 1;
   karts = [];
   names.forEach(function (name) {
-    if (name === "Você") { player = makeKart("Você", playerColor, true, 1); karts.push(player); }
+    if (name === "Você") { player = makeKart("Você", playerColor, true, 1, 7); karts.push(player); }
     else {
       var def = AI_DEFS.filter(function (d) { return d.name === name; })[0];
-      karts.push(makeKart(def.name, def.color, false, def.skill));
+      karts.push(makeKart(def.name, def.color, false, def.skill, def.number));
     }
   });
   for (var k = 0; k < karts.length; k++) {
     var kart = karts[k], lane = (k % 2 === 0) ? -42 : 42;
-    kart.s = -70 - k * 38;   // grid escalonado: cada posição um pouco atrás da anterior
+    kart.s = -70 - k * categoryDef(currentCategory).gridStep;   // grid escalonado
     kart.lane = kart.laneTarget = lane;
     kart.total = kart.s;
     var p = pointAt(kart.s);
@@ -1128,7 +1379,7 @@ function resetGrid(orderNames) {
   timeExpired = false; flagShown = false; finalLineTotal = null; warnedMinute = false;
   particles = []; skids = []; shake = 0;
   flags = { yellow: null, blueTarget: null, checker: null };
-  yellowCooldown = 10; playerStoppedT = 0; resultSaved = false;
+  yellowCooldown = 10; playerStoppedT = 0; resultSaved = false; pendingUnlock = null;
   hideFlagBox();
   camAngle = player.angle;
   updateHUD(true);
@@ -1140,7 +1391,7 @@ function demoSetup() {
   for (var i = 0; i < karts.length; i++) {
     karts[i].s = i * (TRACK_LEN / karts.length) + 200;
     karts[i].lane = karts[i].laneTarget = (i % 3 - 1) * 38;
-    karts[i].speed = 330;
+    karts[i].speed = aiMaxSpeed() * 0.72;
   }
 }
 /* demoSetup() é chamado no fim do script, depois que HUD e minimapa existem */
@@ -1186,7 +1437,8 @@ function updateAudio() {
   var active = (state === "racing" || state === "countdown" || state === "finished" || state === "quali") && !muted;
   var fwd = player ? Math.abs(player.vx * Math.cos(player.angle) + player.vy * Math.sin(player.angle)) : 0;
   var rev = (keys.ArrowUp || keys.KeyW || touch.gas) && state === "countdown" ? 160 : 0;
-  var freq = 65 + fwd * 0.34 + rev;
+  var cat = categoryDef(currentCategory);
+  var freq = 58 + clamp(fwd / cat.playerMax, 0, 1.15) * (150 + cat.fairing * 28) + rev;
   engineOsc.frequency.setTargetAtTime(freq, AC.currentTime, 0.05);
   engineOsc._sub.frequency.setTargetAtTime(freq / 2, AC.currentTime, 0.05);
   engineGain.gain.setTargetAtTime(active ? 0.045 : 0, AC.currentTime, 0.08);
@@ -1231,8 +1483,9 @@ function input() {
   };
 }
 
-/* ============================== Física ============================== */
-var PLAYER_MAX = 545, AI_MAX = 512;
+/* ============================== Física ==============================
+   Velocidade máxima, aceleração, freada e aderência vêm da categoria:
+   Cadete lenta e suave pra aprender, Sênior rápida e exigente. */
 
 function nearestOnTrack(kart) {
   var best = kart.nearIdx, bd = 1e18;
@@ -1274,23 +1527,24 @@ function updatePlayer(dt, inp, autopilot) {
   var steer = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
   k.steerVis += (steer - k.steerVis) * Math.min(1, dt * 12);
 
-  var drifting = inp.drift && Math.abs(fwd) > 170 && steer !== 0;
+  var cat = categoryDef(currentCategory);
+  var drifting = inp.drift && Math.abs(fwd) > cat.playerMax * 0.34 && steer !== 0;
   k.drifting = drifting;
-  var speedFactor = clamp(Math.abs(fwd) / 200, 0, 1) * (1 - clamp(Math.abs(fwd) / PLAYER_MAX, 0, 1) * 0.32);
-  var turn = 2.75 * speedFactor *
+  var speedFactor = clamp(Math.abs(fwd) / 200, 0, 1) * (1 - clamp(Math.abs(fwd) / cat.playerMax, 0, 1) * 0.32);
+  var turn = cat.turn * speedFactor *
     (drifting ? (isRain() ? 1.74 : 1.5) : (isRain() ? 0.94 : 1)) * (fwd < -5 ? -1 : 1);
   if (isRain() && drifting) k.angle += steer * 0.4 * dt;  // traseira solta: fácil de rodar
   k.angle += steer * turn * dt;
   fx = Math.cos(k.angle); fy = Math.sin(k.angle);
 
 
-  var maxSpeed = isRain() ? PLAYER_MAX * 0.93 : PLAYER_MAX;
-  if (k.offTrack) maxSpeed = Math.min(maxSpeed, isRain() ? 212 : 250);
+  var maxSpeed = isRain() ? cat.playerMax * 0.93 : cat.playerMax;
+  if (k.offTrack) maxSpeed = Math.min(maxSpeed, cat.playerMax * (isRain() ? 0.40 : 0.46));
   if (inp.gas) {
-    var accel = (isRain() ? 290 : 400) * (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55);
+    var accel = (isRain() ? 290 : 400) * cat.accel * (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55);
     if (fwd < maxSpeed) fwd += accel * dt;
   } else if (inp.brake) {
-    if (fwd > 12) fwd -= (isRain() ? 432 : 640) * dt;  // freada mais longa no molhado
+    if (fwd > 12) fwd -= (isRain() ? 432 : 640) * cat.brake * dt;  // freada mais longa no molhado
     else fwd = Math.max(fwd - 260 * dt, -150);
   }
   // arrasto
@@ -1299,7 +1553,8 @@ function updatePlayer(dt, inp, autopilot) {
   fwd -= fwd * drag * dt * clamp(Math.abs(fwd) / 300, 0.25, 1);
   if (fwd > maxSpeed) fwd -= (fwd - maxSpeed) * 2.4 * dt;
 
-  var grip = drifting ? (isRain() ? 1.28 : 2.1) : (isRain() ? 4.9 : 9.5);  // menos aderência na chuva
+  var grip = drifting ? (isRain() ? 1.28 : 2.1)
+    : (isRain() ? cat.grip * 0.52 : cat.grip);  // Cadete mais dócil; chuva tira aderência
   lat *= Math.exp(-grip * dt);
   k.vx = fx * fwd - fy * lat;
   k.vy = fy * fwd + fx * lat;
@@ -1321,7 +1576,8 @@ function updatePlayer(dt, inp, autopilot) {
 
 
   // partículas e marcas de pneu
-  var rx = k.x - fx * 20, ry = k.y - fy * 20;
+  var rearOff = 24 * cat.scaleX;
+  var rx = k.x - fx * rearOff, ry = k.y - fy * rearOff;
   if (drifting) {
     spawnParticle(rx, ry, -k.vx * 0.15 + (Math.random()-0.5)*40, -k.vy * 0.15 + (Math.random()-0.5)*40, 0.55, 9 + Math.random()*8, "rgba(240,244,248,");
     if (skids.length > 500) skids.shift();
@@ -1346,17 +1602,20 @@ function updateAI(dt, demo) {
     // velocidade alvo pela curva à frente
     var a1 = pointAt(k.s + 50).ang, a2 = pointAt(k.s + 210).ang;
     var curve = Math.abs(angDiff(a2, a1));
-    var base = (demo ? 350 : AI_MAX * k.skill * difficulty) * (isRain() ? 0.885 : 1);
+    var cat = categoryDef(currentCategory);
+    var base = (demo ? cat.aiMax * 0.72 : cat.aiMax * k.skill * cat.aiPace) * (isRain() ? 0.885 : 1);
     if (!demo && state !== "quali") { // efeito elástico leve para manter a disputa
       var gap = k.total - player.total;
       if (gap > 900) base *= 0.965; else if (gap < -900) base *= 1.03;
     }
-    var target = base * clamp(1 - curve * (isRain() ? 0.63 : 0.52), isRain() ? 0.33 : 0.40, 1);
+    /* Cadete freia mais cedo nas curvas; Sênior mantém o ritmo */
+    var curveLoss = (isRain() ? 0.63 : 0.52) + (cat.aiError - 1) * 0.035;
+    var target = base * clamp(1 - curve * curveLoss, isRain() ? 0.33 : 0.40, 1);
     if (k.bumpT > 0) { target *= 0.55; k.bumpT -= dt; }
     /* rodada: na chuva o risco é bem maior — gera bandeira amarela */
     if (!demo && state === "racing" && raceTime > 12 && yellowCooldown <= 0 && !flags.yellow &&
-        k.spinT <= 0 && k.finishMs == null && curve > 0.22 && k.speed > 255 &&
-        Math.random() < dt * (isRain() ? 0.0026 : 0.0013)) {
+        k.spinT <= 0 && k.finishMs == null && curve > 0.22 && k.speed > cat.aiMax * 0.52 &&
+        Math.random() < dt * (isRain() ? 0.0026 : 0.0013) * cat.aiError) {
       k.spinT = 2.4; k.spinAngle = 0; yellowCooldown = 24;
     }
     if (k.spinT > 0) {
@@ -1381,15 +1640,17 @@ function updateAI(dt, demo) {
     }
     /* bandeira azul: retardatário abre passagem pro líder */
     if (!demo && state === "racing" && k.blueYield) target *= 0.78;
-    var rate = k.speed < target ? (isRain() ? 215 : 300) : (isRain() ? 450 : 620);
+    var rate = k.speed < target ? (isRain() ? 215 : 300) * cat.accel
+      : (isRain() ? 450 : 620) * cat.brake;
     k.speed += clamp(target - k.speed, -rate * dt, rate * dt);
     k.s += k.speed * dt;
     k.total = k.s;
 
+    var laneLimit = 62 - cat.fairing * 5;   // kart maior usa menos a largura da pista
     k.laneTimer -= dt;
     if (k.laneTimer <= 0) {
       k.laneTimer = 2.5 + Math.random() * 4;
-      k.laneTarget = clamp((Math.random() * 2 - 1) * 52, -58, 58);
+      k.laneTarget = clamp((Math.random() * 2 - 1) * laneLimit, -laneLimit, laneLimit);
     }
     // desvia de quem está logo à frente
     for (var j = 0; j < karts.length; j++) {
@@ -1397,9 +1658,9 @@ function updateAI(dt, demo) {
       var ds = o.total - k.total;
       var oLane = o.isPlayer ? (o.laneApprox || 0) : o.lane;
       if (ds > 8 && ds < 95 && Math.abs(oLane - k.lane) < 34 && (!o.isPlayer || state === "quali"))
-        k.laneTarget = clamp(k.lane + (k.lane <= oLane ? -46 : 46), -60, 60);
+        k.laneTarget = clamp(k.lane + (k.lane <= oLane ? -46 : 46), -laneLimit, laneLimit);
     }
-    if (!demo && state === "racing" && k.blueYield) k.laneTarget = k.lane >= 0 ? 58 : -58;
+    if (!demo && state === "racing" && k.blueYield) k.laneTarget = k.lane >= 0 ? laneLimit : -laneLimit;
     else if (!demo && state === "racing" && inYellowZone(k)) k.laneTarget = k.lane;
     k.lane += clamp(k.laneTarget - k.lane, -46 * dt, 46 * dt);
     var p = pointAt(k.s);
@@ -1410,9 +1671,9 @@ function updateAI(dt, demo) {
     if (k.spinT > 0) k.angle = p.ang + k.spinAngle;
     k.x = nx; k.y = ny; k.tangent = p.ang; k.nearIdx = p.idx; k.offTrack = false; k.drifting = false;
     k.vx = Math.cos(k.angle) * k.speed; k.vy = Math.sin(k.angle) * k.speed;
-    if (isRain() && k.speed > 195 && Math.random() < dt * 17) {
-      spawnParticle(k.x - Math.cos(p.ang) * 22 + (Math.random() - 0.5) * 20,
-        k.y - Math.sin(p.ang) * 22 + (Math.random() - 0.5) * 20,
+    if (isRain() && k.speed > cat.aiMax * 0.42 && Math.random() < dt * 17) {
+      spawnParticle(k.x - Math.cos(p.ang) * 24 * cat.scaleX + (Math.random() - 0.5) * 20,
+        k.y - Math.sin(p.ang) * 24 * cat.scaleX + (Math.random() - 0.5) * 20,
         -k.vx * 0.3 + (Math.random() - 0.5) * 80, -k.vy * 0.3 + (Math.random() - 0.5) * 80,
         0.5, 10 + Math.random() * 10, "rgba(205,228,248,");
     }
@@ -1424,8 +1685,9 @@ function collideKarts() {
   for (var i = 0; i < karts.length; i++) {
     var o = karts[i]; if (o.isPlayer) continue;
     var dx = player.x - o.x, dy = player.y - o.y, d = Math.hypot(dx, dy);
-    if (d > 0.01 && d < 44) {
-      var push = (44 - d);
+    var collideDist = categoryDef(currentCategory).collision;
+    if (d > 0.01 && d < collideDist) {
+      var push = (collideDist - d);
       player.x += dx / d * push; player.y += dy / d * push;
       var rel = (player.vx - o.vx) * dx / d + (player.vy - o.vy) * dy / d;
       if (rel < 0) {
@@ -1484,8 +1746,9 @@ function startRaceFromGrid(orderNames) {
   var climaTxt = (weatherMode === "real" && liveWeather.status === "ok")
     ? " · 📡 " + Math.round(liveWeather.temp) + "°C, " + liveWeather.label + " " + liveWeather.icon
     : (isRain() ? " · 🌧 pista molhada" : "");
-  showToast("🏁 " + currentDef.name + " · corrida de " + Math.round(raceDurationSec / 60) +
-    " min" + climaTxt + " · você larga em " + playerGridPos + "º", 3000);
+  showToast("🏁 " + TRACK_SHORT[currentTrack] + " · " + categoryDef(currentCategory).name +
+    " · " + Math.round(raceDurationSec / 60) + " min" + climaTxt +
+    " · você larga em " + playerGridPos + "º", 3000);
 }
 var startPending = false;
 function startEvent(skipQuali) {
@@ -1540,7 +1803,7 @@ document.addEventListener("visibilitychange", function () {
 /* ================= Tomada de tempo (classificação) =================
    Sessão curta de pista livre antes da corrida: vale a melhor volta.
    Os tempos dos adversários são simulados a partir do ritmo real da IA
-   na pista/dificuldade escolhidas e vão aparecendo na torre conforme a
+   na pista e na categoria escolhidas e vão aparecendo na torre conforme a
    sessão avança, melhorando volta a volta. */
 function simulateLapMs(baseSpeed, rainFactor) {
   if (isRain()) baseSpeed *= (rainFactor != null ? rainFactor : 0.885);
@@ -1548,7 +1811,9 @@ function simulateLapMs(baseSpeed, rainFactor) {
   while (sPos < TRACK_LEN && t < 240) {
     var curve = Math.abs(angDiff(pointAt(sPos + 210).ang, pointAt(sPos + 50).ang));
     var target = baseSpeed * clamp(1 - curve * (isRain() ? 0.63 : 0.52), isRain() ? 0.33 : 0.40, 1);
-    var rate = speed < target ? (isRain() ? 215 : 300) : (isRain() ? 450 : 620);
+    var cat = categoryDef(currentCategory);
+    var rate = speed < target ? (isRain() ? 215 : 300) * cat.accel
+      : (isRain() ? 450 : 620) * cat.brake;
     speed += clamp(target - speed, -rate * dt, rate * dt);
     sPos += speed * dt; t += dt;
   }
@@ -1565,9 +1830,9 @@ function startQuali() {
   quali = {
     time: 0, duration: duration, expired: false,
     lapStartMs: null, bestMs: null, laps: 0, towerSig: "",
-    minLapMs: simulateLapMs(PLAYER_MAX, 0.93) * 0.62,
+    minLapMs: simulateLapMs(playerMaxSpeed(), 0.93) * 0.62,
     ai: AI_DEFS.map(function (def) {
-      var finalMs = simulateLapMs(AI_MAX * def.skill * difficulty) * (0.992 + Math.random() * 0.016);
+      var finalMs = simulateLapMs(aiMaxSpeed() * def.skill * categoryDef(currentCategory).aiPace) * (0.992 + Math.random() * 0.016);
       return {
         name: def.name, color: COLORS[def.color], finalMs: finalMs, bestMs: null,
         stage: 0, nextAt: (finalMs / 1000) * (0.45 + Math.random() * 0.45)
@@ -1586,7 +1851,7 @@ function startQuali() {
     aiIdx++;
     k.s = k.total = aiIdx * (TRACK_LEN / 8) + 140;
     k.lane = k.laneTarget = (aiIdx % 2 === 0) ? -40 : 40;
-    k.speed = AI_MAX * k.skill * difficulty * 0.8 * (isRain() ? 0.885 : 1);
+    k.speed = aiMaxSpeed() * k.skill * categoryDef(currentCategory).aiPace * 0.8 * (isRain() ? 0.885 : 1);
     var p = pointAt(k.s);
     k.x = p.x + p.nx * k.lane; k.y = p.y + p.ny * k.lane; k.angle = p.ang; k.nearIdx = p.idx;
   });
@@ -1598,10 +1863,10 @@ function startQuali() {
   actionBtn.hidden = false; actionBtn.textContent = "Pular classificação";
   showBanner("CLASSIFICAÇÃO", "#ffd23f", true, 1500);
   showToast((weatherMode === "real" && liveWeather.status === "ok")
-    ? "⏱📡 Tomada de tempo — " + TRACK_SHORT[currentTrack] + " agora: " + Math.round(liveWeather.temp) +
+    ? "⏱📡 Tomada de tempo " + categoryDef(currentCategory).name + " — " + TRACK_SHORT[currentTrack] + " agora: " + Math.round(liveWeather.temp) +
       "°C, " + liveWeather.label + " " + liveWeather.icon + ". Vale a melhor volta!"
-    : isRain() ? "⏱🌧 Tomada de tempo na chuva — vale a melhor volta, cuidado nas curvas!"
-               : "⏱ Tomada de tempo — vale a melhor volta!", 3600);
+    : isRain() ? "⏱🌧 Tomada de tempo " + categoryDef(currentCategory).name + " na chuva — vale a melhor volta, cuidado nas curvas!"
+               : "⏱ Tomada de tempo " + categoryDef(currentCategory).name + " — vale a melhor volta!", 3600);
   beep(660, 0.2, 0.15, "triangle");
   updateHUD(true);
 }
@@ -1713,7 +1978,7 @@ function endQuali() {
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   hideOverlays();
   resetGrid(order);                          // karts já posicionados no grid atrás do painel
-  $("grid-sub").textContent = currentDef.name + " · pole de " +
+  $("grid-sub").textContent = currentDef.name + " · categoria " + categoryDef(currentCategory).name + " · pole de " +
     (pole.isPlayer ? "você" : pole.name) + " com " + fmtTime(pole.bestMs) +
     " · você larga em " + myPos + "º";
   $("grid-body").innerHTML = entries.map(function (e, i) {
@@ -1800,11 +2065,22 @@ function finishRace() {
   $("finish-flag").textContent = playerFinalPos === 1
     ? "🏁 Bandeira quadriculada — vitória sua!"
     : "🏁 Bandeira quadriculada — " + playerFinalPos + "º lugar";
+  var unlockBox = $("unlock-celebration");
+  if (pendingUnlock) {
+    unlockBox.textContent = "🎉 Nova categoria desbloqueada: " +
+      categoryDef(pendingUnlock).name + "! Escolha no menu para correr nela.";
+    unlockBox.hidden = false;
+  } else {
+    unlockBox.hidden = true; unlockBox.textContent = "";
+  }
   state = "finished"; finishWaitT = 0;
   finishTimer = allDone ? 1.4 : -1;
   showBanner("🏁", "#ffd23f");
-  if (!allDone) showToast("Aguardando os demais cruzarem… toque na tela para ver o resultado", 4200);
-  jingle(playerFinalPos === 1 ? [523, 659, 784, 1047] : [392, 523, 659]);
+  if (pendingUnlock) {
+    showToast("🎉 Nova categoria desbloqueada: " + categoryDef(pendingUnlock).name + "!", 5200);
+  } else if (!allDone) showToast("Aguardando os demais cruzarem… toque na tela para ver o resultado", 4200);
+  jingle(pendingUnlock ? [523, 659, 784, 1047, 1319]
+    : playerFinalPos === 1 ? [523, 659, 784, 1047] : [392, 523, 659]);
   for (var p = 0; p < 70; p++) {
     var a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 260;
     spawnParticle(player.x, player.y, Math.cos(a) * v, Math.sin(a) * v, 1.1, 7 + Math.random() * 7,
@@ -1823,7 +2099,8 @@ function showResults() {
   $("finish-pos").textContent = playerFinalPos + "º";
   $("finish-kicker").textContent = playerFinalPos === 1 ? "🏆 Você venceu!" :
     playerFinalPos <= 3 ? "🏅 Pódio!" : "Fim de corrida";
-  $("finish-sub").textContent = "Largou em " + playerGridPos + "º · Corrida de " + Math.round(raceDurationSec / 60) + " min · " +
+  $("finish-sub").textContent = "Categoria " + categoryDef(currentCategory).name +
+    " · Largou em " + playerGridPos + "º · Corrida de " + Math.round(raceDurationSec / 60) + " min · " +
     player.lapsCompleted + (player.lapsCompleted === 1 ? " volta" : " voltas") + " · Tempo total " + fmtTime(playerFinishMs) +
     " · Melhor volta " + fmtTime(bestLap);
   var html = "";
@@ -1846,60 +2123,209 @@ function showResults() {
 }
 
 /* ============================== Desenho ============================== */
-function drawKart(k) {
-  ctx.save();
-  ctx.translate(k.x, k.y);
-  ctx.rotate(k.angle);
-  // sombra
-  ctx.fillStyle = "rgba(0,0,0,.30)";
-  ctx.beginPath(); ctx.ellipse(3, 6, 27, 17, 0, 0, Math.PI * 2); ctx.fill();
-  if (isRain()) {  // reflexo no asfalto molhado
-    ctx.fillStyle = "rgba(170,205,240,.16)";
-    ctx.beginPath(); ctx.ellipse(0, 10, 30, 15, 0, 0, Math.PI * 2); ctx.fill();
+/* Kart desenhado a partir das fotos de referência (vista de cima do grid
+   e vistas laterais): carenagem frontal, carenagens laterais com placa de
+   número, banco, tanque entre as pernas do piloto, volante, motor atrás
+   do banco com escapamento e pneus traseiros bem mais largos que os
+   dianteiros. Cadete: menor, bico simples e laterais estreitas, com o
+   chassi aparecendo. Júnior: carenagem média. Sênior: carenagem completa
+   larga, igual à das fotos. */
+function drawKartShape(c, k) {
+  var cat = categoryDef(k.category || currentCategory);
+  var fair = cat.fairing;               // 0 Cadete · 1 Júnior · 2 Sênior
+  var body = k.color.body, dark = k.color.dark;
+  c.save();
+  c.translate(k.x, k.y);
+  c.rotate(k.angle);
+  c.scale(cat.scaleX, cat.scaleY);
+
+  function rr(x, y, w, h, r, fill, stroke) {
+    c.beginPath(); c.roundRect(x, y, w, h, r);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.4; c.stroke(); }
   }
-  // rodas
-  ctx.fillStyle = "#15181d";
-  var wheel = function (x, y, steer) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(steer || 0);
-    ctx.beginPath(); ctx.roundRect(-8, -5, 16, 10, 4); ctx.fill();
-    ctx.fillStyle = "#3c434e"; ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
-    ctx.restore(); ctx.fillStyle = "#15181d";
-  };
-  var sv = k.isPlayer ? k.steerVis * 0.45 : 0;
-  wheel(17, -17, sv); wheel(17, 17, sv); wheel(-17, -18, 0); wheel(-17, 18, 0);
-  // aerofólio traseiro
-  ctx.fillStyle = k.color.dark;
-  ctx.beginPath(); ctx.roundRect(-27, -19, 9, 38, 3); ctx.fill();
-  // laterais / carenagem
-  ctx.fillStyle = k.color.body;
-  ctx.beginPath(); ctx.roundRect(-20, -18, 34, 10, 5); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(-20, 8, 34, 10, 5); ctx.fill();
-  // bico
-  ctx.beginPath();
-  ctx.moveTo(6, -11); ctx.lineTo(30, -5); ctx.quadraticCurveTo(36, 0, 30, 5); ctx.lineTo(6, 11);
-  ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,.85)";
-  ctx.beginPath(); ctx.roundRect(16, -3.5, 15, 7, 3); ctx.fill();
-  // banco e piloto
-  ctx.fillStyle = "#20242c";
-  ctx.beginPath(); ctx.roundRect(-18, -11, 20, 22, 7); ctx.fill();
-  ctx.fillStyle = k.color.dark;
-  ctx.beginPath(); ctx.ellipse(-4, 0, 11, 9.5, 0, 0, Math.PI * 2); ctx.fill();
-  // braços no volante
-  ctx.strokeStyle = k.color.dark; ctx.lineWidth = 5; ctx.lineCap = "round";
-  ctx.beginPath(); ctx.moveTo(-2, -8); ctx.lineTo(9, -6); ctx.moveTo(-2, 8); ctx.lineTo(9, 6); ctx.stroke();
-  ctx.strokeStyle = "#15181d"; ctx.lineWidth = 3.5;
-  ctx.beginPath(); ctx.arc(11, 0, 6.5, -1.2, 1.2); ctx.stroke();
-  // capacete
-  ctx.fillStyle = "#f4f7fb";
-  ctx.beginPath(); ctx.arc(-5, 0, 8.6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = k.color.body;
-  ctx.beginPath(); ctx.arc(-5, 0, 8.6, Math.PI * 0.55, Math.PI * 1.45); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(-13.5, -2.2, 17, 4.4, 2); ctx.fill();
-  ctx.fillStyle = "#1b2735";
-  ctx.beginPath(); ctx.roundRect(0.5, -5.5, 4.5, 11, 2); ctx.fill();
-  ctx.restore();
+  function ell(x, y, rx, ry, fill, stroke) {
+    c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.4; c.stroke(); }
+  }
+  function line(x1, y1, x2, y2, width, style) {
+    c.strokeStyle = style; c.lineWidth = width; c.lineCap = "round";
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+  }
+  function poly(ptsArr, fill, stroke) {
+    c.beginPath();
+    ptsArr.forEach(function (p, i) { if (i === 0) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]); });
+    c.closePath();
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.4; c.stroke(); }
+  }
+
+  /* sombra e reflexo no molhado */
+  ell(3, 7, 39, 24, "rgba(0,0,0,.30)");
+  if (isRain() && !k.preview) ell(0, 11, 40, 19, "rgba(170,205,240,.16)");
+
+  /* para-choque traseiro largo (a barra preta atrás do banco) */
+  var bumperHalf = 20 + fair * 2;
+  rr(-40, -bumperHalf, 9, bumperHalf * 2, 5, "#171b21", "rgba(255,255,255,.18)");
+  rr(-38.5, -bumperHalf + 3, 3, bumperHalf * 2 - 6, 2, "rgba(255,255,255,.10)");
+
+  /* chassi tubular aparecendo entre as carenagens */
+  line(-30, -13, 25, -10, 3.4, "#2c333e");
+  line(-30, 13, 25, 10, 3.4, "#2c333e");
+  line(-28, -13, -28, 13, 3, "#2c333e");
+  line(18, -11, 18, 11, 3, "#2c333e");
+  line(24, -10, 30, 0, 3, "#2c333e");
+  line(24, 10, 30, 0, 3, "#2c333e");
+
+  /* assoalho */
+  poly([[-20, -13], [22, -11], [27, 0], [22, 11], [-20, 13]], "#22272f");
+
+  /* eixo traseiro e disco de freio */
+  line(-24, -23, -24, 23, 4, "#454e5a");
+  ell(-24, -12, 5.5, 5.5, "#9aa5b1", "#39414e");
+  ell(-24, -12, 2.2, 2.2, "#39414e");
+
+  /* motor atrás do banco, deslocado pro lado, com caixa de ar e escape */
+  var engScale = 0.8 + fair * 0.14;
+  c.save(); c.translate(-29, 12); c.scale(engScale, engScale);
+  rr(-8, -8, 15, 16, 3, "#333a44", "rgba(0,0,0,.45)");          // bloco do motor
+  for (var fin = 0; fin < 4; fin++)
+    line(-6 + fin * 3.6, -7, -6 + fin * 3.6, 7, 1.3, "rgba(0,0,0,.4)");  // aletas
+  ell(1, 0, 4.2, 4.2, "#171b21", "rgba(255,255,255,.22)");      // tampa
+  rr(-13, -5, 6, 10, 3, "#101318", "rgba(255,255,255,.14)");    // caixa de ar
+  c.restore();
+  /* escapamento: tubo curvo até a ponteira atrás */
+  c.strokeStyle = "#aeb8c4"; c.lineWidth = 3.4; c.lineCap = "round";
+  c.beginPath(); c.moveTo(-27, 17);
+  c.quadraticCurveTo(-38, 20, -40, 13); c.stroke();
+  rr(-43, 8, 7, 9, 3.5, "#7d8794", "rgba(0,0,0,.4)");          // ponteira
+  ell(-42.5, 12.5, 1.8, 2.6, "#14181f");
+
+  /* carenagens laterais (side pods) com placa de número */
+  [-1, 1].forEach(function (side) {
+    var outer = (20.5 + fair * 2.5) * side;
+    var inner = (13.5 + fair * 0.5) * side;
+    var frontX = 12 + fair * 5, rearX = -13 - fair * 4;
+    if (fair === 0) {
+      /* Cadete: lateral estreita e simples, chassi à mostra */
+      poly([[rearX, inner], [frontX - 4, inner], [frontX, outer - side * 2],
+            [rearX + 3, outer]], body, "rgba(0,0,0,.35)");
+    } else {
+      poly([[rearX, inner], [frontX - 6, inner], [frontX + 3, (outer + inner) / 2],
+            [frontX - 2, outer], [rearX + 4, outer], [rearX - 2, (outer + inner) / 2]],
+           body, "rgba(0,0,0,.35)");
+      /* faixa gráfica branca na lateral */
+      poly([[rearX + 3, outer - side * 2.2], [frontX - 3, outer - side * 2.2],
+            [frontX - 6, outer - side * 4.6], [rearX + 5, outer - side * 4.6]],
+           "rgba(255,255,255,.88)");
+    }
+    /* placa de número branca na lateral */
+    var plateW = fair === 0 ? 11 : 14, plateH = fair === 0 ? 5.4 : 7;
+    var plateY = (inner + outer) / 2;
+    rr(-plateW / 2 - 1, plateY - plateH / 2, plateW, plateH, 1.6, "#f5f7fa", "rgba(0,0,0,.3)");
+    c.fillStyle = "#14181f";
+    c.font = "italic 800 " + (fair === 0 ? 6.5 : 8) + "px 'Barlow Condensed', sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(String(k.number || 7), -1, plateY + 0.4);
+  });
+
+  /* carenagem frontal (bico): simples na Cadete, completa na Sênior */
+  var noseTip = 37 + fair * 1.5;
+  var noseBaseX = 20 - fair * 5;
+  var noseHalf = 13 + fair * 5.5;
+  c.beginPath();
+  c.moveTo(noseBaseX, -noseHalf);
+  c.lineTo(noseTip - 10, -noseHalf + 2.5);
+  c.quadraticCurveTo(noseTip - 2, -noseHalf + 5, noseTip, -4.5 - fair);
+  c.quadraticCurveTo(noseTip + 2.5, 0, noseTip, 4.5 + fair);
+  c.quadraticCurveTo(noseTip - 2, noseHalf - 5, noseTip - 10, noseHalf - 2.5);
+  c.lineTo(noseBaseX, noseHalf);
+  c.quadraticCurveTo(noseBaseX + 6, 0, noseBaseX, -noseHalf);
+  c.closePath();
+  c.fillStyle = body; c.fill();
+  c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 1.4; c.stroke();
+  /* faixa central branca do bico */
+  poly([[noseBaseX + 4, -3.2], [noseTip - 2, -2.2], [noseTip - 2, 2.2], [noseBaseX + 4, 3.2]],
+       "rgba(255,255,255,.9)");
+  if (fair === 2) {
+    /* vincos da carenagem completa abraçando as rodas dianteiras */
+    c.strokeStyle = "rgba(0,0,0,.28)"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(16, -21); c.quadraticCurveTo(28, -17, 34, -8); c.stroke();
+    c.beginPath(); c.moveTo(16, 21); c.quadraticCurveTo(28, 17, 34, 8); c.stroke();
+  }
+
+  /* rodas: traseiras bem mais largas que as dianteiras, como no kart real */
+  function wheel(x, y, len, wid, steer) {
+    c.save(); c.translate(x, y); c.rotate(steer || 0);
+    ell(1.5, 2.5, len / 2, wid / 2, "rgba(0,0,0,.28)");
+    rr(-len / 2, -wid / 2, len, wid, wid / 2.4, "#14171c", "rgba(255,255,255,.14)");
+    line(-len / 2 + 2.5, -wid / 4, len / 2 - 2.5, -wid / 4, 1.1, "rgba(255,255,255,.13)");
+    line(-len / 2 + 2.5, wid / 4, len / 2 - 2.5, wid / 4, 1.1, "rgba(255,255,255,.13)");
+    ell(0, 0, wid * 0.34, wid * 0.34, "#4a535f", "#23272f");   // cubo
+    ell(0, 0, wid * 0.15, wid * 0.15, "#14181f");
+    c.restore();
+  }
+  var steerVis = (k.isPlayer ? (k.steerVis || 0) : 0) * 0.45;
+  var frontWid = 9 + fair, rearWid = 12.5 + fair * 1.8;
+  wheel(23, -(18 + fair), 17 + fair, frontWid, steerVis);
+  wheel(23, 18 + fair, 17 + fair, frontWid, steerVis);
+  wheel(-24, -(19 + fair), 19.5 + fair * 1.2, rearWid, 0);
+  wheel(-24, 19 + fair, 19.5 + fair * 1.2, rearWid, 0);
+  /* braços de direção ligando as rodas dianteiras */
+  line(20, -16, 20, 16, 2.2, "#454e5a");
+
+  /* banco: encosto alto atrás e abas laterais abraçando o piloto */
+  rr(-27, -15, 9, 30, 4, "#1b1f26", "rgba(255,255,255,.14)");   // encosto
+  rr(-20, -14.5, 19, 29, 8, "#22272f", "rgba(0,0,0,.4)");       // assento
+  rr(-19, -15.5, 16, 5.5, 2.8, "#2b313b");                      // aba lateral
+  rr(-19, 10, 16, 5.5, 2.8, "#2b313b");
+
+  /* pernas do piloto esticadas, tanque entre elas */
+  var suit = "#e6ecf3";                                         // macacão claro, como nas fotos
+  line(-7, -7.5, 15, -8.5, 7.5, suit);
+  line(-7, 7.5, 15, 8.5, 7.5, suit);
+  line(-4, -7.8, 13, -8.7, 2.2, body);                          // faixa do macacão
+  line(-4, 7.8, 13, 8.7, 2.2, body);
+  rr(14, -12.5, 9, 6.5, 3, "#14181f");                          // botas nos pedais
+  rr(14, 6, 9, 6.5, 3, "#14181f");
+  ell(4, 0, 11.5, 8, "#d7dee8", "rgba(0,0,0,.35)");             // tanque de combustível
+  ell(4, 0, 8.5, 5.6, "#9fb4c8");
+  ell(8, 0, 2.8, 2.8, "#14181f", "rgba(255,255,255,.35)");      // tampa do tanque
+
+  /* torso do piloto com macacão */
+  ell(-10, 0, 13, 11.5, suit, "rgba(0,0,0,.35)");
+  poly([[-16, -4.5], [1, -2.5], [1, 2.5], [-16, 4.5]], body);
+  ell(-10, -10, 6, 4.5, suit);                                  // ombros
+  ell(-10, 10, 6, 4.5, suit);
+
+  /* coluna e volante */
+  line(0, 0, 11, 0, 3, "#454e5a");
+  c.save(); c.translate(12, 0);
+  c.strokeStyle = "#14181f"; c.lineWidth = 3.2;
+  c.beginPath(); c.ellipse(0, 0, 4.6, 9, 0, 0, Math.PI * 2); c.stroke();
+  line(0, -8.5, 0, 8.5, 2.4, "#2c333e");
+  line(-4.2, 0, 4.2, 0, 2.4, "#2c333e");
+  ell(0, 0, 2.4, 2.4, body, "rgba(0,0,0,.4)");
+  c.restore();
+
+  /* braços e luvas no volante */
+  line(-7, -9.5, 10, -7.5, 6, suit);
+  line(-7, 9.5, 10, 7.5, 6, suit);
+  ell(11, -7.5, 3.4, 3.4, "#14181f");
+  ell(11, 7.5, 3.4, 3.4, "#14181f");
+
+  /* capacete com viseira e faixa da cor do kart */
+  ell(-14, 0, 9.6, 9.6, "#f4f7fb", "rgba(0,0,0,.3)");
+  c.beginPath(); c.arc(-14, 0, 9.6, Math.PI * 0.52, Math.PI * 1.48);
+  c.closePath(); c.fillStyle = body; c.fill();                  // parte traseira colorida
+  rr(-23, -2.4, 18, 4.8, 2.2, body);                            // faixa central
+  rr(-7.5, -6, 4.6, 12, 2.2, "#1b2735");                        // viseira
+  ell(-17, -4.5, 3.4, 2.2, "rgba(255,255,255,.55)");            // brilho
+
+  c.restore();
 }
+function drawKart(k) { drawKartShape(ctx, k); }
 
 function normalAt(i) {
   var a = pts[i], b = pts[(i + 1) % N];
@@ -2117,8 +2543,9 @@ function render() {
     ctx.save(); ctx.translate(player.x, player.y); ctx.rotate(player.angle);
     ctx.fillStyle = "#ffd23f";
     var bob = Math.sin(performance.now() / 220) * 3;
+    var nose = 42 * categoryDef(currentCategory).scaleX;
     ctx.beginPath();
-    ctx.moveTo(46 + bob, 0); ctx.lineTo(34 + bob, -8); ctx.lineTo(34 + bob, 8);
+    ctx.moveTo(nose + 10 + bob, 0); ctx.lineTo(nose - 2 + bob, -8); ctx.lineTo(nose - 2 + bob, 8);
     ctx.closePath(); ctx.fill();
     ctx.restore();
   }
@@ -2241,7 +2668,8 @@ function updateHUD(force) {
   }
   var kmh = Math.round(Math.abs(player.speed) * 0.24);
   $("hud-speed").textContent = kmh;
-  $("speed-fill").style.width = clamp(kmh / 140 * 100, 0, 100) + "%";
+  $("speed-fill").style.width =
+    clamp(Math.abs(player.speed) / playerMaxSpeed() * 100, 0, 100) + "%";
   var wrong = (state === "racing" || state === "quali") &&
     (player.vx * Math.cos(player.tangent) + player.vy * Math.sin(player.tangent)) < -130;
   $("wrongway").style.display = wrong ? "block" : "none";
@@ -2326,6 +2754,25 @@ demoSetup();
 requestAnimationFrame(frame);
 
 /* ============================== Menu / botões ============================== */
+/* Categorias: selecionar a liberada; a bloqueada mostra o que falta */
+document.querySelectorAll(".cat-card").forEach(function (card) {
+  card.addEventListener("click", function () {
+    var key = card.getAttribute("data-category");
+    if (!isCategoryUnlocked(key)) {
+      var prog = categoryProgress(key);
+      $("category-note").innerHTML = "🔒 <b>" + categoryDef(key).name + "</b> ainda está bloqueada: " +
+        (key === "junior"
+          ? "faça <b>3 pódios na Cadete</b> para desbloquear. Progresso: <b>" + prog.label + "</b>."
+          : "vença <b>3 corridas na Júnior</b> para desbloquear. Progresso: <b>" + prog.label + "</b>.");
+      return;
+    }
+    if (key === currentCategory) return;
+    currentCategory = key;
+    save.category = key; persistSave();
+    renderCategoryCards(); renderSaveSummary();
+    demoSetup();   // prévia atrás do menu já com o kart da categoria
+  });
+});
 /* Prévia do desenho de cada pista nos cartões do menu */
 function drawTrackPreview(cv, def) {
   var c = cv.getContext("2d"), w = cv.width, h = cv.height, pad = 34;
@@ -2383,7 +2830,7 @@ COLORS.forEach(function (c, i) {
       el.setAttribute("aria-pressed", j === i ? "true" : "false");
     });
     if (player) player.color = COLORS[i];
-    save.color = i; persistSave(); renderSaveSummary();
+    save.color = i; persistSave(); renderSaveSummary(); drawCategoryPreviews();
   });
   swWrap.appendChild(b);
 });
@@ -2397,9 +2844,6 @@ function seg(id, attr, cb) {
     });
   });
 }
-seg("seg-diff", "data-diff", function (v) {
-  difficulty = parseFloat(v); save.difficulty = difficulty; persistSave(); renderSaveSummary();
-});
 seg("seg-duration", "data-duration", function (v) {
   raceDurationSec = parseFloat(v); save.duration = raceDurationSec; persistSave(); renderSaveSummary();
 });
