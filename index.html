@@ -107,6 +107,23 @@
     transform: translateX(-50%); }
   #tire-warn { margin-top: 3px; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; color: #f2c14e; }
   #tire-warn[hidden] { display: none; }
+  /* freio (temperatura/pastilha) e combustível: uma linha discreta cada,
+     no mesmo painel de condição do pneu e do dano — sem painel novo */
+  .cond-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+  .cond-row .lbl { flex: none; }
+  .cond-bar { flex: 1 1 auto; min-width: 34px; height: 7px; border-radius: 4px;
+    background: rgba(255,255,255,.16); overflow: hidden; }
+  .cond-bar i { display: block; height: 100%; width: 0%; border-radius: 4px;
+    transition: width .3s linear, background .3s; }
+  #brake-fill { background: #37d67a; }
+  #fuel-fill { width: 100%; background: #f2c14e; }
+  .cond-val { flex: none; min-width: 86px; text-align: right;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 16px;
+    line-height: 1; font-variant-numeric: tabular-nums; }
+  /* estado da pista quando o clima vira no meio da corrida */
+  #wx-state { margin-top: 5px; font-size: 12px; font-weight: 800;
+    letter-spacing: .05em; color: #aee6ff; line-height: 1.3; }
+  #wx-state[hidden] { display: none; }
 
   #speedo { right: 16px; bottom: 16px; width: 132px; height: 132px; border-radius: 50%;
     display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -243,6 +260,25 @@
     border-color: rgba(255,190,60,.7); }
   #charge-chip.bad { color: #ffc9c9; background: rgba(56,15,19,.92);
     border-color: rgba(255,107,107,.75); }
+  /* semáforo de largada: 5 luzes vermelhas acendem em sequência e
+     apagam de uma vez = largada. Fica na pilha de avisos do topo,
+     nunca sobre o kart nem sobre os controles. */
+  #start-lights { padding: 10px 18px 8px; border-radius: 18px; text-align: center;
+    background: rgba(10,14,20,.92); border: 1px solid rgba(255,255,255,.28);
+    box-shadow: 0 12px 30px rgba(0,0,0,.55); backdrop-filter: blur(6px); }
+  #start-lights[hidden] { display: none; }
+  #start-lights .lamps { display: flex; gap: 10px; justify-content: center; }
+  #start-lights .lamp { width: 32px; height: 32px; border-radius: 50%;
+    background: #2a1416; border: 2px solid rgba(255,255,255,.35);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.8); transition: background .07s, box-shadow .07s; }
+  #start-lights .lamp.on { background: radial-gradient(circle at 38% 34%, #ff8a7a, #e5322d 62%, #a31515);
+    border-color: #ffb3ab; box-shadow: 0 0 18px rgba(229,50,45,.85), inset 0 -3px 7px rgba(0,0,0,.35); }
+  #start-lights-txt { margin-top: 6px; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 19px; letter-spacing: .08em;
+    color: #fff; line-height: 1.05; white-space: nowrap; }
+  #start-lights.false { border-color: rgba(255,107,107,.85); }
+  #start-lights.false #start-lights-txt { color: #ff8a8a; }
+  #start-lights.false .lamp.on { animation: blink .38s steps(2) infinite; }
   #wrongway { display: none;
     font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: .06em;
     color: #fff; background: #d92b2b; padding: 3px 18px; border-radius: 10px; animation: blink .5s steps(2) infinite; }
@@ -253,8 +289,8 @@
     justify-content: space-between; align-items: flex-end; padding: 0 8px calc(86px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     pointer-events: none; }
   body.touch #touch { display: flex; }
-  body.touch #speedo { bottom: auto; top: 374px; width: 96px; height: 96px; }
-  body.touch:has(#live-weather:not([hidden])) #speedo { top: 426px; }
+  body.touch #speedo { bottom: auto; top: 446px; width: 96px; height: 96px; }
+  body.touch:has(#live-weather:not([hidden])) #speedo { top: 498px; }
   body.touch #speedo .kmh { font-size: 34px; }
   .tgroup { display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
   .tbtn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
@@ -555,6 +591,14 @@
     #tire-temp { font-size: 11px; margin-top: 4px; }
     #damage-head { margin-top: 5px; }
     #damage-worst, #tire-warn { font-size: 11px; }
+    .cond-row { margin-top: 5px; gap: 6px; }
+    .cond-bar { height: 6px; }
+    .cond-val { min-width: 72px; font-size: 13.5px; }
+    #wx-state { font-size: 11px; }
+    #start-lights { padding: 8px 14px 7px; }
+    #start-lights .lamps { gap: 8px; }
+    #start-lights .lamp { width: 25px; height: 25px; }
+    #start-lights-txt { font-size: 16px; }
     #live-weather { max-width: 172px; font-size: 11.5px; padding: 6px 9px; }
     #quali-tower { top: 84px; left: 10px; width: 156px; padding: 7px 9px 6px; }
     #quali-tower .qt-title { font-size: 10px; }
@@ -569,8 +613,8 @@
     #toast { font-size: 17px; padding: 6px 13px; max-width: 76vw; }
     #flag-box { max-width: 76vw; }
     #speedo { right: 12px; --edge: 12px; }
-    body.touch #speedo { top: 318px; width: 84px; height: 84px; }
-    body.touch:has(#live-weather:not([hidden])) #speedo { top: 368px; }
+    body.touch #speedo { top: 380px; width: 84px; height: 84px; }
+    body.touch:has(#live-weather:not([hidden])) #speedo { top: 430px; }
     body.touch #speedo .kmh { font-size: 30px; }
     #speedo .bar { width: 62px; }
     #btn-quali-action { left: 10px; bottom: calc(148px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size: 17px; padding: 8px 14px; }
@@ -983,7 +1027,7 @@
     flex: 1 1 0; padding: 8px 4px; font-size: 14.5px; }
   body.perf-low .chip, body.perf-low .icon-btn, body.perf-low .panel-tab,
   body.perf-low #banner, body.perf-low #toast, body.perf-low #slip,
-  body.perf-low #flag-box,
+  body.perf-low #flag-box, body.perf-low #start-lights,
   body.perf-low #damage-ghost, body.perf-low .tbtn,
   body.perf-low #btn-quali-action, body.perf-low .panel,
   body.perf-low .cover-panel {
@@ -1002,6 +1046,8 @@
     #trophy-toast.show { animation: none; }
     #wrongway { animation: none; }
     #flag-box.yellow { animation: none; }
+    #start-lights.false .lamp.on { animation: none; }
+    #start-lights .lamp { transition: none; }
     .live-badge::before, #live-weather::before { animation: none; }
   }
 </style>
@@ -1037,10 +1083,13 @@
           <div id="damage-head"><span class="lbl">Dano</span><span id="damage-pct">0%</span></div>
           <div id="damage-bar"><i id="damage-fill"></i></div>
           <div id="damage-worst">Sem dano</div>
+          <div class="cond-row"><span class="lbl">Freio</span><span class="cond-bar"><i id="brake-fill"></i></span><span class="cond-val" id="brake-pct">—</span></div>
+          <div class="cond-row"><span class="lbl">Combustível</span><span class="cond-bar"><i id="fuel-fill"></i></span><span class="cond-val" id="fuel-pct">—</span></div>
+          <div id="wx-state" hidden></div>
           <div id="tire-warn" hidden></div>
         </div>
       </div>
-      <button class="panel-tab" type="button" data-panel-btn="times" aria-expanded="true" aria-label="Recolher painel de classificação, tempos, pneu e dano"><span class="arr" aria-hidden="true">→</span></button>
+      <button class="panel-tab" type="button" data-panel-btn="times" aria-expanded="true" aria-label="Recolher painel de classificação, tempos, pneu, dano, freio e combustível"><span class="arr" aria-hidden="true">→</span></button>
     </div>
     <div class="chip panel-slide side-right" id="live-weather" hidden><span id="live-weather-txt"></span><button class="panel-tab" type="button" data-panel-btn="weather" aria-expanded="true" aria-label="Recolher painel do clima em tempo real"><span class="arr" aria-hidden="true">→</span></button></div>
   </div>
@@ -1067,6 +1116,10 @@
        toast empilhados, nunca sobre o centro da tela/o kart -->
   <div id="notices">
     <div class="hud" id="flag-box" hidden><span id="flag-icon"></span><span id="flag-text"></span></div>
+    <div class="hud" id="start-lights" hidden role="status" aria-label="Semáforo de largada">
+      <div class="lamps" aria-hidden="true"><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span></div>
+      <div id="start-lights-txt">PREPARA…</div>
+    </div>
     <div class="hud" id="banner"></div>
     <div class="hud" id="wrongway">⚠ SENTIDO ERRADO</div>
     <div class="hud" id="toast"></div>
@@ -1559,6 +1612,8 @@
       <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas (curva, freada e aceleração aquecem; reta longa e chuva esfriam) até o marcador da barrinha no HUD entrar na <b>faixa verde, a janela ideal</b>, onde ele gruda de verdade. Derrapar demais passa do ponto: superaquece, escorrega e <b>gasta o pneu</b> mais rápido. Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. E siga o <b>trilho emborrachado</b>, a faixa escura do traçado ideal (abre na entrada, ápice por dentro, abre na saída): no seco é onde o asfalto <b>gruda</b> — fora dele ficam as <b>bolinhas de borracha</b>, que escorregam, patinam na saída, alongam a freada e sujam o pneu; ultrapassar por fora custa aderência, como na pista real. Na Mirim tudo é bem manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Mirim, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
       <p class="field-note">💥 <b>Kart é sólido:</b> encostão esfrega, perde ritmo e gasta pneu; batida forte empurra o outro pra fora ou roda — e acumula <b>dano</b> (barra no HUD). O dano <b>prejudica de verdade e o jogo mostra o preço</b>: aviso no topo e <b>kart fantasma</b> no canto dizendo peça a peça o custo — <i>“Eixo torto: puxa pra direita · −2 km/h de reta · freio −4%”</i>, <i>“Motor danificado: −9 km/h de reta”</i>, pneu danificado perde aderência, direção torta vira menos e fica imprecisa. Se o dano for só <b style="color:#37d67a">verde</b> (leve), o aviso diz que é <b>só visual, sem perda</b>. O velocímetro também mostra o teto perdido (<i>−4 km/h · dano</i>). Você decide continuar sabendo o preço — ultrapasse no espaço, como na pista de verdade.</p>
       <p class="field-note">📊 <b>Telemetria de engenheiro:</b> na <b>pausa</b> (treino/classificação e corrida), no <b>grid</b> e no <b>resultado</b>, o painel <b>“Onde você perde tempo”</b> compara sua última volta com a melhor da sessão — setores, curva a curva, ponto de freada, velocidade de ápice e de saída — e aponta os <b>3 pontos onde mais perdeu</b>, com a dica (<i>“freou 12 m antes”</i>, <i>“saiu lento, perdeu na reta seguinte”</i>). Tecla <kbd>T</kbd> abre direto.</p>
+      <p class="field-note">🚦 <b>Largada com luzes:</b> as 5 luzes vermelhas acendem uma a uma e apagam de uma vez — aí sim, pé embaixo! Sua <b>reação</b> conta e aparece na tela. Acelerar antes de apagarem é <b>queimada de largada</b>: sem punição nenhuma, mas o kart fica segurado por um instante e você perde a largada pros outros. E o céu pode virar <b>no meio da corrida</b>: no clima escolhido, pode começar a chover (a pista molha aos poucos, o trilho vira sabão) ou a chuva parar e a pista ir secando volta a volta — fique de olho no aviso e na linha <b>PISTA</b> do painel. No tempo real, o jogo reconsulta o céu do circuito durante a corrida e só muda se o tempo virar de verdade lá fora.</p>
+      <p class="field-note">🔥⛽ <b>Freio e combustível como no kart real:</b> frear forte o tempo todo esquenta o disco (o painel mostra a temperatura e a pastilha) — freio quente é <b>pedal longo</b>: a freada alonga e você <b>perde os pontos de freiada</b>, tendo que frear mais cedo, principalmente na Sênior e em corrida longa. Dose as freadas e alivie pra resfriar. Já o <b>combustível</b> vai acabando e o kart fica <b>mais leve e mais rápido</b>: aceleração, curva e volta melhoram no fim da corrida, pra você e pros adversários — é a hora de atacar.</p>
       <p class="field-note">🌧 <b>Chuva como na pista real:</b> a velocidade de reta quase não cai (o motor é o mesmo — só o arrasto da água tira uns 3–6 km/h); o que despenca é a <b>velocidade de curva</b>, a <b>freada fica bem mais longa</b> e a <b>tração na saída</b> some. É por isso que a volta molhada fica bem mais lenta mesmo chegando forte na reta. E o <b>trilho emborrachado vira sabão</b>: na chuva a borracha molhada escorrega <b>mais</b> que o asfalto fora da linha — fuja do trilho, abra a curva e cruze a faixa escura o mais reto possível, como os pilotos de verdade. Os adversários fazem o mesmo.</p>
       <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação. Terminou o treino, o <b>grid fica salvo automaticamente</b> — pode parar só na classificação e continuar depois direto pra corrida, sem refazer a tomada.</p>
@@ -1673,7 +1728,7 @@
       <div class="field-lbl">Clima da etapa · tempo real do circuito</div>
       <div class="career-weather" id="career-weather" role="status" aria-live="polite"></div>
       <button class="btn-ghost" id="btn-career-weather-refresh">📡 Atualizar o clima agora</button>
-      <p class="field-note">🌡️ Na carreira <b>não existe clima simulado nem escolhido</b>: cada etapa corre com o tempo de verdade do circuito — temperatura, frio, chuva e vento consultados na hora. Chovendo lá, a pista molha aqui; frio de verdade deixa o pneu demorando a aquecer; calor de verdade esquenta o pneu mais rápido e gasta mais.</p>
+      <p class="field-note">🌡️ Na carreira <b>não existe clima simulado nem escolhido</b>: cada etapa corre com o tempo de verdade do circuito — temperatura, frio, chuva e vento consultados na hora. Chovendo lá, a pista molha aqui; frio de verdade deixa o pneu demorando a aquecer; calor de verdade esquenta o pneu mais rápido e gasta mais. Durante a corrida o céu do circuito é reconsultado: se o tempo virar de verdade lá fora, a pista molha ou seca aos poucos aqui dentro também.</p>
 
       <button class="btn-start" id="btn-career-start">🏁 Correr a etapa</button>
       <button class="btn-ghost" id="btn-career-skip">Pular classificação — largar em último</button>
@@ -2154,7 +2209,9 @@ function updateLineGrip(k, lane, idx) {
   q = q < 0 ? 0 : q > 1 ? 1 : q;
   var on = q * q * (3 - 2 * q);
   k.rubber = on;
-  k.lineGrip = isRain() ? 1.035 - 0.12 * on : 0.915 + 0.115 * on;
+  /* com a pista molhando, o trilho vai de grudento a sabão aos poucos */
+  k.lineGrip = (0.915 + 0.115 * on) * (1 - wetness) +
+               (1.035 - 0.12 * on) * wetness;
 }
 
 /* Pilhas de pneus das bordas: só entram onde ficam inteiramente fora do
@@ -2710,6 +2767,7 @@ function escHtml(s) {
 var CATEGORIES = {
   mirim: {
     name: "Mirim", playerMax: 325, aiMax: 325, accel: 0.54, brake: 0.84,
+    brakeHeat: 0.5, brakeFade: 0.16, tankL: 3.0, fuelBurn: 0.85,
     aiPace: 1.01, aiError: 2.0, aiCurve: 0.04, aiFloor: 0.78, slip: 0.065,
     turn: 2.46, grip: 11.4, scaleX: 0.72, scaleY: 0.68, fairing: 0,
     tireWear: 0.38, tempSens: 0.5, rearSlide: 0.30, brakeSlide: 0.34, kerb: 0.36,
@@ -2718,6 +2776,7 @@ var CATEGORIES = {
   },
   cadete: {
     name: "Cadete", playerMax: 392, aiMax: 392, accel: 0.68, brake: 0.88,
+    brakeHeat: 0.65, brakeFade: 0.20, tankL: 3.6, fuelBurn: 0.92,
     aiPace: 1.01, aiError: 1.6, aiCurve: 0.09, aiFloor: 0.72, slip: 0.055,
     turn: 2.58, grip: 10.6, scaleX: 0.82, scaleY: 0.77, fairing: 0,
     tireWear: 0.55, tempSens: 0.65, rearSlide: 0.45, brakeSlide: 0.5, kerb: 0.5,
@@ -2726,6 +2785,7 @@ var CATEGORIES = {
   },
   junior: {
     name: "Júnior", playerMax: 485, aiMax: 485, accel: 0.88, brake: 1,
+    brakeHeat: 1.0, brakeFade: 0.28, tankL: 5.0, fuelBurn: 1.0,
     aiPace: 1.005, aiError: 1.0, aiCurve: 0.20, aiFloor: 0.62, slip: 0.042,
     turn: 2.72, grip: 9.5, scaleX: 0.94, scaleY: 0.90, fairing: 1,
     tireWear: 1.0, tempSens: 1.0, rearSlide: 1.0, brakeSlide: 1.0, kerb: 1.0,
@@ -2734,6 +2794,7 @@ var CATEGORIES = {
   },
   senior: {
     name: "Sênior", playerMax: 568, aiMax: 568, accel: 1.06, brake: 1.08,
+    brakeHeat: 1.25, brakeFade: 0.34, tankL: 6.5, fuelBurn: 1.08,
     aiPace: 1.0, aiError: 0.55, aiCurve: 0.30, aiFloor: 0.52, slip: 0.030,
     turn: 2.86, grip: 8.8, scaleX: 1.06, scaleY: 1.04, fairing: 2,
     tireWear: 1.45, tempSens: 1.35, rearSlide: 1.5, brakeSlide: 1.45, kerb: 1.35,
@@ -2880,7 +2941,96 @@ function topSpeedKmh(catKey, rain) {
   var cat = categoryDef(catKey || currentCategory);
   return cat.playerMax * 0.24 * (rain ? RAIN_TOP_FACTOR : 1);
 }
-function expectedTopKmh() { return topSpeedKmh(currentCategory, isRain()); }
+/* Clima mudando DURANTE a corrida: a pista tem umidade própria
+   (wetness 0 = seca, 1 = encharcada) e a chuva que cai tem intensidade
+   (rainFall). Toda a física interpola pelo wetness — aderência, freada,
+   tração, trilho emborrachado, pneus e IA acompanham a transição aos
+   poucos, como na pista real. O rótulo `weather` continua sendo a
+   condição do início da sessão (recordes, arte da pista pré-renderizada
+   e sprites não são reconstruídos no meio da corrida — o véu e as gotas
+   graduados fazem o visual molhar/secar). No clima escolhido pode virar
+   uma vez por corrida; no tempo real, o céu do circuito é reconsultado
+   e só muda se virar de verdade lá fora. */
+var wetness = 0, rainFall = 0, artWeather = "seco";
+var wxRainTarget = 0, wxPlan = null, wxLiveCheckAt = 0;
+var raceWasWet = false, wxChanged = "";
+function syncWeatherInstant() {
+  wetness = rainFall = wxRainTarget = isRain() ? 1 : 0;
+  artWeather = weather; wxPlan = null; raceWasWet = isRain(); wxChanged = "";
+}
+function sessionRunning() {
+  return state === "countdown" || state === "racing" ||
+         state === "finished" || state === "quali";
+}
+function expectedTopKmh() {
+  return categoryDef(currentCategory).playerMax * 0.24 *
+    (1 - (1 - RAIN_TOP_FACTOR) * wetness);
+}
+/* Sorteia a virada do clima escolhido (uma por corrida, mais provável
+   quanto mais longa); no tempo real não se inventa nada — só reconsulta. */
+function planRaceWeather() {
+  wxPlan = null;
+  wxLiveCheckAt = Math.min(150, raceDurationSec * 0.45);
+  if (effectiveWeatherMode() === "real") return;
+  var p = raceDurationSec <= 300 ? 0.45 : raceDurationSec <= 900 ? 0.65 : 0.8;
+  if (Math.random() > p) return;
+  var changeAt = raceDurationSec * (0.28 + Math.random() * 0.34);
+  wxPlan = { warnAt: Math.max(25, changeAt - 25), changeAt: changeAt,
+             toRain: !isRain(), warned: false, changed: false };
+}
+function updateWeatherDynamics(dt) {
+  if (state === "racing") {
+    if (wxPlan && !wxPlan.changed) {
+      if (!wxPlan.warned && raceTime >= wxPlan.warnAt) {
+        wxPlan.warned = true;
+        showToast(wxPlan.toRain ? "☁ Nuvens fechando sobre a pista…"
+                                : "🌤 O céu está abrindo…", 2600);
+      }
+      if (raceTime >= wxPlan.changeAt) {
+        wxPlan.changed = true;
+        wxRainTarget = wxPlan.toRain ? 1 : 0;
+        wxChanged = wxPlan.toRain ? "chuva" : "seca";
+        showToast(wxPlan.toRain
+          ? "🌧 Começou a chover! Pista molhando — cuidado com o trilho"
+          : "🌦 A chuva parou — pista secando aos poucos", 3200);
+        beep(wxPlan.toRain ? 520 : 760, 0.22, 0.13, "triangle");
+      }
+    } else if (!wxPlan && effectiveWeatherMode() === "real" &&
+               raceTime >= wxLiveCheckAt && !timeExpired) {
+      /* tempo real: reconsulta o céu do circuito no meio da corrida;
+         a pista só molha/seca se o tempo virar de verdade lá fora */
+      wxLiveCheckAt = raceTime + 240;
+      refreshLiveWeather().then(function (ok) {
+        if (!ok || state !== "racing" || effectiveWeatherMode() !== "real") return;
+        var target = liveWeather.raining ? 1 : 0;
+        if (target === wxRainTarget) return;
+        wxRainTarget = target;
+        wxChanged = target ? "chuva" : "seca";
+        showToast(target
+          ? "📡🌧 O tempo virou de verdade em " + TRACK_SHORT[currentTrack] + " — chuva chegando na pista"
+          : "📡🌤 O tempo abriu de verdade em " + TRACK_SHORT[currentTrack] + " — chuva parando, pista vai secar", 3400);
+        beep(target ? 520 : 760, 0.22, 0.13, "triangle");
+      }, function () {});
+    }
+  }
+  /* a chuva que cai rampa (garoa → chuva forte, e o contrário); a
+     superfície molha com atraso e seca devagar, volta a volta */
+  var prevWet = wetness;
+  if (rainFall < wxRainTarget) rainFall = Math.min(wxRainTarget, rainFall + dt / 26);
+  else if (rainFall > wxRainTarget) rainFall = Math.max(wxRainTarget, rainFall - dt / 20);
+  if (rainFall > 0.04) wetness += (rainFall - wetness) * (dt / 36);
+  else wetness -= wetness * (dt / 125);
+  wetness = clamp(wetness, 0, 1);
+  if (state === "racing") {
+    if (wetness >= 0.5) raceWasWet = true;
+    if (prevWet < 0.5 && wetness >= 0.5)
+      showToast("🌧 Pista molhada de verdade — trilho virou sabão, fuja da linha!", 3000);
+    else if (prevWet > 0.5 && wetness <= 0.5)
+      showToast("☀ Trilho secando — a borracha volta a grudar", 3000);
+    else if (prevWet > 0.16 && wetness <= 0.16 && wxChanged === "seca")
+      showToast("🏁 Pista quase seca — volta rápida vindo aí", 2600);
+  }
+}
 /* Na CARREIRA o clima é SEMPRE o tempo real do circuito — nada de seco/
    chuva escolhidos nem simulados. A corrida avulsa mantém as 3 opções. */
 function inCareerContext() {
@@ -2956,7 +3106,7 @@ function applyLiveReading(track, r, stale) {
   liveWeather.raining = r.raining === true;
   liveWeather.stale = stale === true;
   liveWeather.checkedAt = r.checkedAt ? new Date(r.checkedAt) : new Date();
-  weather = liveWeather.raining ? "chuva" : "seco";
+  if (!sessionRunning()) weather = liveWeather.raining ? "chuva" : "seco";
   ambientTempC = liveWeather.temp;
 }
 /* Enquanto a consulta fresca não volta, vale a última leitura salva. */
@@ -3056,7 +3206,8 @@ function refreshLiveWeather() {
       liveWeather.raining = false; liveWeather.windKmh = null;
       liveWeather.apparent = null; liveWeather.precipMm = null;
       liveWeather.stale = false; liveWeather.checkedAt = new Date();
-      weather = "seco"; ambientTempC = null;   // neutro e avisado, nada simulado
+      if (!sessionRunning()) weather = "seco";   // neutro e avisado, nada simulado
+      ambientTempC = null;
     }
     renderLiveWeather(); syncMenuFromState();
     if (state === "menu") demoSetup();
@@ -3618,7 +3769,8 @@ function recordRaceResult(pos) {
   if (pos <= 3) st.podiums++;
   if (pos === 1) st.wins++;
   pendingUnlock = refreshUnlocks();   // comemora na tela de resultado
-  save.history.unshift({ pos: pos, track: currentTrack, weather: weather,
+  save.history.unshift({ pos: pos, track: currentTrack,
+    weather: raceWasWet ? "chuva" : weather,
     category: currentCategory,
     duration: raceDurationSec, grid: playerGridPos,
     bestMs: bestLap != null ? Math.round(bestLap) : null, date: Date.now() });
@@ -3839,13 +3991,13 @@ function syncMenuFromState() {
       else if (liveWeather.status === "ok" && liveWeather.raining)
         note.textContent = "🌧 Tá chovendo de verdade em " + TRACK_SHORT[currentTrack] + " — pista molhada igual lá fora: a reta quase não cai (até ~" + Math.round(topSpeedKmh(currentCategory, true)) + " km/h na " + categoryDef(currentCategory).name + ", contra " + Math.round(topSpeedKmh(currentCategory, false)) + " no seco), mas a curva, a freada e a tração despencam. Cuidado com as rodadas!";
       else if (liveWeather.status === "ok")
-        note.textContent = "☀ Seco de verdade em " + TRACK_SHORT[currentTrack] + " agora — aderência total, freada curta e tempos no limite.";
+        note.textContent = "☀ Seco de verdade em " + TRACK_SHORT[currentTrack] + " agora — aderência total, freada curta e tempos no limite. Se o tempo virar de verdade durante a corrida, a pista molha aos poucos aqui também.";
       else
-        note.textContent = "📡 Tempo real: a corrida usa o clima de agora no local da pista — se estiver chovendo lá, chove aqui.";
+        note.textContent = "📡 Tempo real: a corrida usa o clima de agora no local da pista — se estiver chovendo lá, chove aqui, e o céu é reconsultado durante a corrida.";
     } else {
       note.textContent = weatherMode === "chuva"
-        ? "🌧 Pista molhada como na real: a reta quase não cai (até ~" + Math.round(topSpeedKmh(currentCategory, true)) + " km/h na " + categoryDef(currentCategory).name + ", contra " + Math.round(topSpeedKmh(currentCategory, false)) + " no seco), mas a velocidade de curva despenca, a freada fica bem mais longa e a tração na saída some — pra você e pra IA. Cuidado com as rodadas!"
-        : "☀ Pista seca: aderência total, freada curta e tempos no limite (reta até ~" + Math.round(topSpeedKmh(currentCategory, false)) + " km/h na " + categoryDef(currentCategory).name + "; na chuva, ~" + Math.round(topSpeedKmh(currentCategory, true)) + ").";
+        ? "🌧 Pista molhada como na real: a reta quase não cai (até ~" + Math.round(topSpeedKmh(currentCategory, true)) + " km/h na " + categoryDef(currentCategory).name + ", contra " + Math.round(topSpeedKmh(currentCategory, false)) + " no seco), mas a velocidade de curva despenca, a freada fica bem mais longa e a tração na saída some — pra você e pra IA. Cuidado com as rodadas! E fique de olho no céu: a chuva pode parar no meio da corrida e a pista ir secando volta a volta."
+        : "☀ Pista seca: aderência total, freada curta e tempos no limite (reta até ~" + Math.round(topSpeedKmh(currentCategory, false)) + " km/h na " + categoryDef(currentCategory).name + "; na chuva, ~" + Math.round(topSpeedKmh(currentCategory, true)) + "). Mas o céu pode virar no meio da corrida: se chover, a pista molha aos poucos e o trilho vira sabão.";
     }
   }
   renderLiveWeather();
@@ -4497,7 +4649,7 @@ function recordTrophyRace(pos) {
   if (pos === 1) {
     s.wins++;
     s.trackWins[currentTrack] = (s.trackWins[currentTrack] || 0) + 1;
-    if (isRain()) s.rainWins++;
+    if (isRain() || raceWasWet) s.rainWins++;   // venceu com a pista molhada, mesmo se choveu no meio
     if (playerGridPos >= karts.length) s.lastToFirst++;
     if (currentCategory === "senior") s.seniorWins++;
     if (playerGridPos === 1 && fastest) s.hatTricks++;
@@ -5193,6 +5345,8 @@ function makeKart(name, colorIdx, isPlayer, skill, number) {
     bumpT: 0, spinT: 0, spinAngle: 0, blueYield: 0, wobble: wob,
     slip: 0, launchT: 0, defendT: 0, defendCd: 0, errT: 0,
     rubber: 0.5, lineGrip: 1, lineBias: bias,
+    brakeTemp: 0.08, brakeWear: 0, brakeBite: 0, fuel: 1,
+    brakeWarn: 0, fuelWarn: false,
     /* colisão/dano por peça: zeram a cada sessão (kart novo no resetGrid) */
     damage: 0, pullSign: 0, hitT: 0, yaw: 0,
     parts: { tireFL: 0, tireFR: 0, tireRL: 0, tireRR: 0, axle: 0, steering: 0,
@@ -5248,6 +5402,8 @@ function resetGrid(orderNames) {
   yellowCooldown = 10; playerStoppedT = 0; resultSaved = false; pendingUnlock = null;
   gridUnlockedTrophies = []; finishUnlockedTrophies = [];
   hideFlagBox();
+  hideStartLights();
+  syncWeatherInstant();   // umidade/arte da condição da sessão; virada só na corrida
   hideBanner(); clearToasts();   // sessão nova: nenhum aviso velho na pilha
   hideDamageGhost();
   camAngle = player.angle;
@@ -5560,7 +5716,7 @@ function updateAudio(force) {
 
   skidGain.gain.setTargetAtTime(
     Math.max(player.drifting || player.slide > 0.4 ? 0.045 : 0,
-             isRain() ? 0.010 : 0), t, 0.05);
+             0.010 * rainFall), t, 0.05);
 }
 /* app em segundo plano: silêncio imediato, sem ronco vazando */
 document.addEventListener("visibilitychange", function () {
@@ -5739,12 +5895,14 @@ function tireGripFactor(k) {
    no meio dela; abusar de derrapagem superaquece. */
 function updateTireTemp(k, heatWork, sens, dt) {
   var amb = ambientTireFactors();   // frio/calor de verdade mexem no pneu
-  var rain = isRain();
-  var target = (rain ? 0.13 + heatWork * 0.58 : 0.16 + heatWork * 0.95) * amb.target;
+  /* pista molhando segura o alvo baixo e esfria o pneu aos poucos;
+     secando, o pneu volta a aquecer até a janela ideal */
+  var target = ((0.16 + heatWork * 0.95) * (1 - wetness) +
+                (0.13 + heatWork * 0.58) * wetness) * amb.target;
   target = clamp(target, 0.08, 1.25);
   var rate = 0.055 * sens * amb.rate;
-  if (target > k.tireTemp) { if (rain) rate *= 0.55; }  // chuva demora a aquecer
-  else rate *= rain ? 0.75 : 0.45;                      // esfria mais devagar que esquenta
+  if (target > k.tireTemp) rate *= 1 - 0.45 * wetness;  // molhado demora a aquecer
+  else rate *= 0.45 + 0.30 * wetness;                   // esfria mais devagar que esquenta
   k.tireTemp = clamp(k.tireTemp + (target - k.tireTemp) * rate * dt, 0, 1.35);
 }
 function tireTempLabel(t) {
@@ -5785,7 +5943,41 @@ function slipstreamFor(k) {
   if (!best) return 0;
   /* na curva fechada o vácuo quase some; na reta e curva rápida, vale */
   var curve = Math.abs(angDiff(angleAt(k.total + 160), angleAt(k.total + 40)));
-  return best * clamp(1 - curve / 0.55, 0.2, 1) * (isRain() ? 0.85 : 1);
+  return best * clamp(1 - curve / 0.55, 0.2, 1) * (1 - 0.15 * wetness);
+}
+
+/* ================= Freio e combustível =================
+   Como no kart real (disco único atrás): frear forte o tempo todo
+   esquenta o freio — quente, o pedal fica longo e a freada enfraquece
+   (fade): o piloto PERDE os pontos de freiada e precisa frear mais
+   cedo, principalmente na Sênior e em corrida longa. Aliviar e dosar
+   resfria. A pastilha também gasta na sessão. Já o combustível sai do
+   tanque cheio e vai acabando: o kart fica mais leve e mais rápido
+   (aceleração, curva e um tiquinho de reta) no fim — pra todo mundo. */
+function brakeFade(k) {
+  var t = clamp((k.brakeTemp - 0.62) / 0.38, 0, 1);
+  return categoryDef(currentCategory).brakeFade * t * t * (3 - 2 * t);
+}
+function brakeEff(k) {
+  return (1 - brakeFade(k)) * (1 - (k.brakeWear || 0) * 0.16);
+}
+function brakeTempC(k) { return Math.round(70 + k.brakeTemp * 330); }
+function updateBrakeFuel(k, braking, throttle, speedRatio, dt) {
+  var cat = categoryDef(currentCategory);
+  if (braking) {
+    k.brakeTemp += dt * 0.038 * cat.brakeHeat *
+      (0.35 + speedRatio) * (speedRatio > 0.55 ? 1.5 : 0.7);
+    var durScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
+    k.brakeWear = clamp(k.brakeWear + dt * 0.0032 * cat.brakeHeat *
+      speedRatio * speedRatio * durScale, 0, 1);
+  }
+  /* resfria com o vento da reta; pista molhada ajuda a esfriar o disco */
+  k.brakeTemp -= dt * (0.012 + 0.05 * speedRatio) * k.brakeTemp *
+    (braking ? 0.4 : 1) * (1 + 0.6 * wetness);
+  k.brakeTemp = clamp(k.brakeTemp, 0, 1.15);
+  var burn = 0.72 / raceDurationSec * cat.fuelBurn *
+    (state === "quali" ? 0.3 : 1);
+  k.fuel = clamp(k.fuel - burn * throttle * dt, 0.04, 1);
 }
 
 function updatePlayer(dt, inp, autopilot) {
@@ -5793,7 +5985,8 @@ function updatePlayer(dt, inp, autopilot) {
   if (autopilot) {
     var tp = pointAt(k.total + 190);
     var tpOff = lineOff.length ? lineOff[tp.idx] : 0;
-    if (isRain()) tpOff = tpOff * 0.15 + (tpOff > 8 ? -1 : tpOff < -8 ? 1 : 1) * HALF * 0.5;
+    var tpWet = tpOff * 0.15 + (tpOff > 8 ? -1 : tpOff < -8 ? 1 : 1) * HALF * 0.5;
+    tpOff = tpOff * (1 - wetness) + tpWet * wetness;   // foge do trilho conforme molha
     tp.x += tp.nx * tpOff; tp.y += tp.ny * tpOff;
     var want = Math.atan2(tp.y - k.y, tp.x - k.x);
     var diff = angDiff(want, k.angle);
@@ -5837,7 +6030,7 @@ function updatePlayer(dt, inp, autopilot) {
     if (inp.gas) abuse += cat.rearSlide * (0.16 + speedRatio * 0.38);
     if (inp.brake && fwd > cat.playerMax * 0.30) abuse += cat.brakeSlide * (0.20 + speedRatio * 0.45);
     if (k.onKerb && speedRatio > 0.55) abuse += cat.kerb * 0.22;   // zebra em curva rápida
-    abuse *= (1.15 - gripF * 0.75) * (isRain() ? 1.55 : 1) / surf;   // molhado e fora do trilho: a traseira escapa bem mais fácil
+    abuse *= (1.15 - gripF * 0.75) * (1 + 0.55 * wetness) / surf;   // molhado e fora do trilho: a traseira escapa bem mais fácil
     if (drifting) abuse *= 0.45;   // drift é técnica controlada, escapa menos
     if (skillBonus) abuse *= skillBonus.slideResist;   // experiência: traseira mais na mão
   }
@@ -5863,7 +6056,8 @@ function updatePlayer(dt, inp, autopilot) {
   var steerSens = cat.fairing === 0 ? 1.18 : cat.fairing === 1 ? 1.12 : 1.08;
   /* pneu frio/gasto/sujo: direção imprecisa (vira menos e responde pior) */
   var turn = cat.turn * steerSens * speedFactor * (0.75 + gripF * 0.25) * (0.90 + 0.10 * surf) *
-    (drifting ? (isRain() ? 1.74 : 1.5) : (isRain() ? 0.88 : 1)) * (fwd < -5 ? -1 : 1);
+    (1 + (1 - k.fuel) * 0.015) *   // tanque esvaziando: kart leve vira melhor
+    (drifting ? 1.5 + 0.24 * wetness : 1 - 0.12 * wetness) * (fwd < -5 ? -1 : 1);
   if (skillBonus) turn *= skillBonus.steer;   // experiência: direção mais precisa
   /* barra de direção torta: vira menos e impreciso (folga no volante);
      chassi torto deixa a resposta lenta e o kart instável na curva */
@@ -5872,7 +6066,7 @@ function updatePlayer(dt, inp, autopilot) {
   var steerIn = steer * (1 - steerEff * 0.18);
   if (steerEff > 0 && fwd > 60)
     steerIn += Math.sin(performance.now() / 95 + k.wobble) * steerEff * 0.07 * speedRatio;
-  if (isRain() && drifting) k.angle += steer * 0.4 * dt;  // traseira solta: fácil de rodar
+  if (wetness > 0.02 && drifting) k.angle += steer * 0.4 * wetness * dt;  // traseira solta: fácil de rodar
   k.angle += steerIn * turn * dt;
   /* eixo traseiro torto: o kart puxa pro lado da batida — corrigir no volante */
   if (!autopilot && fwd > 40) {
@@ -5889,51 +6083,61 @@ function updatePlayer(dt, inp, autopilot) {
   }
   /* chuva: reta quase igual à do seco (motor é o mesmo, só o spray
      arrasta −5%) — quem perde tempo no molhado é a curva, não a reta */
-  var maxSpeed = (isRain() ? cat.playerMax * RAIN_TOP_FACTOR : cat.playerMax) * (1 + k.slip);
+  var maxSpeed = cat.playerMax * (1 - (1 - RAIN_TOP_FACTOR) * wetness) * (1 + k.slip);
   /* pneu gasto também custa velocidade de curva/reta no fim da corrida */
   maxSpeed *= 1 - (1 - k.tire) * 0.045;
+  maxSpeed *= 1 + (1 - k.fuel) * 0.010;   // kart leve no fim: reta um tiquinho maior
   /* dano que custa reta: motor fraco, eixo torto arrastando (rolamento
      forçado) e carenagem quebrada pegando vento — tudo mostrado ao
      piloto em km/h no aviso, no diagrama e no velocímetro */
   maxSpeed *= 1 - partEffect(k.parts.engine) * 0.13
     - partEffect(k.parts.axle) * 0.04
     - (partEffect(k.parts.fairingF) + partEffect(k.parts.fairingL) + partEffect(k.parts.fairingR)) / 3 * 0.03;
-  if (k.offTrack) maxSpeed = Math.min(maxSpeed, cat.playerMax * (isRain() ? 0.40 : 0.46));
-  if (inp.gas) {
+  if (k.offTrack) maxSpeed = Math.min(maxSpeed, cat.playerMax * (0.46 - 0.06 * wetness));
+  /* largada segurada (queimada): pedais não respondem por um instante */
+  var launchHold = state === "racing" && raceTime < k.launchT && !autopilot;
+  /* pedal do freio: frio morde na hora; quente, o pedal fica longo */
+  var biteTau = 0.04 + brakeFade(k) * 0.55;
+  k.brakeBite += ((inp.brake ? 1 : 0) - k.brakeBite) * Math.min(1, dt / biteTau);
+  if (inp.gas && !launchHold) {
     /* acelerar virando com a traseira escapando desperdiça tração */
     var traction = (1 - k.slide * 0.35) * (0.82 + 0.18 * surf);   // fora do trilho patina mais
     /* molhado: tração bem pior, e acelerar virando patina a traseira */
-    var accel = (isRain() ? 252 : 400) * cat.accel * traction *
-      (isRain() && steer !== 0 ? 0.84 : 1) * (1 + k.slip * 2.4) *
+    var accel = (400 - 148 * wetness) * cat.accel * traction *
+      (steer !== 0 ? 1 - 0.16 * wetness : 1) * (1 + k.slip * 2.4) *
       (1 - partEffect(k.parts.engine) * 0.18) *
-      (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55);
+      (1 - clamp(fwd / maxSpeed, 0, 1) * 0.55) *
+      (1 + (1 - k.fuel) * 0.055);   // combustível acabando: acelera mais leve
     /* experiência: largada melhor nos primeiros segundos (sem boost) */
     if (skillBonus && state === "racing" && raceTime < 4)
       accel *= 1 + skillBonus.launch * (1 - raceTime / 4);
     if (fwd < maxSpeed) fwd += accel * dt;
-  } else if (inp.brake) {
+  } else if (inp.brake && !launchHold) {
     /* freio só atrás: virando, freia menos e desestabiliza; em linha reta
        é forte e estável — soltar ao virar (trail braking) é o jeito certo */
     /* molhado: freada bem mais longa (60% da força do seco);
        eixo torto também enfraquece o freio, que é só no eixo traseiro */
-    var brakePower = (isRain() ? 384 : 640) * cat.brake *
+    var brakePower = (640 - 256 * wetness) * cat.brake *
       (steer !== 0 ? (skillBonus ? skillBonus.brakeSteer : 0.78) : 1) *
       (0.75 + gripF * 0.25) * (0.78 + 0.22 * surf) * (skillBonus ? skillBonus.brake : 1) *
-      (1 - partEffect(k.parts.axle) * 0.10);
+      (1 - partEffect(k.parts.axle) * 0.10) *
+      brakeEff(k) * (0.45 + 0.55 * k.brakeBite) *
+      (1 + (1 - k.fuel) * 0.02);   // fade/pastilha alongam; kart leve para antes
     if (fwd > 12) fwd -= brakePower * dt;
     else fwd = Math.max(fwd - 260 * dt, -150);
   }
   // arrasto
-  var drag = k.offTrack ? (isRain() ? 1.28 : 1.15) : (isRain() ? 0.38 : 0.32);
+  var drag = k.offTrack ? 1.15 + 0.13 * wetness : 0.32 + 0.06 * wetness;
   if (!inp.gas && !inp.brake) drag += 0.55;
   if (k.slide > 0.2) drag += k.slide * 0.35;   // derrapando arrasta
   fwd -= fwd * drag * dt * clamp(Math.abs(fwd) / 300, 0.25, 1);
   if (fwd > maxSpeed) fwd -= (fwd - maxSpeed) * 2.4 * dt;
 
-  var grip = drifting ? (isRain() ? 1.05 : 2.1)
-    : (isRain() ? cat.grip * 0.44 : cat.grip);  // molhado: aderência lateral despenca, ápice bem mais lento
+  var grip = drifting ? 2.1 - 1.05 * wetness
+    : cat.grip * (1 - 0.56 * wetness);  // molhado: aderência lateral despenca, ápice bem mais lento
   grip *= 0.40 + gripF * 0.60;                  // pneu frio/gasto/sujo/zebra
   grip *= surf;                                 // trilho emborrachado sob o kart
+  grip *= 1 + (1 - k.fuel) * 0.02;              // kart leve contorna melhor
   grip *= 1 - k.slide * 0.42;                   // traseira escapando perde o resto
   if (skillBonus) grip *= skillBonus.grip;      // experiência: mais aderência
   lat *= Math.exp(-grip * dt);
@@ -5958,12 +6162,14 @@ function updatePlayer(dt, inp, autopilot) {
          bolinhas lavam e não sujam. --- */
   if (k.distCenter > HALF + 16 && Math.abs(fwd) > 40) {
     k.dirt = clamp(k.dirt + dt * 0.9, 0, 1);
-  } else if (!isRain() && k.rubber < 0.22 && k.distCenter < HALF - 8 &&
+  } else if (wetness < 0.35 && k.rubber < 0.22 && k.distCenter < HALF - 8 &&
              Math.abs(fwd) > 90 && k.dirt < 0.45) {
-    k.dirt = clamp(k.dirt + dt * 0.055 * (1 - k.rubber / 0.22), 0, 0.45);
+    /* bolinhas só sujam com a pista seca; molhando, elas lavam */
+    k.dirt = clamp(k.dirt + dt * 0.055 * (1 - k.rubber / 0.22) *
+      (1 - wetness / 0.35), 0, 0.45);
   } else if (!k.offTrack && k.dirt > 0) {
     k.dirt = clamp(k.dirt - dt * (0.10 + speedRatio * 0.09) *
-      (isRain() ? 1.5 : 0.55 + 0.95 * k.rubber), 0, 1);
+      ((0.55 + 0.95 * k.rubber) * (1 - wetness) + 1.5 * wetness), 0, 1);
   }
 
   /* --- TEMPERATURA: esquenta pilotando, esfria parado/reta longa;
@@ -5986,7 +6192,7 @@ function updatePlayer(dt, inp, autopilot) {
     if (k.onKerb) wear += 0.0006;
     var durationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
     var heatWear = k.tireTemp > 0.88 ? 1 + (k.tireTemp - 0.88) * 2.2 : 1;  // quente demais rasga
-    k.tire = clamp(k.tire - wear * heatWear * cat.tireWear * durationScale * (isRain() ? 0.65 : 1) *
+    k.tire = clamp(k.tire - wear * heatWear * cat.tireWear * durationScale * (1 - 0.35 * wetness) *
       amb.wear * (skillBonus ? skillBonus.wear : 1) * dt, 0.08, 1);
     /* abuso também machuca o pneu como peça (diagrama): derrapar e
        frear virando rasgam principalmente os traseiros (freio só atrás) */
@@ -5996,13 +6202,38 @@ function updatePlayer(dt, inp, autopilot) {
     if (inp.brake && fwd > cat.playerMax * 0.35 && steer !== 0) { abuseRear += 0.0042; abuseFront += 0.0014; }
     if (k.onKerb && speedRatio > 0.5) { abuseRear += 0.0016; abuseFront += 0.0016; }
     if (abuseRear > 0 || abuseFront > 0) {
-      var abuseScale = cat.tireWear * durationScale * (isRain() ? 0.65 : 1) *
+      var abuseScale = cat.tireWear * durationScale * (1 - 0.35 * wetness) *
         (skillBonus ? skillBonus.wear : 1) * dt;
       addPartDamage(k, "tireRL", abuseRear * abuseScale, false);
       addPartDamage(k, "tireRR", abuseRear * abuseScale, false);
       addPartDamage(k, "tireFL", abuseFront * abuseScale, false);
       addPartDamage(k, "tireFR", abuseFront * abuseScale, false);
     }
+  }
+
+  /* freio e combustível do jogador (+ avisos discretos, com histerese) */
+  if (!autopilot) {
+    updateBrakeFuel(k, inp.brake && fwd > 40,
+      inp.gas ? 0.55 + 0.65 * speedRatio : 0.18, speedRatio, dt);
+    if (state === "racing") {
+      if (k.brakeTemp >= 0.92 && k.brakeWarn < 2) {
+        k.brakeWarn = 2;
+        showToast("⚠ Freio no limite — pedal longo! Dose as freadas pra recuperar", 3000);
+        beep(330, 0.25, 0.15, "square");
+      } else if (k.brakeTemp >= 0.75 && k.brakeWarn < 1) {
+        k.brakeWarn = 1;
+        showToast("🔥 Freio quente — freie mais cedo, o ponto de freiada mudou", 3000);
+      } else if (k.brakeTemp <= 0.58 && k.brakeWarn > 0) {
+        k.brakeWarn = 0;
+        showToast("✅ Freio recuperado — pedal firme de novo", 2200);
+      }
+      if (!k.fuelWarn && k.fuel <= 0.16 && raceTime > 60) {
+        k.fuelWarn = true;
+        showToast("⛽ Tanque leve — kart rápido no fim, mas dosa o pé", 3000);
+      }
+    }
+  } else {
+    k.brakeTemp = clamp(k.brakeTemp - dt * 0.03 * k.brakeTemp, 0, 1.15);
   }
 
   // barreira de pneus
@@ -6033,7 +6264,7 @@ function updatePlayer(dt, inp, autopilot) {
     spawnSkid(rx, ry, k.angle);
   } else if (k.offTrack && Math.abs(fwd) > 140) {
     spawnParticle(rx, ry, (Math.random()-0.5)*70, (Math.random()-0.5)*70, 0.6, 8 + Math.random()*7, "rgba(150,120,80,");
-  } else if (!isRain() && k.rubber < 0.18 && !k.offTrack && Math.abs(fwd) > 210 &&
+  } else if (wetness < 0.3 && k.rubber < 0.18 && !k.offTrack && Math.abs(fwd) > 210 &&
              Math.random() < dt * 9) {
     /* bolinhas de borracha voando do pneu fora do trilho */
     spawnParticle(rx, ry, (Math.random()-0.5)*55, (Math.random()-0.5)*55, 0.4, 5 + Math.random()*4, "rgba(52,50,48,");
@@ -6046,7 +6277,7 @@ function updatePlayer(dt, inp, autopilot) {
     spawnParticle(rx, ry, -k.vx * 0.12 + (Math.random()-0.5)*30,
       -k.vy * 0.12 + (Math.random()-0.5)*30, 0.8, 8 + Math.random()*7, "rgba(70,76,86,");
   }
-  if (isRain() && Math.abs(fwd) > 165 && Math.random() < dt * 30) {
+  if (wetness > 0.08 && Math.abs(fwd) > 165 && Math.random() < dt * 30 * wetness) {   // spray ∝ água na pista
     for (var sp = 0; sp < 2; sp++) {
       spawnParticle(rx + (Math.random() - 0.5) * 22, ry + (Math.random() - 0.5) * 22,
         -k.vx * 0.32 + (Math.random() - 0.5) * 90, -k.vy * 0.32 + (Math.random() - 0.5) * 90,
@@ -6075,7 +6306,9 @@ function updateAI(dt, demo) {
     var curve = Math.abs(angDiff(a2, a1));
     var cat = categoryDef(currentCategory);
     /* chuva: reta quase igual (0,95); quem cai é a curva (curveLoss/floor) */
-    var base = (demo ? cat.aiMax * 0.72 : aiBaseSpeed(k.skill)) * (isRain() ? RAIN_TOP_FACTOR : 1);
+    var base = (demo ? cat.aiMax * 0.72 : aiBaseSpeed(k.skill)) *
+      (1 - (1 - RAIN_TOP_FACTOR) * wetness) *
+      (demo ? 1 : 1 + (1 - k.fuel) * 0.008);   // tanque esvaziando: mais leve
     if (!demo && state === "racing") {
       /* equilíbrio dinâmico leve e suave: quem ficou pra trás busca o
          pelotão, quem disparou na frente não some — diferenças de
@@ -6097,9 +6330,16 @@ function updateAI(dt, demo) {
       * (1 - Math.max(0, k.damage - 0.2) * 0.09);
     /* velocidade de curva no nível do jogador: Mirim quase não tira
        o pé (kart manso), Sênior freia de verdade nas fechadas */
-    var curveLoss = (isRain() ? cat.aiCurve + 0.22 : cat.aiCurve) + (cat.aiError - 1) * 0.02
+    var curveLoss = (cat.aiCurve + 0.22 * wetness) *
+        (demo ? 1 : 1 - (1 - k.fuel) * 0.03) + (cat.aiError - 1) * 0.02
       + (demo ? 0 : (1 - k.tire) * 0.10 + (1 - tireTempFactor(k.tireTemp)) * 0.08);
-    var target = base * clamp(1 - curve * curveLoss, isRain() ? Math.max(0.30, cat.aiFloor - 0.16) : cat.aiFloor, 1);
+    var aiFloorNow = cat.aiFloor +
+      (Math.max(0.30, cat.aiFloor - 0.16) - cat.aiFloor) * wetness;
+    var target = base * clamp(1 - curve * curveLoss, aiFloorNow, 1);
+    /* freio quente do adversário: ele alivia antes da curva (perde o
+       ponto de freiada) e erra mais — dá pra atacar no fim da corrida */
+    var fadeAi = demo ? 0 : brakeFade(k);
+    if (fadeAi > 0) target *= 1 - fadeAi * 0.05 * clamp(curve * 2.2, 0, 1);
     target *= 1 + ((k.lineGrip || 1) - 1) * clamp(curve * 2.0, 0.12, 1) * 0.45;   // trilho emborrachado
     /* vácuo: adversário colado atrás ganha reta pra atacar */
     k.slip = demo ? 0 : slipstreamFor(k);
@@ -6112,11 +6352,11 @@ function updateAI(dt, demo) {
     var knockLat = -k.knockX * Math.sin(k.tangent) + k.knockY * Math.cos(k.tangent);
     var effLane = k.lane + knockLat;
     if (Math.abs(effLane) > HALF + 4)
-      target = Math.min(target, cat.aiMax * (isRain() ? 0.38 : 0.45));
+      target = Math.min(target, cat.aiMax * (0.45 - 0.07 * wetness));
     /* rodada: erro raro e realista (na chuva, risco maior) — gera amarela */
     if (!demo && state === "racing" && raceTime > 12 && yellowCooldown <= 0 && !flags.yellow &&
         k.spinT <= 0 && k.finishMs == null && curve > 0.22 && k.speed > cat.aiMax * 0.52 &&
-        Math.random() < dt * (isRain() ? 0.0012 : 0.0005) * cat.aiError * (0.35 + (1 - k.skill) * 6)) {
+        Math.random() < dt * (0.0005 + 0.0007 * wetness) * cat.aiError * (0.35 + (1 - k.skill) * 6)) {
       k.spinT = 2.4; k.spinAngle = 0; yellowCooldown = 24;
     }
     if (k.spinT > 0) {
@@ -6125,7 +6365,7 @@ function updateAI(dt, demo) {
       target = 32;
       if (Math.random() < dt * 24) {
         spawnParticle(k.x, k.y, (Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80,
-          0.6, 10 + Math.random() * 9, isRain() ? "rgba(205,228,248," : "rgba(240,244,248,");
+          0.6, 10 + Math.random() * 9, wetness > 0.4 ? "rgba(205,228,248," : "rgba(240,244,248,");
       }
     }
     /* bandeira amarela: reduz e não ultrapassa no trecho */
@@ -6277,7 +6517,8 @@ function updateAI(dt, demo) {
        instante — raro, mais nos pilotos fracos e na Mirim --- */
     if (k.errT > 0) { k.errT -= dt; target *= 0.955; }
     else if (!demo && state === "racing" && raceTime > 15 && k.spinT <= 0 && curve > 0.25 &&
-             Math.random() < dt * 0.006 * (0.4 + (1 - k.skill) * 5) * cat.aiError) {
+             Math.random() < dt * 0.006 * (0.4 + (1 - k.skill) * 5) * cat.aiError *
+               (1 + fadeAi * 1.6)) {
       k.errT = 0.9;
       k.laneTarget = clamp(k.lane + (k.lane >= 0 ? 1 : -1) * 30, -laneLimit, laneLimit);
     }
@@ -6292,13 +6533,13 @@ function updateAI(dt, demo) {
         (demo || state !== "racing" || raceTime > 2.2)) {
       var lookIdx = ((k.nearIdx + Math.round((60 + k.speed * 0.25) / (TRACK_LEN / N))) % N + N) % N;
       var lineAhead = lineOff[lookIdx];
-      if (isRain()) {
-        var wetSide = lineAhead > 8 ? -1 : lineAhead < -8 ? 1 : (k.lineBias >= 0 ? 1 : -1);
-        k.laneTarget = clamp(lineAhead * 0.15 + wetSide * HALF * 0.52 + k.lineBias * 0.5,
-                             -laneLimit, laneLimit);
-      } else {
-        k.laneTarget = clamp(lineAhead + k.lineBias, -laneLimit, laneLimit);
-      }
+      /* conforme a pista molha, o adversário migra pra fora do trilho;
+         secando, ele volta pra borracha — igual piloto de verdade */
+      var wetSide = lineAhead > 8 ? -1 : lineAhead < -8 ? 1 : (k.lineBias >= 0 ? 1 : -1);
+      var dryLane = lineAhead + k.lineBias;
+      var wetLane = lineAhead * 0.15 + wetSide * HALF * 0.52 + k.lineBias * 0.5;
+      k.laneTarget = clamp(dryLane * (1 - wetness) + wetLane * wetness,
+                           -laneLimit, laneLimit);
       followingLine = true;
     }
     if (!demo && state === "racing" && k.blueYield)
@@ -6309,8 +6550,10 @@ function updateAI(dt, demo) {
     else if (Math.abs(k.lane) > laneLimit && !avoiding)
       k.laneTarget = (k.lane >= 0 ? 1 : -1) * laneLimit * 0.65;   // volta pra pista
 
-    var rate = k.speed < target ? (isRain() ? 215 : 348) * cat.accel
-      : (isRain() ? 385 : 620) * cat.brake;   // molhado: saída sem tração, freada longa
+    var rate = k.speed < target
+      ? (348 - 133 * wetness) * cat.accel * (demo ? 1 : 1 + (1 - k.fuel) * 0.05)
+      : (620 - 235 * wetness) * cat.brake * (demo ? 1 : brakeEff(k));
+      // molhado e/ou freio quente: saída sem tração, freada longa
     k.speed += clamp(target - k.speed, -rate * dt, rate * dt);
     k.s += k.speed * dt;
     k.total = k.s;
@@ -6350,18 +6593,22 @@ function updateAI(dt, demo) {
       var aggression = 1.25 - k.skill;   // adversário mais lento força mais o kart
       var aiWear = aiRatio * aiRatio * 0.00009 + curve * 0.00045 * aggression
         + (k.offTrack ? 0.0006 : 0)
-        + (!isRain() && k.rubber < 0.25 && !k.offTrack ? 0.00018 : 0);   // bolinhas rasgam
+        + (wetness < 0.35 && k.rubber < 0.25 && !k.offTrack ? 0.00018 * (1 - wetness) : 0);   // bolinhas rasgam
       var aiDurationScale = state === "quali" ? 0.7 : Math.sqrt(300 / raceDurationSec);
       var aiAmb = ambientTireFactors();
       var aiHeatWear = k.tireTemp > 0.88 ? 1 + (k.tireTemp - 0.88) * 2.2 : 1;
-      k.tire = clamp(k.tire - aiWear * aiHeatWear * cat.tireWear * aiDurationScale * (isRain() ? 0.65 : 1) *
+      k.tire = clamp(k.tire - aiWear * aiHeatWear * cat.tireWear * aiDurationScale * (1 - 0.35 * wetness) *
         aiAmb.wear * dt, 0.08, 1);
       var aiHeat = clamp(aiRatio * 0.62 + clamp(curve, 0, 1) * 0.50 * aggression, 0, 1.45);
       updateTireTemp(k, aiHeat, cat.tempSens, dt);
+      /* freio e combustível do adversário, igual ao jogador */
+      updateBrakeFuel(k, target < k.speed - 30,
+        clamp(0.35 + 0.75 * aiRatio, 0, 1.15) * (0.94 + (1 - k.skill) * 0.12),
+        aiRatio, dt);
     }
     k.vx = Math.cos(p.ang) * k.speed + p.nx * laneVel + k.knockVx;
     k.vy = Math.sin(p.ang) * k.speed + p.ny * laneVel + k.knockVy;
-    if (isRain() && k.speed > cat.aiMax * 0.42 && Math.random() < dt * 17) {
+    if (wetness > 0.08 && k.speed > cat.aiMax * 0.42 && Math.random() < dt * 17 * wetness) {
       spawnParticle(k.x - Math.cos(p.ang) * 24 * cat.scaleX + (Math.random() - 0.5) * 20,
         k.y - Math.sin(p.ang) * 24 * cat.scaleX + (Math.random() - 0.5) * 20,
         -k.vx * 0.3 + (Math.random() - 0.5) * 80, -k.vy * 0.3 + (Math.random() - 0.5) * 80,
@@ -6767,6 +7014,65 @@ function hideOverlays() {
   $("pause").hidden = true;
   $("finish").hidden = true; $("grid").hidden = true;
 }
+/* ================= Largada com luzes =================
+   Semáforo estilo kart: 5 luzes vermelhas acendem em sequência, seguram
+   um instante aleatório e apagam de uma vez — apagou, largou. A reação
+   do jogador conta (e aparece na tela e no resultado). Acelerar com as
+   luzes acesas é QUEIMADA: sem nenhuma punição (ordem do Daniel), mas o
+   kart fica segurado por um instante e perde a largada pro pelotão.
+   Os adversários já largam pelo tempo de reação de cada um (launchT). */
+var lightsStep = -1, lightsOutAt = 3.5, falseStart = false, gasHeldT = 0;
+var startReactionMs = null, reactionWatch = false;
+function fmtReaction(ms) {
+  return (ms / 1000).toFixed(2).replace(".", ",") + "s";
+}
+function setStartLights(n, txt, isFalse) {
+  var box = $("start-lights"); if (!box) return;
+  box.hidden = false;
+  box.classList.toggle("false", !!isFalse);
+  var lamps = box.querySelectorAll(".lamp");
+  for (var i = 0; i < lamps.length; i++)
+    lamps[i].classList.toggle("on", i < n);
+  if (txt) $("start-lights-txt").textContent = txt;
+}
+function hideStartLights() {
+  var box = $("start-lights"); if (box) box.hidden = true;
+}
+function updateStartLights(dt) {
+  countdownT += dt;
+  var inp = input();
+  var step = countdownT < 0.55 ? 0
+    : Math.min(5, Math.floor((countdownT - 0.55) / 0.6) + 1);
+  if (step !== lightsStep) {
+    lightsStep = step;
+    if (step > 0) {
+      setStartLights(step, falseStart ? "QUEIMADA! Kart segurado…"
+        : step >= 5 ? "SEGURA…" : "PREPARA… segura o pé", falseStart);
+      beep(440, 0.13, 0.15, "square");
+    }
+  }
+  if (inp.gas && countdownT > 0.55) gasHeldT += dt; else gasHeldT = 0;
+  if (!falseStart && gasHeldT > 0.30) {
+    falseStart = true;
+    setStartLights(Math.max(lightsStep, 1), "QUEIMADA! Kart segurado…", true);
+    beep(180, 0.3, 0.17, "square");
+  }
+  if (countdownT >= lightsOutAt) {
+    if (inp.gas) falseStart = true;   // acelerando quando apagou = queimada
+    hideStartLights();
+    state = "racing"; raceTime = 0; lapStart = 0;
+    if (player) player.launchT = falseStart ? 0.95 : 0;
+    reactionWatch = !falseStart;
+    if (falseStart) {
+      showBanner("QUEIMADA!", "#ff6b6b", true, 1400);
+      showToast("🚦 Queimada de largada — sem punição, mas o kart ficou segurado e o pelotão foi embora", 3200);
+      beep(220, 0.4, 0.18, "square");
+    } else {
+      showBanner("VAI!", "#37d67a", false, 750);
+      beep(880, 0.45, 0.2, "square");
+    }
+  }
+}
 function startRaceFromGrid(orderNames, savedPaceSeed) {
   initAudio();
   /* equilíbrio dinâmico nasce da tomada: se o jogador foi mais rápido
@@ -6786,6 +7092,7 @@ function startRaceFromGrid(orderNames, savedPaceSeed) {
   hideOverlays();
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   resetGrid(orderNames || defaultGridOrder());
+  planRaceWeather();   // o céu pode virar no meio (ou reconsulta o real)
   teleReset("corrida");   // telemetria da corrida nasce na largada
   aiPaceFactor = paceSeed;
   /* contador da corrida (ultrapassagens/contatos/giros) sempre ligado:
@@ -6796,11 +7103,15 @@ function startRaceFromGrid(orderNames, savedPaceSeed) {
     if (!k.isPlayer) k.launchT = 0.06 + (1 - k.skill) * 2.2 + Math.random() * 0.08;
   });
   state = "countdown"; countdownT = 0; countdownStep = -1;
+  lightsStep = -1; gasHeldT = 0; falseStart = false;
+  startReactionMs = null; reactionWatch = false;
+  lightsOutAt = 0.55 + 4 * 0.6 + 0.25 + Math.random() * 0.9;
+  setStartLights(0, "PREPARA… segura o pé", false);
   var climaTxt = liveClimaTxt() || (isRain() ? " · 🌧 pista molhada" : "");
   showToast("🏁 " + TRACK_SHORT[currentTrack] + " · " + categoryDef(currentCategory).name +
     " · " + Math.round(raceDurationSec / 60) + " min" + climaTxt +
     " · " + (hasCustomName() ? playerName() + " larga" : "você larga") +
-    " em " + playerGridPos + "º · 🛞 pneu frio!", 2400);
+    " em " + playerGridPos + "º · 🛞 pneu frio · 🚦 espera as luzes apagarem!", 2600);
   flushTrophyToasts();   // conquista da pole aparece na largada, no topo
 }
 var startPending = false;
@@ -6881,18 +7192,21 @@ document.addEventListener("visibilitychange", function () {
    Os tempos dos adversários são simulados a partir do ritmo real da IA
    na pista e na categoria escolhidas e vão aparecendo na torre conforme a
    sessão avança, melhorando volta a volta. */
-function simulateLapMs(baseSpeed, rainFactor) {
-  if (isRain()) baseSpeed *= (rainFactor != null ? rainFactor : RAIN_TOP_FACTOR);
+function simulateLapMs(baseSpeed, rainFactor, wetOverride) {
+  var wet = wetOverride != null ? clamp(wetOverride, 0, 1) : (isRain() ? 1 : 0);
+  var topF = rainFactor != null ? rainFactor : RAIN_TOP_FACTOR;
+  baseSpeed *= 1 - (1 - topF) * wet;
   var sPos = 0, speed = baseSpeed * 0.78, t = 0, dt = 0.05;
   var cat = categoryDef(currentCategory);
+  var floorNow = cat.aiFloor + (Math.max(0.30, cat.aiFloor - 0.16) - cat.aiFloor) * wet;
   while (sPos < TRACK_LEN && t < 240) {
     var curve = Math.abs(angDiff(angleAt(sPos + 210), angleAt(sPos + 50)));
     /* mesmo modelo de curva do updateAI: tempo de tomada = ritmo de corrida;
-       na chuva a reta fica (0,95) e a curva/freada/tração derrubam a volta */
-    var target = baseSpeed * clamp(1 - curve * (isRain() ? cat.aiCurve + 0.22 : cat.aiCurve),
-      isRain() ? Math.max(0.30, cat.aiFloor - 0.16) : cat.aiFloor, 1);
-    var rate = speed < target ? (isRain() ? 215 : 348) * cat.accel
-      : (isRain() ? 385 : 620) * cat.brake;
+       na chuva a reta fica (0,95) e a curva/freada/tração derrubam a volta —
+       e com a pista molhando/secando o equilíbrio acompanha a umidade */
+    var target = baseSpeed * clamp(1 - curve * (cat.aiCurve + 0.22 * wet), floorNow, 1);
+    var rate = speed < target ? (348 - 133 * wet) * cat.accel
+      : (620 - 235 * wet) * cat.brake;
     speed += clamp(target - speed, -rate * dt, rate * dt);
     sPos += speed * dt; t += dt;
   }
@@ -7168,7 +7482,7 @@ function processCrossings(prevTotals) {
         if (state === "racing" && !timeExpired && newLap >= 2 &&
             lapMs <= k.bestLapMs * 1.07 && currentRoster.length) {
           var bestSkill = Math.max.apply(null, currentRoster.map(function (d) { return d.skill; }));
-          var expectedMs = simulateLapMs(aiBaseSpeed(bestSkill) * (isRain() ? RAIN_TOP_FACTOR : 1), 1);
+          var expectedMs = simulateLapMs(aiBaseSpeed(bestSkill), null, wetness);
           var desired = clamp(aiPaceFactor * expectedMs / (lapMs * 1.002), 0.85, 1.10);
           aiPaceFactor += (desired - aiPaceFactor) * 0.4;
         }
@@ -7314,6 +7628,10 @@ function showResults() {
     player.lapsCompleted + (player.lapsCompleted === 1 ? " volta" : " voltas") +
     " · Tempo total " + fmtTime(playerFinishMs) +
     " · Melhor volta " + fmtTime(bestLap) +
+    (falseStart ? " · 🚦 queimada na largada"
+      : startReactionMs != null ? " · Reação " + fmtReaction(startReactionMs) : "") +
+    (wxChanged === "chuva" ? " · 🌧 choveu no meio"
+      : wxChanged === "seca" ? " · ☀ secou no meio" : "") +
     " · Dano " + Math.round(player.damage * 100) + "%" +
     (worstPart(player)[1] >= 0.34
       ? " (" + PART_SHORT[worstPart(player)[0]] + " " + Math.round(worstPart(player)[1] * 100) +
@@ -7386,7 +7704,7 @@ function drawKartShape(c, k) {
 
   /* sombra e reflexo no molhado */
   ell(3, 7, 39, 24, "rgba(0,0,0,.30)");
-  if (isRain() && !k.preview) ell(0, 11, 40, 19, "rgba(170,205,240,.16)");
+  if (artWeather === "chuva" && !k.preview) ell(0, 11, 40, 19, "rgba(170,205,240,.16)");
 
   /* para-choque traseiro largo (a barra preta atrás do banco) */
   var bumperHalf = 20 + fair * 2;
@@ -7608,7 +7926,7 @@ var staticCtx = staticCanvas.getContext("2d", { alpha: false });
 var staticX0 = 0, staticY0 = 0, staticWorldW = 0, staticWorldH = 0, staticScale = 1;
 var staticFontsWatched = false;
 function buildStaticLayer(desiredScale) {
-  var night = !!currentDef.night, rain = isRain();
+  var night = !!currentDef.night, rain = artWeather === "chuva";
   /* margem menor no celular: cada unidade de margem vira memória de
      vídeo no canvas pré-renderizado (a grama base da tela cobre o resto) */
   var margin = IS_TOUCH ? 800 : 1150;
@@ -7833,7 +8151,7 @@ function ensureStaticLayer(baseZoom) {
   /* escala casada com a tela (zoom × DPR), quantizada pra não
      pré-renderizar de novo por variaçãozinha de zoom */
   var desired = Math.round(clamp(baseZoom * DPR, 0.45, 1.15) / 0.05) * 0.05;
-  var baseKey = currentTrack + "|" + (isRain() ? "chuva" : "seco");
+  var baseKey = currentTrack + "|" + artWeather;   // arte da condição da sessão: clima virando no meio não realoca o canvas
   /* ESTABILIDADE: se já existe pré-renderização desta pista/clima numa
      escala próxima da desejada, REAPROVEITA — nada de realocar o canvas
      gigante porque o degrau de qualidade ou a barra de endereço mudou
@@ -7868,7 +8186,7 @@ function kartSprite(k) {
     + (k.parts ? partEffect(k.parts.steering) * (k.pullSign || 0) * 0.30 : 0);
   var bucket = Math.max(-8, Math.min(8, Math.round(steer / 0.06)));
   var key = k.color.body + "|" + catKey + "|" + (k.number || 7) + "|" + bucket
-    + "|" + (isRain() ? "c" : "s") + "|" + spriteScale;
+    + "|" + (artWeather === "chuva" ? "c" : "s") + "|" + spriteScale;
   var spr = kartSpriteCache[key];
   if (spr) return spr;
   if (Object.keys(kartSpriteCache).length > 72) kartSpriteCache = {};
@@ -7897,8 +8215,8 @@ function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   // grama base (de noite em Imperatriz, a grama escurece sob os refletores)
   var night = !!currentDef.night;
-  ctx.fillStyle = night ? (isRain() ? "#122f1e" : "#173d26")
-                        : (isRain() ? "#2b7440" : "#37934a");
+  ctx.fillStyle = night ? (wetness > 0.66 ? "#122f1e" : wetness > 0.33 ? "#15351f" : "#173d26")
+                        : (wetness > 0.66 ? "#2b7440" : wetness > 0.33 ? "#318541" : "#37934a");
   ctx.fillRect(0, 0, W, H);
 
   var focus = (state === "menu") ? karts[0] : player;
@@ -8059,9 +8377,12 @@ function render() {
     ctx.fillRect(0, 0, W, H);
   }
 
-  /* chuva caindo (espaço da tela; quantidade pelo degrau de qualidade) */
-  if (isRain()) {
-    ctx.fillStyle = "rgba(18,32,52,.20)";
+  /* chuva caindo + véu do molhado (espaço da tela): a intensidade segue
+     a chuva que cai e a umidade da pista — molha e seca aos poucos, sem
+     reconstruir a pista pré-renderizada no meio da corrida */
+  var veil = Math.max(wetness * 0.85, rainFall);
+  if (veil > 0.02) {
+    ctx.fillStyle = "rgba(18,32,52," + (0.20 * veil).toFixed(3) + ")";
     ctx.fillRect(0, 0, W, H);
     if (!render._drops) {
       render._drops = [];
@@ -8070,10 +8391,10 @@ function render() {
           l: 13 + Math.random() * 17, v: 0.85 + Math.random() * 0.55 });
       }
     }
-    ctx.strokeStyle = "rgba(190,220,250,.5)";
+    ctx.strokeStyle = "rgba(190,220,250," + (0.5 * (0.35 + 0.65 * rainFall)).toFixed(3) + ")";
     ctx.lineWidth = 1.6; ctx.lineCap = "round";
     ctx.beginPath();
-    var dropCount = Math.min(perfTier().rain, render._drops.length);
+    var dropCount = Math.round(Math.min(perfTier().rain, render._drops.length) * rainFall);
     for (var dj = 0; dj < dropCount; dj++) {
       var dr = render._drops[dj];
       dr.y += dr.v * renderDt * 1.15;
@@ -8509,6 +8830,11 @@ function renderTelemetry() {
       : "☀ <b>Seco</b> · " + escHtml(currentDef.name) + " · " + cat.name +
         " — reta até <b>~" + dryKmh + " km/h</b> (na chuva ~" + wetKmh +
         ", com curva, freio e tração bem piores).") +
+    (wetness > 0.03 && wetness < 0.97
+      ? " Pista <b>" + Math.round(wetness * 100) + "% molhada</b> agora." : "") +
+    (player ? " Freio <b>" + brakeTempC(player) + "°C</b> · pastilha <b>" +
+      Math.round((1 - player.brakeWear) * 100) + "%</b> · combustível <b>" +
+      Math.round(player.fuel * 100) + "%</b> (kart mais leve = mais rápido)." : "") +
     (tele ? " Sessão: <b>" + escHtml(tele.session) + "</b>." : "") + "</div>";
   if (!tele || !tele.laps.length) {
     html += "<div class='tele-empty'>Ainda não há volta lançada completa nesta sessão." +
@@ -8712,6 +9038,31 @@ function updateHUD(force) {
   hudStyle(tempEl, "color", tempInfo[1]);
   hudStyle(hudRef("tire-temp-marker"), "left",
     Math.round(clamp(player.tireTemp / 1.2, 0, 1) * 100) + "%");
+  /* freio (temperatura · pastilha) e combustível (litros · %) */
+  hudText(hudRef("brake-pct"), brakeTempC(player) + "°C · " +
+    Math.round((1 - player.brakeWear) * 100) + "%");
+  var brakeFill = hudRef("brake-fill");
+  hudStyle(brakeFill, "width",
+    Math.round(clamp(player.brakeTemp / 1.1, 0, 1) * 100) + "%");
+  hudStyle(brakeFill, "background", player.brakeTemp >= 0.85 ? "#ff4747"
+    : player.brakeTemp >= 0.62 ? "#ffd23f" : "#37d67a");
+  var fuelPct = Math.round(player.fuel * 100);
+  hudText(hudRef("fuel-pct"),
+    (player.fuel * categoryDef(currentCategory).tankL).toFixed(1).replace(".", ",") +
+    " L · " + fuelPct + "%");
+  var fuelFill = hudRef("fuel-fill");
+  hudStyle(fuelFill, "width", fuelPct + "%");
+  hudStyle(fuelFill, "background", fuelPct <= 16 ? "#ff4747" : "#f2c14e");
+  /* estado da pista quando o clima vira (ou está molhada) */
+  var wxEl = hudRef("wx-state"), wxTxt = "";
+  if (rainFall > 0.04 && wetness < 0.97)
+    wxTxt = "🌧 PISTA MOLHANDO · " + Math.round(wetness * 100) + "% molhada";
+  else if (wetness > 0.03 && wxRainTarget === 0)
+    wxTxt = "☀ PISTA SECANDO · " + Math.round(wetness * 100) + "% molhada";
+  else if (wetness >= 0.97)
+    wxTxt = "🌧 PISTA MOLHADA";
+  if (wxEl.hidden !== !wxTxt) wxEl.hidden = !wxTxt;
+  if (wxTxt) hudText(wxEl, wxTxt);
   /* dano por peça com custo visível — textos e perdas em cache por
      assinatura do dano: só recalcula quando alguma peça muda de
      verdade, nada de montar string a cada quadro */
@@ -8722,7 +9073,7 @@ function updateHUD(force) {
     Math.round(pp.engine * 50) * 68719476736 +
     (Math.round(pp.fairingF * 50) + Math.round(pp.fairingL * 50) * 64 +
      Math.round(pp.fairingR * 50) * 4096 + Math.round(pp.chassis * 50) * 262144) * 4398046511104 +
-    (player.pullSign > 0 ? 0.5 : 0) + (isRain() ? 0.25 : 0);
+    (player.pullSign > 0 ? 0.5 : 0) + Math.round(wetness * 20) * 0.25;
   if (!damageHudCache || damageHudCache.sig !== dmgSig || damageHudCache.cat !== currentCategory) {
     var worst = worstPart(player);
     var topLossC = damageTopLossKmh(player), gripLossC = damageGripLossPct(player);
@@ -8762,9 +9113,13 @@ function updateHUD(force) {
   else if (dc.steerWarn) warnTxt = dc.steerWarn;
   else if (dc.topWarn) warnTxt = dc.topWarn;
   else if (dc.gripWarn) warnTxt = dc.gripWarn;
-  else if (isRain() && player.rubber > 0.72 && Math.abs(player.speed) > 150)
+  else if (brakeFade(player) >= 0.10)
+    warnTxt = "⚠ FREIO QUENTE — pedal longo, freie mais cedo";
+  else if (player.brakeWear >= 0.45)
+    warnTxt = "⚠ PASTILHA GASTA — freada mais longa";
+  else if (wetness > 0.55 && player.rubber > 0.72 && Math.abs(player.speed) > 150)
     warnTxt = "⚠ NO TRILHO EMBORRACHADO — na chuva escorrega, fuja da linha";
-  else if (!isRain() && player.rubber < 0.18 && !player.offTrack && Math.abs(player.speed) > 170)
+  else if (wetness < 0.35 && player.rubber < 0.18 && !player.offTrack && Math.abs(player.speed) > 170)
     warnTxt = "⚠ FORA DO TRILHO — bolinhas de borracha, grip menor";
   else if (player.dirt > 0.18) warnTxt = "⚠ PNEU SUJO — grip reduzido";
   else if (player.tire < 0.4) warnTxt = "⚠ PNEU GASTO — tempos subindo";
@@ -8808,20 +9163,24 @@ function stepGame(dt) {
   if (state === "menu") {
     updateAI(dt, true);
   } else if (state === "countdown") {
-    countdownT += dt;
-    var step = Math.floor(countdownT / 0.85);
-    if (step !== countdownStep && step < 3) {
-      countdownStep = step;
-      showBanner(String(3 - step), "#fff"); beep(440, 0.18, 0.18, "square");
-    }
-    if (countdownT >= 2.55) {
-      state = "racing"; raceTime = 0; lapStart = 0;
-      showBanner("VAI!", "#37d67a", false, 750); beep(880, 0.45, 0.2, "square");
-    }
+    updateStartLights(dt);
   } else if (state === "quali") {
     updateQuali(dt);
   } else if (state === "racing") {
     raceTime += dt;
+    if (reactionWatch) {   // reação à largada: do apagar das luzes ao pé
+      if (input().gas) {
+        reactionWatch = false;
+        startReactionMs = Math.round(raceTime * 1000);
+        showToast(startReactionMs < 200
+          ? "⚡ Reação " + fmtReaction(startReactionMs) + " — largada relâmpago!"
+          : startReactionMs < 320
+          ? "⚡ Reação " + fmtReaction(startReactionMs) + " — largada ótima!"
+          : startReactionMs < 500
+          ? "🚦 Reação " + fmtReaction(startReactionMs) + " — boa largada"
+          : "😴 Reação " + fmtReaction(startReactionMs) + " — dormiu no grid!", 2400);
+      } else if (raceTime > 3) reactionWatch = false;
+    }
     var prev = fillPrevTotals();
     updateAI(dt, false);
     updatePlayer(dt, input(), false);
@@ -8837,6 +9196,7 @@ function stepGame(dt) {
     processCrossings(prev);
     updateFlags(dt);
     trackRaceXp(dt);
+    updateWeatherDynamics(dt);   // céu virando: pista molha/seca aos poucos
   } else if (state === "finished") {
     raceTime += dt; finishWaitT += dt;
     var prevF = fillPrevTotals();
@@ -8844,6 +9204,7 @@ function stepGame(dt) {
     updatePlayer(dt, input(), true);
     collideKarts(dt);
     processCrossings(prevF);
+    updateWeatherDynamics(dt);   // visual assenta na volta de desaceleração
     if ($("finish").hidden && $("telemetry").hidden) {
       var allDone = true;
       for (var fi = 0; fi < karts.length; fi++)
