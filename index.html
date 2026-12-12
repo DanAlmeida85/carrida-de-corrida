@@ -395,9 +395,40 @@
   #flag-box.blue #flag-icon { background: #2563eb; }
   #flag-box.checker { color: #fff; }
   #flag-box.checker #flag-icon { background: repeating-conic-gradient(#f5f7fa 0% 25%, #14181f 0% 50%); background-size: 12px 10px; }
-  /* direção de prova: bandeira preta e branca (advertência/devolução/punição) */
-  #flag-box.warn { color: #fff; border-color: rgba(255,255,255,.75); animation: flagpulse .7s ease-in-out infinite alternate; }
-  #flag-box.warn #flag-icon { background: linear-gradient(135deg, #14181f 50%, #f5f7fa 50%); }
+  /* direção de prova: aviso próprio, pequeno e sempre visível, no
+     espaço vazio do centro inferior — longe do kart fantasma de dano
+     (canto esquerdo), do kart do jogador (centro, a 60% da altura) e
+     dos comandos. z-index 9: acima de todos os painéis da corrida
+     (HUD 5, comandos 6, botão da tomada 7, fantasma/avisos 8), pra
+     nunca ficar escondido atrás de outro painel. No celular ele fica
+     logo acima dos botões de pilotagem; no computador, entre o
+     fantasma e o velocímetro. */
+  #steward-notice { position: absolute; z-index: 9; left: 50%; bottom: 18px;
+    transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
+    width: max-content; max-width: min(480px, max(260px, calc(100vw - 440px)));
+    padding: 7px 13px 7px 9px; border-radius: 999px; pointer-events: none;
+    background: rgba(13,18,26,.92); border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); backdrop-filter: blur(6px);
+    font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+    font-size: 17px; line-height: 1.12; letter-spacing: .02em; color: #fff; }
+  #steward-notice[hidden] { display: none; }
+  body.in-menu #steward-notice { display: none !important; }
+  #steward-flag { flex: none; width: 26px; height: 17px; border-radius: 3px;
+    border: 2px solid rgba(255,255,255,.9);
+    background: linear-gradient(135deg, #14181f 50%, #f5f7fa 50%); }
+  #steward-notice.investigate { border-color: rgba(255,210,63,.8); }
+  #steward-notice.penalty { border-color: rgba(255,107,107,.85);
+    background: rgba(56,15,19,.94); }
+  #steward-notice.ok { border-color: rgba(55,214,122,.8); }
+  body.touch #steward-notice {
+    bottom: calc(188px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    max-width: min(430px, calc(100vw - 24px)); }
+  /* celular deitado: o centro inferior é dos comandos e do kart, então
+     o aviso sobe pro espaço livre abaixo dos botões do topo */
+  @media (max-height: 560px) and (min-width: 700px) {
+    body.touch #steward-notice { top: 116px; bottom: auto;
+      max-width: min(430px, max(300px, calc(100vw - 460px))); }
+  }
   #hud-penalty { color: #ffb3b3; font-weight: 700; }
   .pen-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px;
     background: rgba(217,43,43,.22); border: 1px solid rgba(255,107,107,.65); color: #ffb3b3;
@@ -560,6 +591,12 @@
     #notices { top: 74px; max-width: 76vw; }
     #toast { font-size: 17px; padding: 6px 13px; max-width: 76vw; }
     #flag-box { max-width: 76vw; }
+    /* punição pequena no celular, sem cobrir comandos nem o kart */
+    #steward-notice { font-size: 15.5px; padding: 6px 11px 6px 8px; }
+    #steward-flag { width: 23px; height: 15px; }
+    body:not(.touch) #steward-notice {
+      bottom: calc(66px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      max-width: min(350px, calc(100vw - 24px)); }
     #speedo { right: 12px; --edge: 12px; }
     body.touch #speedo { top: 318px; width: 84px; height: 84px; }
     body.touch:has(#live-weather:not([hidden])) #speedo { top: 368px; }
@@ -975,7 +1012,8 @@
     flex: 1 1 0; padding: 8px 4px; font-size: 14.5px; }
   body.perf-low .chip, body.perf-low .icon-btn, body.perf-low .panel-tab,
   body.perf-low #banner, body.perf-low #toast, body.perf-low #slip,
-  body.perf-low #flag-box, body.perf-low #damage-ghost, body.perf-low .tbtn,
+  body.perf-low #flag-box, body.perf-low #steward-notice,
+  body.perf-low #damage-ghost, body.perf-low .tbtn,
   body.perf-low #btn-quali-action, body.perf-low .panel,
   body.perf-low .cover-panel {
     backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -1071,6 +1109,9 @@
     <div id="damage-ghost-parts"></div>
     <div id="damage-ghost-effect" hidden></div>
   </div>
+  <!-- direção de prova: bandeira preta e branca + texto curto, no
+       espaço vazio do centro inferior, acima de todos os painéis -->
+  <div id="steward-notice" aria-label="Aviso da direção de prova" hidden><span id="steward-flag" aria-hidden="true"></span><span id="steward-text"></span></div>
 
   <!-- Touch -->
   <div id="touch" aria-hidden="false">
@@ -1553,7 +1594,7 @@
       <p class="field-note">⚖️ <b>Direção de prova:</b> contato roda a roda leve é corrida, mas empurrar o adversário pra fora, bater pra ganhar posição ou tirar o outro da pista é punido como no kart real — <b>bandeira preta e branca</b> (advertência) na primeira, <b>devolução de posição</b> quando ganhou no contato e <b>punição de tempo (+3s/+5s)</b> somada ao resultado na reincidência ou na batida forte. Vale pra você e pros adversários: quem já foi advertido passa a deixar mais espaço.</p>
       <p class="field-note">📊 <b>Telemetria de engenheiro:</b> na <b>pausa</b> (treino/classificação e corrida), no <b>grid</b> e no <b>resultado</b>, o painel <b>“Onde você perde tempo”</b> compara sua última volta com a melhor da sessão — setores, curva a curva, ponto de freada, velocidade de ápice e de saída — e aponta os <b>3 pontos onde mais perdeu</b>, com a dica (<i>“freou 12 m antes”</i>, <i>“saiu lento, perdeu na reta seguinte”</i>). Tecla <kbd>T</kbd> abre direto.</p>
       <p class="field-note">🌧 <b>Chuva como na pista real:</b> a velocidade de reta quase não cai (o motor é o mesmo — só o arrasto da água tira uns 3–6 km/h); o que despenca é a <b>velocidade de curva</b>, a <b>freada fica bem mais longa</b> e a <b>tração na saída</b> some. É por isso que a volta molhada fica bem mais lenta mesmo chegando forte na reta. E o <b>trilho emborrachado vira sabão</b>: na chuva a borracha molhada escorrega <b>mais</b> que o asfalto fora da linha — fuja do trilho, abra a curva e cruze a faixa escura o mais reto possível, como os pilotos de verdade. Os adversários fazem o mesmo.</p>
-      <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
+      <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, punições da direção de prova (aviso pequeno no centro inferior da tela), sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação. Terminou o treino, o <b>grid fica salvo automaticamente</b> — pode parar só na classificação e continuar depois direto pra corrida, sem refazer a tomada.</p>
 
       <button class="btn-start" id="btn-start">🏁 LARGAR!</button>
@@ -4436,7 +4477,7 @@ function applyFreeSettings() {
 function showScreen(name) {
   appScreen = name;
   state = "menu"; quali = null;
-  flags = { yellow: null, blueTarget: null, checker: null, warn: null }; hideFlagBox();
+  flags = { yellow: null, blueTarget: null, checker: null }; hideFlagBox(); clearStewardNotice();
   document.body.classList.add("in-menu");
   hideOverlays();
   var screenEl = $(name === "cover" ? "cover" : name === "career" ? "career" : "menu");
@@ -4816,7 +4857,7 @@ function startCareerRound(skipQuali) {
    Amarela: kart rodou ou ficou parado num setor — quem vem atrás reduz
    e não ultrapassa no trecho. Azul: líder chegando pra dar volta em
    retardatário, que abre passagem. Quadriculada: chegada. */
-var flags = { yellow: null, blueTarget: null, checker: null, warn: null };
+var flags = { yellow: null, blueTarget: null, checker: null };
 var yellowCooldown = 10, playerStoppedT = 0, lastDt = 0.016;
 function sectorLabel(total) {
   var s = wrapS(total);
@@ -4846,14 +4887,6 @@ function refreshFlagBox() {
   } else if (flags.yellow) {
     box.className = "hud yellow"; box.hidden = false;
     txt.textContent = "BANDEIRA AMARELA · " + flags.yellow.label + " — reduza, sem ultrapassar";
-  } else if (player && player.giveBack) {
-    box.className = "hud warn"; box.hidden = false;
-    txt.textContent = "DEVOLVA A POSIÇÃO para " + player.giveBack.victim.name + " · " +
-      Math.max(0, Math.ceil(player.giveBack.until - raceTime)) + "s ou +" +
-      (player.giveBack.penMs / 1000) + "s";
-  } else if (flags.warn && raceTime < flags.warn.until) {
-    box.className = "hud warn"; box.hidden = false;
-    txt.textContent = flags.warn.text;
   } else if (flags.blueTarget && flags.blueTarget.isPlayer) {
     box.className = "hud blue"; box.hidden = false;
     txt.textContent = "BANDEIRA AZUL — deixe o líder passar";
@@ -5019,9 +5052,10 @@ function stewardNoteContact(a, b, closing, overlap) {
     swap: false, vicPosLoss: false, vicPos: kartRank(vic),
     offAhead: off.total > vic.total });
   if ((off.isPlayer || vic.isPlayer) && closing >= cat.aiMax * 0.13)
-    showToast(off.isPlayer
-      ? "🔎 Direção de prova investigando seu contato com " + vic.name
-      : "🔎 Contato de " + off.name + " em você sob investigação da direção de prova", 2600);
+    showStewardNotice(off.isPlayer
+      ? "Investigando seu contato com " + vic.name
+      : "Contato de " + off.name + " em você sob investigação",
+      "investigate", 2600, 2);
 }
 function stewardTrack(w) {
   var vic = w.victim, off = w.offender;
@@ -5039,9 +5073,70 @@ function stewardReason(w, forLog) {
   if (w.kind === "chop") return "fechar a porta em " + obj;
   return "espremer " + obj;
 }
-function stewardShowWarnFlag(text) {
-  flags.warn = { text: text, until: raceTime + 4.5 };
-  refreshFlagBox();
+/* Aviso da direção de prova: bandeira preta e branca + texto curto
+   no espaço vazio do centro inferior (#steward-notice), nunca na
+   pilha do topo — lá ele ficava por baixo do kart fantasma de dano.
+   O veredito aparece por alguns segundos; depois, se o jogador tem
+   devolução pendente, punição ou advertência, o aviso fica pequeno
+   e permanente com esse estado (contagem da devolução incluída),
+   pra ele sempre saber o que deve. Aviso que envolve o jogador tem
+   prioridade sobre aviso só entre adversários. */
+var stewardNoticeTimer = null, stewardNoticeUntil = 0;
+var stewardNoticePriority = 0, stewardNoticeKey = "";
+function setStewardNotice(txt, kind) {
+  var key = (kind || "") + "|" + txt;
+  if (key === stewardNoticeKey && !$("steward-notice").hidden) return;
+  stewardNoticeKey = key;
+  $("steward-notice").className = kind || "";
+  $("steward-text").textContent = txt;
+  $("steward-notice").hidden = false;
+}
+function clearStewardNotice() {
+  clearTimeout(stewardNoticeTimer); stewardNoticeTimer = null;
+  stewardNoticeUntil = 0; stewardNoticePriority = 0; stewardNoticeKey = "";
+  var el = $("steward-notice");
+  if (el) el.hidden = true;
+}
+function stewardPersistentNotice() {
+  if (!player || (state !== "racing" && state !== "paused" && state !== "countdown"))
+    return null;
+  if (player.giveBack)
+    return { kind: "warn", txt: "Devolva a posição para " + player.giveBack.victim.name +
+      " · " + Math.max(0, Math.ceil(player.giveBack.until - raceTime)) +
+      "s ou +" + (player.giveBack.penMs / 1000) + "s" };
+  if (player.penMs > 0)
+    return { kind: "penalty", txt: "Punição +" + (player.penMs / 1000) +
+      "s no tempo final" + (player.warnCount
+        ? " · " + player.warnCount + (player.warnCount > 1 ? " advertências" : " advertência")
+        : "") };
+  if (player.warnCount > 0)
+    return { kind: "warn", txt: player.warnCount +
+      (player.warnCount > 1 ? " advertências" : " advertência") +
+      " · reincidência = punição" };
+  return null;
+}
+function syncStewardNotice() {
+  if (performance.now() < stewardNoticeUntil) return;   // veredito na tela
+  stewardNoticePriority = 0;
+  var p = stewardPersistentNotice();
+  if (p) setStewardNotice(p.txt, p.kind);
+  else if (stewardNoticeKey) clearStewardNotice();
+}
+function showStewardNotice(txt, kind, ms, priority) {
+  priority = priority || 1;
+  /* devolução pendente é ordem pro jogador: aviso entre adversários
+     não cobre a contagem */
+  if (player && player.giveBack && priority < 2) return;
+  if (performance.now() < stewardNoticeUntil && priority < stewardNoticePriority)
+    return;
+  setStewardNotice(txt, kind);
+  stewardNoticePriority = priority;
+  stewardNoticeUntil = performance.now() + ms;
+  clearTimeout(stewardNoticeTimer);
+  stewardNoticeTimer = setTimeout(function () {
+    stewardNoticeUntil = 0;
+    syncStewardNotice();
+  }, ms);
 }
 function stewardApplyPenalty(off, penMs, reason, vic, failedGiveBack, reasonLog) {
   off.penMs += penMs;
@@ -5049,16 +5144,16 @@ function stewardApplyPenalty(off, penMs, reason, vic, failedGiveBack, reasonLog)
     "s de punição por " + (reasonLog || reason) +
     (failedGiveBack ? " (não devolveu a posição)" : ""));
   if (off.isPlayer) {
-    showToast("⚖️ Punição: +" + (penMs / 1000) + "s por " + reason +
-      " — somado ao seu tempo final", 3200);
-    stewardShowWarnFlag("PUNIÇÃO +" + (penMs / 1000) + "s — direção de prova");
+    showStewardNotice("Punição +" + (penMs / 1000) + "s · " + reason +
+      " · soma no tempo final", "penalty", 3600, 2);
     beep(196, 0.35, 0.16, "square");
   } else if (vic && vic.isPlayer) {
-    showToast("⚖️ " + off.name + " punido com +" + (penMs / 1000) + "s por " + reason, 3000);
+    showStewardNotice(off.name + " punido +" + (penMs / 1000) + "s · " + reason,
+      "penalty", 3200, 2);
     beep(660, 0.2, 0.13, "triangle");
   } else {
-    showToast("⚖️ " + off.name + " punido: +" + (penMs / 1000) + "s por " +
-      (reasonLog || reason), 2800);
+    showStewardNotice(off.name + " punido +" + (penMs / 1000) + "s · " +
+      (reasonLog || reason), "penalty", 3000, 1);
   }
 }
 function stewardVerdict(w) {
@@ -5074,7 +5169,7 @@ function stewardVerdict(w) {
            (w.swap && w.closing >= light * 0.8)) sev = 1;
   if (!sev) {
     if ((off.isPlayer || vic.isPlayer) && w.closing >= light)
-      showToast("✅ Direção de prova: incidente de corrida, sem punição", 2200);
+      showStewardNotice("Sem punição · incidente de corrida", "ok", 2400, 2);
     return;
   }
   off.offenseCount++;
@@ -5096,16 +5191,15 @@ function stewardVerdict(w) {
     stewardLog.push("↩️ " + stewardName(off) + " — ordem de devolver a posição para " +
       stewardName(vic) + " por " + reasonLog + " (ou +" + (planned / 1000) + "s)");
     if (off.isPlayer) {
-      showToast("↩️ Você ganhou a posição no contato: devolva para " + vic.name +
-        " em 12s ou recebe +" + (planned / 1000) + "s", 3200);
-      stewardShowWarnFlag("BANDEIRA PRETA E BRANCA — devolva a posição");
+      showStewardNotice("Você ganhou no contato: devolva para " + vic.name +
+        " · 12s ou +" + (planned / 1000) + "s", "warn", 3400, 2);
       beep(392, 0.28, 0.15, "square");
     } else if (vic.isPlayer) {
-      showToast("↩️ " + off.name + " terá que te devolver a posição em 12s ou recebe +" +
-        (planned / 1000) + "s", 3000);
+      showStewardNotice(off.name + " deve te devolver a posição · 12s ou +" +
+        (planned / 1000) + "s", "warn", 3200, 2);
     } else {
-      showToast("↩️ " + off.name + " terá que devolver a posição para " + vic.name +
-        " ou recebe +" + (planned / 1000) + "s", 2800);
+      showStewardNotice(off.name + " deve devolver a posição para " + vic.name +
+        " · 12s ou +" + (planned / 1000) + "s", "warn", 3000, 1);
     }
     refreshFlagBox();
     return;
@@ -5115,14 +5209,15 @@ function stewardVerdict(w) {
     stewardLog.push("⚠️ " + stewardName(off) +
       " — advertência (bandeira preta e branca) por " + reasonLog);
     if (off.isPlayer) {
-      showToast("⚠️ Advertência: contato evitável — " + reason +
-        ". Reincidência vira punição de tempo", 3200);
-      stewardShowWarnFlag("BANDEIRA PRETA E BRANCA — advertência: contato evitável");
+      showStewardNotice("Advertência · " + reason +
+        " · reincidência = punição", "warn", 3600, 2);
       beep(392, 0.28, 0.15, "square");
     } else if (vic.isPlayer) {
-      showToast("⚠️ Advertência para " + off.name + " por " + reason, 2800);
+      showStewardNotice("Advertência para " + off.name + " · " + reason,
+        "warn", 3200, 2);
     } else {
-      showToast("⚠️ Advertência para " + off.name + ": contato evitável em " + vic.name, 2600);
+      showStewardNotice("Advertência para " + off.name +
+        " · contato evitável em " + vic.name, "warn", 3000, 1);
     }
     return;
   }
@@ -5142,8 +5237,8 @@ function updateSteward() {
       k.giveBack = null;
       stewardLog.push("✅ " + stewardName(k) + " devolveu a posição para " +
         stewardName(gb.victim) + " — sem punição de tempo");
-      if (k.isPlayer) showToast("✅ Posição devolvida — direção de prova encerra sem punição de tempo", 2800);
-      else if (gb.victim.isPlayer) showToast("✅ " + k.name + " te devolveu a posição", 2600);
+      if (k.isPlayer) showStewardNotice("Posição devolvida · sem punição de tempo", "ok", 3000, 2);
+      else if (gb.victim.isPlayer) showStewardNotice(k.name + " te devolveu a posição", "ok", 2800, 2);
       refreshFlagBox();
     } else if (raceTime >= gb.until) {
       k.giveBack = null;
@@ -5266,11 +5361,11 @@ function resetGrid(orderNames) {
   playerFinishMs = null; playerFinalPos = null; finishTimer = -1; finishWaitT = 0;
   timeExpired = false; flagShown = false; finalLineTotal = null; warnedMinute = false;
   particleCount = 0; skidCount = 0; skidCursor = 0; shake = 0;
-  flags = { yellow: null, blueTarget: null, checker: null, warn: null };
+  flags = { yellow: null, blueTarget: null, checker: null };
   stewardWatch = []; stewardLog = [];   // direção de prova zera a cada sessão
   yellowCooldown = 10; playerStoppedT = 0; resultSaved = false; pendingUnlock = null;
   gridUnlockedTrophies = []; finishUnlockedTrophies = [];
-  hideFlagBox();
+  hideFlagBox(); clearStewardNotice();
   hideBanner(); clearToasts();   // sessão nova: nenhum aviso velho na pilha
   hideDamageGhost();
   camAngle = player.angle;
@@ -8674,8 +8769,11 @@ function hudStyle(el, prop, val) {
 }
 function updateHUD(force) {
   if (!player) return;
+  /* punição/devolução continua visível mesmo com a interface recolhida */
+  syncStewardNotice();
   if (hudHidden && !force) {
-    /* interface recolhida: só o alerta crítico de sentido errado */
+    /* interface recolhida: só os alertas críticos (sentido errado e
+       direção de prova, sincronizada acima) */
     var wrongOnly = (state === "racing" || state === "quali") &&
       (player.vx * Math.cos(player.tangent) + player.vy * Math.sin(player.tangent)) < -130;
     hudStyle(hudRef("wrongway"), "display", wrongOnly ? "block" : "none");
