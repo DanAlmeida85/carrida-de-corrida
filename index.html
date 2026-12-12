@@ -167,7 +167,7 @@
   body.hud-hidden #btn-hud:hover, body.hud-hidden #btn-hud:focus-visible { opacity: 1; }
   body.hud-hidden #hud-left, body.hud-hidden #hud-right,
   body.hud-hidden #speedo, body.hud-hidden #quali-tower,
-  body.hud-hidden #toast, body.hud-hidden #slip,
+  body.hud-hidden #toast, body.hud-hidden #slip, body.hud-hidden #charge-chip,
   body.hud-hidden #top-btns .icon-btn:not(#btn-hud):not(#btn-sound) { display: none !important; }
 
   /* Recolhimento por painel: cada painel de informação tem uma setinha
@@ -220,6 +220,18 @@
     font-style: italic; font-weight: 800; font-size: 16px; letter-spacing: .1em; color: #aee6ff;
     background: rgba(13,30,44,.78); border: 1px solid rgba(125,211,252,.55); }
   #slip[hidden] { display: none; }
+  /* selo discreto de carga (jogando na tomada): mostra a % e se a
+     bateria está ganhando carga; fundo fechado, sem desfoque, pra
+     não gastar justamente a energia que ele está economizando */
+  #charge-chip { padding: 3px 14px; border-radius: 999px; font-family: "Barlow Condensed", sans-serif;
+    font-style: italic; font-weight: 800; font-size: 15px; letter-spacing: .06em; color: #b9f4cd;
+    background: rgba(10,34,22,.85); border: 1px solid rgba(55,214,122,.55);
+    font-variant-numeric: tabular-nums; white-space: nowrap; max-width: 94vw; }
+  #charge-chip[hidden] { display: none; }
+  #charge-chip.warn { color: #ffe1a8; background: rgba(44,30,8,.9);
+    border-color: rgba(255,190,60,.7); }
+  #charge-chip.bad { color: #ffc9c9; background: rgba(56,15,19,.92);
+    border-color: rgba(255,107,107,.75); }
   #wrongway { display: none;
     font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: .06em;
     color: #fff; background: #d92b2b; padding: 3px 18px; border-radius: 10px; animation: blink .5s steps(2) infinite; }
@@ -1102,6 +1114,7 @@
     <div class="hud" id="toast"></div>
     <div id="trophy-toast" role="status" aria-live="polite"></div>
     <div class="hud" id="slip" hidden>💨 VÁCUO</div>
+    <div class="hud" id="charge-chip" hidden></div>
   </div>
   <div id="damage-ghost" hidden>
     <div id="damage-ghost-title">💥 DANO</div>
@@ -1586,7 +1599,7 @@
         <button data-perf="60" aria-pressed="false">60 FPS</button>
         <button data-perf="30" aria-pressed="false">30 FPS · economia</button>
       </div>
-      <p class="field-note" id="perf-note">🔋 <b>Automático</b> (recomendado): economia inteligente sem perder qualidade — na corrida roda a até 60 FPS; no menu/capa a prévia atrás dos painéis roda a 30 FPS, o HUD atualiza só quando algo muda e, se o celular começar a sofrer <b>ou a bateria ficar baixa</b>, os efeitos mais pesados reduzem sozinhos pra não esquentar nem drenar a bateria — sem mudar a pilotagem nem a competitividade. <b>30 FPS · economia</b> é o modo mais leve: gasta bem menos bateria e esquenta bem menos, com a mesma corrida.</p>
+      <p class="field-note" id="perf-note">🔋 <b>Automático</b> (recomendado): economia inteligente sem perder qualidade — na corrida roda a até 60 FPS; no menu/capa a prévia atrás dos painéis roda a 30 FPS, o HUD atualiza só quando algo muda e, se o celular começar a sofrer <b>ou a bateria ficar baixa</b>, os efeitos mais pesados reduzem sozinhos pra não esquentar nem drenar a bateria — sem mudar a pilotagem nem a competitividade. <b>Jogando na tomada</b>, entra o <b>modo carga</b>: o jogo segura um degrau mais leve (mesma corrida, até 60 FPS) pra sobrar energia e a bateria <b>subir enquanto você joga</b>; se mesmo assim ela não ganhar carga, reduz mais um degrau sozinho até começar a subir — e devolve a qualidade quando folgar. O selo <b>🔌</b> no topo mostra a carga e se está ganhando. <b>30 FPS · economia</b> é o modo mais leve: gasta bem menos bateria e esquenta bem menos, com a mesma corrida.</p>
       <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       <p class="field-note">Como no regulamento: a corrida é por tempo, não por voltas. Zerou o relógio, o líder completa a volta em andamento e recebe a bandeirada — os demais terminam ao cruzar a linha depois dele.</p>
       <p class="field-note">🛞 <b>Pilotagem de kart de verdade:</b> o pneu começa <b>frio</b> e escorrega — esquente nas primeiras voltas (curva, freada e aceleração aquecem; reta longa e chuva esfriam) até o marcador da barrinha no HUD entrar na <b>faixa verde, a janela ideal</b>, onde ele gruda de verdade. Derrapar demais passa do ponto: superaquece, escorrega e <b>gasta o pneu</b> mais rápido. Sem diferencial e com freio só atrás: acelere dosando na saída de curva e freie em linha reta, soltando o pedal ao virar. Zebra quica e tira aderência; sair pra grama suja o pneu por algumas curvas. E siga o <b>trilho emborrachado</b>, a faixa escura do traçado ideal (abre na entrada, ápice por dentro, abre na saída): no seco é onde o asfalto <b>gruda</b> — fora dele ficam as <b>bolinhas de borracha</b>, que escorregam, patinam na saída, alongam a freada e sujam o pneu; ultrapassar por fora custa aderência, como na pista real. Na Mirim tudo é bem manso; na Sênior, exige mão. E tem <b>vácuo</b>: colado atrás de outro kart na reta você ganha velocidade pra emparelhar e passar (o aviso 💨 VÁCUO aparece no topo) — mais forte na Mirim, menor no Sênior. Os adversários usam o vácuo também, defendem posição e atacam por dentro: vitória aqui é na raça, nos décimos.</p>
@@ -1702,7 +1715,7 @@
         <button data-perf="60" aria-pressed="false">60 FPS</button>
         <button data-perf="30" aria-pressed="false">30 FPS · economia</button>
       </div>
-      <p class="field-note">🔋 <b>Automático</b>: no máximo 60 FPS, com redução automática dos efeitos se o celular sofrer. <b>30 FPS · economia</b>: o modo mais leve, pra gastar menos bateria e esquentar menos — mesma pilotagem e mesma competitividade.</p>
+      <p class="field-note">🔋 <b>Automático</b>: no máximo 60 FPS, com redução automática dos efeitos se o celular sofrer. Na tomada, segura o consumo pra bateria <b>subir jogando</b> e reduz mais se ela não ganhar carga (selo 🔌 no topo). <b>30 FPS · economia</b>: o modo mais leve, pra gastar menos bateria e esquentar menos — mesma pilotagem e mesma competitividade.</p>
       <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
       <div class="field-lbl">Clima da etapa · tempo real do circuito</div>
       <div class="career-weather" id="career-weather" role="status" aria-live="polite"></div>
@@ -1771,7 +1784,7 @@
         <button data-perf="30" aria-pressed="false">30 FPS · economia</button>
       </div>
       <button class="btn-ghost btn-sound-toggle" aria-pressed="true" aria-label="Som ligado — tocar para desligar o som do motor">🔊 Som do motor: ligado</button>
-      <p class="field-note">Celular esquentando? <b>30 FPS · economia</b> alivia na hora, sem mudar a corrida. No <b>Automático</b> o jogo reduz os efeitos sozinho se o aparelho sofrer.</p>
+      <p class="field-note">Celular esquentando? <b>30 FPS · economia</b> alivia na hora, sem mudar a corrida. No <b>Automático</b> o jogo reduz os efeitos sozinho se o aparelho sofrer — e jogando na tomada ele segura o consumo pra bateria subir enquanto você corre, reduzindo mais se ela não ganhar carga.</p>
     </div>
   </div>
 
@@ -2320,6 +2333,19 @@ var IS_TOUCH = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").ma
    Nada disso muda regras, pistas, carreira ou o ritmo dos adversários. */
 var perfMode = "auto";        // auto | 60 | 30 — escolha do jogador (autosave)
 var batterySaver = false;     // bateria baixa (≤20%, fora da tomada): economia inteligente
+/* Modo carga (jogando na tomada): carregar + jogar ao mesmo tempo
+   esquenta e, com carregador fraco, a bateria nem sobe — às vezes até
+   cai. Na tomada o jogo segura um degrau mais leve pra sobrar energia
+   e a bateria GANHAR carga durante a partida; se ela não subir, desce
+   mais um degrau sozinho até começar a subir, e devolve a qualidade
+   quando estiver ganhando com folga. Só no celular (toque): no
+   computador "carregando" é o estado normal e não mexe em nada. */
+var chargingNow = false, chargeLevel = null, chargeTrend = 0;  // -1 caindo · 0 avaliando · 1 ganhando · 2 parada
+var chargeStage = 0;          // 0 fora da tomada · 1 piso no degrau 1 · 2 degrau 2 (30 FPS) · 3 economia máxima
+var chargeStageMemory = 0;    // degrau lembrado se o cabo soltar e voltar na mesma sessão
+var chargeBaseLevel = null, chargePlayMs = 0, chargeWindowMs = 180000;
+var chargeGainStreak = 0, chargePendingToast = false;
+var chargeWarned60 = false, chargeWarnedMax = false;
 var finishEl = null;          // painel de resultado (preenchido mais abaixo)
 var qualityTier = 0;          // 0 cheio · 1 reduzido · 2 mínimo (automático)
 var perfWorkEma = 0, perfIntervalEma = 0, perfGoodSince = 0, perfCooldownUntil = 0;
@@ -2340,19 +2366,123 @@ function perfFpsCap() {
    30 FPS — metade do desenho e da composição, mesma qualidade percebida,
    e a simulação em passo fixo nem percebe. */
 function frameFpsCap() {
-  if (state === "menu") return 30;
-  if (state === "finished" && finishEl && !finishEl.hidden) return 30;
+  /* na tomada, menu/resultado atrás dos painéis caem pra 20 FPS:
+     é a hora de a bateria ganhar carga de verdade, sem ninguém ver */
+  if (state === "menu") return chargingNow ? 20 : 30;
+  if (state === "finished" && finishEl && !finishEl.hidden) return chargingNow ? 20 : 30;
   return perfFpsCap();
+}
+/* Piso de qualidade que o monitor automático não pode furar pra cima:
+   30 FPS escolhido, bateria baixa ou modo carga seguram o degrau.
+   Quem escolheu 60 FPS na mão continua sem ser mexido. */
+function perfFloorTier() {
+  if (perfMode === "60") return 0;
+  var floor = perfMode === "30" ? 1 : 0;
+  if (batterySaver && perfMode === "auto") floor = Math.max(floor, 1);
+  if (chargingNow) floor = Math.max(floor, Math.min(chargeStage, 2));
+  return floor;
+}
+/* HUD mais lento nos degraus fundos do modo carga (o velocímetro
+   nem percebe a 20/15 Hz; o DOM e a GPU agradecem) */
+function hudIntervalMs() {
+  if (!chargingNow || perfMode === "60") return 33;
+  return chargeStage >= 3 ? 66 : chargeStage === 2 ? 50 : 33;
+}
+function updateChargeChip() {
+  var el = document.getElementById("charge-chip");
+  if (!el) return;
+  if (!chargingNow || chargeLevel == null) { el.hidden = true; return; }
+  var pct = Math.round(chargeLevel * 100), txt, cls = "";
+  if (pct >= 100) txt = "🔌 100% · na tomada";
+  else if (chargeTrend > 0 && chargeTrend !== 2) txt = "🔌 " + pct + "% · ganhando carga ↑";
+  else if (chargeTrend < 0) { txt = "🔌 " + pct + "% · caindo na tomada"; cls = "bad"; }
+  else if (chargeTrend === 2) { txt = "🔌 " + pct + "% · sem ganhar carga — reduzindo"; cls = "warn"; }
+  else txt = "🔌 " + pct + "% · carregando";
+  if (el.textContent !== txt) el.textContent = txt;
+  el.className = "hud" + (cls ? " " + cls : "");
+  el.hidden = false;
+}
+function resetChargeWindow(windowMs) {
+  chargeBaseLevel = chargeLevel; chargePlayMs = 0;
+  if (windowMs) chargeWindowMs = windowMs;
+}
+/* A bateria não está ganhando carga na tomada: desce um degrau
+   (degrau 2 = 30 FPS; degrau 3 = HUD/minimapa/som ainda mais lentos)
+   até sobrar energia pro nível subir. No 60 FPS manual, só avisa. */
+function escalateCharge(falling) {
+  chargeTrend = falling ? -1 : 2;
+  if (perfMode === "60") {
+    if (!chargeWarned60 && typeof showToast === "function") {
+      chargeWarned60 = true;
+      showToast("🔌 Mesmo na tomada a bateria não está subindo no 60 FPS cheio — no Automático ela ganha carga jogando", 3400);
+    }
+    resetChargeWindow(300000); updateChargeChip(); return;
+  }
+  if (chargeStage < 3) {
+    chargeStage++; chargeGainStreak = 0;
+    var target = Math.min(chargeStage, 2);
+    if (qualityTier < target) applyQualityTier(target);
+    perfCooldownUntil = performance.now() + 8000;
+    if (typeof showToast === "function")
+      showToast(chargeStage === 2
+        ? "🔌 Na tomada, mas a bateria não estava subindo — reduzi um degrau pra ela ganhar carga jogando"
+        : "🔌 Ainda sem ganhar carga na tomada — economia máxima ligada pra bateria subir", 3400);
+  } else if (!chargeWarnedMax && typeof showToast === "function") {
+    chargeWarnedMax = true;
+    showToast("🔌 Mesmo na economia máxima a bateria não sobe — o carregador ou o cabo pode ser fraco; um mais forte resolve", 3400);
+  }
+  resetChargeWindow(300000); updateChargeChip();
+}
+/* Vigia do ganho líquido: só conta tempo pilotando de verdade
+   (corrida/classificação/contagem) — pausa e menu não inflam a conta.
+   Ganhou 1% = tendência boa; caiu 1% ou ficou parada a janela toda
+   (3 min, abaixo de 95% — perto do cheio a carga é lenta por natureza)
+   = desce um degrau. Ganhou 2% num degrau reduzido = tenta devolver
+   um degrau, com janela maior pra não ficar oscilando. */
+function chargeTick(elapsedMs) {
+  if (!chargingNow || chargeLevel == null) return;
+  if (state !== "racing" && state !== "quali" && state !== "countdown") return;
+  if (chargeBaseLevel == null) { resetChargeWindow(); return; }
+  chargePlayMs += elapsedMs;
+  var gained = chargeLevel - chargeBaseLevel;
+  if (gained >= 0.01) {
+    chargeTrend = 1; chargeGainStreak++;
+    if (chargeStage > 1 && perfMode !== "60" && chargeGainStreak >= 2) {
+      chargeStage--; chargeGainStreak = 0;
+      var target = perfFloorTier();
+      /* só devolve o degrau se o aparelho não estiver sofrendo —
+         quem desceu por calor continua protegido pelo monitor */
+      if (qualityTier > target && (perfMode === "30" || perfWorkEma < 6))
+        applyQualityTier(target);
+      perfCooldownUntil = performance.now() + 8000;
+      resetChargeWindow(360000);
+    } else {
+      resetChargeWindow(180000);
+    }
+    updateChargeChip(); return;
+  }
+  if (gained <= -0.01 && chargePlayMs >= 60000) { escalateCharge(true); return; }
+  if (chargePlayMs >= chargeWindowMs) {
+    if (gained > 0) { chargeTrend = 1; resetChargeWindow(180000); updateChargeChip(); }
+    else if (chargeLevel >= 0.95 && gained === 0) {
+      chargeTrend = 0; resetChargeWindow(300000); updateChargeChip();   // reta final da carga: lenta por natureza
+    } else escalateCharge(gained < 0);
+  }
 }
 /* Economia inteligente de bateria: com ≤20% e fora da tomada, o modo
    Automático segura o degrau de qualidade 1 (sem cortar o FPS da
-   corrida) e avisa uma vez; ao carregar, volta ao normal sozinho.
-   Quem escolheu 60 FPS na mão não é mexido. */
+   corrida) e avisa uma vez. Na tomada, entra o modo carga (acima):
+   piso no degrau 1 pra bateria subir jogando, com o vigia de ganho
+   líquido descendo mais degraus se ela não ganhar carga.
+   Quem escolheu 60 FPS na mão não é mexido — só avisado se cair. */
 var batterySaverToasted = false;
 function initBatterySaver() {
   if (!navigator.getBattery) return;
   navigator.getBattery().then(function (bat) {
     function check() {
+      var wasCharging = chargingNow;
+      chargingNow = !!bat.charging && IS_TOUCH;
+      chargeLevel = bat.level;
       var low = !bat.charging && bat.level <= 0.20;
       if (low && !batterySaver) {
         batterySaver = true;
@@ -2367,6 +2497,29 @@ function initBatterySaver() {
         batterySaver = false; batterySaverToasted = false;
         /* o monitor de quadros sobe o degrau de volta quando folgar */
       }
+      if (chargingNow && !wasCharging) {
+        chargeStage = Math.max(1, chargeStageMemory);
+        chargeTrend = 0; chargeGainStreak = 0;
+        chargeWarned60 = false; chargeWarnedMax = false;
+        resetChargeWindow(180000);
+        if (perfMode !== "60" && qualityTier < Math.min(chargeStage, 2))
+          applyQualityTier(Math.min(chargeStage, 2));
+        perfCooldownUntil = performance.now() + 4000;
+        if (perfMode !== "60") {
+          if (state === "menu") chargePendingToast = true;   // avisa ao largar
+          else if (typeof showToast === "function")
+            showToast("🔌 Na tomada: modo carga — mesma corrida, consumo menor pra bateria subir jogando", 3400);
+        }
+      } else if (!chargingNow && wasCharging) {
+        chargeStageMemory = chargeStage;
+        chargeStage = 0; chargeTrend = 0; chargeGainStreak = 0;
+        chargePendingToast = false;
+        resetChargeWindow(180000);
+        /* fora da corrida devolve a qualidade na hora; no meio dela, o
+           monitor sobe o degrau quando a corrida acabar (anti-oscilação) */
+        if (state === "menu" || state === "finished") applyPerfMode();
+      }
+      updateChargeChip();
     }
     bat.addEventListener("levelchange", check);
     bat.addEventListener("chargingchange", check);
@@ -2385,9 +2538,9 @@ function applyPerfMode() {
      Automático começa cheio e o monitor de quadros ajusta os degraus. */
   perfWorkEma = 0; perfIntervalEma = 0; perfGoodSince = 0;
   perfCooldownUntil = performance.now() + 2500;
-  /* bateria baixa no Automático: piso no degrau 1 (resolução/partículas
-     um pouco menores, FPS da corrida mantido) até voltar pra tomada */
-  applyQualityTier(perfMode === "30" || (batterySaver && perfMode === "auto") ? 1 : 0);
+  /* piso do momento: 30 FPS escolhido, bateria baixa ou modo carga
+     na tomada seguram o degrau (perfFloorTier) */
+  applyQualityTier(perfFloorTier());
   document.body.classList.toggle("perf-low", qualityTier >= 1);
 }
 function resize() {
@@ -5642,8 +5795,11 @@ function jingle(notes) {
 function updateAudio(force) {
   if (!AC) return;
   var now = performance.now();
-  /* parâmetros a ~30 Hz bastam pro ouvido e aliviam o processador */
-  if (!force && now - audioLastUpdate < 33) return;
+  /* parâmetros a ~30 Hz bastam pro ouvido e aliviam o processador;
+     nos degraus fundos do modo carga, 20/15 Hz — o ouvido nem percebe */
+  var audioEvery = chargingNow && perfMode !== "60"
+    ? (chargeStage >= 3 ? 66 : chargeStage === 2 ? 50 : 33) : 33;
+  if (!force && now - audioLastUpdate < audioEvery) return;
   var dt = clamp((now - audioLastUpdate) / 1000, 0.001, 0.25);
   audioLastUpdate = now;
   var active = !muted && (state === "racing" || state === "countdown" ||
@@ -8324,7 +8480,9 @@ function drawMinimap() {
   if (!player) return;
   if (hudHidden || panelCollapsed("minimap")) return;
   if (mmStaticTrack !== currentTrack) buildMinimapStatic();
-  if ((mmFrame++ % perfTier().minimapEvery) !== 0) return;
+  var mmEvery = perfTier().minimapEvery;
+  if (chargingNow && perfMode !== "60" && chargeStage >= 3) mmEvery = Math.max(mmEvery, 4);
+  if ((mmFrame++ % mmEvery) !== 0) return;
   function X(x) { return mmOx + (x - bounds.minX) * mmScale; }
   function Y(y) { return mmOy + (y - bounds.minY) * mmScale; }
   mmCtx.clearRect(0, 0, mm.width, mm.height);
@@ -9126,7 +9284,7 @@ function perfMonitor(workMs, intervalMs, now) {
      (só no menu ou com a corrida encerrada) e só depois de 20 s folgados
      seguidos. Descer pra proteger o aparelho continua imediato. */
   var inRace = state === "racing" || state === "quali" || state === "countdown";
-  if (!inRace && !batterySaver && qualityTier > 0 && perfWorkEma > 0 && perfWorkEma < 4.5 &&
+  if (!inRace && qualityTier > perfFloorTier() && perfWorkEma > 0 && perfWorkEma < 4.5 &&
       perfIntervalEma < (1000 / cap) * 1.15) {
     if (!perfGoodSince) perfGoodSince = now;
     else if (now - perfGoodSince > 20000) {
@@ -9177,7 +9335,14 @@ function frameBody(ts) {
   lastTs = ts;
   var elapsed = Math.min(elapsedMs / 1000, 0.1);
   renderDt = clamp(elapsed, 1 / 240, 0.05);
-  if (state !== lastFrameState) { lastFrameState = state; needsRender = true; }
+  if (state !== lastFrameState) {
+    lastFrameState = state; needsRender = true;
+    if (chargePendingToast && chargingNow && perfMode !== "60" &&
+        (state === "racing" || state === "quali" || state === "countdown")) {
+      chargePendingToast = false;
+      showToast("🔌 Na tomada: modo carga — mesma corrida, consumo menor pra bateria subir jogando", 3400);
+    }
+  }
 
   /* pausa e grid são cenas paradas: desenha uma vez e descansa */
   if ((state === "paused" || state === "grid") && !needsRender) {
@@ -9186,6 +9351,7 @@ function frameBody(ts) {
     return;
   }
 
+  chargeTick(Math.min(elapsedMs, 250));   // vigia do ganho de carga na tomada
   var workStart = performance.now();
   if (state !== "paused" && state !== "grid") {
     simAcc += elapsed;
@@ -9207,7 +9373,7 @@ function frameBody(ts) {
     /* HUD a ~30 Hz (o velocímetro nem percebe) e nada de minimapa no
        menu: lá ele fica escondido atrás dos painéis — era desenho
        invisível 60×/s gastando bateria à toa */
-    if (state !== "menu" && (needsRender || ts - lastHudAt >= 33)) {
+    if (state !== "menu" && (needsRender || ts - lastHudAt >= hudIntervalMs())) {
       lastHudAt = ts;
       updateHUD();
     }
