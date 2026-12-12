@@ -22,7 +22,7 @@
   ::selection { background: transparent; }
   input::selection, textarea::selection { background: rgba(255,210,63,.45); }
   img, canvas { -webkit-user-drag: none; }
-  html, body { height: 100%; }
+  html, body { height: 100%; overscroll-behavior: none; }
   body {
     margin: 0; overflow: hidden; background: #10151c; color: #f4f7fb;
     font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -317,7 +317,7 @@
 
   /* ---------- Overlays / menu ---------- */
   .overlay { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
-    padding: 18px; background: linear-gradient(180deg, rgba(8,12,18,.42), rgba(8,12,18,.72)); overflow-y: auto; }
+    padding: 18px; background: linear-gradient(180deg, rgba(8,12,18,.42), rgba(8,12,18,.72)); overflow-y: auto; overscroll-behavior: contain; }
   .overlay[hidden] { display: none; }
   .panel { width: min(560px, 100%); max-height: 100%; overflow-y: auto; border-radius: 22px; padding: 26px 28px 24px;
     background: rgba(15,21,30,.92); border: 1px solid rgba(255,255,255,.14);
@@ -631,6 +631,73 @@
     .tracks { grid-template-columns: 1fr 1fr; }
     .track-card .tname { font-size: 17px; overflow-wrap: break-word; }
     #flag-box { font-size: 16.5px; padding: 7px 14px 7px 10px; border-radius: 18px; }
+  }
+
+  /* ---------- Celular deitado / tela baixa ----------
+     Em paisagem a altura é curta (~360–430px): sem este ajuste o
+     velocímetro (topo fixo pensado pro retrato) e o kart fantasma do
+     dano caíam fora da tela, e o botão da tomada cobria a torre.
+     Aqui os painéis compactam, o velocímetro vai pro espaço vazio do
+     centro inferior (entre direção e pedais), o fantasma sobe pra
+     esse mesmo vão e os comandos descem um pouco — mesmos tamanhos
+     de botão, mesma pilotagem, nada fora da tela nem sobreposto. */
+  @media (max-height: 540px) and (min-width: 560px) {
+    #hud-left { top: 8px; left: 10px; gap: 7px; }
+    #hud-right { top: 8px; right: 10px; gap: 6px; }
+    #hud-left, #quali-tower, #hud-right .panel-slide { --edge: 10px; }
+    #pos-box { padding: 3px 10px 5px; }
+    #pos-box .pos { font-size: 28px; }
+    #pos-box .pos small { font-size: 15px; }
+    #pos-box .lbl, #lap-box .lbl, #times .lbl { font-size: 9.5px; letter-spacing: .1em; }
+    #lap-box { padding: 5px 10px; }
+    #lap-box .lap { font-size: 19px; }
+    #minimap { width: 96px; height: 76px; padding: 5px; }
+    #times { min-width: 152px; padding: 5px 10px; }
+    #times .t { font-size: 19px; }
+    #times .sub { font-size: 11.5px; line-height: 1.3; }
+    #condition-box { margin-top: 5px; padding-top: 5px; }
+    #tire-pct, #damage-pct { font-size: 15px; }
+    #tire-bar, #damage-bar { height: 6px; }
+    #tire-temp { font-size: 11px; margin-top: 3px; }
+    #damage-head { margin-top: 4px; }
+    #damage-worst, #tire-warn { font-size: 11px; }
+    .cond-row { margin-top: 4px; gap: 6px; }
+    .cond-bar { height: 6px; }
+    .cond-val { min-width: 70px; font-size: 13px; }
+    #wx-state { font-size: 11px; }
+    #live-weather { max-width: 180px; font-size: 11.5px; padding: 5px 9px; }
+    #quali-tower { top: 78px; left: 10px; width: 196px; padding: 6px 9px 5px; }
+    #quali-tower .qt-clock { font-size: 17px; }
+    .qt-row { font-size: 12.5px; padding: 2px 4px; gap: 5px; }
+    .qt-row .qg { display: none; }
+    .qt-row .qn-full { display: none; }
+    .qt-row .qn-short { display: inline; }
+    #notices { top: 60px; max-width: 58vw; }
+    #toast { font-size: 17px; padding: 6px 13px; max-width: 58vw; }
+    #flag-box { max-width: 58vw; font-size: 16.5px; padding: 6px 14px 6px 10px; }
+    #start-lights { padding: 7px 14px 6px; }
+    #start-lights .lamp { width: 25px; height: 25px; }
+    #start-lights-txt { font-size: 16px; }
+    #top-btns { top: 8px; bottom: auto; }
+    #touch { padding-bottom: calc(58px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    body.touch #speedo, body.touch:has(#live-weather:not([hidden])) #speedo {
+      top: auto; right: auto; left: calc(50% - 40px);
+      bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      width: 80px; height: 80px; --edge: 10px; }
+    body.touch #speedo .kmh { font-size: 29px; }
+    #speedo .bar { width: 58px; }
+    body.touch #btn-quali-action, #btn-quali-action {
+      left: 50%; transform: translateX(-50%);
+      bottom: calc(100px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      font-size: 16px; padding: 7px 14px; }
+    body.touch #damage-ghost, body.touch #damage-ghost.quali-shift,
+    #damage-ghost, #damage-ghost.quali-shift {
+      left: calc(50% - 196px); width: 158px;
+      bottom: calc(100px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    body.touch #kart-diagram-big, #kart-diagram-big { width: 72px; height: 92px; }
+    #damage-ghost-parts { font-size: 11.5px; }
+    .overlay { padding: 10px; }
+    .panel { padding: 18px 20px 16px; }
   }
 
   /* ---------- Identidade Kart School: capa, carreira e ranking ----------
@@ -5732,7 +5799,10 @@ syncSoundButtons();
 /* ============================== Entrada ============================== */
 window.addEventListener("keydown", function (e) {
   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-  if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0) e.preventDefault();
+  /* setas só são pilotagem na pista; nos menus elas rolam o painel */
+  if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0 &&
+      (state === "racing" || state === "quali" || state === "countdown" || state === "paused"))
+    e.preventDefault();
   keys[e.code] = true;
   if (!$("telemetry").hidden && (e.code === "Escape" || e.code === "KeyP" || e.code === "KeyT")) {
     closeTelemetry(); return;
@@ -5759,6 +5829,16 @@ window.addEventListener("keydown", function (e) {
   }
 });
 window.addEventListener("keyup", function (e) { keys[e.code] = false; });
+/* Botão tocado/clicado com o dedo ou mouse não fica com o foco: senão
+   Espaço/Enter no meio da corrida redisparava o último botão apertado
+   (pausa, reiniciar, HUD, som) sem o jogador querer. Clique de
+   teclado/leitor de tela (detail 0) mantém o foco, como deve ser. */
+document.addEventListener("click", function (e) {
+  if (e.detail > 0 && e.target && e.target.closest) {
+    var btn = e.target.closest("button");
+    if (btn && btn.blur) btn.blur();
+  }
+});
 /* Multi-toque de verdade nos comandos: cada dedo é um pointerId
    rastreado separadamente, com captura do ponteiro no botão.
    Segurar ACELERA com um dedo e tocar seta/freio/painel com outro
@@ -6227,7 +6307,10 @@ function updatePlayer(dt, inp, autopilot) {
         k.brakeWarn = 0;
         showToast("✅ Freio recuperado — pedal firme de novo", 2200);
       }
-      if (!k.fuelWarn && k.fuel <= 0.16 && raceTime > 60) {
+      /* o tanque termina a corrida perto de 1/4 (o consumo é calibrado
+         pela duração): avisar a 28%, já na segunda metade, é quando o
+         kart leve de verdade aparece — a 16% o aviso nunca chegava */
+      if (!k.fuelWarn && k.fuel <= 0.28 && raceTime > raceDurationSec * 0.5) {
         k.fuelWarn = true;
         showToast("⛽ Tanque leve — kart rápido no fim, mas dosa o pé", 3000);
       }
@@ -7075,6 +7158,7 @@ function updateStartLights(dt) {
 }
 function startRaceFromGrid(orderNames, savedPaceSeed) {
   initAudio();
+  keys = {};   // tecla segurada desde o menu não vira queimada acidental
   /* equilíbrio dinâmico nasce da tomada: se o jogador foi mais rápido
      que o melhor adversário, o pelotão aperta o ritmo (e vice-versa),
      pra corrida ser de décimos desde a largada. Retomando do grid salvo,
@@ -7216,6 +7300,7 @@ function qualiDurationSec() { return currentTrack === "escola" ? 90 : 120; }
 
 function startQuali() {
   initAudio();
+  keys = {};   // tecla segurada desde o menu não acelera sozinha na tomada
   document.body.classList.remove("in-menu");
   hideOverlays();
   resetGrid(defaultGridOrder());
@@ -9055,10 +9140,10 @@ function updateHUD(force) {
   hudStyle(fuelFill, "background", fuelPct <= 16 ? "#ff4747" : "#f2c14e");
   /* estado da pista quando o clima vira (ou está molhada) */
   var wxEl = hudRef("wx-state"), wxTxt = "";
-  if (rainFall > 0.04 && wetness < 0.97)
-    wxTxt = "🌧 PISTA MOLHANDO · " + Math.round(wetness * 100) + "% molhada";
-  else if (wetness > 0.03 && wxRainTarget === 0)
+  if (wetness > 0.03 && wxRainTarget === 0)
     wxTxt = "☀ PISTA SECANDO · " + Math.round(wetness * 100) + "% molhada";
+  else if (rainFall > 0.04 && wetness < 0.97)
+    wxTxt = "🌧 PISTA MOLHANDO · " + Math.round(wetness * 100) + "% molhada";
   else if (wetness >= 0.97)
     wxTxt = "🌧 PISTA MOLHADA";
   if (wxEl.hidden !== !wxTxt) wxEl.hidden = !wxTxt;
