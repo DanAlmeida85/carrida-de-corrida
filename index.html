@@ -2910,8 +2910,15 @@ function refreshLiveWeather() {
   primeLiveWeather(track);   // última leitura salva segura o clima até a fresca chegar
   liveWeather.status = "loading"; liveWeather.track = track;
   renderLiveWeather(); syncMenuFromState();
+  function stillRelevant() {
+    /* a leitura só vale se o jogador continua no tempo real e na
+       mesma pista; trocou de modo/pista no meio da consulta, ela
+       não pode sobrescrever a escolha atual */
+    return seq === liveSeq && effectiveWeatherMode() === "real" &&
+      currentTrack === track;
+  }
   function settleError() {
-    if (seq !== liveSeq) return false;
+    if (!stillRelevant()) return false;
     var saved = savedLiveReading(track);
     if (saved) {
       applyLiveReading(track, saved, true);   // offline: última leitura, sem inventar
@@ -2945,7 +2952,8 @@ function refreshLiveWeather() {
   }).then(function (data) {
     if (seq !== liveSeq) return false;
     var cur = data && data.current;
-    if (!cur || cur.temperature_2m == null) return settleError();
+    if (!cur || cur.temperature_2m == null || !isFinite(parseFloat(cur.temperature_2m)))
+      return settleError();
     var info = wmoInfo(cur.weather_code);
     var precip = parseFloat(cur.precipitation) || 0;
     var rainMm = parseFloat(cur.rain) || 0;
@@ -2958,10 +2966,11 @@ function refreshLiveWeather() {
       raining: precip > 0 || rainMm > 0 || info.wet,
       checkedAt: Date.now()
     };
-    applyLiveReading(track, reading, false);
     if (!save.liveWeather || typeof save.liveWeather !== "object") save.liveWeather = {};
     save.liveWeather[track] = reading;   // guardada p/ quando estiver offline
     persistSave();
+    if (!stillRelevant()) return false;   // guardou a leitura, sem mexer no clima atual
+    applyLiveReading(track, reading, false);
     renderLiveWeather(); syncMenuFromState();
     if (state === "menu") demoSetup();   // prévia atrás do menu no clima real
     return true;
@@ -3065,6 +3074,24 @@ var save = defaultSave();
     if (!d.panels || typeof d.panels !== "object") d.panels = {};
     if (!d.best || typeof d.best !== "object") d.best = {};
     if (!Array.isArray(d.history)) d.history = [];
+    /* duração fora das opções (save antigo/corrompido) viraria NaN e a
+       corrida nunca terminaria; histórico/classificação/melhor volta
+       com campo inválido quebraria o resumo do menu */
+    if ([300, 900, 1800].indexOf(d.duration) < 0) d.duration = 300;
+    d.history = d.history.filter(function (h) {
+      return h && typeof h === "object" && TRACKS[h.track] &&
+        h.pos >= 1 && h.pos <= 8;
+    }).slice(0, 12);
+    if (!d.lastQuali || typeof d.lastQuali !== "object" ||
+        !TRACKS[d.lastQuali.track] ||
+        !(d.lastQuali.pos >= 1 && d.lastQuali.pos <= 8)) d.lastQuali = null;
+    Object.keys(d.best).forEach(function (t) {
+      var b = d.best[t];
+      if (!b || typeof b !== "object") { delete d.best[t]; return; }
+      ["seco", "chuva"].forEach(function (w) {
+        if (b[w] != null && !(isFinite(b[w]) && b[w] > 0)) delete b[w];
+      });
+    });
     if (!d.liveWeather || typeof d.liveWeather !== "object") d.liveWeather = {};
     /* categorias: save de antes da Mirim existir não tem a chave
        "mirim" nos desbloqueios — esse jogador já tinha a Cadete (era a
@@ -3183,14 +3210,16 @@ function togglePanel(key) {
    continua valendo pelo click. */
 function bindInstantTap(el, fn) {
   if (!el) return;
-  var lastPointer = 0;
   el.addEventListener("pointerdown", function (e) {
     if (e.button != null && e.button > 0) return;
-    lastPointer = performance.now();
     fn(e);
   });
   el.addEventListener("click", function (e) {
-    if (performance.now() - lastPointer < 700) return;
+    /* clique físico (detail > 0) já agiu no pointerdown — inclusive
+       segurando o botão por mais de 700 ms, que antes disparava de
+       novo ao soltar (pausa/som/HUD ligando e desligando). Só o
+       clique de teclado/leitor de tela (detail 0) age aqui. */
+    if (e.detail > 0) return;
     fn(e);
   });
 }
@@ -3247,6 +3276,15 @@ function pendingRaceValid(p) {
     else if (!pilotDef(n)) return false;
   }
   if (playerCount !== 1) return false;
+  /* entradas do cartão: cor fora da paleta ou posição inválida
+     quebraria a renderização do grid salvo */
+  if (!(p.playerPos >= 1 && p.playerPos <= 8)) return false;
+  for (i = 0; i < p.entries.length; i++) {
+    var e = p.entries[i];
+    if (!e || typeof e !== "object" || typeof e.name !== "string") return false;
+    if (!(e.color >= 0 && e.color < COLORS.length)) return false;
+    if (e.bestMs != null && !(isFinite(e.bestMs) && e.bestMs > 0)) return false;
+  }
   if (p.type === "career") {
     var c = save.career;
     if (!c || typeof c !== "object" || c.seasonDone) return false;
@@ -3412,8 +3450,17 @@ function resumePendingRace() {
      igual à largada normal — o grid salvo não muda */
   pendingResumeBusy = true;
   showToast("📡 Consultando o tempo real na pista…", 2600);
+  var fromScreen = appScreen, fromState = state;
   var done = false;
-  var proceed = function () { if (!done) { done = true; go(); } };
+  var proceed = function () {
+    if (done) return;
+    done = true;
+    /* saiu da tela ou descartou o grid enquanto a rede respondia:
+       não larga sozinho */
+    if (appScreen !== fromScreen || state !== fromState ||
+        save.pendingRace !== p) { pendingResumeBusy = false; return; }
+    go();
+  };
   refreshLiveWeather().then(proceed, proceed);
   setTimeout(proceed, 6500);   // nunca trava a largada esperando a rede
 }
@@ -3831,7 +3878,12 @@ function normalizeCareer() {
   var validNames = {};
   poolForCategory(c.category).forEach(function (x) { validNames[x.name] = true; });
   if (!Array.isArray(c.opponents)) c.opponents = [];
-  c.opponents = c.opponents.filter(function (n) { return validNames[n]; });
+  var seenOpp = {};
+  c.opponents = c.opponents.filter(function (n) {
+    if (!validNames[n] || seenOpp[n]) return false;   // sem nome repetido no grid
+    seenOpp[n] = true;
+    return true;
+  });
   if (c.opponents.length !== 7) c.opponents = drawOpponentNames(c.category);
   var ageRange = categoryAgeRange(c.category);
   if (!(parseInt(c.age, 10) > 0))
@@ -5704,14 +5756,16 @@ window.addEventListener("keydown", function (e) {
     else if (state === "finished" && !$("finish").hidden) openTelemetry("finish");
     return;
   }
-  if ((e.code === "KeyP" || e.code === "Escape")) togglePause();
-  if (e.code === "KeyR" && (state === "racing" || state === "finished" || state === "quali")) restartCurrent();
+  /* !e.repeat: segurar a tecla não pode ficar ligando/desligando a
+     pausa, reiniciando a corrida em loop nem relargando do grid */
+  if ((e.code === "KeyP" || e.code === "Escape") && !e.repeat) togglePause();
+  if (e.code === "KeyR" && !e.repeat && (state === "racing" || state === "finished" || state === "quali")) restartCurrent();
   if (e.code === "KeyH" && !e.repeat && state !== "menu" && state !== "grid") toggleHud();
   if (e.code === "KeyM" && !e.repeat) setMuted(!muted);
-  if ((e.code === "Enter" || e.code === "Space") && state === "grid") {
+  if ((e.code === "Enter" || e.code === "Space") && !e.repeat && state === "grid") {
     e.preventDefault(); startRaceFromGrid(gridOrderNames);
   }
-  if ((e.code === "Enter" || e.code === "Space") && state === "finished" && $("finish").hidden && $("telemetry").hidden) {
+  if ((e.code === "Enter" || e.code === "Space") && !e.repeat && state === "finished" && $("finish").hidden && $("telemetry").hidden) {
     e.preventDefault(); showResults();
   }
 });
@@ -5721,6 +5775,7 @@ window.addEventListener("keyup", function (e) { keys[e.code] = false; });
    Segurar ACELERA com um dedo e tocar seta/freio/painel com outro
    não cancela nada: o comando só solta quando O dedo dele levanta,
    mesmo se escorregar pra fora do botão ou outro dedo tocar na tela. */
+var touchResetters = [];
 function bindTouch(id, prop) {
   var el = document.getElementById(id);
   var active = {};
@@ -5728,6 +5783,7 @@ function bindTouch(id, prop) {
     touch[prop] = Object.keys(active).length > 0;
     el.classList.toggle("on", touch[prop]);
   }
+  touchResetters.push(function () { active = {}; sync(); });
   el.addEventListener("pointerdown", function (e) {
     e.preventDefault();
     active[e.pointerId] = true;
@@ -5745,6 +5801,17 @@ function bindTouch(id, prop) {
 }
 bindTouch("t-left", "left"); bindTouch("t-right", "right");
 bindTouch("t-gas", "gas"); bindTouch("t-brake", "brake");
+/* Trocar de janela/app com tecla ou dedo apertado: o keyup/pointerup
+   pode nunca chegar e o comando ficava preso (kart acelerando ou
+   virando sozinho ao voltar). Ao perder o foco, solta tudo. */
+function releaseAllInputs() {
+  keys = {};
+  touchResetters.forEach(function (reset) { reset(); });
+}
+window.addEventListener("blur", releaseAllInputs);
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) releaseAllInputs();
+});
 
 var inputState = { gas: false, brake: false, left: false, right: false, drift: false };
 function input() {
@@ -6939,11 +7006,17 @@ function startEvent(skipQuali) {
       btnTxt = btn.textContent;
   btn.disabled = true; btn.textContent = "📡 Consultando o tempo…";
   if (state !== "menu") showToast("📡 Consultando o tempo real na pista…", 2600);
+  /* se o jogador sair da tela enquanto a rede responde (voltar pra
+     capa/menu/carreira), a largada não acontece sozinha depois */
+  var fromScreen = appScreen, fromState = state,
+      fromContext = raceContext ? raceContext.type : null;
   var done = false;
   var proceed = function () {
     if (done) return;
     done = true; startPending = false;
     btn.disabled = false; btn.textContent = btnTxt;
+    if (appScreen !== fromScreen || state !== fromState ||
+        (raceContext ? raceContext.type : null) !== fromContext) return;
     go();
   };
   refreshLiveWeather().then(proceed, proceed);
