@@ -469,6 +469,7 @@
     font-weight: 700; font-size: 14px; }
   .btn-clear-save.armed { background: #d92b2b; color: #fff; border-color: #d92b2b; }
   /* autosave treino → corrida: classificação feita, corrida pronta p/ largar */
+  .invert-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(255,210,63,.18); color: #ffd23f; font-size: .82em; font-weight: 800; }
   .pending-card { margin-top: 16px; padding: 15px 16px 14px; border-radius: 16px; text-align: left;
     background: rgba(55,214,122,.10); border: 1px solid rgba(55,214,122,.5); }
   .pending-card[hidden] { display: none; }
@@ -1659,6 +1660,12 @@
         <button data-duration="900" aria-pressed="false">15 min</button>
         <button data-duration="1800" aria-pressed="false">30 min</button>
       </div>
+      <div class="field-lbl">Formato da corrida</div>
+      <div class="seg" id="seg-format">
+        <button data-format="single" aria-pressed="true">Bateria única</button>
+        <button data-format="invert5" aria-pressed="false">2 baterias · grid invertido (5 primeiros)</button>
+      </div>
+      <p class="field-note" id="format-note">🏁 <b>Bateria única:</b> classificação e uma corrida, como sempre.</p>
       <div class="field-lbl">Clima</div>
       <div class="seg" id="seg-weather">
         <button data-weather="seco" aria-pressed="true">☀ Seco</button>
@@ -1683,6 +1690,7 @@
       <p class="field-note">🔥⛽ <b>Freio e combustível como no kart real:</b> frear forte o tempo todo esquenta o disco (o painel mostra a temperatura e a pastilha) — freio quente é <b>pedal longo</b>: a freada alonga e você <b>perde os pontos de freiada</b>, tendo que frear mais cedo, principalmente na Sênior e em corrida longa. Dose as freadas e alivie pra resfriar. Já o <b>combustível</b> vai acabando e o kart fica <b>mais leve e mais rápido</b>: aceleração, curva e volta melhoram no fim da corrida, pra você e pros adversários — é a hora de atacar.</p>
       <p class="field-note">🌧 <b>Chuva como na pista real:</b> a velocidade de reta quase não cai (o motor é o mesmo — só o arrasto da água tira uns 3–6 km/h); o que despenca é a <b>velocidade de curva</b>, a <b>freada fica bem mais longa</b> e a <b>tração na saída</b> some. É por isso que a volta molhada fica bem mais lenta mesmo chegando forte na reta. E o <b>trilho emborrachado vira sabão</b>: na chuva a borracha molhada escorrega <b>mais</b> que o asfalto fora da linha — fuja do trilho, abra a curva e cruze a faixa escura o mais reto possível, como os pilotos de verdade. Os adversários fazem o mesmo.</p>
       <p class="field-note">👁 <b>Tela limpa:</b> cada painel da tela de jogo — posição/volta, torre da tomada, minimapa, classificação/tempos/pneu/dano, clima e velocímetro — tem uma <b>setinha na borda</b> (⬅ à esquerda, ➡ à direita): toque e o painel desliza pra fora, sobrando só a setinha na lateral; toque de novo e ele volta. E o botão <b>HUD</b> (ou a tecla <kbd>H</kbd>) recolhe tudo de uma vez, deixando só a pista e os comandos. As escolhas ficam salvas. Bandeiras, sentido errado e o kart fantasma do dano continuam aparecendo como alerta.</p>
+      <p class="field-note">🔀 <b>Grid invertido (formato da Copa São Paulo Light):</b> na opção <b>2 baterias</b>, a classificação monta o grid da bateria 1; no grid da bateria 2, os <b>5 primeiros da bateria 1 invertem</b> (vencedor larga em 5º, 5º larga na pole, 6º em diante mantém). Cada bateria pontua <b>25-18-15-12-10-8-6-4-3-2-1</b> e o resultado final é a <b>soma dos pontos</b> (desempate: melhor resultado na bateria 2, depois na bateria 1). Entre as baterias o jogo salva sozinho: dá pra parar e voltar direto pro grid invertido. Sem boost e sem punição — quem venceu tem que recuperar na raça.</p>
       <p class="field-note">⏱ Antes da corrida tem <b>tomada de tempo</b>: sessão curta de pista livre, vale a sua melhor volta e o grid de largada sai pela classificação. Terminou o treino, o <b>grid fica salvo automaticamente</b> — pode parar só na classificação e continuar depois direto pra corrida, sem refazer a tomada.</p>
 
       <button class="btn-start" id="btn-start">🏁 LARGAR!</button>
@@ -1811,7 +1819,7 @@
         <div class="field-lbl" style="margin-top:20px">Sua trajetória</div>
         <div class="history-rows" id="career-history"></div>
       </div>
-      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada completa de <b>46 etapas</b> com as corridas reais dos campeonatos de 2026, em ordem de data: Copa São Paulo Light em Interlagos (10), Aldeia Kart Cup na Aldeia da Serra (10), Campeonato San Marino em Paulínia (10, Super Final com pontos dobrados), Copa São Paulo na Granja Viana (9), Circuito Paulista em Birigui (5), Copa Brasil em Imperatriz (final noturna 🌙) e o Campeonato Brasileiro em Birigui. A lista completa está no calendário acima, com a etapa atual destacada. A <b>Mirim corre junto</b>: mesmas etapas, datas e pistas dos campeonatos, como na programação real de 2026 — onde a data exata da Mirim não foi confirmada, vale a etapa correspondente do campeonato. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco da sua categoria (na Mirim, só pilotos reais da Mirim 2026); os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Termine no <b>top 3</b> para garantir a vaga na categoria seguinte (Mirim → Cadete → Júnior → Sênior) — a subida libera quando a idade chega: Cadete aos 10, Júnior aos 12, Sênior aos 15, com <b>+1 ano a cada temporada</b>. Na raça, como na pista de verdade.</p>
+      <p class="field-note" style="margin-top:16px">📋 <b>Como funciona:</b> temporada completa de <b>46 etapas</b> com as corridas reais dos campeonatos de 2026, em ordem de data: Copa São Paulo Light em Interlagos (10, com <b>2 baterias e grid invertido dos 5 primeiros</b>, como no regulamento do Light — incluindo as Super Finais do Light), Aldeia Kart Cup na Aldeia da Serra (10), Campeonato San Marino em Paulínia (10, Super Final com pontos dobrados), Copa São Paulo na Granja Viana (9), Circuito Paulista em Birigui (5), Copa Brasil em Imperatriz (final noturna 🌙) e o Campeonato Brasileiro em Birigui. A lista completa está no calendário acima, com a etapa atual destacada. A <b>Mirim corre junto</b>: mesmas etapas, datas e pistas dos campeonatos, como na programação real de 2026 — onde a data exata da Mirim não foi confirmada, vale a etapa correspondente do campeonato. Em cada etapa você corre a bateria principal contra 7 adversários sorteados do elenco da sua categoria (na Mirim, só pilotos reais da Mirim 2026); os outros 18 disputam a <b>bateria B simulada</b> e pontuam pela mesma tabela (<b>25-18-15-12-10-8-6-4-3-2-1</b>). Nas etapas do <b>Light</b>, são <b>duas baterias de mesma duração</b>: a 1ª larga pelo grid da classificação e classifica pra 2ª com os <b>5 primeiros invertidos</b> (vencedor em 5º, 5º na pole, 6º em diante mantém); os pontos das duas somam pra classificação da etapa (desempate: melhor na bateria 2, depois na bateria 1), e a bateria B simulada também soma duas baterias. Nas demais etapas o jogo mantém bateria única — inversão só onde foi confirmada no regulamento (Light); Brasileiro e Copa Brasil, por exemplo, não usam grid invertido. Entre as baterias há autosave com retomada direta no grid invertido. Termine no <b>top 3</b> para garantir a vaga na categoria seguinte (Mirim → Cadete → Júnior → Sênior) — a subida libera quando a idade chega: Cadete aos 10, Júnior aos 12, Sênior aos 15, com <b>+1 ano a cada temporada</b>. Na raça, como na pista de verdade.</p>
     </div>
   </div>
 
@@ -1866,8 +1874,8 @@
   <div class="overlay" id="grid" hidden>
     <div class="panel">
       <div class="checker"></div>
-      <div class="kicker">Tomada de tempo · resultado</div>
-      <h2 class="panel-title">Grid de largada</h2>
+      <div class="kicker" id="grid-kicker">Tomada de tempo · resultado</div>
+      <h2 class="panel-title" id="grid-title">Grid de largada</h2>
       <p class="grid-sub" id="grid-sub"></p>
       <p class="grid-save-note" id="grid-save-note">💾 <b>Classificação salva automaticamente.</b> Pode parar só no treino: quando voltar, a corrida estará pronta pra largar com este grid — sem refazer a tomada.</p>
       <div class="trophy-box" id="grid-trophies" hidden></div>
@@ -1893,11 +1901,12 @@
         <div class="result-sub" id="finish-sub"></div>
         <div class="finish-flag" id="finish-flag">🏁 Bandeira quadriculada</div>
         <div class="unlock-celebration" id="unlock-celebration" hidden></div>
+        <div class="champ-box" id="heat-box" hidden></div>
         <div class="champ-box" id="champ-box" hidden></div>
         <div class="trophy-box" id="finish-trophies" hidden></div>
       </div>
       <table class="results">
-        <thead><tr><th>Pos</th><th>Piloto</th><th class="c">Voltas</th><th class="r">Tempo total</th><th class="r">Melhor volta</th></tr></thead>
+        <thead id="results-head"><tr><th>Pos</th><th>Piloto</th><th class="c">Voltas</th><th class="r">Tempo total</th><th class="r">Melhor volta</th></tr></thead>
         <tbody id="results-body"></tbody>
       </table>
       <button class="btn-start" id="btn-again">Correr de novo</button>
@@ -3336,7 +3345,7 @@ function emptyCategoryStats() {
 }
 function defaultSave() {
   return { v: 2, color: 0, pilotName: "", pilotNumber: 7, track: "granja", duration: 300,
-           weather: "seco", category: "mirim", hudHidden: false, panels: {}, perf: "auto", muted: false,
+           weather: "seco", raceFormat: "single", category: "mirim", hudHidden: false, panels: {}, perf: "auto", muted: false,
            unlocked: { mirim: true, cadete: false, junior: false, senior: false },
            categoryStats: emptyCategoryStats(),
            best: {}, history: [], lastQuali: null, career: null, trophies: null,
@@ -3415,6 +3424,7 @@ var save = defaultSave();
     d.pilotName = typeof d.pilotName === "string" ? d.pilotName.slice(0, 18) : "";
     d.pilotNumber = Math.min(99, Math.max(1, parseInt(d.pilotNumber, 10) || 7));
     if (d.weather !== "chuva" && d.weather !== "real") d.weather = "seco";
+    if (d.raceFormat !== "invert5") d.raceFormat = "single"; // save antigo: bateria única
     if (d.perf !== "60" && d.perf !== "30") d.perf = "auto";
     d.hudHidden = d.hudHidden === true;
     d.muted = d.muted === true;
@@ -3632,6 +3642,20 @@ function pendingRaceValid(p) {
     if (!(e.color >= 0 && e.color < COLORS.length)) return false;
     if (e.bestMs != null && !(isFinite(e.bestMs) && e.bestMs > 0)) return false;
   }
+  if (p.heat != null && p.heat !== 1 && p.heat !== 2) return false;
+  if (p.heat === 2) {
+    if (p.format !== "invert5" || !Array.isArray(p.b1Order) ||
+        p.b1Order.length !== 8) return false;
+    var seenB1 = {};
+    for (i = 0; i < p.b1Order.length; i++) {
+      n = p.b1Order[i];
+      if (typeof n !== "string" || seenB1[n] || !seen[n]) return false;
+      seenB1[n] = true;
+    }
+    /* o grid salvo tem que ser exatamente a inversão do top 5 da B1 */
+    var inv = invertTop5(p.b1Order);
+    for (i = 0; i < 8; i++) if (inv[i] !== p.order[i]) return false;
+  }
   if (p.type === "career") {
     var c = save.career;
     if (!c || typeof c !== "object" || c.seasonDone) return false;
@@ -3698,9 +3722,45 @@ function savePendingRace(entries, order, myPos) {
       return { name: d.name, title: d.title || "", skill: d.skill,
                color: d.color, number: d.number };
     }),
+    format: heatState ? "invert5" : "single", heat: heatState ? 1 : null,
     playerPos: myPos,
     playerBestMs: quali && quali.bestMs != null ? Math.round(quali.bestMs) : null,
     paceSeed: paceSeed,
+    career: inCareer ? { season: career().season, round: career().round,
+                         category: career().category } : null,
+    savedAt: Date.now()
+  };
+  pendingDiscardArmed = false;
+  persistSave();
+}
+/* Autosave entre baterias: resultado da B1 + grid invertido da B2,
+   mesma duração/clima/categoria/etapa. Retomar cai direto na largada
+   da bateria 2; save antigo sem heat continua válido (bateria única). */
+function savePendingHeat2(b1Order, inverted, stats) {
+  var inCareer = !!(raceContext && raceContext.type === "championship");
+  var byKey = {};
+  karts.forEach(function (k) { byKey[k.isPlayer ? PLAYER_TOKEN : k.name] = k; });
+  save.pendingRace = {
+    type: inCareer ? "career" : "free",
+    track: currentTrack, category: currentCategory,
+    duration: raceDurationSec,
+    weatherMode: inCareer ? "real" : weatherMode, weather: weather,
+    format: "invert5", heat: 2,
+    order: inverted.slice(), b1Order: b1Order.slice(), b1Stats: stats,
+    entries: inverted.map(function (key) {
+      var k = byKey[key], colorIdx = k ? COLORS.indexOf(k.color) : -1;
+      return { name: key, title: (k && k.title) || "",
+               number: k ? k.number : 7,
+               color: colorIdx >= 0 ? colorIdx : 1,
+               bestMs: null, isPlayer: key === PLAYER_TOKEN };
+    }),
+    roster: currentRoster.map(function (d) {
+      return { name: d.name, title: d.title || "", skill: d.skill,
+               color: d.color, number: d.number };
+    }),
+    playerPos: inverted.indexOf(PLAYER_TOKEN) + 1,
+    playerBestMs: stats && stats.bestMs != null ? stats.bestMs : null,
+    paceSeed: aiPaceFactor,
     career: inCareer ? { season: career().season, round: career().round,
                          category: career().category } : null,
     savedAt: Date.now()
@@ -3715,7 +3775,7 @@ function pendingRaceSummary(p) {
     ? "Etapa " + (p.career.round + 1) + "/" + CHAMP_ROUNDS.length + " da carreira · " +
       champEventName(p.career.round) + " · "
     : "Corrida avulsa · ";
-  return head + "<b>" + TRACK_SHORT[p.track] + "</b> · categoria <b>" +
+  return head + (p.heat === 2 ? "🔀 <b>Bateria 2 · grid invertido (5 primeiros)</b> · " : p.format === "invert5" ? "🔀 2 baterias · grid invertido · bateria 1 · " : "") + "<b>" + TRACK_SHORT[p.track] + "</b> · categoria <b>" +
     categoryDef(p.category).name + "</b> · " + Math.round(p.duration / 60) +
     " min · " + clima + " · " +
     (hasCustomName() ? escHtml(playerName()) + " larga" : "você larga") +
@@ -3730,9 +3790,9 @@ function renderPendingRace() {
   var html = "";
   if (p) {
     html =
-      "<div class='pending-head'><span class='pending-title'>💾 Classificação salva — corrida pronta</span>" +
+      "<div class='pending-head'><span class='pending-title'>" + (p.heat === 2 ? "💾 Bateria 1 salva — bateria 2 pronta (grid invertido)" : "💾 Classificação salva — corrida pronta") + "</span>" +
       "<span class='pending-when'>salvo em " + fmtSaveDate(p.savedAt) + "</span></div>" +
-      "<p class='pending-sub'>Você já fez o treino/classificação e parou antes da corrida. " +
+      "<p class='pending-sub'>" + (p.heat === 2 ? "Você terminou a <b>bateria 1</b> em <b>" + ((p.b1Order.indexOf(PLAYER_TOKEN) + 1)) + "º</b> e parou antes da bateria 2. O grid abaixo já está com os <b>5 primeiros invertidos</b> — é só largar, sem refazer nada. " : "Você já fez o treino/classificação e parou antes da corrida. ") +
       pendingRaceSummary(p) + ". É só largar — <b>sem refazer a tomada</b>.</p>" +
       "<div class='pending-grid'>" + p.entries.map(function (e, i) {
         return "<div class='pg-row" + (e.isPlayer ? " me" : "") + "'>" +
@@ -3740,15 +3800,15 @@ function renderPendingRace() {
           "<span class='dot' style='background:" + COLORS[e.color].body + "'></span>" +
           "<span class='pg-name'>" + escHtml(e.isPlayer ? playerName() : e.name) +
           (i === 0 ? " · POLE" : "") + "</span>" +
-          "<span class='pg-time'>" + fmtTime(e.bestMs) + "</span></div>";
+          "<span class='pg-time'>" + (p.heat === 2 ? "B1: " + (p.b1Order.indexOf(e.name) + 1) + "º → larga " + (i + 1) + "º" : fmtTime(e.bestMs)) + "</span></div>";
       }).join("") + "</div>" +
-      "<button class='btn-start' data-pending-action='start'>🏁 Ir para a largada — você em " +
+      "<button class='btn-start' data-pending-action='start'>" + (p.heat === 2 ? "🏁 Largar a bateria 2 — você em " : "🏁 Ir para a largada — você em ") +
       p.playerPos + "º</button>" +
       "<div class='pending-actions'>" +
-      "<button class='btn-ghost' data-pending-action='redo'>Refazer classificação</button>" +
+      (p.heat === 2 ? "" : "<button class='btn-ghost' data-pending-action='redo'>Refazer classificação</button>") +
       "<button class='btn-ghost pending-discard" + (pendingDiscardArmed ? " armed" : "") +
       "' data-pending-action='discard'>" +
-      (pendingDiscardArmed ? "⚠ Tocar de novo pra descartar" : "Descartar grid salvo") +
+      (pendingDiscardArmed ? "⚠ Tocar de novo pra descartar" : p.heat === 2 ? "Descartar bateria 2 salva" : "Descartar grid salvo") +
       "</button></div>";
   }
   slots.forEach(function (slot) {
@@ -3760,6 +3820,15 @@ function renderPendingRace() {
 }
 /* recoloca pista/categoria/duração/clima/adversários do grid salvo */
 function setupPendingContext(p) {
+  if (p.heat === 2) {
+    heatState = { heat: 2, b1Order: p.b1Order.slice(),
+                  b1Stats: (p.b1Stats && typeof p.b1Stats === "object") ? p.b1Stats : {},
+                  weather: p.weather === "chuva" ? "chuva" : "seco",
+                  paceSeed: typeof p.paceSeed === "number" ? p.paceSeed : null };
+  } else if (p.format === "invert5") {
+    heatState = { heat: 1, b1Order: null, b1Stats: null,
+                  weather: p.weather, paceSeed: null };
+  } else heatState = null;
   raceDurationSec = [300, 900, 1800].indexOf(p.duration) >= 0 ? p.duration : 300;
   if (p.type === "career") {
     raceContext = { type: "championship" };
@@ -3774,6 +3843,7 @@ function setupPendingContext(p) {
                color: d.color, number: d.number };
     });
     rosterCategory = p.category;
+    if (p.format === "invert5") save.raceFormat = "invert5";
     weatherMode = (p.weatherMode === "chuva" || p.weatherMode === "real")
       ? p.weatherMode : "seco";
     weather = p.weather === "chuva" ? "chuva" : "seco";
@@ -3792,6 +3862,9 @@ function resumePendingRace() {
     startRaceFromGrid(p.order.slice(),
       typeof p.paceSeed === "number" ? p.paceSeed : null);
   };
+  /* bateria 2: mesma duração e mesmo clima da etapa (salvos na B1),
+     sem nova consulta que mudaria a condição entre as baterias */
+  if (p.heat === 2) { weather = heatState.weather; go(); return; }
   if (effectiveWeatherMode() !== "real") { go(); return; }
   /* tempo real (carreira sempre): consulta fresca do céu antes de largar,
      igual à largada normal — o grid salvo não muda */
@@ -3813,7 +3886,7 @@ function resumePendingRace() {
 }
 function redoPendingQuali() {
   var p = currentPendingRace();
-  if (!p) { renderPendingRace(); return; }
+  if (!p || p.heat === 2) { renderPendingRace(); return; } // B1 já correu: não refaz tomada
   setupPendingContext(p);
   startEvent(false);   // tomada nova; o grid salvo só é trocado no fim dela
 }
@@ -3831,7 +3904,7 @@ function discardPendingRace() {
   showToast("Grid salvo descartado — a próxima corrida começa pela classificação.", 3200);
 }
 var resultSaved = false;
-function recordRaceResult(pos) {
+function recordRaceResult(pos, extra) {
   save.progressAt = Date.now();
   var st = categoryStats(currentCategory);
   st.races++;
@@ -3841,7 +3914,11 @@ function recordRaceResult(pos) {
   save.history.unshift({ pos: pos, track: currentTrack,
     weather: raceWasWet ? "chuva" : weather,
     category: currentCategory,
-    duration: raceDurationSec, grid: playerGridPos,
+    duration: raceDurationSec, grid: (extra && extra.gridPos) || playerGridPos,
+    format: extra && extra.b1Pos ? "invert5" : "single",
+    b1Pos: extra && extra.b1Pos ? extra.b1Pos : null,
+    b2Pos: extra && extra.b2Pos ? extra.b2Pos : null,
+    pts: extra && extra.pts != null ? extra.pts : null,
     bestMs: bestLap != null ? Math.round(bestLap) : null, date: Date.now() });
   save.history = save.history.slice(0, 12);
   if (!recordBestLap(bestLap)) persistSave();
@@ -3916,20 +3993,20 @@ function renderSaveSummary() {
 }
 function clearSaveData() {
   var keep = { color: playerColor, track: currentTrack,
-               duration: raceDurationSec, weather: weatherMode, hudHidden: hudHidden,
+               duration: raceDurationSec, weather: weatherMode, raceFormat: save.raceFormat, hudHidden: hudHidden,
                panels: save.panels, pilotName: save.pilotName, pilotNumber: save.pilotNumber,
                liveWeather: save.liveWeather, perf: perfMode, muted: save.muted === true };
   save = defaultSave();   // progresso zerado: volta pra Mirim, Cadete/Júnior/Sênior bloqueadas
   save.color = keep.color; save.track = keep.track; save.perf = keep.perf;
   save.muted = keep.muted;   // preferência de som não é progresso: fica
   save.pilotName = keep.pilotName || ""; save.pilotNumber = keep.pilotNumber || 7;
-  save.duration = keep.duration; save.weather = keep.weather;
+  save.duration = keep.duration; save.weather = keep.weather; save.raceFormat = keep.raceFormat || "single";
   save.hudHidden = keep.hudHidden;
   save.panels = keep.panels || {};
   save.liveWeather = keep.liveWeather || {};   // leituras do tempo real não são progresso
   applyPanelStates();
   currentCategory = "mirim"; pendingUnlock = null;
-  raceContext = null; champOrderNames = null; champInfo = null;
+  raceContext = null; champOrderNames = null; champInfo = null; heatState = null;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
   persistSave(); renderSaveSummary(); renderCategoryCards(); renderCoverSummary();
   renderPendingRace();   // progresso apagado: nenhum grid salvo sobra
@@ -4040,7 +4117,8 @@ function syncMenuFromState() {
    ["seg-perf", "data-perf", perfMode],
    ["seg-perf-career", "data-perf", perfMode],
    ["seg-perf-pause", "data-perf", perfMode],
-   ["seg-weather", "data-weather", weatherMode]].forEach(function (cfg) {
+   ["seg-weather", "data-weather", weatherMode],
+   ["seg-format", "data-format", save.raceFormat || "single"]].forEach(function (cfg) {
     var wrap = $(cfg[0]); if (!wrap) return;
     wrap.querySelectorAll("button").forEach(function (b) {
       var v = b.getAttribute(cfg[1]);
@@ -4048,6 +4126,10 @@ function syncMenuFromState() {
       b.setAttribute("aria-pressed", match ? "true" : "false");
     });
   });
+  var fNote = $("format-note");
+  if (fNote) fNote.innerHTML = save.raceFormat === "invert5"
+    ? "🔀 <b>2 baterias · grid invertido (5 primeiros)</b> — formato da Copa São Paulo Light: classificação → bateria 1 → os 5 primeiros invertem no grid da bateria 2 (vencedor larga em 5º, 5º na pole). Pontos das duas baterias somam (25-18-15-12-10-8-6-4-3-2-1; desempate: melhor na bateria 2, depois na 1). Autosave entre as baterias."
+    : "🏁 <b>Bateria única:</b> classificação e uma corrida, como sempre.";
   var note = $("weather-note");
   if (note) {
     if (weatherMode === "real") {
@@ -4120,7 +4202,15 @@ var CHAMP_CALENDAR = (function () {
     dates.forEach(function (d, i) {
       list.push({ date: d, event: event, track: track,
                   label: (labels && labels[i]) || ((i + 1) + "ª etapa"),
-                  dbl: !!(labels && labels[i] && labels[i].indexOf("dobrados") >= 0) });
+                  dbl: !!(labels && labels[i] && labels[i].indexOf("dobrados") >= 0),
+                  /* Grid invertido CONFIRMADO só na Copa São Paulo Light
+                     (regulamento FASP: tomada + 2 provas, 5 primeiros da
+                     1ª invertidos na 2ª; as Super Finais 9ª/10ª são do
+                     próprio Light). Brasileiro/Copa Brasil: confirmado
+                     SEM inversão. Aldeia, San Marino, Copa SP Granja e
+                     Circuito Paulista: inversão NÃO confirmada — no jogo
+                     seguem bateria única, sem inventar regulamento. */
+                  invert5: event === "Copa São Paulo Light" });
     });
   }
   add("Copa São Paulo Light", "interlagos",
@@ -4155,6 +4245,49 @@ var raceContext = null;         // null = corrida avulsa · {type:"championship"
 var champOrderNames = null;     // classificação congelada da etapa (pontos = tabela exibida)
 var champInfo = null;           // resumo da etapa p/ a tela de resultado
 var champApplied = false;
+/* ===== Grid invertido: 2 baterias, 5 primeiros invertidos =====
+   heatState vive só durante o evento (bateria 1 → tela de inversão →
+   bateria 2). Entre as baterias, o estado durável é o pendingRace com
+   heat:2 (autosave), então fechar o jogo não perde a bateria 1. */
+var heatState = null;   // {heat:1|2, b1Order, b1Stats, weather, paceSeed}
+function invertTop5(order) {
+  var o = (order || []).slice();
+  return o.slice(0, 5).reverse().concat(o.slice(5));
+}
+function heatPointsFor(pos, roundIdx) {
+  return roundIdx == null ? (CHAMP_POINTS[pos - 1] || 0)
+                           : champPointsFor(pos, roundIdx);
+}
+/* Classificação somada das 2 baterias: pontos desc; desempate pela
+   melhor posição na bateria 2, depois na bateria 1. */
+function heatClassification(b1Order, b2Order, roundIdx) {
+  var rows = b1Order.map(function (key) {
+    var b1 = b1Order.indexOf(key) + 1, b2 = b2Order.indexOf(key) + 1;
+    var p1 = heatPointsFor(b1, roundIdx), p2 = heatPointsFor(b2, roundIdx);
+    return { key: key, b1Pos: b1, b2Pos: b2, pts1: p1, pts2: p2, pts: p1 + p2 };
+  });
+  rows.sort(function (a, b) {
+    return b.pts - a.pts || a.b2Pos - b.b2Pos || a.b1Pos - b.b1Pos;
+  });
+  rows.forEach(function (r, i) { r.pos = i + 1; });
+  return rows;
+}
+function currentEventInvert5() {
+  if (raceContext && raceContext.type === "championship") {
+    var r = CHAMP_CALENDAR[Math.min(career().round, CHAMP_CALENDAR.length - 1)];
+    return !!(r && r.invert5);
+  }
+  return save.raceFormat === "invert5";
+}
+function beginHeatEvent() {
+  heatState = currentEventInvert5()
+    ? { heat: 1, b1Order: null, b1Stats: null, weather: weather, paceSeed: null }
+    : null;
+}
+function heatLabel() {
+  return heatState ? " · 🔀 Bateria " + heatState.heat + "/2" +
+    (heatState.heat === 2 ? " · grid invertido" : "") : "";
+}
 function champPointsFor(pos, roundIdx) {
   var pts = CHAMP_POINTS[pos - 1] || 0;
   var r = CHAMP_CALENDAR[roundIdx];
@@ -4299,40 +4432,47 @@ function setRosterFromNames(names) {
   rosterCategory = currentCategory;
   return currentRoster;
 }
-function awardStanding(key, pos, roundIdx) {
+function awardStanding(key, pos, roundIdx, opts) {
   var st = standingOf(key);
   var pts = champPointsFor(pos, roundIdx);
   st.pts += pts;
-  st.races++;
-  if (pos === 1) st.wins++;
-  if (pos <= 3) st.podiums++;
+  /* etapa de 2 baterias: pontos entram nas duas, mas corrida/vitória/
+     pódio contam uma vez, pela classificação somada da etapa */
+  if (!opts || opts.countRace !== false) st.races++;
+  var finalPos = opts && opts.finalPos ? opts.finalPos : pos;
+  if (!opts || opts.countResult !== false) {
+    if (finalPos === 1) st.wins++;
+    if (finalPos <= 3) st.podiums++;
+  }
   return pts;
 }
 /* XP da etapa pelo desempenho do jogador (detalhe mostrado no resultado) */
-function computeRaceXp(pos) {
+function computeRaceXp(pos, agg) {
   var items = [];
   function add(label, xp) { if (xp > 0) items.push({ label: label, xp: xp }); }
   add("Participação na etapa", 20);
-  var laps = player ? player.lapsCompleted : 0;
+  var laps = agg && agg.laps != null ? agg.laps : player ? player.lapsCompleted : 0;
   add(laps + (laps === 1 ? " volta completada" : " voltas completadas"),
       Math.min(36, laps * 2));
   var posXp = [60, 45, 36, 26, 20, 15, 11, 8][pos - 1] || 6;
   add(pos === 1 ? "Vitória" : pos <= 3 ? "Pódio (" + pos + "º)"
       : "Posição final (" + pos + "º)", posXp);
-  if (playerGridPos === 1) add("Pole position", 15);
-  else if (playerGridPos <= 3) add("Largada no top 3", 8);
-  var over = xpRace ? xpRace.overtakes : Math.max(0, playerGridPos - pos);
+  var gridPosXp = agg && agg.gridPos ? agg.gridPos : playerGridPos;
+  if (gridPosXp === 1) add("Pole position", 15);
+  else if (gridPosXp <= 3) add("Largada no top 3", 8);
+  var over = agg && agg.overtakes != null ? agg.overtakes
+    : xpRace ? xpRace.overtakes : Math.max(0, playerGridPos - pos);
   if (over > 0)
     add(over + (over === 1 ? " ultrapassagem" : " ultrapassagens"),
         Math.min(24, over * 4));
-  if (player && player.bestLapMs != null &&
+  if ((agg && agg.fastest) || (player && player.bestLapMs != null &&
       karts.every(function (k) {
         return k.isPlayer || k.bestLapMs == null || player.bestLapMs <= k.bestLapMs;
-      }))
+      })))
     add("Volta mais rápida da corrida", 25);
-  var contacts = xpRace ? xpRace.contacts : 0;
-  var spins = xpRace ? xpRace.spins : 0;
-  var dmg = player ? player.damage : 0;
+  var contacts = agg && agg.contacts != null ? agg.contacts : xpRace ? xpRace.contacts : 0;
+  var spins = agg && agg.spins != null ? agg.spins : xpRace ? xpRace.spins : 0;
+  var dmg = agg && agg.damage != null ? agg.damage : player ? player.damage : 0;
   if (contacts === 0 && spins === 0 && dmg < 0.02)
     add("Corrida limpa, sem contato", 20);
   else if (contacts <= 1 && spins <= 1 && dmg < 0.08)
@@ -4366,43 +4506,87 @@ function noteXpContact() {
     xpRace.contacts++; xpRace.contactCd = 1.5;
   }
 }
-/* Fecha a etapa: pontos da bateria principal + bateria B simulada */
-function applyChampionshipResult(orderNames) {
+/* Fecha a etapa: pontos da bateria principal + bateria B simulada.
+   Etapa Light (heatInfo): duas baterias pontuando, classificação da
+   etapa pela soma (desempate B2→B1); a bateria B simulada também
+   corre duas baterias com top 5 invertido, pra soma ficar justa. */
+function applyChampionshipResult(orderNames, heatInfo) {
   var c = ensureCareer();
   var roundIdx = Math.min(c.round, CHAMP_ROUNDS.length - 1);
   var track = CHAMP_ROUNDS[roundIdx];
   var playerPos = orderNames.indexOf(PLAYER_TOKEN) + 1;
-  var playerPts = 0;
-  orderNames.forEach(function (key, i) {
-    var pts = awardStanding(key, i + 1, roundIdx);
-    if (key === PLAYER_TOKEN) playerPts = pts;
-  });
+  var playerPts = 0, playerRow = null;
+  if (heatInfo && heatInfo.b1Order) {
+    var rows = heatClassification(heatInfo.b1Order, orderNames, roundIdx);
+    rows.forEach(function (r) {
+      awardStanding(r.key, r.b1Pos, roundIdx, { countRace: false, countResult: false });
+      awardStanding(r.key, r.b2Pos, roundIdx, { finalPos: r.pos });
+      if (r.key === PLAYER_TOKEN) { playerRow = r; playerPts = r.pts; playerPos = r.pos; }
+    });
+  } else {
+    orderNames.forEach(function (key, i) {
+      var pts = awardStanding(key, i + 1, roundIdx);
+      if (key === PLAYER_TOKEN) playerPts = pts;
+    });
+  }
   /* bateria B: os 18 que não correram com você, simulados pelo ritmo */
   var inHeat = {};
   orderNames.forEach(function (key) { inHeat[key] = true; });
-  var bHeat = poolForCategory(c.category).filter(function (d) { return !inHeat[d.name]; })
-    .map(function (d) { return { name: d.name, score: d.skill + (Math.random() - 0.5) * 0.032 }; })
-    .sort(function (a, b) { return b.score - a.score; });
-  bHeat.forEach(function (d, i) { awardStanding(d.name, i + 1, roundIdx); });
+  var bPool = poolForCategory(c.category).filter(function (d) { return !inHeat[d.name]; });
+  var simHeat = function (gridBonus) {
+    return bPool.map(function (d) {
+      return { name: d.name, skill: d.skill,
+               score: d.skill + (Math.random() - 0.5) * 0.032 +
+                 (gridBonus && gridBonus[d.name] ? gridBonus[d.name] : 0) };
+    }).sort(function (a, b) { return b.score - a.score; });
+  };
+  var bHeat = simHeat(null), bWinner = bHeat.length ? bHeat[0].name : "";
+  if (heatInfo && heatInfo.b1Order) {
+    var b1Names = bHeat.map(function (d) { return d.name; });
+    var bGrid = invertTop5(b1Names), bonus = {};
+    bGrid.forEach(function (name, i) { bonus[name] = Math.max(0, 8 - i) * 0.0012; });
+    var b2Names = simHeat(bonus).map(function (d) { return d.name; });
+    var bRows = heatClassification(b1Names, b2Names, roundIdx);
+    bRows.forEach(function (r) {
+      awardStanding(r.key, r.b1Pos, roundIdx, { countRace: false, countResult: false });
+      awardStanding(r.key, r.b2Pos, roundIdx, { finalPos: r.pos });
+    });
+    bWinner = bRows.length ? bRows[0].key : "";
+  } else {
+    bHeat.forEach(function (d, i) { awardStanding(d.name, i + 1, roundIdx); });
+  }
   c.races++;
   if (playerPos === 1) c.wins++;
   if (playerPos <= 3) c.podiums++;
   /* experiência da etapa: XP pelo desempenho e, acumulando, nível novo */
   var levelBefore = xpLevelInfo(c.xp || 0).level;
-  var xpGain = computeRaceXp(playerPos);
+  var xpGain = computeRaceXp(playerPos, heatInfo && heatInfo.agg);
   c.xp = (c.xp || 0) + xpGain.total;
   c.xpRetro = 0;
   var xpInfo = xpLevelInfo(c.xp);
   c.level = xpInfo.level;
   c.roundResults[roundIdx] = { track: track, event: champEventName(roundIdx),
-                               pos: playerPos, pts: playerPts, xp: xpGain.total };
+                               pos: playerPos, pts: playerPts, xp: xpGain.total,
+                               format: playerRow ? "invert5" : "single",
+                               b1Pos: playerRow ? playerRow.b1Pos : null,
+                               b2Pos: playerRow ? playerRow.b2Pos : null,
+                               pts1: playerRow ? playerRow.pts1 : null,
+                               pts2: playerRow ? playerRow.pts2 : null };
   c.lastRound = { round: roundIdx + 1, track: track, event: champEventName(roundIdx),
                   pos: playerPos, pts: playerPts, xp: xpGain.total, level: c.level,
-                  bWinner: bHeat.length ? bHeat[0].name : "" };
+                  format: playerRow ? "invert5" : "single",
+                  b1Pos: playerRow ? playerRow.b1Pos : null,
+                  b2Pos: playerRow ? playerRow.b2Pos : null,
+                  bWinner: bWinner };
   c.round = roundIdx + 1;
   var info = { round: roundIdx + 1, track: track, event: champEventName(roundIdx),
                pos: playerPos, pts: playerPts, age: c.age, seasonNote: "",
                bWinner: c.lastRound.bWinner, seasonDone: false,
+               format: playerRow ? "invert5" : "single",
+               b1Pos: playerRow ? playerRow.b1Pos : null,
+               b2Pos: playerRow ? playerRow.b2Pos : null,
+               pts1: playerRow ? playerRow.pts1 : null,
+               pts2: playerRow ? playerRow.pts2 : null,
                rankingPos: playerRankingPos(),
                rankingPts: standingOf(PLAYER_TOKEN).pts,
                championName: "", promotedTo: null, category: c.category, season: c.season,
@@ -4482,7 +4666,8 @@ function startNewSeason() {
   c.seasonNote = "";
   c.opponents = drawOpponentNames(c.category);
   if (save.pendingRace && save.pendingRace.type === "career")
-    save.pendingRace = null;   // grid salvo era da temporada que acabou
+    save.pendingRace = null;   // grid/bateria salva era da temporada que acabou
+  heatState = null;
   normalizeCareer();
   persistSave();
 }
@@ -4707,23 +4892,28 @@ function trophyBoxHtml(defs, title) {
 /* Contadores da corrida encerrada (avulsa ou etapa): posição, pista,
    chuva, volta mais rápida, corrida limpa e ultrapassagens — os
    mesmos critérios do XP, sem mexer em regra nenhuma. */
-function recordTrophyRace(pos) {
+function recordTrophyRace(pos, agg) {
   var s = trophyStats();
   s.races++;
   if (pos <= 3) s.podiums++;
-  var fastest = !!(player && player.bestLapMs != null && karts.every(function (k) {
+  var fastest = !!(agg && agg.fastest) || !!(player && player.bestLapMs != null && karts.every(function (k) {
     return k.isPlayer || k.bestLapMs == null || player.bestLapMs <= k.bestLapMs;
   }));
   if (fastest) s.fastestLaps++;
   if (pos === 1) {
     s.wins++;
     s.trackWins[currentTrack] = (s.trackWins[currentTrack] || 0) + 1;
-    if (isRain() || raceWasWet) s.rainWins++;   // venceu com a pista molhada, mesmo se choveu no meio
-    if (playerGridPos >= karts.length) s.lastToFirst++;
+    if (isRain() || raceWasWet || (agg && agg.wet)) s.rainWins++;   // venceu com a pista molhada, mesmo se choveu no meio
+    var gridPosT = agg && agg.gridPos ? agg.gridPos : playerGridPos;
+    if (gridPosT >= karts.length) s.lastToFirst++;
     if (currentCategory === "senior") s.seniorWins++;
-    if (playerGridPos === 1 && fastest) s.hatTricks++;
+    if (gridPosT === 1 && fastest) s.hatTricks++;
   }
-  if (xpRace) {
+  if (agg && agg.overtakes != null) {
+    s.overtakes += agg.overtakes || 0;
+    if ((agg.contacts || 0) === 0 && (agg.spins || 0) === 0 && (agg.damage || 0) < 0.02)
+      s.cleanRaces++;
+  } else if (xpRace) {
     s.overtakes += xpRace.overtakes || 0;
     if (xpRace.contacts === 0 && xpRace.spins === 0 && player && player.damage < 0.02)
       s.cleanRaces++;
@@ -4892,7 +5082,7 @@ function showScreen(name) {
   else renderLiveWeather();
 }
 function showCover() {
-  raceContext = null; champOrderNames = null; champInfo = null;
+  raceContext = null; champOrderNames = null; champInfo = null; heatState = null;
   restoreFreeWeather();
   applyFreeSettings();
   renderCoverSummary();
@@ -4900,7 +5090,7 @@ function showCover() {
   showScreen("cover");
 }
 function showMenu() {
-  raceContext = null; champOrderNames = null; champInfo = null;
+  raceContext = null; champOrderNames = null; champInfo = null; heatState = null;
   restoreFreeWeather();
   applyFreeSettings();
   syncMenuFromState();
@@ -4911,7 +5101,7 @@ function showMenu() {
 function showCareer() {
   closeCareerCreate();
   raceContext = { type: "championship" };
-  champOrderNames = null; champInfo = null;
+  champOrderNames = null; champInfo = null; heatState = null;
   applyCareerSettings();
   primeLiveWeather(careerTrack());   // clima real já aparece; a consulta fresca vem no showScreen
   renderCareer();
@@ -4932,7 +5122,8 @@ function renderCoverSummary() {
   var race = $("cover-race-status");
   if (race) race.textContent = "Última escolha: " + TRACK_SHORT[save.track] + " · " +
     categoryDef(isCategoryUnlocked(save.category) ? save.category : "mirim").name + " · " +
-    Math.round(save.duration / 60) + " min";
+    Math.round(save.duration / 60) + " min" +
+    (save.raceFormat === "invert5" ? " · 🔀 2 baterias, grid invertido" : "");
   var car = $("cover-career-status"), carCta = $("cover-career-cta");
   if (car) {
     if (!save.career) {
@@ -5069,7 +5260,10 @@ function renderCareer() {
       "<canvas id='career-kart-preview' width='440' height='228' aria-hidden='true'></canvas></div>" +
       "<p class='nr-opponents'>Seus 7 adversários nesta etapa: <b>" +
       c.opponents.map(function (n) { return escHtml(n); }).join(", ") +
-      "</b>. Os outros 18 pilotos do elenco disputam a bateria B simulada e pontuam pela mesma tabela.</p>";
+      "</b>. Os outros 18 pilotos do elenco disputam a bateria B simulada e pontuam pela mesma tabela." +
+      (CHAMP_CALENDAR[c.round].invert5
+        ? "<br>🔀 <b>Etapa do Light — 2 baterias com grid invertido:</b> a classificação monta o grid da <b>bateria 1</b>; na <b>bateria 2</b>, os <b>5 primeiros da bateria 1 invertem</b> (vencedor larga em 5º, 5º larga na pole, 6º em diante mantém), mesma duração e mesmo clima. Cada bateria pontua 25-18-15-12-10-8-6-4-3-2-1 e a etapa vale pela <b>soma</b> (desempate: melhor na bateria 2, depois na 1). Entre as baterias o jogo salva sozinho — dá pra parar e voltar direto pro grid invertido."
+        : "") + "</p>";
     var tp = $("career-track-preview");
     if (tp) drawTrackPreview(tp, TRACKS[track]);
     var kp = $("career-kart-preview");
@@ -5091,12 +5285,16 @@ function renderCareer() {
     CHAMP_CALENDAR.map(function (r, i) {
       var res = c.roundResults[i];
       var cls = res ? "done" : (!c.seasonDone && i === c.round ? "now" : "");
-      var detail = res ? "Você: " + res.pos + "º · +" + res.pts + " pts" +
+      var detail = res ? "Você: " + res.pos + "º" +
+          (res.b1Pos ? " (B1 " + res.b1Pos + "º · B2 " + res.b2Pos + "º)" : "") +
+          " · +" + res.pts + " pts" +
           (res.xp ? " · +" + res.xp + " XP" : "")
         : (!c.seasonDone && i === c.round ? "▶ Próxima etapa" : "A disputar");
       return "<div class='cal-round " + cls + "'><b>" + (i + 1) + ". " + r.date +
         " · " + TRACK_SHORT[r.track] + "</b><span class='cal-event'>" +
-        r.event + " · " + r.label + "</span>" + detail + "</div>";
+        r.event + " · " + r.label +
+        (r.invert5 ? "<span class='invert-badge'>🔀 grid invertido · 2 baterias</span>" : "") +
+        "</span>" + detail + "</div>";
     }).join("");
   var startBtn = $("btn-career-start"), skipBtn = $("btn-career-skip");
   if (c.seasonDone) {
@@ -5247,6 +5445,10 @@ function renderCareerWeather(force) {
 function startCareerRound(skipQuali) {
   var c = ensureCareer();
   if (c.seasonDone) { startNewSeason(); showCareer(); return; }
+  var pend = currentPendingRace();
+  if (pend && pend.heat === 2 && pend.type === "career") {
+    resumePendingRace(); return;   // B1 já correu: volta direto pra B2
+  }
   raceContext = { type: "championship" };
   champOrderNames = null; champInfo = null; champApplied = false;
   applyCareerSettings();
@@ -7324,8 +7526,13 @@ function startRaceFromGrid(orderNames, savedPaceSeed) {
   document.body.classList.remove("in-menu");
   hideOverlays();
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
+  if (heatState && heatState.heat === 2 && heatState.weather)
+    weather = heatState.weather;   // mesma condição da etapa na B2
   resetGrid(orderNames || defaultGridOrder());
-  planRaceWeather();   // o céu pode virar no meio (ou reconsulta o real)
+  /* B2 mantém o clima da etapa: sem nova virada sorteada entre baterias
+     (no tempo real, a reconsulta ao vivo continua valendo) */
+  if (heatState && heatState.heat === 2) { wxPlan = null; wxLiveCheckAt = Math.min(150, raceDurationSec * 0.45); }
+  else planRaceWeather();   // o céu pode virar no meio (ou reconsulta o real)
   teleReset("corrida");   // telemetria da corrida nasce na largada
   aiPaceFactor = paceSeed;
   /* contador da corrida (ultrapassagens/contatos/giros) sempre ligado:
@@ -7342,6 +7549,7 @@ function startRaceFromGrid(orderNames, savedPaceSeed) {
   setStartLights(0, "PREPARA… segura o pé", false);
   var climaTxt = liveClimaTxt() || (isRain() ? " · 🌧 pista molhada" : "");
   showToast("🏁 " + TRACK_SHORT[currentTrack] + " · " + categoryDef(currentCategory).name +
+    heatLabel() +
     " · " + Math.round(raceDurationSec / 60) + " min" + climaTxt +
     " · " + (hasCustomName() ? playerName() + " larga" : "você larga") +
     " em " + playerGridPos + "º · 🛞 pneu frio · 🚦 espera as luzes apagarem!", 2600);
@@ -7352,6 +7560,7 @@ function startEvent(skipQuali) {
   if (startPending) return;
   var go = function () {
     qualiPoleCounted = false;   // evento novo: a pole pode contar de novo
+    beginHeatEvent();           // Light na carreira / opção na avulsa: 2 baterias
     if (raceContext && raceContext.type === "championship") {
       applyCareerSettings();   // etapa: adversários já sorteados p/ o ranking
     } else {
@@ -7384,6 +7593,9 @@ function startEvent(skipQuali) {
   setTimeout(proceed, 6500);   // nunca trava a largada esperando a rede
 }
 function restartCurrent() {
+  if (state === "finished" && heatState) {
+    showResults(); return;   // B1 fechada (autosave da B2) ou etapa somada: não recorre
+  }
   if (state === "finished" && raceContext && raceContext.type === "championship") {
     showResults(); return;   // etapa já pontuou no ranking: não corre de novo
   }
@@ -7622,9 +7834,14 @@ function endQuali() {
     tele.damageSnapshot = { parts: Object.assign({}, player.parts),
                             pullSign: player.pullSign, damage: player.damage };
   resetGrid(order);                          // karts já posicionados no grid atrás do painel
+  $("grid-kicker").textContent = heatState
+    ? "🔀 2 baterias · grid invertido (5 primeiros) · bateria 1"
+    : "Tomada de tempo · resultado";
+  $("grid-title").textContent = heatState ? "Grid da bateria 1" : "Grid de largada";
   $("grid-sub").textContent = currentDef.name + " · categoria " + categoryDef(currentCategory).name + " · pole de " +
     (pole.isPlayer ? (hasCustomName() ? playerName() : "você") : pole.name) + " com " + fmtTime(pole.bestMs) +
-    " · " + (hasCustomName() ? playerName() + " larga" : "você larga") + " em " + myPos + "º";
+    " · " + (hasCustomName() ? playerName() + " larga" : "você larga") + " em " + myPos + "º" +
+    (heatState ? " · Depois da bateria 1, os 5 primeiros invertem no grid da bateria 2 (vencedor larga em 5º, 5º na pole) e os pontos das duas somam." : "");
   $("grid-body").innerHTML = entries.map(function (e, i) {
     var gap = e.bestMs == null ? "sem tempo" :
       (i === 0 ? "—" : "+" + ((e.bestMs - pole.bestMs) / 1000).toFixed(3));
@@ -7738,17 +7955,87 @@ function finishRace() {
     if (karts[i].finishMs == null) allDone = false;
   /* posição oficial pelo tempo de pista (quem ainda não cruzou
      entra pelo tempo projetado de chegada) */
-  playerFinalPos = classifiedOrder().indexOf(player) + 1;
+  var orderNames = classifiedOrder().map(function (k) { return k.isPlayer ? PLAYER_TOKEN : k.name; });
+  playerFinalPos = orderNames.indexOf(PLAYER_TOKEN) + 1;
+  /* ===== Bateria 1 do grid invertido: fecha, salva e mostra a inversão.
+     Nada de pontos/XP/conquista ainda — a etapa só fecha na soma. ===== */
+  if (heatState && heatState.heat === 1) {
+    var fastestB1 = !!(player.bestLapMs != null && karts.every(function (k) {
+      return k.isPlayer || k.bestLapMs == null || player.bestLapMs <= k.bestLapMs;
+    }));
+    heatState.b1Order = orderNames.slice();
+    heatState.weather = weather;
+    heatState.paceSeed = aiPaceFactor;
+    heatState.b1Stats = {
+      gridPos: playerGridPos, pos: playerFinalPos,
+      laps: player.lapsCompleted,
+      bestMs: bestLap != null ? Math.round(bestLap) : null,
+      finishMs: Math.round(playerFinishMs),
+      overtakes: xpRace ? xpRace.overtakes : 0,
+      contacts: xpRace ? xpRace.contacts : 0,
+      spins: xpRace ? xpRace.spins : 0,
+      damage: player.damage, fastest: fastestB1,
+      wet: !!(isRain() || raceWasWet), wxChanged: wxChanged,
+      falseStart: !!falseStart,
+      reactionMs: startReactionMs
+    };
+    savePendingHeat2(orderNames, invertTop5(orderNames), heatState.b1Stats);
+    resultSaved = true;   // B1 registrada no autosave entre baterias
+    finishUnlockedTrophies = [];
+    showCheckerFlag(player);
+    $("finish-flag").textContent = "🏁 Bateria 1 encerrada — você em " + playerFinalPos + "º";
+    state = "finished"; finishWaitT = 0;
+    finishTimer = allDone ? 1.4 : -1;
+    showBanner("🔀", "#ffd23f");
+    showToast("🔀 BATERIA 2 — GRID INVERTIDO (5 primeiros invertidos): você larga em " +
+      (invertTop5(orderNames).indexOf(PLAYER_TOKEN) + 1) + "º · 💾 salvo, pode parar aqui", 5200);
+    flushTrophyToasts();
+    jingle(playerFinalPos === 1 ? [523, 659, 784, 1047] : [440, 554, 659]);
+    return;
+  }
+  /* ===== Bateria 2: classificação final pela SOMA dos pontos ===== */
+  var heatAgg = null, heatRows = null, playerRow = null;
+  if (heatState && heatState.heat === 2 && heatState.b1Order) {
+    var roundIdxH = (raceContext && raceContext.type === "championship")
+      ? Math.min(career().round, CHAMP_ROUNDS.length - 1) : null;
+    heatRows = heatClassification(heatState.b1Order, orderNames, roundIdxH);
+    heatRows.forEach(function (r) { if (r.key === PLAYER_TOKEN) playerRow = r; });
+    playerFinalPos = playerRow.pos;
+    var b1s = heatState.b1Stats || {};
+    var fastestB2 = !!(player.bestLapMs != null && karts.every(function (k) {
+      return k.isPlayer || k.bestLapMs == null || player.bestLapMs <= k.bestLapMs;
+    }));
+    heatAgg = {
+      gridPos: b1s.gridPos || playerGridPos,
+      laps: (b1s.laps || 0) + player.lapsCompleted,
+      overtakes: (b1s.overtakes || 0) + (xpRace ? xpRace.overtakes : 0),
+      contacts: (b1s.contacts || 0) + (xpRace ? xpRace.contacts : 0),
+      spins: (b1s.spins || 0) + (xpRace ? xpRace.spins : 0),
+      damage: Math.max(b1s.damage || 0, player.damage),
+      fastest: !!(b1s.fastest || fastestB2),
+      wet: !!(b1s.wet || isRain() || raceWasWet)
+    };
+    if (b1s.bestMs != null && (bestLap == null || b1s.bestMs < bestLap))
+      bestLap = b1s.bestMs;   // melhor volta do evento (B1+B2)
+    if (heatAgg.wet) raceWasWet = true;
+    heatState.finalRows = heatRows;
+    heatState.playerRow = playerRow;
+    heatState.agg = heatAgg;
+  }
   if (!resultSaved) {
     resultSaved = true;
-    recordRaceResult(playerFinalPos);   // autosave
-    recordTrophyRace(playerFinalPos);   // contadores das conquistas
+    recordRaceResult(playerFinalPos, playerRow ? {
+      gridPos: heatAgg.gridPos, b1Pos: playerRow.b1Pos,
+      b2Pos: playerRow.b2Pos, pts: playerRow.pts
+    } : null);   // autosave (histórico guarda B1/B2)
+    recordTrophyRace(playerFinalPos, heatAgg);   // conquistas pela soma
   }
   if (raceContext && raceContext.type === "championship" && !champApplied) {
     champApplied = true;
-    /* etapa pontua pela classificação oficial da pista */
-    champOrderNames = classifiedOrder().map(function (k) { return k.isPlayer ? PLAYER_TOKEN : k.name; });
-    champInfo = applyChampionshipResult(champOrderNames);
+    /* etapa pontua pela classificação oficial da pista (ou pela soma) */
+    champOrderNames = heatRows ? heatRows.map(function (r) { return r.key; }) : orderNames;
+    champInfo = applyChampionshipResult(orderNames,
+      heatRows ? { b1Order: heatState.b1Order, agg: heatAgg } : null);
   }
   finishUnlockedTrophies = checkTrophies(false);
   showCheckerFlag(player);
@@ -7798,7 +8085,8 @@ function showResults() {
       (champInfo.event ? "<b>" + escHtml(champInfo.event) + "</b><br>" : "") +
       "Você está em <b>" + champInfo.rankingPos + "º no ranking</b> da temporada " + champInfo.season +
       " (" + categoryDef(champInfo.category).name + ") com <b>" + champInfo.rankingPts + " pontos</b>." +
-      (champInfo.bWinner ? "<br>Bateria B simulada: vitória de <b>" + escHtml(champInfo.bWinner) + "</b>." : "");
+      (champInfo.b1Pos ? "<br>🔀 <b>2 baterias:</b> bateria 1 em <b>" + champInfo.b1Pos + "º</b> (+" + champInfo.pts1 + " pts) · bateria 2, grid invertido, em <b>" + champInfo.b2Pos + "º</b> (+" + champInfo.pts2 + " pts) — etapa decidida na <b>soma</b>." : "") +
+      (champInfo.bWinner ? "<br>Bateria B simulada" + (champInfo.b1Pos ? " (2 baterias, soma)" : "") + ": vitória de <b>" + escHtml(champInfo.bWinner) + "</b>." : "");
     if (champInfo.seasonDone) {
       lines += "<br><b>Fim da temporada!</b> Campeão: <b>" + escHtml(champInfo.championName) + "</b>." +
         (champInfo.seasonNote ? "<br>" + escHtml(champInfo.seasonNote)
@@ -7891,6 +8179,83 @@ function showResults() {
       "<td class='t b'>" + fmtTime(k.bestLapMs) + "</td></tr>";
   });
   $("results-body").innerHTML = html;
+  /* ===== Telas do grid invertido ===== */
+  var heatBox = $("heat-box");
+  var byKeyH = {};
+  karts.forEach(function (k) { byKeyH[k.isPlayer ? PLAYER_TOKEN : k.name] = k; });
+  var nameOfH = function (key) { return key === PLAYER_TOKEN ? playerName() : key; };
+  if (heatState && heatState.heat === 1 && heatState.b1Order) {
+    var inv = invertTop5(heatState.b1Order);
+    var myB1 = heatState.b1Order.indexOf(PLAYER_TOKEN) + 1;
+    var myGrid2 = inv.indexOf(PLAYER_TOKEN) + 1;
+    playerFinalPos = myB1;
+    $("finish-flag").textContent = "🏁 Bateria 1 encerrada — você em " + myB1 + "º";
+    $("finish-pos").textContent = myB1 + "º";
+    $("finish-kicker").textContent = "🔀 Bateria 1 de 2 encerrada";
+    $("finish-sub").textContent = "Categoria " + categoryDef(currentCategory).name +
+      " · Bateria 1: largou em " + playerGridPos + "º, terminou em " + myB1 + "º" +
+      " · Melhor volta " + fmtTime(bestLap) +
+      " · 💾 Autosave feito entre as baterias — pode parar aqui e voltar direto pro grid da bateria 2.";
+    heatBox.innerHTML = "<span class='big'>BATERIA 2 — GRID INVERTIDO (5 primeiros invertidos)</span>" +
+      "O vencedor da bateria 1 larga em <b>5º</b>, o 2º em 4º, o 3º mantém o 3º, o 4º larga em 2º e o <b>5º larga na pole</b>; do 6º em diante, mantém a posição. " +
+      (hasCustomName() ? "<b>" + escHtml(playerName()) + "</b>" : "Você") +
+      " larga em <b>" + myGrid2 + "º</b> na bateria 2, mesma duração e mesmo clima. Os pontos das duas baterias somam (25-18-15-12-10-8-6-4-3-2-1; desempate: melhor na bateria 2, depois na 1). Sem boost: quem venceu recupera na raça.<br><b>Grid de largada da bateria 2:</b> " +
+      inv.map(function (key, i) {
+        return (i + 1) + "º " + escHtml(nameOfH(key)) +
+          " (B1: " + (heatState.b1Order.indexOf(key) + 1) + "º)";
+      }).join(" · ");
+    heatBox.hidden = false;
+    $("results-head").innerHTML = "<tr><th>B1</th><th>Piloto</th><th class='c'>Larga na B2</th><th class='r'>Tempo B1</th><th class='r'>Melhor volta</th></tr>";
+    $("results-body").innerHTML = heatState.b1Order.map(function (key, i) {
+      var k = byKeyH[key]; if (!k) return "";
+      return "<tr" + (k.isPlayer ? ' class="me"' : "") + "><td class='p'>" + (i + 1) + "º</td>" +
+        "<td><span class='dot' style='background:" + k.color.body + "'></span>" + escHtml(k.name) +
+        "<span class='kart-num'>nº " + k.number + "</span>" +
+        (k.title ? "<span class='pilot-title'>" + escHtml(k.title) + "</span>" : "") + "</td>" +
+        "<td class='c'><b>" + (inv.indexOf(key) + 1) + "º</b></td>" +
+        "<td class='t'>" + (k.finishMs != null ? fmtTime(k.finishMs) : "—") + "</td>" +
+        "<td class='t b'>" + fmtTime(k.bestLapMs) + "</td></tr>";
+    }).join("");
+    $("btn-again").textContent = "🏁 Largar a bateria 2 — grid invertido (você em " + myGrid2 + "º)";
+    $("btn-finish-menu").textContent = "💾 Parar aqui — continuar depois direto na bateria 2";
+    $("btn-finish-tele").textContent = "📊 Telemetria da bateria 1 — onde perdi tempo";
+  } else if (heatState && heatState.heat === 2 && heatState.finalRows) {
+    var pr = heatState.playerRow;
+    playerFinalPos = pr.pos;
+    $("finish-pos").textContent = pr.pos + "º";
+    $("finish-kicker").textContent = pr.pos === 1
+      ? "🏆 Vitória na soma das 2 baterias!"
+      : pr.pos <= 3 ? "🏅 Pódio na soma das 2 baterias!" : "Fim das 2 baterias · soma dos pontos";
+    $("finish-flag").textContent = "🏁 Bateria 2 encerrada — " + pr.pos + "º na soma";
+    $("finish-sub").textContent = "Categoria " + categoryDef(currentCategory).name +
+      " · Bateria 1: " + pr.b1Pos + "º (+" + pr.pts1 + " pts) · Bateria 2 (grid invertido): " +
+      pr.b2Pos + "º (+" + pr.pts2 + " pts) · Total " + pr.pts + " pts" +
+      " · Melhor volta do evento " + fmtTime(bestLap) +
+      " · Desempate: melhor na bateria 2, depois na bateria 1.";
+    heatBox.innerHTML = "<span class='big'>🔀 Resultado somado — 2 baterias, grid invertido</span>" +
+      "Classificação final pela <b>soma dos pontos</b> das duas baterias (25-18-15-12-10-8-6-4-3-2-1 por bateria; desempate: melhor resultado na bateria 2, depois na bateria 1). Vitória, pódio, XP e conquistas valem por esta soma.";
+    heatBox.hidden = false;
+    $("results-head").innerHTML = "<tr><th>Pos</th><th>Piloto</th><th class='c'>B1</th><th class='c'>B2</th><th class='r'>Pontos</th></tr>";
+    $("results-body").innerHTML = heatState.finalRows.map(function (r) {
+      var k = byKeyH[r.key]; if (!k) return "";
+      return "<tr" + (k.isPlayer ? ' class="me"' : "") + "><td class='p'>" + r.pos + "º</td>" +
+        "<td><span class='dot' style='background:" + k.color.body + "'></span>" + escHtml(k.name) +
+        "<span class='kart-num'>nº " + k.number + "</span>" +
+        (k.title ? "<span class='pilot-title'>" + escHtml(k.title) + "</span>" : "") + "</td>" +
+        "<td class='c'>" + r.b1Pos + "º · " + r.pts1 + "</td>" +
+        "<td class='c'>" + r.b2Pos + "º · " + r.pts2 + "</td>" +
+        "<td class='t b'>" + r.pts + " pts</td></tr>";
+    }).join("");
+    if (!champInfo) {
+      $("btn-again").textContent = "Correr de novo (2 baterias)";
+      $("btn-finish-menu").textContent = "Voltar ao menu";
+    }
+    $("btn-finish-tele").textContent = "📊 Telemetria da bateria 2 — onde perdi tempo";
+  } else {
+    heatBox.hidden = true; heatBox.innerHTML = "";
+    $("results-head").innerHTML = "<tr><th>Pos</th><th>Piloto</th><th class='c'>Voltas</th><th class='r'>Tempo total</th><th class='r'>Melhor volta</th></tr>";
+    $("btn-finish-tele").textContent = "📊 Telemetria da corrida — onde perdi tempo";
+  }
   $("finish").hidden = false;
   $("finish").scrollTop = 0;
   var fp = $("finish").querySelector(".panel");
@@ -9801,6 +10166,10 @@ seg("seg-perf", "data-perf", perfSegCb);
 seg("seg-perf-career", "data-perf", perfSegCb);
 seg("seg-perf-pause", "data-perf", perfSegCb);
 seg("seg-weather", "data-weather", weatherSegCb);
+seg("seg-format", "data-format", function (v) {
+  save.raceFormat = v === "invert5" ? "invert5" : "single";
+  persistSave(); syncMenuFromState(); renderCoverSummary();
+});
 var clearSaveArmed = false, clearSaveTimer = null;
 $("btn-clear-save").addEventListener("click", function () {
   if (!clearSaveArmed) {
@@ -9993,7 +10362,15 @@ document.addEventListener("click", function (e) {
 });
 $("btn-grid-retry").addEventListener("click", startQuali);
 $("btn-grid-menu").addEventListener("click", toMenu);
+function startHeat2() {
+  var pend = currentPendingRace();
+  if (!pend || pend.heat !== 2) { renderPendingRace(); return; }
+  resumePendingRace();   // mesmo caminho da retomada: grid invertido salvo
+}
 $("btn-again").addEventListener("click", function () {
+  if (heatState && heatState.heat === 1 && heatState.b1Order) {
+    startHeat2(); return;   // largar a bateria 2 do grid invertido
+  }
   if (champInfo) { showCareer(); return; }   // ranking e próxima etapa
   startEvent(false);
 });
