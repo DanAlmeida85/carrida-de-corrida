@@ -3633,12 +3633,24 @@ function pendingRaceValid(p) {
     else if (!pilotDef(n)) return false;
   }
   if (playerCount !== 1) return false;
+  if ([300, 900, 1800].indexOf(p.duration) < 0) return false;
+  if (p.weather != null && p.weather !== "seco" && p.weather !== "chuva") return false;
+  if (p.weatherMode != null && ["seco", "chuva", "real"].indexOf(p.weatherMode) < 0) return false;
+  if (p.format != null && p.format !== "single" && p.format !== "invert5") return false;
+  if (p.paceSeed != null && !isFinite(p.paceSeed)) return false;
+  /* condição herdada da B1 (umidade/chuva/temperatura): campo novo,
+     save antigo sem ele continua válido e larga pelo seco/chuva salvo */
+  ["wetness", "rainFall", "rainTarget"].forEach(function (f) {
+    if (p[f] != null && !(isFinite(p[f]) && p[f] >= 0 && p[f] <= 1)) p[f] = null;
+  });
+  if (p.ambientTempC != null && !isFinite(p.ambientTempC)) p.ambientTempC = null;
   /* entradas do cartão: cor fora da paleta ou posição inválida
      quebraria a renderização do grid salvo */
-  if (!(p.playerPos >= 1 && p.playerPos <= 8)) return false;
+  if (p.playerPos !== p.order.indexOf(PLAYER_TOKEN) + 1) return false;
   for (i = 0; i < p.entries.length; i++) {
     var e = p.entries[i];
-    if (!e || typeof e !== "object" || typeof e.name !== "string") return false;
+    if (!e || typeof e !== "object" || e.name !== p.order[i]) return false;
+    if (!!e.isPlayer !== (e.name === PLAYER_TOKEN)) return false;
     if (!(e.color >= 0 && e.color < COLORS.length)) return false;
     if (e.bestMs != null && !(isFinite(e.bestMs) && e.bestMs > 0)) return false;
   }
@@ -3744,7 +3756,13 @@ function savePendingHeat2(b1Order, inverted, stats) {
     type: inCareer ? "career" : "free",
     track: currentTrack, category: currentCategory,
     duration: raceDurationSec,
-    weatherMode: inCareer ? "real" : weatherMode, weather: weather,
+    weatherMode: inCareer ? "real" : weatherMode,
+    /* mesma condição do fim da B1: se o céu virou no meio, a B2 herda
+       a pista como terminou (umidade, chuva caindo e temperatura) */
+    weather: (heatState && heatState.weather) || weather,
+    wetness: clamp(wetness, 0, 1), rainFall: clamp(rainFall, 0, 1),
+    rainTarget: clamp(wxRainTarget, 0, 1),
+    ambientTempC: ambientTempC != null && isFinite(ambientTempC) ? ambientTempC : null,
     format: "invert5", heat: 2,
     order: inverted.slice(), b1Order: b1Order.slice(), b1Stats: stats,
     entries: inverted.map(function (key) {
@@ -3769,7 +3787,11 @@ function savePendingHeat2(b1Order, inverted, stats) {
   persistSave();
 }
 function pendingRaceSummary(p) {
-  var clima = p.weatherMode === "real" ? "📡 tempo real do circuito"
+  var clima = p.heat === 2
+    ? (p.weather === "chuva" ? "🌧 chuva (mesma condição da bateria 1)"
+                             : "☀ seco (mesma condição da bateria 1)") +
+      (p.ambientTempC != null ? " · " + Math.round(p.ambientTempC) + "°C" : "")
+    : p.weatherMode === "real" ? "📡 tempo real do circuito"
     : p.weather === "chuva" ? "🌧 chuva" : "☀ seco";
   var head = p.type === "career"
     ? "Etapa " + (p.career.round + 1) + "/" + CHAMP_ROUNDS.length + " da carreira · " +
@@ -3780,13 +3802,17 @@ function pendingRaceSummary(p) {
     " min · " + clima + " · " +
     (hasCustomName() ? escHtml(playerName()) + " larga" : "você larga") +
     " em <b>" + p.playerPos + "º</b>" +
-    (p.playerBestMs != null ? " (melhor volta da tomada: <b>" + fmtTime(p.playerBestMs) + "</b>)" : "");
+    (p.playerBestMs != null ? " (melhor volta " +
+      (p.heat === 2 ? "da bateria 1" : "da tomada") + ": <b>" +
+      fmtTime(p.playerBestMs) + "</b>)" : "");
 }
 function renderPendingRace() {
   var p = currentPendingRace();
+  /* capa, menu da avulsa e carreira mostram o mesmo cartão: parar
+     entre as baterias e voltar por qualquer tela retoma a B2 */
   var slots = [["pending-cover", !!p],
-               ["pending-menu", !!p && p.type === "free"],
-               ["pending-career", !!p && p.type === "career"]];
+               ["pending-menu", !!p],
+               ["pending-career", !!p]];
   var html = "";
   if (p) {
     html =
@@ -3824,6 +3850,10 @@ function setupPendingContext(p) {
     heatState = { heat: 2, b1Order: p.b1Order.slice(),
                   b1Stats: (p.b1Stats && typeof p.b1Stats === "object") ? p.b1Stats : {},
                   weather: p.weather === "chuva" ? "chuva" : "seco",
+                  wetness: typeof p.wetness === "number" ? clamp(p.wetness, 0, 1) : null,
+                  rainFall: typeof p.rainFall === "number" ? clamp(p.rainFall, 0, 1) : null,
+                  rainTarget: typeof p.rainTarget === "number" ? clamp(p.rainTarget, 0, 1) : null,
+                  ambientTempC: ("ambientTempC" in p) ? p.ambientTempC : undefined,
                   paceSeed: typeof p.paceSeed === "number" ? p.paceSeed : null };
   } else if (p.format === "invert5") {
     heatState = { heat: 1, b1Order: null, b1Stats: null,
@@ -3834,6 +3864,21 @@ function setupPendingContext(p) {
     raceContext = { type: "championship" };
     champOrderNames = null; champInfo = null; champApplied = false;
     applyCareerSettings();   // categoria/pista/adversários da etapa atual
+    /* mantém cor/número/ritmo dos adversários como estavam na B1
+       (o elenco salvo só vale se for exatamente o da etapa atual) */
+    if (Array.isArray(p.roster) && p.roster.length === 7 &&
+        p.roster.every(function (d) {
+          return d && career().opponents.indexOf(d.name) >= 0 &&
+            d.skill > 0 && d.skill < 1.2 &&
+            d.color >= 0 && d.color < COLORS.length &&
+            d.number >= 1 && d.number <= 99;
+        })) {
+      currentRoster = p.roster.map(function (d) {
+        return { name: d.name, title: d.title || pilotTitle(d.name),
+                 skill: d.skill, color: d.color, number: d.number };
+      });
+      rosterCategory = currentCategory;
+    }
   } else {
     raceContext = null;
     currentCategory = p.category;
@@ -3969,6 +4014,8 @@ function renderSaveSummary() {
     var last = save.history[0];
     rows.push("<div><span class='sv-lbl'>Última corrida:</span> <b>" + last.pos + "º</b> em " +
       TRACK_SHORT[last.track] + " · " + categoryDef(last.category).name +
+      (last.b1Pos ? " · 🔀 2 baterias (B1 " + last.b1Pos + "º · B2 " + last.b2Pos + "º" +
+        (last.pts != null ? " · " + last.pts + " pts na soma" : "") + ")" : "") +
       (last.weather === "chuva" ? " 🌧" : "") + " · " + fmtSaveDate(last.date) + "</div>");
     var wins = save.history.filter(function (h) { return h.pos === 1; }).length;
     var podiums = save.history.filter(function (h) { return h.pos <= 3; }).length;
@@ -4330,7 +4377,10 @@ function normalizeCareer() {
   if (!hadCategory)
     c.category = ((parseInt(c.races, 10) || 0) > 0 || (parseInt(c.season, 10) || 1) > 1 ||
                   (parseInt(c.round, 10) || 0) > 0) ? "cadete" : "mirim";
-  var totalRounds = (typeof CHAMP_ROUNDS !== "undefined" && CHAMP_ROUNDS) ? CHAMP_ROUNDS.length : 6;
+  /* loadSave chama isto antes do calendário inicializar: o total
+     de reserva é o da temporada completa (46), senão recarregar o
+     jogo cortaria a carreira pra 6ª etapa e perderia o progresso */
+  var totalRounds = (typeof CHAMP_ROUNDS !== "undefined" && CHAMP_ROUNDS) ? CHAMP_ROUNDS.length : 46;
   c.season = Math.max(1, parseInt(c.season, 10) || 1);
   c.round = Math.min(totalRounds, Math.max(0, parseInt(c.round, 10) || 0));
   ["titles", "wins", "podiums", "races"].forEach(function (f) {
@@ -5302,7 +5352,8 @@ function renderCareer() {
       (c.promotedTo ? " na " + categoryDef(c.promotedTo).name : "");
     skipBtn.hidden = true;
   } else {
-    startBtn.textContent = "🏁 Correr a etapa " + (c.round + 1) + " — " + TRACK_SHORT[careerTrack()];
+    startBtn.textContent = "🏁 Correr a etapa " + (c.round + 1) + " — " + TRACK_SHORT[careerTrack()] +
+      (CHAMP_CALENDAR[c.round].invert5 ? " · 🔀 2 baterias, grid invertido" : "");
     skipBtn.hidden = false;
   }
   $("ranking-note").innerHTML = "Temporada " + c.season + " · categoria <b>" + cat.name + "</b> · " +
@@ -7528,10 +7579,21 @@ function startRaceFromGrid(orderNames, savedPaceSeed) {
   $("quali-tower").hidden = true; $("btn-quali-action").hidden = true;
   if (heatState && heatState.heat === 2 && heatState.weather)
     weather = heatState.weather;   // mesma condição da etapa na B2
+  if (heatState && heatState.heat === 2 && heatState.ambientTempC !== undefined)
+    ambientTempC = heatState.ambientTempC;   // mesma temperatura da B1
   resetGrid(orderNames || defaultGridOrder());
-  /* B2 mantém o clima da etapa: sem nova virada sorteada entre baterias
-     (no tempo real, a reconsulta ao vivo continua valendo) */
-  if (heatState && heatState.heat === 2) { wxPlan = null; wxLiveCheckAt = Math.min(150, raceDurationSec * 0.45); }
+  /* B2 mantém o clima da etapa: sem virada sorteada e sem reconsulta
+     ao vivo mudando a condição herdada — a pista larga com a mesma
+     umidade/chuva do fim da B1 e só evolui a partir daí (molhando ou
+     secando no ritmo dela, como terminou a bateria 1) */
+  if (heatState && heatState.heat === 2) {
+    wxPlan = null; wxLiveCheckAt = Infinity;
+    if (typeof heatState.wetness === "number") wetness = clamp(heatState.wetness, 0, 1);
+    if (typeof heatState.rainFall === "number") rainFall = clamp(heatState.rainFall, 0, 1);
+    if (typeof heatState.rainTarget === "number")
+      wxRainTarget = clamp(heatState.rainTarget, 0, 1);
+    if (wetness >= 0.5 || rainFall > 0.04) raceWasWet = true;
+  }
   else planRaceWeather();   // o céu pode virar no meio (ou reconsulta o real)
   teleReset("corrida");   // telemetria da corrida nasce na largada
   aiPaceFactor = paceSeed;
@@ -7856,6 +7918,14 @@ function endQuali() {
   }).join("");
   $("btn-grid-menu").textContent = (raceContext && raceContext.type === "championship")
     ? "Voltar à carreira" : "Voltar ao menu";
+  $("btn-grid-start").textContent = heatState
+    ? "🏁 Ir para a largada da bateria 1" : "🏁 Ir para a largada";
+  $("btn-grid-later").textContent = heatState
+    ? "💾 Parar aqui — continuar depois direto na bateria 1"
+    : "💾 Parar aqui — continuar depois direto pra corrida";
+  $("grid-save-note").innerHTML = heatState
+    ? "💾 <b>Classificação salva automaticamente.</b> Pode parar só no treino: quando voltar, a <b>bateria 1</b> estará pronta pra largar com este grid — e depois dela os 5 primeiros invertem pra bateria 2, com autosave entre as baterias."
+    : "💾 <b>Classificação salva automaticamente.</b> Pode parar só no treino: quando voltar, a corrida estará pronta pra largar com este grid — sem refazer a tomada.";
   gridUnlockedTrophies = myPos === 1 ? recordTrophyPole() : [];
   var gBox = $("grid-trophies");
   if (gridUnlockedTrophies.length) {
@@ -7964,7 +8034,13 @@ function finishRace() {
       return k.isPlayer || k.bestLapMs == null || player.bestLapMs <= k.bestLapMs;
     }));
     heatState.b1Order = orderNames.slice();
-    heatState.weather = weather;
+    /* condição efetiva do fim da B1 (o céu pode ter virado no meio):
+       a B2 herda umidade, chuva e temperatura exatamente daqui */
+    heatState.weather = wxRainTarget > 0 ? "chuva" : "seco";
+    heatState.wetness = clamp(wetness, 0, 1);
+    heatState.rainFall = clamp(rainFall, 0, 1);
+    heatState.rainTarget = clamp(wxRainTarget, 0, 1);
+    heatState.ambientTempC = ambientTempC;
     heatState.paceSeed = aiPaceFactor;
     heatState.b1Stats = {
       gridPos: playerGridPos, pos: playerFinalPos,
